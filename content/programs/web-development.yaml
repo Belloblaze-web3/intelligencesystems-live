@@ -1,0 +1,2578 @@
+# Draft learning program. Content pending expert review.
+slug: web-development
+title: Web Development
+category: Software Engineering
+accent: '#7067ff'
+icon: WEB
+tagline: Build fast, accessible and secure websites and web apps.
+summary: Learn to turn an idea into a working web application, from semantic HTML and responsive CSS to JavaScript, React, TypeScript and testing. Advance into performance, security and deployment with production-focused projects you can show and explain.
+description_md: |
+  ## Who this is for
+  This program is for people starting web development or strengthening skills gathered from tutorials. You need basic computer literacy and patience to debug, but no prior programming experience.
+
+  ## What you will learn
+  You will build accessible interfaces, connect applications to APIs, add types and automated tests, and evaluate performance and security. The expert level ends with a full-stack application, a deployment plan and an evidence-based review.
+
+  ## How it works
+  Each level contains three modules. Read the concept lesson, complete a guided lab, then submit a practical assessment. Module quizzes check your understanding. Level exams cover the level's main ideas. The final capstone brings the work together. The 130-hour estimate includes guided study, practice and project development; it is a planning estimate, not a deadline.
+
+  ## Certificates and how to earn them
+  Earn a level certificate by completing that level's modules and passing its practical assessments and exam with the required score. Complete all levels and the capstone to complete the program. These are internal learning credentials, not professional certifications or university qualifications.
+
+  ## Accessibility and inclusion
+  The curriculum targets WCAG 2.2 Level AA. Labs include keyboard checks, clear content structure and options for different devices. You can describe an alternative interface or provide a written explanation when an activity requires unavailable software or hardware.
+
+  ## Honest note on the draft
+  This is draft teaching content pending expert review. Practice on local projects and simulated vulnerabilities before working with production systems. Check current official documentation when a tool's defaults or commands change.
+prerequisites:
+  - Basic computer literacy
+  - Patience to debug
+standards:
+  - name: Bloom's revised taxonomy
+    url: https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/
+    note: Objectives and questions use cognitive-process verbs.
+  - name: WCAG 2.2 Level AA
+    url: https://www.w3.org/TR/WCAG22/
+    note: Accessibility target for interfaces and testing.
+  - name: W3C WAI
+    url: https://www.w3.org/WAI/
+    note: Accessible authoring, keyboard interaction and evaluation guidance.
+  - name: Core Web Vitals (web.dev)
+    url: https://web.dev/articles/vitals
+    note: User-experience measures for loading, interaction and layout stability.
+  - name: OWASP Top 10 (2021)
+    url: https://owasp.org/Top10/
+    note: Common web application risk categories used in security reviews.
+  - name: ACM CS2023 (Web)
+    url: https://csed.acm.org/
+    note: Curriculum alignment reference for web development concepts.
+  - name: Universal Design for Learning (UDL)
+    url: https://udlguidelines.cast.org/
+    note: Multiple ways to engage, represent ideas and demonstrate learning.
+estimated_hours: 130
+status: published
+badges: []
+levels:
+  - level: beginner
+    title: 'Beginner: accessible foundations'
+    summary: Build clear page structure, responsive layouts and small JavaScript interactions. Practice checking the result rather than relying only on visual appearance.
+    outcomes:
+      - text: Explain how semantic HTML and accessible names support keyboard and screen-reader users.
+        bloom: understand
+      - text: Apply HTML, CSS and JavaScript to create a small responsive web page.
+        bloom: apply
+      - text: Analyze a page for accessibility and usability problems and propose fixes.
+        bloom: analyze
+    modules:
+      - slug: html-accessibility
+        title: HTML semantics and accessibility
+        summary: Use document structure, landmarks, labels and native controls to make pages understandable and operable. Inspect a simple page without depending on a mouse.
+        objectives:
+          - Structure a document with headings, landmarks and descriptive page text.
+          - Connect form labels to controls and write meaningful alternative text.
+          - Test keyboard operation and identify missing accessible names.
+        estimated_minutes: 150
+        standards:
+          - name: WCAG 2.2 Level AA
+            url: https://www.w3.org/TR/WCAG22/
+            note: Structure, labels, keyboard access and accessible names.
+          - name: W3C WAI
+            url: https://www.w3.org/WAI/
+            note: Guidance for page structure and accessible interaction.
+        lessons:
+          - slug: semantics-accessibility-concept
+            kind: concept
+            title: Structure pages for people and assistive technology
+            summary: Learn how meaningful HTML communicates a document's structure and how accessible names help people operate controls.
+            duration_min: 30
+            resources:
+              - label: MDN HTML reference
+                url: https://developer.mozilla.org/en-US/docs/Web/HTML
+                kind: link
+              - label: MDN accessibility learning path
+                url: https://developer.mozilla.org/en-US/docs/Learn_web_development
+                kind: link
+              - label: W3C Web Accessibility Initiative
+                url: https://www.w3.org/WAI/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson, you can structure a page with headings and landmarks, give controls accessible names, and check keyboard operation.
+
+              ## Why this matters
+              A page can look correct and still be difficult to use. A screen reader announces structure and names, while a keyboard user needs a visible way to move between controls. Use the browser's built-in elements before adding custom behavior.
+
+              ## Core concepts
+              Start with a document language and title. The `lang` attribute identifies the page language; it does not translate your content automatically. A unique page title helps users identify the document in tabs and assistive technology.
+
+              HTML has semantic elements such as `header`, `nav`, `main`, `section`, `article` and `footer`. They describe the role of content, not a required visual style. A page normally has one main landmark. Navigation links should describe their destinations.
+
+              Use heading levels to represent sections. Do not choose an `h4` because it looks small. A page needs a heading that describes its purpose. CSS controls size. `div` and `span` have no intrinsic semantic role beyond their general grouping purpose.
+
+              A form control needs a programmatic name. A `label` connected with `for` and a matching input `id` provides one. A button's text usually supplies its accessible name. Placeholder text is not a replacement for a label. Native buttons and links already support keyboard interaction.
+
+              Images need useful alternative text. Describe the information the image contributes in context. Use an empty `alt` for an image whose meaning is already supplied nearby, but do not use empty text for an essential image with no other explanation. CSS backgrounds need an accessible alternative when they convey information.
+
+              ## Worked example
+              This fragment gives the navigation and form clear names:
+
+              ```html
+              <header>
+                <nav aria-label="Main navigation">
+                  <a href="#tasks">Tasks</a>
+                </nav>
+              </header>
+              <main id="tasks">
+                <h1>My tasks</h1>
+                <form id="task-form">
+                  <label for="title">Task name</label>
+                  <input id="title" name="title" required>
+                  <button type="submit">Add task</button>
+                </form>
+                <p>Keep a short list of work to finish.</p>
+              </main>
+              ```
+
+              Save a complete document containing this fragment as `page.html`, open it in a browser, and press Tab. The link and both form controls should receive focus. Add CSS such as `:focus-visible { outline: 3px solid #7067ff; }` so focus is visible. Test the submit button after entering a name; this page currently uses native required validation, not JavaScript saving.
+
+              ## Common mistakes
+              Multiple unlabeled navigation regions, decorative heading levels and non-button clickable elements make navigation harder. An accessible name can exist while the control still has no visible focus indicator. Fix names and focus separately.
+
+              ## Key terms
+              - Semantic element: An element that describes the purpose of its content.
+              - Landmark: A region exposed to assistive technology to support navigation.
+              - Accessible name: The text or label used to identify a control.
+              - Focus indicator: A visible sign of which control currently has keyboard focus.
+
+              ## Check your understanding
+              Why should a search box have a label even if its purpose seems obvious? What can you check with Tab that a screenshot cannot show? Which images should receive empty alternative text?
+
+              ## Further reading
+              Explore [MDN's HTML reference](https://developer.mozilla.org/en-US/docs/Web/HTML) and the [W3C WAI guidance](https://www.w3.org/WAI/).
+          - slug: accessible-page-lab
+            kind: lab
+            title: Build an accessible community task page
+            summary: Create a page with a navigation landmark, labeled form and readable content, then verify keyboard operation.
+            duration_min: 60
+            resources:
+              - label: MDN forms guide
+                url: https://developer.mozilla.org/en-US/docs/Web/HTML/
+                kind: link
+              - label: W3C keyboard accessibility guidance
+                url: https://www.w3.org/WAI/
+                kind: link
+            content_md: |
+              ## Goal
+              Build a small community task page that a person can understand and use with a keyboard. This is a local practice project, not a working backend.
+
+              ## Before you start
+              Allow 60 minutes. Use a text editor and a current browser. Create a local folder containing `index.html` and `styles.css`. No account or package installation is needed.
+
+              ## Steps
+              1. Create a complete HTML document. Include `lang="en"`, a UTF-8 charset, a responsive viewport declaration and a descriptive title. Expected result: the browser shows a titled document without script errors.
+              2. Add a header with navigation and a main element containing an `h1`. Use section headings in a logical sequence. Expected result: each section has a clear purpose and the page has one main landmark.
+              3. Add a form with a `label` and an `input` linked through matching `id` and `for` values. Use `type="text"`, `name="title"` and `required`. Give the button clear text such as `Add task`. Expected result: clicking the label focuses its input, and submitting an empty required input triggers native validation.
+              4. Add a short paragraph explaining the page. If you use an image, save your own image beside the HTML and describe its information with `alt`. Expected result: image text makes sense without seeing the picture. If the image is unnecessary, omit it.
+              5. Add CSS with readable line spacing, a maximum readable text width and a strong focus outline. Use a clear link color rather than removing the default outline. Expected result: the page remains readable when you enlarge text in browser settings.
+              6. Use Tab, Shift+Tab, Enter and Space to operate the controls. Check that focus stays visible and that the submit button responds. Expected result: all controls are reachable and none traps the keyboard.
+
+              ## Expected result
+              The page has a meaningful heading, one main landmark, labeled controls and visible keyboard focus. Native validation explains that the required field must be filled. Your page may look simple; correct structure matters more than decoration.
+
+              ## Stretch challenge
+              Add a second labeled input and a checkbox with its own label. Explain in a short note why a checkbox does not need a manually assigned tab stop.
+
+              ## Troubleshooting
+              - Clicking a label does nothing: check the exact input ID and `for` spelling.
+              - Tab cannot reach a control: check whether it is disabled or has an incorrect custom tab stop.
+              - Outline is invisible: inspect CSS that removes outlines and provide a visible `:focus-visible` style.
+              - Form submits and clears the page: add an empty local script with a submit handler for a later lesson, or keep this lab read-only by removing the submit button.
+
+              ## Safety and ethics
+              Do not collect real personal data. Ask another person to describe the page using only its headings and control names. A simple automated check is useful, but it cannot establish that every accessibility requirement is met.
+          - slug: accessibility-audit-assessment
+            kind: assessment
+            title: Audit a simple page and deliver fixes
+            summary: Inspect a small page, document accessibility problems and improve the structure with evidence of keyboard testing.
+            duration_min: 60
+            resources:
+              - label: W3C evaluating accessibility
+                url: https://www.w3.org/WAI/test-evaluate/
+                kind: link
+            content_md: |
+              ## Task brief
+              A small organization has a page announcing a community event. It includes navigation, an event description and a registration form. Use a page you created or an instructor-provided sample. Identify at least five problems or justified checks, and repair the ones that affect structure, names, headings, labels, images or keyboard use.
+
+              ## What to deliver
+              Submit a link to your project or repository containing the page and a concise audit. If hosted code is unavailable, submit a link to a document that includes the full code and audit. Provide these deliverables:
+              1. The revised page and a screenshot showing its structure.
+              2. An audit table listing the original issue, relevant principle, fix and evidence.
+              3. Keyboard test notes covering Tab, Shift+Tab, activation and visible focus.
+              4. A short limitations note explaining what automated checks did not establish.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Semantics and names | 30% | Meaningful structure and every relevant control has a clear name. | Main structure is usable with minor naming gaps. | Structure or labels impede operation. |
+              | Keyboard use | 25% | All controls work without a mouse and focus is clearly visible. | Controls work with limited focus issues. | A control is unreachable or unusable. |
+              | Evidence | 25% | Concrete before-and-after observations support each claim. | Evidence supports most claims. | Claims lack evidence or contain guesses. |
+              | Clarity and limits | 20% | Clear report with realistic limits and no unsupported pass claim. | Report is understandable with minor omissions. | Report is vague or overstates coverage. |
+
+              ## Self-check before submitting
+              Test with a mouse disconnected, enlarge text, and inspect each heading and control name. Do not claim a screen-reader test unless you actually performed it. Explain any unavailable test. Remove personal data from examples and screenshots.
+
+              ## Reflection
+              Which problem was easiest to miss visually? Describe one repair that improves the experience for several groups rather than only one user. What would you check before declaring this page ready?
+        quiz:
+          title: HTML and accessibility checkpoint
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What usually supplies the accessible name for an input with a correctly connected label?
+              explanation_md: The connected label supplies the input's accessible name, and clicking it focuses the control.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: The input's background color
+                  correct: false
+                - label: The connected label text
+                  correct: true
+                - label: The browser's default border width
+                  correct: false
+            - kind: true_false
+              prompt_md: Choosing a small heading level is the right way to make text visually smaller.
+              explanation_md: Heading levels communicate structure; CSS should control visual size.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which checks help verify keyboard accessibility?
+              explanation_md: Tab tests sequential focus, Shift+Tab tests reverse focus and a visible indicator shows the current target.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Use Tab to reach controls
+                  correct: true
+                - label: Use Shift+Tab to move backward
+                  correct: true
+                - label: Confirm the focus indicator is visible
+                  correct: true
+                - label: Confirm the page has a decorative gradient
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which alternative text is appropriate for an essential image of a map with no nearby explanation?
+              explanation_md: Essential information needs a useful description; empty alt removes the image from the accessible representation.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: An empty string in every case
+                  correct: false
+                - label: A short description of the map's relevant information
+                  correct: true
+                - label: The image filename
+                  correct: false
+            - kind: true_false
+              prompt_md: A page passing an automated accessibility check is automatically accessible to every user.
+              explanation_md: Automated checks cover selected technical issues, not all interaction, meaning and user experience.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+      - slug: responsive-css
+        title: CSS layout and responsive design
+        summary: Build layouts that adapt to small screens, larger text and keyboard focus. Use the box model, Flexbox, Grid and mobile-first rules with an accessible color system.
+        objectives:
+          - Explain the box model and choose suitable layout and sizing techniques.
+          - Create a mobile-first layout with responsive navigation and readable content.
+          - Evaluate contrast, focus and reduced-motion behavior.
+        estimated_minutes: 150
+        standards:
+          - name: WCAG 2.2 Level AA
+            url: https://www.w3.org/TR/WCAG22/
+            note: Contrast, focus visibility, reflow and animation controls.
+        lessons:
+          - slug: css-responsive-concept
+            kind: concept
+            title: Choose layouts that survive different screen sizes
+            summary: Understand CSS sizing and layout tools, then apply responsive rules without sacrificing accessibility.
+            duration_min: 30
+            resources:
+              - label: MDN CSS reference
+                url: https://developer.mozilla.org/en-US/docs/Web/CSS
+                kind: link
+              - label: MDN responsive design guide
+                url: https://developer.mozilla.org/en-US/docs/Web/CSS/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              You can distinguish content size from box size, select Flexbox or Grid for a layout, and explain mobile-first media queries and accessible focus styles.
+
+              ## Why this matters
+              A page is viewed on phones, laptops, large monitors and devices with zoomed text. Fixed dimensions often break when content changes. Responsive design starts with flexible content and adds constraints only where they help.
+
+              ## Core concepts
+              Every box has content, padding, a border and a margin. With `box-sizing: border-box`, a specified width includes content, padding and borders, but margin remains outside. Padding adds space inside the border. Margin separates boxes. Understand this before debugging overflow.
+
+              Flexbox arranges items in one main axis. It is useful for a row of buttons or navigation. Grid controls rows and columns together. `repeat(auto-fit, minmax(min(14rem, 100%), 1fr))` creates flexible cards without a fixed column count. The inner `min()` prevents a minimum column size from forcing overflow on a narrow screen.
+
+              CSS units express different intents. `rem` relates to the root font size; `em` relates to the element's relevant font size. `%` often relates to a containing box dimension. `vw` relates to viewport width. Avoid unnecessary fixed pixel heights around text. Use logical properties such as `margin-inline` where they express the design clearly.
+
+              A media query can modify layout at a chosen condition, such as `(min-width: 48rem)`. Mobile-first means the base rules serve narrow screens and the query adds enhancements. The threshold should follow content needs, not a particular device name. Avoid a device-detection library for ordinary responsive layout.
+
+              Color contrast and focus are functional requirements. Normal text generally needs a 4.5:1 contrast ratio; large text can use 3:1. Focus indicators must remain visible against the background. Check states such as hover, focus and disabled separately. A `color-scheme` declaration does not guarantee acceptable colors.
+
+              Motion can support feedback but should not be required to understand a result. Keep transitions short and optional. Respect `prefers-reduced-motion` so someone who requests reduced motion does not receive a decorative animation.
+
+              ## Worked example
+              This starter file makes cards flexible and focus visible:
+
+              ```css
+              :root {
+                color-scheme: light dark;
+                font-family: system-ui, sans-serif;
+              }
+              * { box-sizing: border-box; }
+              body { margin: 0; }
+              img { max-width: 100%; height: auto; }
+              .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+                gap: 1rem;
+                padding: 1rem;
+              }
+              a:focus-visible { outline: 3px solid #7067ff; outline-offset: 4px; }
+              @media (prefers-reduced-motion: reduce) {
+                * { animation: none !important; transition: none !important; }
+              }
+              ```
+
+              Link the file to a page with `<div class="grid">` containing three short cards. Narrow the window and enlarge text. Cards should wrap when space is insufficient rather than push the page sideways. The purple outline is a starting color, not proof of contrast: test it in both light and dark themes.
+
+              ## Common mistakes
+              Removing all outlines hides keyboard focus. Setting a fixed width on every child, or relying only on hover, breaks layouts and interactions. A media query does not replace flexible text and images.
+
+              ## Key terms
+              - Box model: The content, padding, border and margin surrounding a box.
+              - Flexbox: A layout system for distributing items along a main axis.
+              - Grid: A two-dimensional layout system using rows and columns.
+              - Mobile-first: Designing base styles for constrained screens, then adding enhancements.
+              - Contrast ratio: A measure of visual difference between two colors.
+
+              ## Check your understanding
+              Why can a card overflow even with `border-box`? When would Flexbox be simpler than Grid? Which design decisions should you test with keyboard focus and enlarged text?
+
+              ## Further reading
+              Use [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS) and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) when checking implementation details.
+          - slug: responsive-landing-lab
+            kind: lab
+            title: Build a responsive community landing page
+            summary: Turn a simple event page into a mobile-first layout with flexible cards, accessible focus and a tested color palette.
+            duration_min: 60
+            resources:
+              - label: MDN CSS layout guide
+                url: https://developer.mozilla.org/en-US/docs/Web/CSS/
+                kind: link
+              - label: WCAG contrast guidance
+                url: https://www.w3.org/TR/WCAG22/
+                kind: link
+            content_md: |
+              ## Goal
+              Create a responsive landing page for a fictional community workshop. Practice a layout that works with narrow screens, large text and keyboard navigation.
+
+              ## Before you start
+              Allow 60 minutes. Reuse the HTML page from your accessibility lab. Add a stylesheet and three short sections for workshop information, schedule and registration instructions. Use fictional content only.
+
+              ## Steps
+              1. Start with readable base styles. Set a system font, sensible line spacing and content padding. Keep paragraphs to a comfortable maximum width. Expected result: the page is readable at phone width without horizontal scrolling.
+              2. Apply `box-sizing: border-box` globally. Give cards padding and a border. Keep widths and minimum sizes flexible rather than fixing every card to a device width. Expected result: text fits inside cards and the browser does not need sideways scrolling.
+              3. Give the section container `display: grid` and flexible column rules with a gap. Start with one column. Use the example rule `repeat(auto-fit, minmax(min(14rem, 100%), 1fr))` if you want automatic column changes. Expected result: cards stack on a narrow window and form columns when room allows.
+              4. Make navigation easy to reach. A vertical list of links is acceptable on small screens. At a wider viewport, use Flexbox with wrapping if helpful. Keep link text descriptive and the tap area large enough. Expected result: links wrap instead of disappearing or requiring hover.
+              5. Check color contrast for text, buttons and focus outlines. Change the palette if necessary; a color picker alone does not establish compliance. Test keyboard focus on every interactive state. Expected result: you can identify the focused link or button at all widths.
+              6. Add a brief CSS transition if useful, then a reduced-motion rule. Expected result: motion is not needed to locate content or understand a state. Use browser device emulation and actual text zoom to check reflow.
+
+              ## Expected result
+              Your page adapts without requiring a separate mobile website. Navigation remains usable, content does not collide, focus stays visible and text remains readable after zooming. Include notes on two viewport widths you tested and any known limitation.
+
+              ## Stretch challenge
+              Add a responsive header using a small amount of JavaScript. Preserve keyboard support and keep all links reachable when the menu is open. Compare this with keeping navigation permanently visible.
+
+              ## Troubleshooting
+              - Horizontal scrolling appears: inspect fixed widths, long unbreakable strings and minimum grid sizes.
+              - Text is tiny at phone width: check the viewport declaration and use readable font sizes.
+              - Grid columns are too wide: replace a large fixed minimum with `min(14rem, 100%)`.
+              - Focus outline disappears: inspect overflow clipping and styles on focused descendants.
+
+              ## Safety and ethics
+              Test with content other people may use, including longer labels and enlarged text. Color, position and animation alone should not be the only way to communicate an instruction. Do not collect attendee details in this static exercise.
+          - slug: responsive-redesign-assessment
+            kind: assessment
+            title: Redesign a page for responsive and inclusive use
+            summary: Deliver a redesigned page with layout evidence, contrast checks and an explanation of its responsive trade-offs.
+            duration_min: 60
+            resources:
+              - label: MDN responsive design guide
+                url: https://developer.mozilla.org/en-US/docs/Web/CSS/
+                kind: link
+            content_md: |
+              ## Task brief
+              A local reading group uses a page with narrow fixed columns, tiny links and hover-only menu instructions. Redesign a sample page you created or received from your instructor. Preserve its content while improving layout, readability and keyboard use. Keep the work frontend-only.
+
+              ## What to deliver
+              Submit a link to your hosted project or repository. The project must include the HTML, CSS, optional JavaScript and a short design note. Provide these deliverables:
+              1. The revised responsive page and two screenshots at different widths.
+              2. A short list of layout decisions and why they suit the content.
+              3. Contrast and focus checks with concrete foreground/background pairs.
+              4. Keyboard and enlarged-text observations, including a known limitation.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Responsive layout | 30% | Content reflows well at narrow widths and with enlarged text. | Main layout adapts with minor overflow or spacing issues. | Fixed dimensions or collisions prevent use. |
+              | Visual clarity | 20% | Readable type, consistent spacing and coherent color choices. | Generally readable with minor inconsistency. | Text or controls are difficult to distinguish. |
+              | Accessible interaction | 25% | Keyboard focus is clear and controls remain reachable at all layouts. | Most interaction works with minor gaps. | Focus, hover or hidden navigation blocks use. |
+              | Testing evidence | 25% | Before-and-after checks demonstrate the stated claims. | Most checks are recorded clearly. | Claims lack measurements or concrete examples. |
+
+              ## Self-check before submitting
+              Check a narrow viewport, a wide viewport and enlarged text. Test every link and button with the keyboard. Inspect contrast using a documented pair and a real contrast tool. Describe unavailable checks honestly. Do not rely on screenshots alone to prove keyboard behavior.
+
+              ## Reflection
+              Which layout choice improved the page without adding complexity? Where did a media query help, and where did flexible content solve the problem first? What would you check again after a teammate adds longer text?
+        quiz:
+          title: Responsive CSS checkpoint
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: With border-box sizing, what does a declared width include?
+              explanation_md: Border-box includes content, padding and borders; margins remain outside the declared width.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Content, padding and border
+                  correct: true
+                - label: Content only
+                  correct: false
+                - label: Content and margin only
+                  correct: false
+            - kind: true_false
+              prompt_md: Removing all focus outlines is acceptable because most users use a mouse.
+              explanation_md: Keyboard users need a visible focus indicator even if they are not the majority of visitors.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which choices support a mobile-first design?
+              explanation_md: Flexible content, sensible base styles and content-based breakpoints adapt layouts without assuming one device.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Use flexible widths and minimum sizes
+                  correct: true
+                - label: Set readable base typography
+                  correct: true
+                - label: Add breakpoints when content needs them
+                  correct: true
+                - label: Fix every card to a phone's pixel width
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which layout system is the simplest starting choice for a one-axis row of buttons that wraps?
+              explanation_md: Flexbox directly arranges items along one main axis and supports wrapping.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: Grid only, because it must be used for rows
+                  correct: false
+                - label: Flexbox with wrapping
+                  correct: true
+                - label: A fixed-width absolute position for each button
+                  correct: false
+            - kind: true_false
+              prompt_md: A color-scheme declaration guarantees that all text meets contrast requirements.
+              explanation_md: Color-scheme selects preferred rendering modes; the actual foreground and background pairs still need checking.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+      - slug: javascript-fundamentals
+        title: JavaScript fundamentals
+        summary: Use variables, functions, collections and events to build a small interactive page. Load JSON data, render it safely and debug behavior in the browser.
+        objectives:
+          - Read and modify JavaScript values, functions and collection operations.
+          - Connect DOM events to state changes and safe text rendering.
+          - Debug errors and load local JSON data using an ES module.
+        estimated_minutes: 150
+        lessons:
+          - slug: javascript-basics-concept
+            kind: concept
+            title: Build interactive behavior from small functions
+            summary: Learn JavaScript values, functions and collections, then connect them to DOM events and asynchronous JSON loading.
+            duration_min: 30
+            resources:
+              - label: MDN JavaScript guide
+                url: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+                kind: link
+              - label: Chrome DevTools documentation
+                url: https://developer.chrome.com/docs/devtools
+                kind: link
+            content_md: |
+              ## Learning objectives
+              You can use variables and functions to represent task data, connect a form event to DOM updates, and recognize a basic asynchronous fetch flow.
+
+              ## Why this matters
+              HTML supplies content and CSS supplies presentation. JavaScript adds behavior: it responds to input and changes what the page shows. Start with a small state model so behavior is easier to test and debug.
+
+              ## Core concepts
+              Use `const` for a binding you do not reassign and `let` for one you may reassign. `const` does not make an object deeply immutable. Avoid `var` while learning because its function-level behavior is easier to misuse. JavaScript is dynamically typed, so values need sensible runtime checks when they come from outside your code.
+
+              Primitive types include string, number, boolean, null, undefined and BigInt. Objects and arrays hold grouped data. An array stores an ordered collection; an object uses named properties. `map` creates a new array from existing items, `filter` selects items and `find` returns the first matching item or `undefined`.
+
+              A function packages reusable behavior. Arrow functions are useful for short callbacks, while named function declarations are convenient for larger operations. Pass data through parameters instead of relying on global variables. Check for empty input before changing state.
+
+              The DOM represents the document as objects. `document.querySelector` selects an element, event listeners handle interaction and `textContent` writes text without interpreting it as HTML. Keep state separate from rendering: update the data, then update the visible result.
+
+              `fetch` starts a network request and returns a promise. `await response.json()` parses the response body. Await pauses the async function, not the entire browser. A resolved HTTP response can still have an error status, so check `response.ok`. A network rejection needs its own catch path.
+
+              ES modules let you split code and import dependencies with `import` and `export`. A local development server can serve both modules and JSON files; opening a file directly is not equivalent to a web server. Use DevTools to inspect requests and errors.
+
+              ## Worked example
+              This pure function creates one task:
+
+              ```js
+              export function makeTask(title) {
+                const text = title.trim();
+                if (!text) throw new Error('A task needs a title.');
+                return { id: crypto.randomUUID(), title: text, done: false };
+              }
+              const tasks = [makeTask('Read chapter one')];
+              console.log(tasks.filter(task => !task.done).map(task => task.title));
+              ```
+
+              It returns an array containing the unfinished title. Test it in a browser console or module. `crypto.randomUUID()` is available in modern secure browser contexts; this localhost lab supports it. No network request is needed for this example.
+
+              A submit handler follows the same pattern:
+
+              ```js
+              function showTasks(tasks) {
+                const list = document.querySelector('#task-list');
+                list.replaceChildren();
+                for (const task of tasks) {
+                  const item = document.createElement('li');
+                  item.textContent = task.title;
+                  list.append(item);
+                }
+              }
+              ```
+
+              Call `showTasks` after adding data to the array. Using `textContent` keeps task titles as text rather than executing HTML.
+
+              ## Common mistakes
+              Mutating a collection and assuming a previous array changed with it, forgetting to prevent native form submission, and writing untrusted strings as HTML are common. A missing element can also cause a null-property error; check that your selector matches the HTML.
+
+              ## Key terms
+              - State: Data that describes what the application currently shows or does.
+              - Event: An occurrence such as a click or form submission.
+              - Promise: An object representing an asynchronous operation's eventual result.
+              - Module: A JavaScript file with its own scope and explicit imports or exports.
+              - DOM: The browser's object representation of a document.
+
+              ## Check your understanding
+              What should happen when a title is empty? Why does `const` not guarantee an object is unchanged? Which errors require checking a response status rather than only catching a network failure?
+
+              ## Further reading
+              Read [MDN JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) and inspect network errors using [Chrome DevTools](https://developer.chrome.com/docs/devtools).
+          - slug: interactive-todo-lab
+            kind: lab
+            title: Build an interactive task list
+            summary: Create a form-driven task list and load initial tasks from JSON while checking errors and rendering safely.
+            duration_min: 60
+            resources:
+              - label: MDN fetch guide
+                url: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API
+                kind: link
+              - label: Chrome DevTools overview
+                url: https://developer.chrome.com/docs/devtools
+                kind: tool
+            content_md: |
+              ## Goal
+              Build a local task page with add and completion interactions, initial JSON data and visible error handling. Keep data in memory; it disappears when you reload.
+
+              ## Before you start
+              Allow 60 minutes. You need Node.js and npm, a terminal and a browser. Run these commands in a new empty project folder:
+
+              ```bash
+              npm init -y
+              npm install --save-dev vite
+              ```
+
+              Create `index.html`, `src/main.js` and `public/tasks.json`. Vite serves these files during development. The commands install packages; check errors before continuing.
+
+              ## Steps
+              1. Add a form with an input named `title`, a submit button and an empty `ul` with ID `task-list`. Link `/src/main.js` with `type="module"`. Expected result: the page loads without module errors.
+              2. Create `public/tasks.json` containing an array with one object such as `{"id":"demo","title":"Read chapter one","done":false}`. Expected result: `fetch('/tasks.json')` returns HTTP 200 through the development server.
+              3. In `main.js`, declare `let tasks = []`. Fetch the JSON, check `response.ok`, await the parsed value and assign it to `tasks`. Wrap this in `try/catch`, show an error message on failure and always remove a loading message. Expected result: the list appears after loading.
+              4. Write `showTasks` using `createElement` and `textContent`. For each task, add a checkbox with a matching unique ID and a label containing the title. Set the checkbox's checked property from `task.done`. Expected result: each item is readable and has a labeled control.
+              5. Handle form submission with `event.preventDefault()`. Trim the title, reject empty input, add a unique task, render it and clear the input. Expected result: a valid submission appears once without reloading.
+              6. Add a checkbox change handler that finds the task by ID and updates `done`. Render again. Expected result: the state changes when you select or clear a checkbox.
+              7. Open DevTools, inspect Network for the JSON request, then set a breakpoint in the change handler. Inspect the task ID and state. Expected result: you can explain the data change rather than guessing.
+
+              ## Expected result
+              You can load, add and mark tasks complete, and see an error message if the JSON cannot be fetched. Reloading resets the list. A keyboard user can reach every checkbox and submit a title.
+
+              ## Stretch challenge
+              Add a filter for all, active and completed tasks. Keep IDs stable and avoid writing titles through `innerHTML`.
+
+              ## Troubleshooting
+              - `npm` is missing: install a supported Node.js release that includes npm.
+              - Module fetch fails: load the page from the Vite URL printed in the terminal, not a direct file path.
+              - JSON parse fails: validate commas, quotation marks and array brackets.
+              - Checkbox changes the wrong task: compare IDs as strings and confirm the event target belongs to the intended item.
+
+              ## Safety and ethics
+              Keep the exercise local. Do not store secrets in JSON or accept arbitrary HTML from another user. Escape or avoid HTML interpretation when displaying untrusted input.
+          - slug: interactive-app-assessment
+            kind: assessment
+            title: Deliver a small interactive study app
+            summary: Build a keyboard-accessible quiz or study list with JSON data, error handling and a concise explanation of its behavior.
+            duration_min: 60
+            resources:
+              - label: MDN event handling guide
+                url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/
+                kind: link
+            content_md: |
+              ## Task brief
+              A study group wants a small browser-only app for a quiz or a task list. Build an app with at least three items loaded from JSON. Users must be able to answer or mark items and see a meaningful result. No accounts, payments or real personal data are needed.
+
+              ## What to deliver
+              Submit a link to your project or repository, including run instructions and a README. Provide these deliverables:
+              1. A working interactive page with initial data stored in JSON.
+              2. Source files for HTML, CSS, JavaScript and the data file.
+              3. Evidence of at least three tested behaviors, including invalid input and a failed fetch.
+              4. A short explanation of state, events, rendering and any unfinished feature.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Core behavior | 30% | All required interactions work and results are accurate. | Main flow works with minor issues. | Core actions fail or produce incorrect results. |
+              | Data handling | 20% | JSON loading and errors are handled clearly. | Loading works with limited error coverage. | Data or failures leave the page confusing. |
+              | Accessible interface | 20% | Labels, focus and keyboard interaction are sound. | Main controls are usable with minor gaps. | Input or result feedback is inaccessible. |
+              | Testing and explanation | 30% | Repeatable checks demonstrate behavior and limits. | Most behaviors and limits are explained. | Testing is vague or unsupported. |
+
+              ## Self-check before submitting
+              Try an empty title or an unanswered question, a correct interaction and an incorrect action. Rename or block the JSON file and verify a useful message. Test with the keyboard and inspect the console. Reset data after tests and remove any real personal information. Explain that state is memory-only unless you add persistence.
+
+              ## Reflection
+              Which function has one clear responsibility? How did you separate data changes from DOM updates? What would you change before connecting this app to a backend API?
+        quiz:
+          title: JavaScript foundations checkpoint
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What should a form submit handler call to stop the browser's native submission?
+              explanation_md: Calling event.preventDefault prevents the default submission navigation so JavaScript can handle the form.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: event.stopPropagation()
+                  correct: false
+                - label: event.preventDefault()
+                  correct: true
+                - label: location.reload()
+                  correct: false
+            - kind: true_false
+              prompt_md: A const binding prevents mutation of every property in the object it references.
+              explanation_md: Const prevents reassignment of the binding, not changes to mutable object contents.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which practices make user-supplied text safer to display?
+              explanation_md: Text rendering avoids HTML interpretation, and runtime checks help reject unexpected data.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Render ordinary text with textContent
+                  correct: true
+                - label: Validate required fields and data shape
+                  correct: true
+                - label: Create DOM nodes for each item
+                  correct: true
+                - label: Insert arbitrary user strings with innerHTML
+                  correct: false
+            - kind: single_choice
+              prompt_md: What is a necessary fetch check when the server returns HTTP 404?
+              explanation_md: Fetch can resolve normally for an HTTP 404 response; response.ok distinguishes successful HTTP statuses from failures.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Assume JSON parsing will always fix the problem
+                  correct: false
+                - label: Check response.ok and show an appropriate error
+                  correct: true
+                - label: Ignore the response because 404 is a network failure
+                  correct: false
+            - kind: true_false
+              prompt_md: An await expression blocks every other browser task until the network request completes.
+              explanation_md: Await suspends the async function and allows the browser to continue other work.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+    exam:
+      title: Beginner level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Which element normally contains the page's main content?
+          explanation_md: The main landmark identifies the document's main content.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: main
+              correct: true
+            - label: span
+              correct: false
+            - label: footer
+              correct: false
+        - kind: true_false
+          prompt_md: Heading levels should be chosen for semantic structure rather than visual size.
+          explanation_md: CSS controls size; heading levels describe the hierarchy of sections.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which JavaScript keyword lets you reassign a value while working with mutable data?
+          explanation_md: Let creates a reassignable binding, whereas const prevents binding reassignment.
+          bloom: apply
+          difficulty: easy
+          options:
+            - label: const
+              correct: false
+            - label: let
+              correct: true
+            - label: function
+              correct: false
+        - kind: true_false
+          prompt_md: With border-box sizing, margin remains outside the declared width.
+          explanation_md: Border-box includes content, padding and borders, not margins.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which method produces a new array containing values calculated from each existing item?
+          explanation_md: Array.map transforms each item and returns a new array.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: filter
+              correct: false
+            - label: find
+              correct: false
+            - label: map
+              correct: true
+        - kind: true_false
+          prompt_md: response.ok alone proves that fetched JSON has the exact shape your application expects.
+          explanation_md: HTTP success and application data shape are separate checks; response.ok does not validate properties or types.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: An accessible card list works by keyboard but has sideways overflow after text enlargement. What is the best next step?
+          explanation_md: Inspect fixed widths and minimum column sizes before changing the content; enlarged text must reflow.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: Remove all keyboard focus styles to save space
+              correct: false
+            - label: Inspect sizing and replace rigid widths with flexible constraints
+              correct: true
+            - label: Disable browser zoom
+              correct: false
+        - kind: true_false
+          prompt_md: Adding native validation, clear errors and safe DOM rendering improves an app's robustness without requiring a backend.
+          explanation_md: These frontend practices improve input handling and display safety, although server-side validation remains necessary for real data.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+  - level: intermediate
+    title: 'Intermediate: components and reliable data'
+    summary: Build multi-view React applications, integrate a local HTTP API and add TypeScript plus automated tests. Use loading, validation and error states as part of the design.
+    outcomes:
+      - text: Apply components, state and routing to organize an interface.
+        bloom: apply
+      - text: Analyze API flows for validation, error handling and cache consistency.
+        bloom: analyze
+      - text: Create typed features with unit and component tests.
+        bloom: create
+    modules:
+      - slug: react-components-state
+        title: React components and state
+        summary: Compose reusable components, manage state at an appropriate level and route between application views. Keep forms and effects predictable.
+        objectives:
+          - Separate components with clear props and ownership of state.
+          - Build a routed task application with accessible controls.
+          - Identify hook-rule and state-update mistakes.
+        estimated_minutes: 150
+        standards:
+          - name: WCAG 2.2 Level AA
+            url: https://www.w3.org/TR/WCAG22/
+            note: Preserve accessible controls and route focus behavior.
+        lessons:
+          - slug: react-state-concept
+            kind: concept
+            title: Model interface state with components
+            summary: Understand props, state, composition, effects and routing as tools for organizing a React application.
+            duration_min: 30
+            resources:
+              - label: React learning guide
+                url: https://react.dev/learn
+                kind: link
+              - label: React hooks reference
+                url: https://react.dev/reference/react
+                kind: link
+            content_md: |
+              ## Learning objectives
+              You can identify state ownership, write a small composed component tree, and explain the rules for hooks, effects and keys.
+
+              ## Why this matters
+              React helps you express a user interface as components. Small components make behavior easier to locate and reuse. The goal is a clear data flow, not merely splitting every line into a separate file.
+
+              ## Core concepts
+              Components return UI with JSX. Props carry input from a parent. State represents data the component owns and can change. A component's name begins with a capital letter so React treats it as a component rather than an HTML tag. Keep rendering predictable by deriving display values from props and state.
+
+              `useState` returns a value and a setter. Treat state values as immutable: create a new array or object instead of changing them in place. Use a functional setter when the next value depends on the previous value, such as `setCount(count => count + 1)`. This avoids stale values in event handlers.
+
+              Lift state to the nearest parent that needs to share it. Pass values and callbacks down. A list component should receive tasks and an `onToggle` callback, rather than invent a separate copy of each task's state. Stable task IDs work well as list keys. Do not use array positions as keys when items can move, because that can attach state to the wrong item.
+
+              Call hooks at the top level of React components or custom hooks. Do not call them inside conditions, loops or event handlers. Hooks must run in the same order on every render. A custom hook is a reusable function whose name begins with `use`.
+
+              Use an effect to synchronize with an external system, such as a subscription or network request. A plain calculation belongs in the render expression. Effects can return a cleanup function to stop work that is no longer needed. A dependency array tells React which values the effect uses. An empty array means no changing dependencies, not a promise that the effect always runs once.
+
+              For forms, handle submit with `event.preventDefault()`. Read `FormData` from the form, validate the fields and update state. Associate labels with inputs and show errors in nearby text. Connect errors with `aria-describedby` when appropriate. Native controls remain useful.
+
+              
+
+              ## Worked example
+              The parent owns the task array:
+
+              ```jsx
+              import { useState } from 'react';
+
+              function TaskList({ tasks, onToggle }) {
+                return (
+                  <ul>
+                    {tasks.map(task => (
+                      <li key={task.id}>
+                        <input
+                          id={`task-${task.id}`}
+                          type="checkbox"
+                          checked={task.done}
+                          onChange={() => onToggle(task.id)}
+                        />
+                        <label htmlFor={`task-${task.id}`}>{task.title}</label>
+                      </li>
+                    ))}
+                  </ul>
+                );
+              }
+
+              export default function TaskApp() {
+                const [tasks, setTasks] = useState([
+                  { id: 'demo', title: 'Read chapter one', done: false }
+                ]);
+                function toggle(id) {
+                  setTasks(current => current.map(task =>
+                    task.id === id ? { ...task, done: !task.done } : task
+                  ));
+                }
+                return <TaskList tasks={tasks} onToggle={toggle} />;
+              }
+              ```
+
+              Selecting the checkbox changes only that task, and the list reflects the new array. Try adding an empty task array to render the empty list deliberately.
+
+              ## Common mistakes
+              Copying props into state without a synchronization plan creates conflicting sources of truth. Missing effect cleanup leaves subscriptions active. Adding unstable objects to dependencies can repeat an effect on every render. Test the actual data flow before adding optimization.
+
+              ## Key terms
+              - Props: Inputs passed to a component.
+              - State: Data owned by a component that can trigger a new render.
+              - Composition: Building interfaces by combining components.
+              - Effect: A hook for synchronizing with something outside React's render process.
+              - Route: A URL-based selection of an application view.
+
+              ## Check your understanding
+              Why should a parent own tasks shared by two views? Why can an index key be wrong after reordering? Which operations should use an effect, and which are ordinary calculations?
+
+              ## Further reading
+              Read [React's learning guide](https://react.dev/learn) and [hooks reference](https://react.dev/reference/react) before adding more complex state.
+          - slug: routed-react-app-lab
+            kind: lab
+            title: Build a routed task application
+            summary: Create a two-view React app with shared state, forms, accessible navigation and explicit empty states.
+            duration_min: 60
+            resources:
+              - label: React tutorial
+                url: https://react.dev/learn/tutorial-tic-tac-toe
+                kind: link
+            content_md: |
+              ## Goal
+              Build a small study application with a home view and a tasks view. The app uses client-side routing and shared state; it does not need a backend.
+
+              ## Before you start
+              Allow 60 minutes. Create an empty Vite React project and install routing:
+
+              ```bash
+              npm create vite@latest routed-tasks -- --template react
+              cd routed-tasks
+              npm install
+              npm install react-router
+              ```
+
+              Accept the generated project, then replace the starter application. Keep `src/main.jsx` and `src/App.jsx` unless you choose a different structure and update imports. You may remove unused starter files.
+
+              ## Steps
+              1. In `App.jsx`, import `BrowserRouter`, `Routes`, `Route`, `NavLink` and `Link` from `react-router`. Put the router inside your top-level component. Expected result: the app builds and renders a home view at `/`.
+              2. Add a navigation region with labeled home and tasks links. Add a tasks route. Add a fallback route for unknown paths with a link home. Expected result: links change the view without a full reload, and `/missing` shows a clear message.
+              3. Keep the task array in the component that renders both views. Pass it and a toggle callback to a reusable list component. Start with two fictional tasks. Expected result: both views receive the same state and every item has a stable key.
+              4. Render each checkbox with a unique ID and a connected label. Show a message when the list is empty. Keep the existing item text visible. Expected result: keyboard users can select tasks and understand an empty list.
+              5. Add a form on the tasks view. Prevent native submission, trim the title, reject an empty value and use a functional state update. Use a new ID and clear the input after adding. Expected result: valid titles appear once and empty titles do not add an item.
+              6. Count unfinished tasks from the array during rendering. Navigate between views and toggle an item. Expected result: both views show the updated count without a copied state variable.
+              7. Check narrow layout, keyboard focus, headings and errors. Record any focus problem after route changes and choose an improvement, such as focusing the new page heading when appropriate. Expected result: you can move between views and identify the current context.
+
+              ## Expected result
+              The app has two views, a not-found view, reusable task components and accurate shared state. Adding and completing tasks works without a reload. Navigation remains usable by keyboard. No server authentication or persistence is claimed.
+
+              ## Stretch challenge
+              Add an all, active and completed filter. Preserve stable IDs and do not create duplicate task objects when the filter changes.
+
+              ## Troubleshooting
+              - Route components are blank: check the router placement and import paths.
+              - A nested router error appears: do not wrap every route component in another router.
+              - A click submits and reloads: confirm the handler calls `preventDefault()` and the button is inside the form.
+              - State updates seem stale: use `setTasks(current => ...)` when deriving the next state.
+
+              ## Safety and ethics
+              Use fictional data. A client-side route is not an authorization boundary; production private data needs server-side access checks. Do not store credentials in browser state or source files.
+          - slug: react-library-assessment
+            kind: assessment
+            title: Deliver a component library and application
+            summary: Build reusable React components and use them in a routed application with documented states and accessibility checks.
+            duration_min: 60
+            resources:
+              - label: React shared state guide
+                url: https://react.dev/learn/sharing-state-between-components
+                kind: link
+            content_md: |
+              ## Task brief
+              A small learning group needs an application for browsing workshops and marking registrations. Build a frontend-only prototype with reusable buttons, labeled inputs and workshop cards. It may use memory-only registration state. Include loading or empty states even if the sample data is local.
+
+              ## What to deliver
+              Submit a link to your repository or hosted project, with source files and run instructions. Provide these deliverables:
+              1. A reusable component library with at least three meaningful components.
+              2. A routed application that uses the components and has clear empty and unknown-route states.
+              3. A short state-ownership diagram or explanation.
+              4. Accessibility and behavior evidence, including keyboard tests and three functional checks.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Component design | 25% | Components have clear interfaces, predictable behavior and minimal duplication. | Reuse works with some coupling. | Components obscure state or duplicate behavior. |
+              | State and routing | 25% | State ownership is clear and all views stay consistent. | Main state flow works with minor synchronization issues. | Conflicting state or broken routes prevent use. |
+              | Accessible interface | 25% | Names, focus, headings and states work without a mouse. | Main interactions are usable with minor gaps. | Controls or feedback are inaccessible. |
+              | Testing and explanation | 25% | Repeatable checks demonstrate behavior and cleanup. | Most behavior is verified clearly. | Checks are missing or do not support the claims. |
+
+              ## Self-check before submitting
+              Inspect every prop and state update. Test adding and removing registrations if supported, unknown routes, empty results and keyboard operation. Confirm no component mutates a parent's array. Explain any effect and its cleanup. Remove demo secrets and personal data before publishing.
+
+              ## Reflection
+              Which shared state needed lifting, and which data stayed local? Why is a reusable component more than a styled HTML tag? What would change if workshop data came from a server?
+        quiz:
+          title: React components checkpoint
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which key is usually the safest choice for a reorderable task list?
+              explanation_md: A stable item ID remains associated with the same task when its position changes.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: Its current array index
+                  correct: false
+                - label: Its stable task ID
+                  correct: true
+                - label: The current timestamp
+                  correct: false
+            - kind: true_false
+              prompt_md: Hooks can be called conditionally as long as the condition rarely changes.
+              explanation_md: Hooks must run in the same order on every render, so conditional top-level hook calls violate their rules.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which tasks are appropriate reasons to use an effect?
+              explanation_md: Effects synchronize external systems; calculations and event handlers belong in ordinary rendering or event code.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Subscribe to an external data source and clean up the subscription
+                  correct: true
+                - label: Synchronize a browser API outside React
+                  correct: true
+                - label: Calculate a total from existing state during render
+                  correct: false
+                - label: Format a label for display during render
+                  correct: false
+            - kind: single_choice
+              prompt_md: Why use setTasks(current => current.map(update)) for a toggle?
+              explanation_md: The functional update uses the latest pending state rather than a captured value from an earlier render.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: It mutates the current array in place
+                  correct: false
+                - label: It derives the next value from the latest state
+                  correct: true
+                - label: It bypasses React's rendering rules
+                  correct: false
+            - kind: true_false
+              prompt_md: A private React route is protected automatically because its component is not linked in the public navigation.
+              explanation_md: Client-side links do not enforce server permissions; private data requires authorization checks on the server.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+      - slug: api-async-forms
+        title: APIs, async data and forms
+        summary: Connect components to HTTP endpoints and represent loading, empty, error and success states. Validate external data and understand caching, CORS and session transport.
+        objectives:
+          - Interpret HTTP methods and status codes in an API flow.
+          - Consume and submit data with runtime validation and failure handling.
+          - Explain caching, CORS and cookie-versus-token session trade-offs.
+        estimated_minutes: 150
+        standards:
+          - name: OWASP Top 10 (2021)
+            url: https://owasp.org/Top10/
+            note: Validate untrusted input and keep authorization decisions on the server.
+        lessons:
+          - slug: http-async-concept
+            kind: concept
+            title: Treat network data as untrusted and temporary
+            summary: Learn HTTP request semantics, asynchronous UI states, schema validation, caching and the role of CORS.
+            duration_min: 30
+            resources:
+              - label: MDN HTTP reference
+                url: https://developer.mozilla.org/en-US/docs/Web/HTTP
+                kind: link
+              - label: MDN fetch guide
+                url: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API
+                kind: link
+              - label: Zod documentation
+                url: https://zod.dev/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              You can explain a request/response flow, implement a validated fetch operation, and distinguish server permissions from browser-visible UI decisions.
+
+              ## Why this matters
+              Network operations can be slow, fail or return unexpected data. An interface should communicate each state clearly. Data received from an API is not automatically trustworthy just because the response succeeded.
+
+              ## Core concepts
+              HTTP requests have a method, target, headers and sometimes a body. `GET` retrieves a representation; `POST` commonly creates a resource; `PATCH` commonly changes selected fields; `PUT` often replaces a representation. `DELETE` requests removal. These meanings depend on the API contract, not on the spelling alone.
+
+              Status code categories describe outcomes. A 2xx response succeeded, 3xx indicates a redirect, 4xx indicates a client-side problem and 5xx indicates a server-side problem. A 401 means authentication is needed; a 403 means the authenticated identity lacks permission. An API may use 400 or 422 for validation errors. Display a safe, useful message rather than exposing raw server details.
+
+              REST commonly models resources with URLs and uses HTTP methods. It is an architectural approach, not a promise that every endpoint is safe or idempotent. A request carries an identity or credentials through the chosen session mechanism. The server must authorize each protected operation.
+
+              CORS controls which browser origins may read responses under specific rules. A server allows origins through response headers and may need to handle preflight `OPTIONS` requests. CORS is not a way to hide secrets or disable authorization. Requests from server-side code and requests from browser scripts do not have identical CORS behavior.
+
+              `fetch` returns a promise. An async function can use `await`, but HTTP errors do not reject automatically. Check `response.ok`. Wrap network and parsing work in `try/catch/finally` and keep loading, error and content states distinct. An abort can cancel an obsolete request; distinguish intentional cancellation from a real failure.
+
+              Runtime validation checks the actual data. Zod can parse objects and return typed data through `z.infer`. A TypeScript type alone disappears at runtime. Use `safeParse` when you want to inspect validation failure instead of throwing.
+
+              ## Worked example
+              With `zod` installed, validate a task array before rendering:
+
+              ```js
+              import { z } from 'zod';
+
+              const TaskSchema = z.object({
+                id: z.string(),
+                title: z.string().min(1),
+                done: z.boolean()
+              });
+              const TasksSchema = z.array(TaskSchema);
+
+              async function getTasks() {
+                const response = await fetch('/api/tasks');
+                if (!response.ok) throw new Error('Tasks could not be loaded.');
+                const parsed = TasksSchema.safeParse(await response.json());
+                if (!parsed.success) throw new Error('Unexpected task data.');
+                return parsed.data;
+              }
+              ```
+
+              In a real component, assign the result to state only after validation. Show a loading message during the request and an error with a retry action on failure. Keep a previous successful view if the product needs it, but tell users when that view is stale.
+
+              Caching reduces repeated requests. Key entries by resource and meaningful filters, then refresh or invalidate them after writes. React Query manages server state; it does not replace validation or authorization. Design failure handling before writing a custom request manager.
+
+              ## Common mistakes
+              Rendering a success message before data arrives, storing request errors as an empty list, and using wildcard CORS with exposed credentials are common. Another mistake is hiding data in the UI while leaving an unprotected endpoint available.
+
+              ## Key terms
+              - Idempotent: Repeated execution has the same intended effect as a single execution.
+              - Status code: A numeric HTTP response category and specific outcome.
+              - CORS: Browser origin-based access rules for cross-origin requests.
+              - Runtime validation: Checking actual data while the program runs.
+              - Cache invalidation: Marking or refreshing stored results that are no longer current.
+
+              ## Check your understanding
+              What is the difference between a failed request and an unauthorized operation? Why should a schema live near the data boundary? Which cache entry must change after a task is added?
+
+              ## Further reading
+              Read [MDN HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP), [fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) and [Zod's documentation](https://zod.dev/).
+          - slug: api-integrated-app-lab
+            kind: lab
+            title: Connect a React app to a local API
+            summary: Build a small HTTP API and consume it with validated responses, loading and error states, a create form and cache updates.
+            duration_min: 60
+            resources:
+              - label: Express documentation
+                url: https://expressjs.com/
+                kind: link
+              - label: MDN CORS overview
+                url: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
+                kind: link
+            content_md: |
+              ## Goal
+              Connect a frontend task view to a local API. Practice status codes, schemas, form submission and refreshing cached state without relying on an external service.
+
+              ## Before you start
+              Allow 60 minutes. Start from the routed React lab. Install `zod`, `express` and `cors`, and add `"type": "module"` to `package.json`. Use two terminal sessions for the API and Vite. Data is in memory and resets when the API restarts.
+
+              ## Steps
+              1. Create `server.mjs`. Import Express and CORS. Enable `express.json()`, allow the intended frontend origin and serve `GET /api/tasks`. Expected result: visiting the endpoint through the dev server proxy returns a JSON array, initially empty.
+              2. Add `POST /api/tasks`. Reject a non-string or empty title with status 400. Trim accepted input and return the created task with status 201. Store tasks in an array with unique IDs. Expected result: a valid request creates one item and an empty title does not.
+              3. Start the API on port 3001. Add a Vite proxy mapping `/api` to `http://localhost:3001` in `vite.config.js`. Expected result: the browser uses same-origin `/api` paths and avoids depending on direct cross-origin access.
+              4. Define a Zod task schema and array schema in a frontend module. Fetch `/api/tasks`, check `response.ok`, parse the body and validate it before setting state. Expected result: successful data reaches the UI and malformed data produces a clear error.
+              5. Represent `loading`, `error` and `tasks` separately. Show a loading message, an accessible error with a retry button, an empty-state message and the task list as appropriate. Expected result: the page never claims success before data arrives.
+              6. Submit a new title, validate the client input, await the POST response and check its status. On success append the validated returned task and clear the input. Expected result: one new task appears, with its input cleared only after success.
+              7. Stop the API and retry loading. Restart it and retry. Use Network to inspect status codes and verify the server rejects an empty title even when the client sends the request directly. Expected result: both offline and validation failures are understandable.
+
+              ## Expected result
+              The frontend consumes the local API, renders real request states and adds tasks through POST. You can point to server validation, frontend validation and cache updates as separate responsibilities. No authentication is implemented.
+
+              ## Stretch challenge
+              Add abortable requests when the selected filter changes, or introduce a server-state library and explain its cache key and invalidation strategy.
+
+              ## Troubleshooting
+              - `Failed to fetch`: confirm the API is running and the proxy path matches.
+              - Empty JSON response: confirm `express.json()` is registered before handlers.
+              - Validation always fails: compare field names and types with the actual JSON.
+              - Duplicate tasks appear: append only after a successful response and avoid adding the optimistic object as well.
+
+              ## Safety and ethics
+              Use fictional data and local endpoints. Do not test destructive requests on systems you do not own. Keep secrets on the server and explain why a client-side hide or CORS setting cannot replace access control.
+          - slug: api-app-assessment
+            kind: assessment
+            title: Deliver a validated API-integrated feature
+            summary: Add a complete create-and-read flow to an app with schema validation, accessible states and repeatable failure tests.
+            duration_min: 60
+            resources:
+              - label: MDN HTTP methods
+                url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods
+                kind: link
+            content_md: |
+              ## Task brief
+              A volunteer team needs a small requests board. Build or extend an app that lists requests and creates one through an HTTP API. Requests have an ID, title and status. Use a local backend and fictional data. Show an intentional decision about cache refresh and duplicate submission prevention.
+
+              ## What to deliver
+              Submit a link to your repository with run instructions and a README. Provide these deliverables:
+              1. Frontend and backend source, including schema validation at the boundary.
+              2. A working list/create flow with loading, empty, error and success states.
+              3. A short API contract describing endpoints, methods, success codes and validation failures.
+              4. Test evidence for success, invalid input, failed loading and repeated submission.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | HTTP and validation | 25% | Methods, statuses and runtime validation match the contract. | Main flow works with minor contract gaps. | Invalid or unexpected data causes unsafe behavior. |
+              | UI states and forms | 25% | Every state is distinguishable and feedback is accessible. | Main states work with minor feedback gaps. | Failures look like empty or successful data. |
+              | Cache and concurrency | 20% | Updates are coherent and duplicate submissions are controlled. | Main update flow is coherent. | Stale or duplicate results confuse the user. |
+              | Failure testing and docs | 30% | Repeatable checks support the contract and limitations. | Most flows and limits are documented. | Tests or documentation are unsupported. |
+
+              ## Self-check before submitting
+              Send an empty title directly to the server and confirm rejection. Stop the API, retry, then recover. Inspect the create response before updating state. Test rapid repeated submission and keyboard operation. Do not expose cookies, API keys or real user data. Explain what a browser developer can still change.
+
+              ## Reflection
+              What did the UI know before and after the server accepted a write? Which failure was easiest to hide accidentally? How would a real login change the authorization requirements?
+        quiz:
+          title: API integration checkpoint
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does HTTP 401 indicate in a typical API contract?
+              explanation_md: HTTP 401 indicates that authentication is required or unsuccessful; 403 usually indicates insufficient permission after authentication.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: The resource was created successfully
+                  correct: false
+                - label: Authentication is required or unsuccessful
+                  correct: true
+                - label: The server cannot be reached at all
+                  correct: false
+            - kind: true_false
+              prompt_md: Fetch automatically rejects its promise for every HTTP 404 response.
+              explanation_md: HTTP responses can resolve normally; the application must check response.ok or the status.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which practices improve an API-integrated interface?
+              explanation_md: Runtime schemas check real data, server validation protects the boundary and separate states make outcomes visible.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Validate actual response data with a schema
+                  correct: true
+                - label: Validate input on the server
+                  correct: true
+                - label: Distinguish loading, error and empty states
+                  correct: true
+                - label: Treat wildcard CORS as authorization
+                  correct: false
+            - kind: single_choice
+              prompt_md: After creating a task, what makes a cache update coherent?
+              explanation_md: Adding the validated returned task or refetching the list aligns the cache with the server's accepted write.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Keep an unrelated stale filter cache forever
+                  correct: false
+                - label: Update the relevant list or refetch it after success
+                  correct: true
+                - label: Add every attempted title before validation
+                  correct: false
+            - kind: true_false
+              prompt_md: A cookie-based session and a bearer-token session remove the need for server-side authorization.
+              explanation_md: Both mechanisms identify credentials; the server must still decide whether the identity may perform the operation.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+      - slug: typescript-testing
+        title: TypeScript and testing
+        summary: Add type safety at compile time and validation at runtime, then test pure functions and component interactions. Use failures as evidence for improving the design.
+        objectives:
+          - Apply types, unions, narrowing and generics to application data.
+          - Build a typed task feature with runtime validation.
+          - Write repeatable unit and component tests and review their limits.
+        estimated_minutes: 150
+        standards:
+          - name: ACM CS2023 (Web)
+            url: https://csed.acm.org/
+            note: Apply software development practices and testing.
+        lessons:
+          - slug: typescript-testing-concept
+            kind: concept
+            title: Make types useful and tests meaningful
+            summary: Learn TypeScript's type system, runtime validation and practical Vitest tests for functions and accessible components.
+            duration_min: 30
+            resources:
+              - label: TypeScript documentation
+                url: https://www.typescriptlang.org/docs/
+                kind: link
+              - label: Vitest documentation
+                url: https://vitest.dev/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              You can write a typed data model, explain narrowing and generic constraints, and choose tests that check meaningful behavior.
+
+              ## Why this matters
+              Types catch many mistakes while you write code. They do not check data arriving at runtime. Tests give you evidence about behavior. Both are useful when changing a feature, but neither replaces careful API validation or human accessibility review.
+
+              ## Core concepts
+              Use `type` or `interface` to describe object shapes. A union allows several possibilities, such as a status of `'loading' | 'success' | 'error'`. Discriminated unions add a common literal field so TypeScript can narrow the related data. Narrowing often uses `typeof`, `instanceof` or a property check.
+
+              Avoid `any` as a way to silence errors. Use `unknown` for untrusted values, then validate or narrow before using properties. A type assertion tells the compiler to trust you; it does not perform a runtime check. Prefer inference where it is clear and explicit types at public boundaries.
+
+              Generics preserve a relationship between input and output. A function such as `identity<T>(value: T): T` returns the same type it receives. Keep generic constraints simple: a generic must earn its place by expressing a real relationship. A large type hierarchy without a clear need can be harder to maintain.
+
+              Runtime validation complements types. With Zod, create a schema and use `z.infer<typeof Schema>` to derive the TypeScript type. This keeps the runtime shape and compile-time model aligned. Validate data from JSON, forms and storage before handing it to application code.
+
+              
+
+              Unit tests check a small unit of behavior with controlled inputs. Vitest supplies test functions and assertions. Test normal input, boundaries and important failures. Include an assertion that an operation does not mutate its input when that is part of its contract. Avoid tests that only repeat the implementation.
+
+              Component tests exercise rendered behavior rather than private implementation details. Testing Library helps you find controls by accessible role and name and interact with them as a user would. For asynchronous behavior, use the awaited user event and an async query when the interface updates later. A test must wait for the actual assertion condition, not an arbitrary delay.
+
+              ## Worked example
+              This function returns unfinished titles without changing the input:
+
+              ```ts
+              export type Task = { id: string; title: string; done: boolean };
+
+              export function openTitles(tasks: Task[]): string[] {
+                return tasks.filter(task => !task.done).map(task => task.title);
+              }
+              ```
+
+              Create `openTitles.test.ts` beside it and import `describe`, `it` and `expect` from `vitest`:
+
+              ```ts
+              const tasks = [
+                { id: 'a', title: 'Read', done: false },
+                { id: 'b', title: 'Write', done: true }
+              ];
+              it('returns only unfinished titles', () => {
+                expect(openTitles(tasks)).toEqual(['Read']);
+              });
+              it('does not mutate input', () => {
+                const copy = structuredClone(tasks);
+                openTitles(tasks);
+                expect(tasks).toEqual(copy);
+              });
+              ```
+
+              These tests support the stated contract. Add an empty-array case and a case where all tasks are done.
+
+              ## Common mistakes
+              Casting API data instead of validating it, testing only a successful click and asserting on implementation details all create false confidence. Flaky timing, untested failure states and tests that require real network access also make results harder to interpret.
+
+              ## Key terms
+              - Structural typing: Compatibility based on the required shape of a type.
+              - Narrowing: Refining a union to the specific case currently handled.
+              - Generic: A type parameter that expresses a relationship between types.
+              - Runtime schema: A validator that checks actual values during execution.
+              - Component test: A test of behavior through a rendered component interface.
+
+              ## Check your understanding
+              Why is a compile-time type not enough for a fetch response? What should a generic function promise? Which test would reveal that an update changes the caller's data?
+
+              ## Further reading
+              Use [TypeScript documentation](https://www.typescriptlang.org/docs/) and [Vitest](https://vitest.dev/) when setting up strict checks and tests.
+          - slug: typed-tested-feature-lab
+            kind: lab
+            title: Convert a feature to TypeScript and test it
+            summary: Type a task model, validate an API response and add unit tests plus one component interaction test.
+            duration_min: 60
+            resources:
+              - label: TypeScript compiler options
+                url: https://www.typescriptlang.org/docs/
+                kind: link
+              - label: Vitest getting started guide
+                url: https://vitest.dev/guide/
+                kind: link
+            content_md: |
+              ## Goal
+              Convert a small feature from the previous API lab to TypeScript, with runtime validation and tests for both logic and interaction.
+
+              ## Before you start
+              Allow 60 minutes. Install development dependencies:
+
+              ```bash
+              npm install --save-dev typescript vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom @vitejs/plugin-react
+              ```
+
+              The project already needs React, React DOM, Vite and Zod. Create `tsconfig.json` with `strict: true`, `jsx: "react-jsx"`, `module: "ESNext"`, `moduleResolution: "Bundler"`, `types: ["vitest/globals"]` and `skipLibCheck: false`. Create a `test` script that runs `vitest run`. Add a Vitest test environment of `jsdom` for component tests.
+
+              Create `vitest.config.ts`:
+
+              ```ts
+              import { defineConfig } from 'vitest/config';
+              import react from '@vitejs/plugin-react';
+              export default defineConfig({
+                plugins: [react()],
+                test: {
+                  environment: 'jsdom',
+                  globals: true,
+                  setupFiles: './src/test/setup.ts'
+                }
+              });
+              ```
+
+              Create `src/test/setup.ts` containing:
+
+              ```ts
+              import '@testing-library/jest-dom/vitest';
+              ```
+
+              ## Steps
+              1. Rename pure modules to `.ts` or `.tsx` as appropriate. Define a `Task` type and a `TaskFilter` union. Keep JSX files as `.tsx`. Expected result: imports resolve and the strict type check runs.
+              2. Derive a TypeScript type from your Zod schema and annotate the validated return value. Replace unchecked casts with checks. Expected result: the API boundary exposes validated `Task[]` rather than `any`.
+              3. Extract a pure function for filtering tasks. Add tests for all, active and completed filters, an empty array and non-mutation. Use `toEqual` for array results. Expected result: the tests cover the important branches and pass.
+              4. Write a component test that renders a labeled checkbox with a title. Find it by accessible role and name, then await `user.click`. Assert the callback receives the correct ID. Expected result: interaction works without querying CSS classes.
+              5. Test an empty-list message and a form's rejection of whitespace. For form tests, install user-event and use its `user` object. Expected result: edge cases show the intended message without a real API request.
+              6. Run `npm run test`, then the local TypeScript check command `npx tsc --noEmit`. Fix actual errors, including missing DOM types if needed. Expected result: tests pass and the compiler reports no errors.
+
+              ## Expected result
+              The feature has a typed model, runtime-validated data and a small test suite with named behavior. Tests do not need a public API or real accounts. You can explain which checks are compile-time and which run during tests.
+
+              ## Stretch challenge
+              Add a failing fetch mock and test the error message. Explain why the mock must be reset between tests.
+
+              ## Troubleshooting
+              - JSX parser errors: use a `.tsx` file and configure `jsx: "react-jsx"`.
+              - Missing test globals: include the configured Vitest types or import test functions explicitly.
+              - DOM matchers are missing: install jest-dom and import its Vitest integration in the test setup.
+              - An async assertion runs too early: await the user action and use an async query or wait for the relevant UI condition.
+
+              ## Safety and ethics
+              Mock external services instead of putting credentials in tests. Tests are evidence for their stated cases, not proof of all possible behavior or WCAG compliance.
+          - slug: typed-tested-assessment
+            kind: assessment
+            title: Deliver a typed and tested feature
+            summary: Add a TypeScript feature to an application with runtime validation, behavior tests and a short code review.
+            duration_min: 60
+            resources:
+              - label: TypeScript everyday types
+                url: https://www.typescriptlang.org/docs/
+                kind: link
+              - label: Vitest assertions guide
+                url: https://vitest.dev/
+                kind: link
+            content_md: |
+              ## Task brief
+              A workshop organizer wants to filter registrations by status and see a summary. Add this feature to a small frontend app, using TypeScript and a runtime-validated data model. Provide tests for the pure summary logic and one user-facing interaction.
+
+              ## What to deliver
+              Submit a link to your repository with run instructions. Provide these deliverables:
+              1. A typed feature with explicit status values and a validated data boundary.
+              2. Unit tests for important branches and an interaction test using accessible queries.
+              3. Commands and recorded results for tests and the TypeScript check.
+              4. A brief review identifying one improvement, its trade-off and a test limitation.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Types and validation | 25% | Models express real states and external data is checked at runtime. | Main types work with minor unsafe gaps. | Any or unchecked casts bypass important safety. |
+              | Feature behavior | 25% | Summary and filtering are accurate, including empty cases. | Main behavior works with minor edge-case gaps. | Incorrect counts or mutation affect results. |
+              | Test quality | 30% | Tests cover normal, boundary and failure cases with stable assertions. | Main cases are tested but boundaries are thin. | Tests are flaky or only check implementation. |
+              | Review and documentation | 20% | Review is specific, honest and supported by commands and results. | Review explains most decisions clearly. | Review makes unsupported claims. |
+
+              ## Self-check before submitting
+              Run both checks from a clean terminal. Try empty data, mixed statuses, whitespace and repeated interactions. Inspect whether the function changes its input. Explain one generic or union choice, or why a simpler type is better. Do not report a passing test without running it.
+
+              ## Reflection
+              Which mistake did the compiler catch before tests? Which bug only tests or manual interaction revealed? What would make a component test depend on details a user cannot see?
+        quiz:
+          title: TypeScript and testing checkpoint
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which value type is appropriate before validating an untrusted response property?
+              explanation_md: Unknown requires narrowing before use; a type assertion would merely silence the compiler.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: any
+                  correct: false
+                - label: unknown
+                  correct: true
+                - label: A non-null assertion
+                  correct: false
+            - kind: true_false
+              prompt_md: A TypeScript interface validates data parsed from JSON at runtime.
+              explanation_md: TypeScript types are erased during compilation; a runtime validator such as Zod checks actual values.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which assertions make a pure filtering function's tests more useful?
+              explanation_md: Expected outputs, empty cases and non-mutation checks test the function's contract rather than only its implementation.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Check expected results for mixed data
+                  correct: true
+                - label: Check an empty input
+                  correct: true
+                - label: Check the original input remains unchanged
+                  correct: true
+                - label: Require a specific CSS class on every result
+                  correct: false
+            - kind: single_choice
+              prompt_md: A form updates a result asynchronously. Which query pattern is most appropriate after the awaited action?
+              explanation_md: An async query can wait for the expected result without asserting before the UI updates.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Assert before the awaited action finishes
+                  correct: false
+                - label: Use an awaited async query for the expected result
+                  correct: true
+                - label: Add a fixed ten-second sleep
+                  correct: false
+            - kind: true_false
+              prompt_md: A generic type parameter is useful when it expresses a relationship between input and output types.
+              explanation_md: Generics preserve relationships, such as returning the input type, rather than weakening types with any.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+    exam:
+      title: Intermediate level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Which state update safely derives the next value from pending state?
+          explanation_md: A functional setter receives the latest state, avoiding a stale captured value.
+          bloom: apply
+          difficulty: easy
+          options:
+            - label: setCount(count + 1) using a captured value
+              correct: false
+            - label: setCount(current => current + 1)
+              correct: true
+            - label: count++ outside an event handler
+              correct: false
+        - kind: true_false
+          prompt_md: Props provide inputs while a component can own its own state.
+          explanation_md: Parents pass props, and components can own state that changes over time.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: What should the application check after fetch resolves with HTTP 404?
+          explanation_md: Fetch can resolve for HTTP failures; response.ok distinguishes successful responses.
+          bloom: apply
+          difficulty: easy
+          options:
+            - label: Nothing, because every resolved fetch is successful
+              correct: false
+            - label: response.ok before treating the response as usable
+              correct: true
+            - label: Only whether the page has CSS
+              correct: false
+        - kind: true_false
+          prompt_md: Runtime schema validation is needed when an API's actual data may differ from your TypeScript assumptions.
+          explanation_md: Compile-time types cannot verify the actual JSON received from an external boundary.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which operation is an appropriate use of an effect with cleanup?
+          explanation_md: A subscription to an external system needs cleanup when it is no longer needed.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Calculating a task count during rendering
+              correct: false
+            - label: Subscribing to an external source and stopping that subscription
+              correct: true
+            - label: Choosing a heading level from visual size
+              correct: false
+        - kind: true_false
+          prompt_md: CORS headers give a client permission to bypass the server's authorization checks.
+          explanation_md: CORS controls browser access rules; authorization remains a separate server responsibility.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: Two views share an editable task list. Which architecture best prevents conflicting copies?
+          explanation_md: Lift the shared state to a common parent and pass data and callbacks to both views.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: Let each view own an independent copy and never synchronize
+              correct: false
+            - label: Lift shared state to a common parent and derive both views from it
+              correct: true
+            - label: Store task state in CSS custom properties
+              correct: false
+        - kind: true_false
+          prompt_md: A test suite for success paths can be useful while still leaving important failures untested.
+          explanation_md: Tests only support the cases they exercise; successful paths do not cover every validation or network failure.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+  - level: expert
+    title: 'Expert: production quality and trade-offs'
+    summary: Measure and improve user experience, review web application security and connect delivery to reliable operations. Finish with a full-stack capstone that includes evidence, tests and a deployment plan.
+    outcomes:
+      - text: Analyze performance measurements and recommend changes with documented trade-offs.
+        bloom: analyze
+      - text: Evaluate application security risks in safe local scenarios.
+        bloom: evaluate
+      - text: Create a tested, accessible full-stack application and production deployment plan.
+        bloom: create
+    modules:
+      - slug: performance-web-vitals
+        title: Performance and Core Web Vitals
+        summary: Understand loading, interaction latency and visual stability, then measure a page and optimize the bottlenecks you can demonstrate.
+        objectives:
+          - Distinguish field measurements from lab experiments and Core Web Vitals from diagnostic metrics.
+          - Optimize critical requests, images, fonts, bundles and caching layers.
+          - Produce before-and-after performance evidence with reproducible conditions.
+        estimated_minutes: 150
+        standards:
+          - name: Core Web Vitals (web.dev)
+            url: https://web.dev/articles/vitals
+            note: LCP, INP and CLS with recommended good thresholds.
+        lessons:
+          - slug: web-vitals-concept
+            kind: concept
+            title: Optimize the work users actually wait for
+            summary: Learn the three Core Web Vitals, the rendering path and practical performance tools without guessing from bundle size alone.
+            duration_min: 30
+            resources:
+              - label: Core Web Vitals documentation
+                url: https://web.dev/articles/vitals
+                kind: link
+              - label: web.dev performance guidance
+                url: https://web.dev/performance
+                kind: link
+              - label: Chrome DevTools performance reference
+                url: https://developer.chrome.com/docs/devtools
+                kind: link
+            content_md: |
+              ## Learning objectives
+              You can explain LCP, INP and CLS, identify render-blocking work, and choose optimizations based on measurements rather than appearance or bundle size alone.
+
+              ## Why this matters
+              A page can display a shell quickly and still make people wait for the main content, struggle to respond to a click, or lose their place when an image loads. Performance is a user-experience problem. Define the experience you want to improve before choosing a tool.
+
+              ## Core concepts
+              Largest Contentful Paint measures when the largest visible content element is rendered. Interaction to Next Paint measures the latency of observable interactions, considering input delay, processing and presentation work. Cumulative Layout Shift measures unexpected movement of visible elements. Unexpected shifts are not the same as intentional user-triggered changes.
+
+              The current recommended good thresholds are LCP at or below 2.5 seconds, INP at or below 200 milliseconds and CLS at or below 0.1. For field performance, assess a sufficiently representative set of visits and the 75th percentile. A single fast laptop test is not that measurement. Recheck the official documentation as metrics evolve.
+
+              The critical rendering path includes receiving the HTML, parsing it, loading required resources and rendering the result. CSS and blocking scripts can delay rendering. JavaScript can also delay interaction after content appears. Inspect a performance trace to find what the browser actually waited for. A large download is only one possible cause of a slow result.
+
+              Images affect loading and stability. Serve an appropriate format and dimensions, compress thoughtfully and avoid loading offscreen images eagerly. Specify width and height so the browser can reserve space; CSS can maintain responsive aspect ratio. A responsive image uses a correct `srcset` and `sizes` description. Do not lazy-load the main loading image if that delays its appearance. Use `fetchpriority="high"` only for a genuinely important resource, not every image.
+
+              Bundling groups modules, and code splitting creates separate pieces that can load on demand. A dynamic `import()` is useful for a substantial view or feature not needed initially. Check generated output and network requests to confirm the split worked. More requests and complexity can offset savings for tiny modules.
+
+              Fonts can delay text. Prefer system fonts. For necessary custom fonts, choose a suitable fallback and consider `font-display: swap`; preloading every font is counterproductive.
+
+              Content-hashed assets can use long-lived immutable caching: changed content gets a new URL. HTML often needs revalidation. A CDN can cache approved public responses near users; private responses require deliberate cache controls. Caching reduces transfer, not every CPU task.
+
+              ## Worked example
+              This local Express handler serves a hashed JavaScript asset with an explicit cache policy:
+
+              ```js
+              app.get('/assets/app.js', (req, res) => {
+                res.set('Cache-Control', 'public, max-age=31536000, immutable');
+                res.type('application/javascript');
+                res.send('console.log("Version one");');
+              });
+              ```
+
+              The exercise URL has no hash; use a real hashed filename in production. Inspect headers in DevTools.
+
+              Measure a baseline, change one bottleneck and repeat under comparable conditions. Record device, input and runs. Lighthouse cannot measure INP without real user input. Use interaction traces; Total Blocking Time is a lab proxy, not INP. Combine lab tests with field monitoring.
+
+              ## Common mistakes
+              Hiding content until JavaScript loads, using a cache forever for HTML, optimizing only desktop, or adding lazy loading to every image can make the experience worse. A high Lighthouse performance score does not establish good field INP or accessibility.
+
+              ## Key terms
+              - LCP: A loading metric based on the largest visible content element.
+              - INP: A measure of interaction-to-next-paint latency.
+              - CLS: A measure of unexpected visible layout movement.
+              - Code splitting: Dividing code into pieces that can load separately.
+              - CDN: A distributed content-delivery network.
+
+              ## Check your understanding
+              Why can a slow click happen after LCP looks good? What makes a hashed asset URL safe for long caching? Which measurement would you need before claiming a field INP target is met?
+
+              ## Further reading
+              Start with [Core Web Vitals](https://web.dev/articles/vitals), [web.dev performance](https://web.dev/performance) and [DevTools performance](https://developer.chrome.com/docs/devtools).
+          - slug: performance-optimization-lab
+            kind: lab
+            title: Measure and optimize a slow page
+            summary: Record a baseline, optimize loading, image stability and interaction work, then repeat measurements and document the remaining limits.
+            duration_min: 60
+            resources:
+              - label: Chrome DevTools performance
+                url: https://developer.chrome.com/docs/devtools
+                kind: tool
+              - label: web.dev performance
+                url: https://web.dev/performance
+                kind: link
+            content_md: |
+              ## Goal
+              Improve an existing local page using evidence. Measure loading and interaction separately, preserving its content and accessible controls.
+
+              ## Before you start
+              Allow 60 minutes. Use your project from the previous labs or an instructor-provided slow sample. Run a production build with `npm run build` and serve the output with `npx vite preview`. Use a fresh browser without extensions, a consistent window size and comparable device throttling.
+
+              ## Steps
+              1. Record three baseline Lighthouse runs on the same page. Save the category results and the relevant trace evidence. Note viewport, throttling, build and date. Expected result: you have a baseline rather than a score without context.
+              2. Open the Performance panel and record a page load. Identify long tasks, layout shifts and the resource associated with LCP. In the browser console, check `document.querySelector('h1')` and the hero image's natural dimensions. Expected result: you can name a likely bottleneck.
+              3. Reserve space for the hero image with width, height and responsive CSS. Convert an image you own to WebP or AVIF with an appropriate tool and preserve the source. Do not lazy-load the hero; lazy-load substantial offscreen images if useful. Expected result: the image fits and loading does not jump the heading.
+              4. Simplify fonts and initial CSS. Use system fonts unless your design needs a custom face. Remove unused blocking imports. Remember that module scripts are deferred by default; adding another defer attribute is unnecessary. Expected result: the network panel shows less unnecessary initial work.
+              5. Create an optional `chart.js` module that exports a function writing a short text summary into a container. Import it only after a labeled dashboard button is activated:
+                  ```js
+                  button.addEventListener('click', async () => {
+                    const { renderChart } = await import('./chart.js');
+                    renderChart();
+                  });
+                  ```
+                  Expected result: the build creates a separate chunk and the optional code loads after activation.
+              6. Add `font-display: swap` only if you use a custom font. Give the summary container a reserved minimum height if content will appear there. Expected result: feedback does not unexpectedly move controls or require reading tiny text.
+              7. Rebuild and record three comparable Lighthouse runs. Test the dashboard with repeated keyboard activation and record an interaction trace. Expected result: you can compare runs without claiming a real-user INP result.
+
+              ## Expected result
+              You have before-and-after evidence, an explanation of the trade-offs and a list of remaining work. State the observed values and avoid claiming that one sample represents every user's device.
+
+              ## Stretch challenge
+              Add long-cache headers to content-hashed assets and explain why HTML needs a different policy. Record the headers and test how a new deployment changes asset URLs.
+
+              ## Troubleshooting
+              - Scores change between runs: repeat comparable runs and inspect the trace rather than selecting the best score.
+              - A module is not split: check that the dynamic import is inside the event flow, not a static top-level import.
+              - Images overflow: check intrinsic dimensions and CSS sizing together.
+              - Optional content moves the page: reserve an appropriate region and render a useful state.
+
+              ## Safety and ethics
+              Do not simulate a long-running attack on a shared machine. Measure only systems you own or have permission to test. Do not upload personal data or real measurements to an unknown service.
+          - slug: performance-report-assessment
+            kind: assessment
+            title: Deliver a performance report and improvement
+            summary: Optimize a page and submit measurements, a bottleneck explanation, code changes and a realistic list of remaining risks.
+            duration_min: 60
+            resources:
+              - label: Core Web Vitals measurement guidance
+                url: https://web.dev/articles/vitals
+                kind: link
+            content_md: |
+              ## Task brief
+              A workshop page takes too long to show its main content, and opening a summary view makes controls feel unresponsive. Improve a local sample or your own project. Focus on demonstrated bottlenecks, not a checklist applied blindly. Keep the content and keyboard operation intact.
+
+              ## What to deliver
+              Submit a link to your repository or project with the report included. Provide these deliverables:
+              1. The improved source and a short explanation of each meaningful change.
+              2. Baseline and optimized measurements with device, network and run-count details.
+              3. A trace-based explanation of one loading problem and one interaction problem.
+              4. A remaining-risks section identifying untested devices, field data or other limitations.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Measurement quality | 25% | Conditions are comparable and results distinguish field from lab data. | Measurements are recorded with minor context gaps. | Scores lack conditions or are selectively reported. |
+              | Optimization reasoning | 30% | Changes address demonstrated causes and explain trade-offs. | Main changes are sensible with limited evidence. | Changes are generic or harm usability. |
+              | Interaction and stability | 20% | Image and UI work preserves usability and reduces observed problems. | Main improvements work with minor instability. | Changes cause movement or inaccessible controls. |
+              | Report and limits | 25% | Clear evidence, realistic conclusions and explicit remaining work. | Most conclusions and limits are explained. | Report overclaims or lacks actionable evidence. |
+
+              ## Self-check before submitting
+              Rebuild before final tests. Run the optimized page three times and retain both favorable and unfavorable results. Check keyboard activation, text enlargement and a narrow layout. Explain what LCP measures and why a Lighthouse score cannot establish field INP. Confirm optional code loads only when needed.
+
+              ## Reflection
+              Which optimization had the best evidence-to-complexity trade-off? Which bottleneck remained, and why did you leave it? What field instrumentation would you add before making a claim about most users?
+        quiz:
+          title: Performance checkpoint
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which metric primarily describes loading of the largest visible content element?
+              explanation_md: Largest Contentful Paint is the loading metric for the largest visible content element.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: CLS
+                  correct: false
+                - label: LCP
+                  correct: true
+                - label: INP
+                  correct: false
+            - kind: true_false
+              prompt_md: Lighthouse can measure real-user INP without collecting interactions from actual users.
+              explanation_md: Lighthouse's simulated page load does not include real user input, so it cannot measure field INP.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which changes can reduce loading delays or layout instability?
+              explanation_md: Appropriate dimensions, suitable image loading and long-lived hashed asset caching reduce avoidable transfer and instability.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Reserve image dimensions
+                  correct: true
+                - label: Load only necessary offscreen images lazily
+                  correct: true
+                - label: Split substantial optional code
+                  correct: true
+                - label: Lazy-load the main LCP image and hide its dimensions
+                  correct: false
+            - kind: single_choice
+              prompt_md: Why can a content-hashed asset use long-lived immutable caching?
+              explanation_md: A changed asset receives a different URL, so clients request new content instead of reusing an old stable URL.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: The filename proves the asset contains no bugs
+                  correct: false
+                - label: Its URL changes when its content changes
+                  correct: true
+                - label: Every browser ignores cache headers
+                  correct: false
+            - kind: true_false
+              prompt_md: A good lab loading score proves that the page meets all Core Web Vitals thresholds for a representative field population.
+              explanation_md: Lab and field conditions differ; representative field data is needed to evaluate real-user percentiles.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+      - slug: web-security
+        title: Web security
+        summary: Review application risks, validate untrusted input and protect sessions and responses. Practice fixes in isolated local scenarios and document residual risk.
+        objectives:
+          - Explain the OWASP Top 10 (2021) risk categories and the trust boundaries they affect.
+          - Apply parameterized data access, context-appropriate output encoding and access checks.
+          - Evaluate session security, CSP, secrets handling and dependency risks.
+        estimated_minutes: 150
+        standards:
+          - name: OWASP Top 10 (2021)
+            url: https://owasp.org/Top10/
+            note: The course uses the 2021 edition as a teaching baseline.
+          - name: W3C WAI
+            url: https://www.w3.org/WAI/
+            note: Keep security controls operable and accessible.
+        lessons:
+          - slug: web-security-concept
+            kind: concept
+            title: Protect the application boundary
+            summary: Learn injection, access control, session protection, security headers and the limits of common security checks.
+            duration_min: 30
+            resources:
+              - label: OWASP Top 10
+                url: https://owasp.org/Top10/
+                kind: link
+              - label: OWASP cheat sheet index
+                url: https://owasp.org/cheatsheets/
+                kind: link
+              - label: MDN HTTP security reference
+                url: https://developer.mozilla.org/en-US/docs/Web/HTTP
+                kind: link
+            content_md: |
+              ## Learning objectives
+              You can identify common web application threats, choose defenses for the relevant boundary and explain why a security control does not establish complete safety.
+
+              ## Why this matters
+              An application handles input, data and credentials that may be valuable or malicious. A successful demo is not a security review. Build access checks, validation and safe output handling before connecting real users or production data.
+
+              ## Core concepts
+              This program uses OWASP Top 10 (2021) as a teaching baseline: broken access control, cryptographic failures, injection, insecure design, security misconfiguration, vulnerable and outdated components, identification and authentication failures, software and data integrity failures, security logging and monitoring failures, and server-side request forgery. The list is an awareness framework, not a checklist that proves an application secure. The current public Top 10 page may show a newer edition; review its version explicitly.
+
+              Authentication asks who an identity is. Authorization decides what that identity may do. Check ownership and permissions on the server for every protected read, write and delete. Hiding a button does not remove the endpoint. An object identifier supplied by the browser must not be trusted as proof of ownership.
+
+              Injection occurs when data becomes executable instructions. Cross-site scripting can occur when untrusted text is interpreted as HTML or a script context. SQL injection can occur when input is concatenated into a query. Use parameterized query values rather than string interpolation. Output handling depends on context: ordinary text, HTML attributes, JavaScript data and URLs need appropriate handling. React escapes normal text children by default; deliberately unsafe HTML APIs need separate review.
+
+              For cookie-based state-changing actions, use server permission checks and a suitable CSRF defense, such as a session-bound token. SameSite restrictions alone are not a complete defense. Do not perform writes through GET requests.
+
+              Cookies should use HttpOnly, Secure where transport is HTTPS and an appropriate SameSite policy. HttpOnly limits script access to cookies, not the consequences of a server using them incorrectly. JavaScript-readable bearer tokens can increase the impact of XSS; the best storage choice depends on the threat model. Shorten session lifetimes appropriately, rotate identities after login and plan logout, revocation and password-reset flows.
+
+              CSP can reduce script-injection impact but is not universal XSS prevention. Start in report-only mode, inspect violations and test the deployed policy. Inline scripts need explicit decisions, such as dynamic-server nonces. Enable HSTS only for ready HTTPS hosts and subdomains; also consider nosniff and Referrer-Policy.
+
+              Keep secrets on the server, out of source, browser bundles and logs. Review dependency lockfiles, audit results and update impact. HTTPS protects transport; it does not validate application input. Apply size limits, rate limits and error handling where appropriate, but understand that they do not remove every abuse or denial-of-service risk.
+
+              ## Worked example
+              With a PostgreSQL client pool named `db`, this parameterized query keeps input as data:
+
+              ```js
+              const result = await db.query(
+                'SELECT id, title FROM tasks WHERE id = $1',
+                [id]
+              );
+              ```
+
+              The driver sends the value as data. Display text with `element.textContent`, not `innerHTML`, and avoid exposing database errors.
+
+              ## Common mistakes
+              Accepting client-selected roles, logging tokens, placing secrets in Vite public variables, treating CSP as authorization and adding wildcard CORS to private endpoints are common. One mitigation does not compensate for a missing ownership check.
+
+              ## Key terms
+              - XSS: A script-injection risk involving content interpreted in a browser.
+              - CSRF: Abuse of automatically attached credentials to trigger an unintended action.
+              - Parameterized query: A query whose values are passed separately from its instruction text.
+              - CSP: A policy restricting content and script execution behavior.
+              - Residual risk: Risk that remains after mitigations are applied.
+
+              ## Check your understanding
+              Why can parameterized SQL still read the wrong user's record? What would you verify before enabling HSTS or enforcing a new CSP?
+
+              ## Further reading
+              Read the [OWASP Top 10](https://owasp.org/Top10/), [OWASP cheat sheets](https://owasp.org/cheatsheets/) and [MDN HTTP documentation](https://developer.mozilla.org/en-US/docs/Web/HTTP).
+          - slug: local-security-lab
+            kind: lab
+            title: Fix five deliberately vulnerable scenarios
+            summary: Repair synthetic XSS, SQL injection, access, debug exposure and response-header scenarios without testing attacks against live systems.
+            duration_min: 60
+            resources:
+              - label: OWASP prevention cheat sheets
+                url: https://owasp.org/cheatsheets/
+                kind: link
+              - label: OWASP cross-site scripting prevention
+                url: https://owasp.org/cheatsheets/
+                kind: link
+            content_md: |
+              ## Goal
+              Repair five deliberately vulnerable local scenarios and show that each fix handles its intended boundary. Do not attack a real application.
+
+              ## Before you start
+              Allow 60 minutes. Use your fictional Express/React practice app locally. Use Python's built-in `sqlite3` for the database exercise. Record each vulnerability and correction. Inspect the scope of any instructor-provided vulnerable sample.
+
+              ## Steps
+              1. Scenario one is reflected XSS: a note renders with `innerHTML`. Use `textContent` or React text children instead. Test a quoted title as data, not a script payload. Expected result: text appears literally.
+              2. Create `sql_demo.py` for scenario two. The vulnerable version only prints an interpolated query for comparison; never execute crafted input. Repair the lookup with a parameterized query and an ownership condition:
+                  ```python
+                  import sqlite3
+                  connection = sqlite3.connect(':memory:')
+                  connection.executescript('''
+                    CREATE TABLE notes (
+                      id INTEGER PRIMARY KEY,
+                      owner_id TEXT NOT NULL,
+                      body TEXT NOT NULL
+                    );
+                    INSERT INTO notes VALUES
+                      (1, 'alice', 'Demo note'),
+                      (2, 'bob', 'Private demo note');
+                  ''')
+                  def get_note(note_id, user_id):
+                    row = connection.execute(
+                      'SELECT body FROM notes WHERE id = ? AND owner_id = ?',
+                      (note_id, user_id)
+                    ).fetchone()
+                    return row[0] if row else None
+                  assert get_note(1, 'alice') == 'Demo note'
+                  assert get_note(2, 'alice') is None
+                  print('Ownership filter works')
+                  ```
+                  Run `python3 sql_demo.py`. Expected result: the message appears and the assertions pass.
+              3. Scenario three is broken access control: the browser selects the user ID. Derive a local test identity on the server, check ownership and reject unknown actors. Disable prototype identities in production. Expected result: Alice cannot read Bob's synthetic record.
+              4. Scenario four exposes secrets or stack traces through a debug endpoint. Remove it, return generic client errors and keep safe diagnostics in logs. Generate any local secret outside source. Expected result: responses contain no credentials, personal data or stack traces.
+              5. Scenario five has missing security headers and inline scripts. Move code to external files, then add middleware before routes:
+                  ```js
+                  app.use((req, res, next) => {
+                    res.set('Content-Security-Policy',
+                      "default-src 'self'; script-src 'self'; " +
+                      "style-src 'self'; img-src 'self' data:; " +
+                      "object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
+                    res.set('X-Content-Type-Options', 'nosniff');
+                    next();
+                  });
+                  ```
+                  Check response headers in DevTools. Expected result: the page still works and no blocking CSP violation appears.
+              6. Recheck the five scenarios. Record the boundary, fix, regression evidence and residual risk. Expected result: five documented corrections, not a claim of complete security.
+
+              ## Expected result
+              Text is rendered safely, the note query enforces ownership, debug exposure is removed and a restrictive CSP works. These are simplified teaching repairs. Authentication, CSRF, HTTPS, monitoring and deployment hardening still need the design decisions described in the concept lesson.
+
+              ## Stretch challenge
+              Add a test for cross-user access using different synthetic identities. Explain why that test must exercise server code rather than only disabling a UI button.
+
+              ## Troubleshooting
+              - CSP blocks the app: inspect the exact violated directive and move inline code to allowed local files.
+              - SQL placeholders differ: SQLite uses `?`; PostgreSQL commonly uses numbered parameters.
+              - The wrong user sees data: trace the identity source and verify the ownership predicate.
+              - No Python command is available: complete the design and source fix, document the unavailable runtime and use an instructor-approved environment.
+
+              ## Safety and ethics
+              Test only local, synthetic data. Do not run exploits against shared or production systems.
+          - slug: security-review-assessment
+            kind: assessment
+            title: Deliver an application security review
+            summary: Review a small app's trust boundaries, prioritize risks and demonstrate fixes with evidence and honest residual-risk notes.
+            duration_min: 60
+            resources:
+              - label: OWASP cheat sheet index
+                url: https://owasp.org/cheatsheets/
+                kind: link
+            content_md: |
+              ## Task brief
+              A team is preparing a prototype task board for a pilot. Review your local app or an instructor-provided sample. It has browser input, API writes, user-owned records and a build pipeline. Produce a prioritized security review and repair the five teaching scenarios from the lab or comparable issues.
+
+              ## What to deliver
+              Submit a link to your repository containing the reviewed source and report. Provide these deliverables:
+              1. A trust-boundary diagram or explanation covering browser, server, database, secrets and dependencies.
+              2. A risk table with evidence, OWASP category, severity rationale, fix and residual risk.
+              3. Code and configuration changes for the highest-priority issues.
+              4. Regression evidence and a production-readiness checklist.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Threat and access analysis | 25% | Boundaries, identities and ownership checks are explicit. | Main boundaries are described with minor gaps. | Trusts client claims or misses core access issues. |
+              | Injection and session controls | 25% | Parameterization, safe rendering and session choices are sound. | Main defenses work with limited gaps. | Data becomes executable or credentials are exposed. |
+              | Response and dependency controls | 20% | Headers, CSP, secrets and dependency findings have reasoned fixes. | Most controls are appropriate with minor omissions. | Generic settings replace analysis or expose secrets. |
+              | Evidence and residual risk | 30% | Reproducible local checks support fixes and limitations. | Most findings and tests are documented. | Claims lack evidence or overstate security. |
+
+              ## Self-check before submitting
+              Check two synthetic identities, malicious-looking text treated as text, rejected invalid input, a missing record and response headers. Verify no real secret or token appears in source, output or screenshots. Explain authentication and CSRF choices even if the prototype does not fully implement them. Do not label a checklist or automated scan as a penetration test.
+
+              ## Reflection
+              Which finding would cause the greatest harm if left open? Which control reduces exposure without hiding another weakness? What would you require before giving this prototype access to real user data?
+        quiz:
+          title: Web security checkpoint
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does authorization determine?
+              explanation_md: Authorization determines whether an authenticated identity may access a resource or perform an operation.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Which colors a user prefers
+                  correct: false
+                - label: Whether an identity may perform an operation
+                  correct: true
+                - label: Whether the HTML document is well formatted
+                  correct: false
+            - kind: true_false
+              prompt_md: A content security policy can replace server-side authorization checks.
+              explanation_md: CSP restricts execution and resource loading; it does not decide which server records an identity may access.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which controls help defend against SQL injection and accidental cross-user reads?
+              explanation_md: Parameterization separates data from SQL and ownership checks limit access to the correct record.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Use query parameters for values
+                  correct: true
+                - label: Check the current identity and record ownership on the server
+                  correct: true
+                - label: Return a safe not-found response where appropriate
+                  correct: true
+                - label: Concatenate quoted input into a query
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which approach best limits a reflected-XSS risk from an ordinary note title?
+              explanation_md: Text rendering keeps the title as text; innerHTML can interpret it as executable markup.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Set the title with textContent
+                  correct: true
+                - label: Assign it with innerHTML
+                  correct: false
+                - label: Put it in an unquoted HTML attribute
+                  correct: false
+            - kind: true_false
+              prompt_md: An application can have no known scanner findings and still contain serious authorization weaknesses.
+              explanation_md: Automated checks cover selected patterns and may miss business rules, access paths and interaction requirements.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+      - slug: deployment-cicd-architecture
+        title: Deployment, CI/CD and architecture
+        summary: Connect a tested application to a delivery pipeline, environment configuration and a hosting plan. Use maintainable module boundaries, automated accessibility checks and operational evidence.
+        objectives:
+          - Design build, test and preview stages with secure environment and artifact handling.
+          - Compare static, server-rendered and hybrid deployment choices for real requirements.
+          - Create a full-stack application with a tested API, security review and deployment plan.
+        estimated_minutes: 240
+        standards:
+          - name: WCAG 2.2 Level AA
+            url: https://www.w3.org/TR/WCAG22/
+            note: Combine automated checks with manual accessibility evaluation.
+          - name: Core Web Vitals (web.dev)
+            url: https://web.dev/articles/vitals
+            note: Include a repeatable performance budget and measurement plan.
+        lessons:
+          - slug: delivery-architecture-concept
+            kind: concept
+            title: Deliver a maintainable application with evidence
+            summary: Understand build pipelines, environment boundaries, deployment models, observability and caching as production design choices.
+            duration_min: 30
+            resources:
+              - label: GitHub Actions documentation
+                url: https://docs.github.com/en/actions
+                kind: link
+              - label: Render deployment documentation
+                url: https://render.com/docs
+                kind: link
+              - label: Playwright testing documentation
+                url: https://playwright.dev/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              You can design a build-and-test pipeline, protect configuration boundaries and compare deployment choices using operational requirements.
+
+              ## Why this matters
+              Local success does not show that a fresh build installs, tests and packages correctly. Delivery needs repeatable checks and a recovery plan. Production also needs access control, logs and clear ownership of data and configuration.
+
+              ## Core concepts
+              A build pipeline turns source into a tested artifact. A typical sequence installs locked dependencies, checks types, runs tests, builds and optionally tests the built application. Continuous integration checks changes automatically. Continuous delivery keeps releases ready to deploy. Automatic production deployment is a separate decision that needs approval and rollback policies.
+
+              `npm ci` installs from a lockfile and is useful for clean automated builds. Keep the lockfile in version control and review dependency changes. Build output and secrets do not belong in the repository. Cache dependencies only with a correct key and safe scope; do not cache a poisoned artifact into a trusted production build.
+
+              Separate development, test, preview and production configuration. Server secrets must be injected by the approved environment and never compiled into browser JavaScript. Vite variables with the public `VITE_` prefix are exposed to clients. Browser configuration is not secret. Preview deployments may contain unreviewed code, so protect them appropriately and avoid production data or privileged credentials.
+
+              A static site serves prebuilt files from storage or a CDN. It is suitable when the client and available APIs can supply the needed behavior. Server-side rendering produces HTML on the server, which can help document delivery but requires rendering infrastructure and careful hydration. Hybrid approaches mix static, rendered and API responses. SSR is not automatically faster, more secure or better for every application.
+
+              Hosting tools such as Render, Vercel and Netlify differ in their deployment models. Compare support for your server, database, background jobs, regions, environment controls and cost model. Read current documentation rather than assuming a frontend host also supports persistent server processes.
+
+              A modular monolith can be the right starting architecture for a small application. Define boundaries around tasks, identity and persistence instead of scattering queries through UI handlers. Extract services when independent scaling, failure isolation or team ownership justify the operational cost. More deployable pieces also increase monitoring and failure-handling work.
+
+              Observability combines logs, metrics and traces. Log a safe event identifier, duration and outcome without passwords, tokens or unnecessary personal data. Error rate, latency and availability can inform a service-level objective for a defined measurement window.
+
+              Caching layers include browser, CDN, application memory and database. Each needs a key, lifetime and invalidation strategy. Keep personalized responses out of shared public caches.
+
+              ## Worked example
+              This GitHub Actions job assumes a committed lockfile and `check`, `test` and `build` npm scripts:
+
+              ```yaml
+              name: CI
+              on: [push, pull_request]
+              permissions:
+                contents: read
+              jobs:
+                build:
+                  runs-on: ubuntu-latest
+                  steps:
+                    - uses: actions/checkout@v4
+                    - uses: actions/setup-node@v4
+                      with:
+                        node-version: lts/*
+                        cache: npm
+                    - run: npm ci
+                    - run: npm run check
+                    - run: npm run test
+                    - run: npm run build
+              ```
+
+              A failing command stops the job by default. Add browser tests and deployment steps only after the build is reproducible. A successful artifact does not establish production security or accessibility compliance.
+
+              ## Common mistakes
+              Putting secrets in public variables, testing only a developer's warm cache, ignoring dependency-lock changes and treating axe's lack of violations as complete WCAG certification are common. Deployment success without monitoring and rollback leaves recovery uncertain.
+
+              ## Key terms
+              - CI: Automated integration checks for changes.
+              - CD: Continuous delivery or deployment, depending on the stated policy.
+              - Artifact: The tested output prepared for release.
+              - SLO: An objective defined for a service indicator.
+
+              ## Check your understanding
+              Why should a clean environment run the pipeline? Which deployment choice would you compare before committing to SSR? What would a rollback need besides the previous source code?
+
+              ## Further reading
+              Read [GitHub Actions](https://docs.github.com/en/actions), [Render documentation](https://render.com/docs) and [Playwright](https://playwright.dev/).
+          - slug: ci-accessibility-lab
+            kind: lab
+            title: Add a reproducible CI pipeline and browser checks
+            summary: Run clean checks, configure a read-only workflow and add a Playwright accessibility scan with a real keyboard interaction.
+            duration_min: 60
+            resources:
+              - label: GitHub Actions documentation
+                url: https://docs.github.com/en/actions
+                kind: link
+              - label: Playwright testing documentation
+                url: https://playwright.dev/
+                kind: link
+              - label: npm install documentation
+                url: https://docs.npmjs.com/cli/commands/npm-ci
+                kind: link
+            content_md: |
+              ## Goal
+              Make your app's build checks repeatable and add a browser test that detects automated accessibility problems. Keep human keyboard checks alongside automation.
+
+              ## Before you start
+              Allow 60 minutes. Use your own local repository from the earlier labs. Confirm a committed `package-lock.json` or `package-lock.json` equivalent for npm, and a working Vite proxy to the local API. For GitHub integration, use a repository you control. If GitHub is unavailable, complete and review the workflow locally, then document the unavailable remote checks.
+
+              ## Steps
+              1. Define scripts named `check`, `test` and `build`. `check` should run `tsc --noEmit` plus your chosen linter; `test` should run `vitest run`; `build` should run `vite build`. Expected result: each command completes from the project root.
+              2. Run `npm ci`, then run all three scripts. Inspect the generated build directory and confirm it is excluded from source control. Expected result: a clean install and build work without hidden local dependencies.
+              3. Add a safe `/api/health` endpoint returning HTTP 200 with `{"status":"ok"}` and a development identity for your fictional records. Expected result: the health URL responds through the API, while private writes still check ownership.
+              4. Add the concept lesson's CI workflow to `.github/workflows/ci.yml`, if using GitHub. Set `permissions: contents: read` and use `lts/*` Node configuration. Expected result: push and pull-request jobs can install, test and build without production secrets.
+              5. Install browser-test dependencies:
+                  ```bash
+                  npm install --save-dev @playwright/test @axe-core/playwright
+                  npx playwright install chromium
+                  ```
+                  Create `playwright.config.ts`:
+                  ```ts
+                  import { defineConfig } from '@playwright/test';
+                  export default defineConfig({
+                    use: { baseURL: 'http://127.0.0.1:5173' },
+                    webServer: [
+                      { command: 'node server.mjs',
+                        url: 'http://127.0.0.1:3001/api/health',
+                        reuseExistingServer: !process.env.CI },
+                      { command: 'npm run dev -- --host 127.0.0.1',
+                        url: 'http://127.0.0.1:5173',
+                        reuseExistingServer: !process.env.CI }
+                    ]
+                  });
+                  ```
+                  Expected result: the config starts or reuses both required servers.
+              6. Add `tests/accessibility.spec.ts`. Import `test` and `expect` from Playwright and `AxeBuilder` from the axe package. Open `/tasks`, assert the Tasks heading is visible, run `new AxeBuilder({ page }).analyze()` and expect an empty violations array. Expected result: default automated rules find no violations on that state, or you document and fix findings.
+              7. Add a keyboard test for a fictional title and Add task. Await the result and run `npx playwright test`. Expected result: the flow works against the real local API.
+              8. Add the browser setup and test commands to the CI job if available. Run them after `npm ci`. Expected result: Chromium installation and tests run in the automated environment.
+
+              ## Expected result
+              Clean checks and browser tests produce repeatable evidence. The axe result is reported as a scan of selected rules, not full accessibility compliance. Keyboard and screen-reader evaluation remain separate checks.
+
+              ## Stretch challenge
+              Test an invalid-title error and document one state a screen-reader user would still need to inspect manually.
+
+              ## Troubleshooting
+              - `npm ci` fails: inspect the lockfile and dependency mismatch instead of deleting it blindly.
+              - Browser downloads are missing: run the documented browser install command.
+              - The web-server URL never becomes ready: check ports, proxy configuration and startup errors.
+              - An automated finding appears: fix the rule and rerun.
+
+              ## Safety and ethics
+              Do not use production credentials or live customer data. Limit permissions, protect preview access and keep third-party actions on reviewed versions. Automated accessibility checks reduce some defects but cannot establish WCAG conformance by themselves.
+          - slug: delivery-architecture-assessment
+            kind: assessment
+            title: Deliver a CI-backed application and deployment plan
+            summary: Produce a tested release candidate with environment configuration, operational notes and an accessibility and security evidence pack.
+            duration_min: 60
+            resources:
+              - label: GitHub Actions documentation
+                url: https://docs.github.com/en/actions
+                kind: link
+              - label: Render deployment documentation
+                url: https://render.com/docs
+                kind: link
+            content_md: |
+              ## Task brief
+              A volunteer team wants to pilot a task board. Prepare your local application for a controlled release. This assessment delivers a release candidate and a deployment plan; do not publish real user data or require a paid hosting account.
+
+              ## What to deliver
+              Submit a link to your repository containing the source and runbook. Provide these deliverables:
+              1. A passing clean install, type check, test and build sequence, with recorded commands and results.
+              2. A CI configuration and a clearly separated environment/configuration plan.
+              3. A deployment diagram covering client, API, database, secrets, caching and logs.
+              4. Accessibility, security and performance evidence with known limitations.
+              5. A rollback and recovery checklist, including artifact version, database handling and health verification.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Reproducible delivery | 25% | Clean checks and artifacts work with clear commands. | Main checks work with minor setup gaps. | Build depends on undocumented local state. |
+              | Configuration and architecture | 25% | Public/private boundaries and deployment choices are justified. | Main boundaries are documented clearly. | Secrets or unsupported hosting assumptions cause risk. |
+              | Evidence and operations | 30% | Tests, manual checks, metrics and rollback steps are concrete. | Most evidence and recovery steps are present. | Claims are unsupported or recovery is absent. |
+              | Maintainability | 20% | Modules have clear responsibilities and a small runbook explains ownership. | Code is understandable with limited coupling. | Queries, UI and configuration are difficult to maintain. |
+
+              ## Self-check before submitting
+              Run from a clean checkout or a clean install. Inspect built output for secrets, confirm protected API operations and keyboard use, and review any axe output manually. Document actual results, including limitations and unavailable environments. State whether any preview is public and who can read its synthetic data.
+
+              ## Reflection
+              What evidence makes this release candidate trustworthy? Which hosting assumption still needs validation? Why is restoring the previous application artifact only part of a complete recovery plan?
+          - slug: capstone-full-stack-app
+            kind: project
+            title: Full-stack web app
+            summary: Build a tested, accessible skill-exchange application with documented users, API design, security decisions and a deployment plan.
+            duration_min: 150
+            resources:
+              - label: MDN web development learning
+                url: https://developer.mozilla.org/en-US/docs/Learn_web_development
+                kind: link
+              - label: Playwright testing documentation
+                url: https://playwright.dev/
+                kind: link
+              - label: Render deployment documentation
+                url: https://render.com/docs
+                kind: link
+            content_md: |
+              ## Capstone brief
+              Build a full-stack application for a small skill-exchange community. Neighbors can publish an offer such as help with gardening or reading, browse available offers and mark their own offer unavailable. This is a local pilot prototype, not a public marketplace. The project must connect an accessible interface to a persistent API and database, demonstrate tests and produce a deployment plan.
+
+              You may choose a different small resource-based problem with instructor approval. Keep the same technical and evidence requirements. The goal is to show a complete, maintainable flow with honest limits.
+
+              ## Context and users
+              The primary user is a neighbor browsing offers. A second user owns and edits an offer. A moderator can remove an inappropriate offer. For local testing, use named synthetic identities and approved test controls. Real deployments must replace these controls with a trusted authentication mechanism and server-side role checks.
+
+              Record a problem statement, user stories and exclusions. Define browse, create, change, hide and remove permissions; the API must enforce them. Document stored data, purpose and deletion. Store only a display name, offer title and description. Do not collect addresses, passwords, payment details or unnecessary personal data.
+
+              ## Requirements
+              The functional requirements are to list offers, filter by status, create an offer, mark one unavailable and remove an inappropriate offer as a moderator. Provide meaningful empty, loading, error and success states. Return appropriate HTTP status codes and validate fields at runtime. The title must be nonempty and limited to 120 characters; description text is limited to 1,000 characters. Reject malformed bodies and unknown resource IDs with safe errors.
+
+              A proposed data model uses users with unique IDs and display names, and offers with unique IDs, an owner ID, title, description, status, creation time and optional removal reason. Persist it in PostgreSQL or another documented database you can operate locally. Use a migration or reproducible initialization process plus fictional seed data. Store timestamps in UTC and display them appropriately. Enforce required columns and ownership through queries and constraints where supported.
+
+              The API should expose a documented list endpoint, a create endpoint, an owner-only status-change endpoint and a moderator-only removal endpoint. Use one consistent API base path, such as `/api/offers`. Do not return a user-selected actor ID as trusted authentication. For the local prototype, describe the test identity mechanism and restrict it to development; never enable it in a public pilot. The deployment plan must explain the production authentication and authorization replacement.
+
+              The interface must be responsive and keyboard-operable, with semantic headings, visible focus, labeled fields, clear errors and useful announcements when an operation succeeds or fails. Meet the WCAG 2.2 Level AA target through implementation and manual checks. Color alone must not communicate status. Check zoomed text, navigation and focus after route changes. An axe scan can supplement these checks, not certify compliance.
+
+              Nonfunctional requirements include a clean install, repeatable build, typed modules, unit tests, API tests and browser flows. Validate and parameterize input, protect private writes and keep secrets server-side. Apply suitable security headers and review dependency and logging risks. Record a loading baseline and one optimization or explain why a sample is not a field measurement.
+
+              Set your own performance budget for image stability and initial JavaScript or a simulated loading metric. Record device, build, conditions and run count. Measure interactions with browser tools. Lighthouse success does not prove representative users meet field Core Web Vitals.
+
+              ## Milestones
+              1. Scope and model, 30 minutes: write user stories, identity rules, data fields and API contract. Sketch the UI and choose a persistence method. Finish with a testable flow.
+              2. Interface, 45 minutes: implement routes, reusable components, forms and accessible states. Connect them to a mocked or real local API, then verify the empty and invalid-input flows. Record the narrow and enlarged-text checks.
+              3. API, persistence and tests, 45 minutes: implement database access, validation, ownership checks and error handling. Add tests for successful creation, cross-user denial and moderator-only removal. Run the suite and fix one real defect.
+              4. Delivery and review, 30 minutes: finish the CI configuration, performance evidence, security review and deployment runbook. Test a clean install and build. Present the working flow.
+
+              These 150 minutes focus on one small flow. Preserve the security checks; document limitations with a recovery plan.
+
+              ## Deliverables
+              Submit a project or repository link. Include source, setup commands, database initialization, fictional seed data, API documentation, tests and a README. Add responsive screenshots, test results, trust boundaries, security review, accessibility checks, performance measurements and deployment/rollback plans. Explain hosting choices and unresolved decisions. Submit no credentials or real personal data.
+
+              ## Evaluation rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Functionality and authorization | 20% | Required flows work and server permissions match the stated rules. | Main flows work with minor gaps. | Wrong-user access or broken core behavior remains. |
+              | Interface and accessibility | 20% | Accessible, responsive states work and manual evidence is clear. | Main interface is usable with limited gaps. | Keyboard, naming or feedback blocks use. |
+              | Architecture and data | 20% | Modules, persistence and API contracts are clear and reproducible. | Mostly coherent with minor coupling or setup gaps. | Data boundaries or setup are undocumented. |
+              | Tests and code quality | 20% | Normal, boundary and failure cases are verified with maintainable code. | Main behavior is tested with limited coverage. | Core safety cases are untested. |
+              | Delivery, security and operations | 20% | Build, security review and recovery plan are credible and evidenced. | Most production preparation is documented. | Secrets, deployment or recovery assumptions are unsafe. |
+
+              ## Presentation
+              Use seven minutes for the demonstration and three minutes for limitations. Show browsing, creating an offer, a rejected invalid input, owner-only action and a moderator action. Demonstrate one test command and one failure response. Explain a design trade-off, the persistence choice and how a new deployment could be recovered. Describe the production identity and session plan rather than presenting local test identities as secure login.
+
+              ## Tips for success
+              Keep the vertical slice small. Write the contract before building the UI, and implement the backend before making a promise of success in the client. Test with more than one synthetic identity. Review every query and every rendered user value. Check API behavior independently of hidden buttons. Finish the runbook before polishing visual details. A clear limitation, a safe default and a repeatable check are useful evidence. This learning prototype requires further review before production use.
+        quiz:
+          title: Deployment and architecture checkpoint
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which configuration is appropriate for a public VITE-prefixed browser variable?
+              explanation_md: VITE-prefixed values enter the browser bundle and must not contain secrets or privileged credentials.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: A public documentation URL
+                  correct: true
+                - label: A database administrator password
+                  correct: false
+                - label: A server-only signing key
+                  correct: false
+            - kind: true_false
+              prompt_md: A successful build proves that the application meets production accessibility and security requirements.
+              explanation_md: A build checks packaging and build-time errors, not every runtime permission, interaction or accessibility requirement.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which precautions are appropriate for a preview environment?
+              explanation_md: Preview access, synthetic data and separate credentials reduce exposure of unreviewed code and production resources.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Protect access to unreviewed builds
+                  correct: true
+                - label: Use synthetic or approved data
+                  correct: true
+                - label: Use separate nonproduction credentials
+                  correct: true
+                - label: Give every contributor unrestricted production administrator access
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which claim is supported by a clean axe scan with no violations?
+              explanation_md: The result supports the absence of findings for the tested rules and state; it does not establish all WCAG requirements or user experiences.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Every accessibility requirement is now proven compliant
+                  correct: false
+                - label: No violations were detected for the tested rules on that page state
+                  correct: true
+                - label: Keyboard navigation has been verified for every workflow
+                  correct: false
+            - kind: true_false
+              prompt_md: Personalized authenticated responses require a deliberate privacy and cache-key design before a shared CDN caches them.
+              explanation_md: Shared caching can expose responses across identities unless response policy, privacy and cache keys are designed appropriately.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+    exam:
+      title: Expert level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: What does Largest Contentful Paint primarily measure?
+          explanation_md: LCP measures loading performance based on when the largest visible content element renders.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: Unexpected layout movement
+              correct: false
+            - label: When the largest visible content element is rendered
+              correct: true
+            - label: A server's authorization rules
+              correct: false
+        - kind: true_false
+          prompt_md: Representative real-user interaction data is needed to evaluate field INP.
+          explanation_md: Field INP depends on actual user interactions; a simulated page load cannot supply that evidence.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which content is safe to expose in a VITE-prefixed public environment variable?
+          explanation_md: VITE-prefixed values reach browser code and must not contain secrets or privileged credentials.
+          bloom: apply
+          difficulty: easy
+          options:
+            - label: A server API secret
+              correct: false
+            - label: Non-sensitive public configuration
+              correct: true
+            - label: A database administrator password
+              correct: false
+        - kind: true_false
+          prompt_md: CI should verify a clean dependency installation, type check, tests and build before treating an artifact as ready for release.
+          explanation_md: These checks verify different parts of reproducibility and behavior, and a passing development session does not replace them.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: A parameterized query reads a note by ID, but any signed-in user can read it. What is missing?
+          explanation_md: Parameterization protects the query instruction boundary; an ownership or permission check is still required.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: A larger output font size
+              correct: false
+            - label: A server-side record-permission check
+              correct: true
+            - label: A client-side button hide
+              correct: false
+        - kind: true_false
+          prompt_md: An axe scan with no violations proves full WCAG 2.2 Level AA conformance.
+          explanation_md: Automated rules cover selected issues and cannot assess every requirement, interaction or user experience.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: Which deployment decision best follows from a requirement for live personalized content plus simple prebuilt pages?
+          explanation_md: Evaluate rendering mode per route and hosting needs; SSR is a trade-off, not an automatic improvement everywhere.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Use SSR everywhere because it guarantees better performance and security
+              correct: false
+            - label: Compare static and server-rendered routes with their caching and operational costs
+              correct: true
+            - label: Put secrets in the client to avoid a server
+              correct: false
+        - kind: true_false
+          prompt_md: A shared public CDN cache requires deliberate privacy and cache-key design before it stores personalized authenticated responses.
+          explanation_md: Shared caching can expose data across identities unless privacy controls, response policy and cache keys are appropriate.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false

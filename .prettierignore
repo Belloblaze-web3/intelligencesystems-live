@@ -1,0 +1,10 @@
+node_modules
+dist
+web/dist
+coverage
+package-lock.json
+web/package-lock.json
+content/
+public/
+test-results
+playwright-report

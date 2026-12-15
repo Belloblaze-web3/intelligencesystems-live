@@ -1,0 +1,2787 @@
+# Machine Learning program draft for expert review.
+slug: machine-learning
+title: Machine Learning
+category: Data & AI
+accent: '#b8f57a'
+icon: ML
+tagline: Learn to build, evaluate and ship models that solve real problems.
+summary: Develop a practical understanding of machine learning, from inspecting data and training baseline models to evaluating reliability and deploying a monitored service. This program teaches you to choose defensible methods, document limitations and connect model performance to real user needs.
+description_md: |
+  ## Who this is for
+  This program is for learners who know basic Python and want to move from programming exercises to a complete machine learning project. It assumes high-school algebra, including vectors and functions. Basic statistics is helpful, but the program introduces the concepts needed to begin.
+
+  ## What you will learn
+  You will prepare data, train regression and classification models, evaluate them with appropriate metrics and build reproducible pipelines. Advanced work covers neural networks, transfer learning, embeddings, deployment and governance. You will finish with a small end-to-end service rather than an isolated model file.
+
+  ## How it works
+  Each module combines a concept lesson, a hands-on lab and a project-style assessment. Use synthetic datasets first so that you can inspect every step. Explain decisions, preserve an untouched test set and document what your evidence supports. Quizzes and level exams check understanding; assessments require work that you can inspect and reproduce.
+
+  ## Certificates and how to earn them
+  The academy-issued level certificate requires completion of the level modules, a passing quiz score of 70 percent in each module and a passing score of 70 percent on the level exam. You have three attempts per quiz and two attempts per level exam. A certificate records this program's learning outcomes. It is not an external professional certification and does not confer accreditation.
+
+  ## Draft and review status
+  This content is a draft pending expert review. The estimated workload of 130 hours includes guided lessons, independent practice, revision and portfolio work. Timing will vary with your experience and computing environment.
+prerequisites:
+  - Basic Python
+  - High-school algebra (vectors, functions)
+  - Basic statistics helpful but not required
+standards:
+  - name: CRISP-DM (data mining methodology)
+    url: https://www.datascience-pm.com/crisp-dm-2/
+    note: Projects follow the six-phase process and revisit phases when evidence changes.
+  - name: ACM Computing Curricula 2023
+    url: https://csed.acm.org/knowledge-areas/
+    note: Curriculum mapping draws on the AI and machine learning knowledge area.
+  - name: Bloom's revised taxonomy
+    url: https://celt.iastate.edu/prepare-and-teach/design-your-course/blooms-taxonomy/
+    note: Objectives and questions describe observable learning outcomes.
+  - name: Responsible AI principles (OECD AI Principles)
+    url: https://oecd.ai/en/ai-principles
+    note: Responsible design, transparency and accountability guide project decisions.
+  - name: NIST AI Risk Management Framework 1.0 (voluntary guidance)
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    note: Governance work uses the Map, Measure, Manage and Govern functions as guidance, not certification.
+  - name: Universal Design for Learning (UDL)
+    url: https://udlguidelines.cast.org/
+    note: Learners may choose accessible representations and demonstrate outcomes through reports or narrated demonstrations.
+estimated_hours: 130
+status: published
+badges: []
+levels:
+  - level: beginner
+    title: 'Beginner: build a trustworthy first model'
+    summary: Learn to frame an ML problem, prepare a small dataset and compare simple baseline models using honest evaluation.
+    outcomes:
+      - text: Explain supervised, unsupervised and reinforcement learning with appropriate examples.
+        bloom: understand
+      - text: Apply data-cleaning and train/test procedures to a small synthetic dataset.
+        bloom: apply
+      - text: Compare baseline models and interpret regression metrics in a short report.
+        bloom: evaluate
+    modules:
+      - slug: ml-foundations
+        title: What machine learning is and the ML workflow
+        summary: Understand the problem types and evidence required before training a model, then define a dataset plan.
+        objectives:
+          - Distinguish learning problem types and identify features and labels.
+          - Explain the purpose of train, validation and test splits.
+          - Draft a problem statement and dataset plan.
+        estimated_minutes: 120
+        standards:
+          - name: CRISP-DM (data mining methodology)
+            url: https://www.datascience-pm.com/crisp-dm-2/
+            note: Plan the lifecycle before selecting an algorithm.
+        lessons:
+          - slug: learning-problems-and-workflows
+            kind: concept
+            title: Learning problems and the ML workflow
+            summary: Define a useful prediction task and understand why evaluation data must remain separate from training.
+            duration_min: 25
+            resources:
+              - label: Google Machine Learning Crash Course
+                url: https://developers.google.com/machine-learning/crash-course
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson, you can distinguish common learning tasks.
+              You can identify features, labels and the role of each data split.
+
+              ## Why this matters
+              A model can fit historical data and still fail on new examples. A clear problem, suitable data and an honest evaluation plan let you judge whether a model is useful. Start with the decision you want to support, not the latest algorithm.
+
+              ## Core concepts
+              **Supervised learning** uses examples with known target values. In regression, the target is numerical, such as a price. In classification, the target is a category, such as spam or not spam. A feature describes an input, and a label describes the target for that example.
+
+              **Unsupervised learning** looks for structure without supplied target labels. Clustering groups similar examples, but a cluster name does not establish its meaning. **Reinforcement learning** learns actions through interaction with an environment and rewards or penalties. It differs from supervised prediction because useful actions are discovered through feedback over time.
+
+              Split data into training, validation and test sets. Training fits model parameters. Validation helps choose settings and compare candidates. Test data measures final performance after those choices. Reusing test data during tuning turns it into a development set. For repeated evaluation, cross-validation rotates validation folds within the development data.
+
+              Overfitting means fitting patterns that do not transfer to new observations. Large errors on training data suggest underfitting; much better training results than validation results suggest overfitting. Neither comparison proves the cause. Inspect data, complexity and evaluation design.
+
+              CRISP-DM provides six phases: business understanding, data understanding, data preparation, modeling, evaluation and deployment. The process is iterative. You may return to problem framing after discovering missing data or unsupported assumptions.
+
+              ## Worked example
+              A landlord wants to predict monthly rent in a fictional city. Each row represents a property. Features might include usable area, room count and distance to a station. The label is the recorded monthly rent.
+
+              Before training, write: “Estimate rent for available apartments using these features. We need a prediction with a stated error tolerance; this model is not a valuation guarantee.” Identify how properties enter the dataset, who records prices and whether future apartments differ from historical ones.
+
+              Choose a numerical prediction method first. A simple baseline might predict the same average rent for every apartment. If a more complex model cannot improve on that baseline in meaningful ways, it adds little evidence of usefulness.
+
+              ## Common mistakes
+              Treating a high training score as deployment readiness hides the cost of errors on new examples. Using future information as a feature creates leakage. Ignoring missing properties or unrepresentative prices weakens the dataset. Reporting accuracy for numerical price prediction mixes classification and regression measures.
+
+              ## Key terms
+              - **Feature:** An input variable used to make a prediction.
+              - **Label:** The known target associated with an example.
+              - **Leakage:** Information available during training that would not be available at prediction time.
+              - **Baseline:** A simple reference model used to judge whether extra complexity helps.
+              - **Generalization:** Performance on observations not used to fit the model.
+
+              ## Check your understanding
+              Which learning task predicts a numerical value, and which predicts a category?
+              What could happen if you repeatedly change a model to improve its test score?
+              What information about a dataset would you need before trusting its labels?
+
+              ## Further reading
+              Explore [Google's Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) for datasets, generalization and overfitting. Use the [CRISP-DM overview](https://www.datascience-pm.com/crisp-dm-2/) to connect technical work to project decisions.
+          - slug: inspect-an-ml-dataset
+            kind: lab
+            title: Inspect an ML dataset
+            summary: Inspect the built-in iris dataset, check basic quality and record a prediction plan.
+            duration_min: 50
+            resources:
+              - label: scikit-learn documentation
+                url: https://scikit-learn.org/stable/
+                kind: link
+            content_md: |
+              ## Goal
+              Load a small, labeled dataset without downloading data. Record its shape, feature types, missing-value counts and class counts. Connect each field to a possible prediction task.
+
+              ## Before you start
+              You need Python 3 and a terminal or notebook with package installation access. This lab takes about 50 minutes. The iris dataset ships with scikit-learn and contains measurements of iris flowers. These are botanical observations, not personal data.
+
+              ## Steps
+              1. Create and activate an isolated environment, then install the libraries. The commands should complete without dependency errors.
+
+                 ```bash
+                 python3 -m venv .venv
+                 source .venv/bin/activate
+                 pip install numpy pandas scikit-learn
+                 ```
+
+              2. Run the inspection code. The dataframe should have 150 rows and five columns after the species column is added.
+
+                 ```python
+                 import pandas as pd
+                 from sklearn.datasets import load_iris
+
+                 iris = load_iris()
+                 df = pd.DataFrame(iris.data, columns=iris.feature_names)
+                 df['species'] = pd.Categorical.from_codes(
+                     iris.target, iris.target_names
+                 )
+                 print(df.shape)
+                 print(df.head())
+                 print(df.dtypes)
+                 print(df.isna().sum())
+                 print(df.mean(numeric_only=True))
+                 print(df['species'].value_counts())
+                 ```
+
+              3. Write three sentences in a notebook: what a row represents, which four columns are numerical features and which column could be a label. The result should identify a flower measurement row and a three-class target.
+
+              4. Define a fictional problem. For example, classify species from measurements, or predict petal length from the other measurements. State the error that matters and why measurement data may not transfer to a real deployment setting.
+
+              5. Use the following checks to validate your summary. Expect a printed shape of `(150, 5)`, no missing values and 50 rows in each species class.
+
+                 ```python
+                 assert df.shape == (150, 5)
+                 assert not df.isna().any().any()
+                 assert (df['species'].value_counts() == 50).all()
+                 print('Checks passed')
+                 ```
+
+              ## Expected result
+              You have a reproducible inspection, a simple feature/label plan and a few quality checks. Save the notebook and explain that class balance here does not guarantee balance in another dataset.
+
+              ## Stretch challenge
+              Shuffle the rows with `df.sample(frac=1, random_state=42)` and repeat a summary. Compare mean feature values with the original order. Would you use a row's index as a predictive feature? Explain your answer.
+
+              ## Troubleshooting
+              - `ModuleNotFoundError`: activate the environment and install the missing package.
+              - A network or package-index error: check the configured index and connection; do not paste secrets into the notebook.
+              - A missing `species` column: run the column-creation step before referencing it.
+
+              ## Safety and ethics
+              Keep this synthetic or public exercise separate from workplace personal data. Record provenance and access terms before expanding to another dataset.
+          - slug: define-a-dataset-plan
+            kind: assessment
+            title: Define a problem and dataset plan
+            summary: Produce a project plan that connects a useful prediction task to defensible data and evaluation choices.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A fictional bicycle-rental operator wants to predict demand from weather, temperature and day type. Produce a plan before modeling, including assumptions to confirm with the operator.
+
+              Use a dataset plan rather than collecting real people's data. Describe the synthetic, public or authorized source you would use, what each row means and which fields are available at the prediction moment. State how examples enter the dataset and whether future outcomes could leak into features.
+
+              ## What to deliver
+              Submit a link to a notebook or repository. Include a README locating the deliverables.
+
+              1. A problem statement identifying users, target, input features, excluded cases and the prediction moment. Explain the cost of an underprediction versus an overprediction.
+              2. A dataset plan covering source, provenance, row meaning, missingness checks, inclusion rules and a chronological train/validation/test split. Explain why a random split might be unsuitable for future demand.
+              3. A baseline and evaluation plan. Propose a constant-demand reference and suitable regression errors. Define an improvement criterion with the user; do not invent an acceptable accuracy figure.
+              4. A short risk table covering selection bias, label quality, changing demand and seasonal assumptions. Name the person responsible for reviewing each risk in the fictional team.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Problem framing | 25% | Clear users and error costs. | Basic target defined. | Unclear target. |
+              | Dataset plan | 25% | Provenance and leakage-aware split are explicit. | Split rules mostly present. | Source missing. |
+              | Evaluation | 25% | Coherent baseline and success criteria. | Minor metric gaps. | No baseline. |
+              | Risk analysis | 15% | Risks have evidence needs and owners. | Responses are incomplete. | No accountability. |
+              | Reproducibility | 10% | Instructions are inspectable. | Some setup is missing. | Hidden assumptions. |
+
+              ## Self-check before submitting
+              Confirm features are known before forecasting. Check the baseline and chronological split. Explain what the prediction does not promise.
+
+              ## Reflection
+              What assumption could change the whole project? How would you ask the operator to validate it before collecting data?
+        quiz:
+          title: Machine learning foundations quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which task is supervised regression?
+              explanation_md: Regression predicts a numerical target from labeled examples.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Predicting a numerical house price from recorded features.
+                  correct: true
+                - label: Grouping unlabeled documents into clusters.
+                  correct: false
+                - label: Learning actions from rewards over time.
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which activities belong in a reproducible ML plan? Select all that apply.
+              explanation_md: Problem definitions and data provenance make later modeling decisions inspectable. An undefined label has no defensible target.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Define the target and intended users.
+                  correct: true
+                - label: Record data source and inclusion rules.
+                  correct: true
+                - label: Keep an untouched test set.
+                  correct: true
+                - label: Tune repeatedly using the test set.
+                  correct: false
+            - kind: true_false
+              prompt_md: A lower training error always means a model will perform better on new data.
+              explanation_md: Training fit can improve by memorizing noise without improving generalization.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: What is the main purpose of validation data?
+              explanation_md: Validation supports model selection without repeatedly consuming the final test set.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Choose settings and compare candidate models.
+                  correct: true
+                - label: Store every password for the service.
+                  correct: false
+                - label: Replace the need for a test set.
+                  correct: false
+            - kind: single_choice
+              prompt_md: Why should data provenance be documented?
+              explanation_md: Provenance helps others understand coverage, permissions and limitations of the examples.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: To explain where data came from and what it represents.
+                  correct: true
+                - label: To prove every sample is correct without inspection.
+                  correct: false
+                - label: To make model complexity unnecessary.
+                  correct: false
+      - slug: data-preparation-and-eda
+        title: Data preparation and EDA
+        summary: Use pandas to inspect missing values, encode categories and detect suspicious values without leaking evaluation information.
+        objectives:
+          - Inspect dataset structure and missingness.
+          - Encode categorical features and justify cleaning decisions.
+          - Plan transformations that are fitted only on training data.
+        estimated_minutes: 120
+        standards:
+          - name: CRISP-DM (data mining methodology)
+            url: https://www.datascience-pm.com/crisp-dm-2/
+            note: Data understanding and preparation are revisited as quality issues emerge.
+        lessons:
+          - slug: prepare-data-with-pandas
+            kind: concept
+            title: Prepare data with pandas
+            summary: Understand cleaning, encoding, scaling and exploratory analysis as separate decisions with documented consequences.
+            duration_min: 25
+            resources:
+              - label: pandas documentation
+                url: https://pandas.pydata.org/docs/
+                kind: link
+              - label: scikit-learn preprocessing documentation
+                url: https://scikit-learn.org/stable/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson, you can inspect a dataframe and distinguish categorical from numerical fields.
+              You can choose an appropriate missing-value strategy and avoid fitting preprocessing on test data.
+
+              ## Why this matters
+              Model quality depends on the meaning of each value. A zero might mean a real measurement or an unknown field. A category might be missing because an entire customer group was excluded. Inspecting data before training helps you identify problems that no algorithm can repair reliably.
+
+              ## Core concepts
+              Exploratory data analysis, or EDA, describes distributions, missingness and relationships before choosing a model. Use summary tables and plots to generate questions, then check those questions against the data dictionary. A plot can suggest an association without proving causation.
+
+              For each missing column, record the missing fraction and a reason where possible. Deleting rows may bias a dataset if missingness is concentrated in one group. Filling with a median is a simple imputation strategy, but it assumes a useful replacement exists. Add an indicator for important missingness patterns when that information matters.
+
+              Encode nominal categories, which have no natural order, with one-hot encoding. For `city=North` and `city=South`, create binary columns and use `handle_unknown='ignore'` when new categories can appear later. Avoid treating labels as continuous numbers unless their order and spacing are meaningful. High-cardinality categories require a separate discussion about rare levels and privacy.
+
+              Scaling makes numerical variables comparable in magnitude. Standardization subtracts the training mean and divides by the training standard deviation. Fit those statistics on training data only. Tree-based models often do not need this scaling, but distance-based methods such as k-nearest neighbors usually benefit.
+
+              Inspect outliers using domain rules and several summaries. A large value may be valid, a recording error or a rare but important case. Do not remove it simply because it is outside an arbitrary range. Document a review threshold and preserve the original value for auditability.
+
+              Use scikit-learn pipelines or fit transformers on training data and apply them to validation or test data. A fitted imputer or scaler contains learned statistics. Applying them before a split leaks information from evaluation rows into training.
+
+              ## Worked example
+              A small property dataset contains missing city values. Replace them with an explicit `Unknown` category rather than inventing a location. Keep a count of how many replacements occurred. Fit a separate one-hot encoder on training rows, then reuse it for new rows.
+
+              ```python
+              import pandas as pd
+              from sklearn.model_selection import train_test_split
+
+              frame = pd.DataFrame({
+                  'area': [60, 80, 100, 120, 140, 160],
+                  'city': ['North', None, 'South', 'North', None, 'South']
+              })
+              train, test = train_test_split(frame, test_size=0.33, random_state=42)
+              train = train.copy()
+              train['city_missing'] = train['city'].isna().astype(int)
+              train['city'] = train['city'].fillna('Unknown')
+              ```
+
+              The missing indicator records the original absence. A production encoder must use the same column rules. This example is a preparation demonstration, not a model-performance experiment.
+
+              ## Common mistakes
+              Filling labels is not ordinary feature imputation: doing so can fabricate supervision. Dropping all imperfect rows can silently remove a group. Changing categories after examining test results makes the experiment harder to reproduce. Also check duplicated records and inconsistent units before fitting a model.
+
+              ## Key terms
+              - **Imputation:** Replacing a missing feature with a defined estimate or category.
+              - **One-hot encoding:** Representing a categorical value using binary indicator columns.
+              - **Standardization:** Expressing a numerical value relative to a reference mean and scale.
+              - **EDA:** Exploring structure and quality before modeling.
+
+              ## Check your understanding
+              Why is zero not always a sensible replacement for a missing area?
+              Which data must determine a scaler's mean and standard deviation?
+              What evidence would you collect before removing an unusual observation?
+
+              ## Further reading
+              Use the [pandas user guide](https://pandas.pydata.org/docs/) for missing data, grouping and plotting. The [scikit-learn guide](https://scikit-learn.org/stable/) explains imputers, encoders, scalers and pipelines.
+          - slug: clean-a-messy-csv
+            kind: lab
+            title: Clean a messy CSV
+            summary: Repair a synthetic CSV with missing and suspicious values while preserving an audit trail and reviewing cleaning decisions.
+            duration_min: 50
+            resources:
+              - label: pandas documentation
+                url: https://pandas.pydata.org/docs/
+                kind: link
+            content_md: |
+              ## Goal
+              Load a deliberately messy CSV, standardize field names, inspect missing values and flag a suspicious measurement. Produce a cleaned table and a short decision log. This exercise does not claim that every flagged value is invalid.
+
+              ## Before you start
+              Use the pandas environment from the previous lab. Allow about 50 minutes. Work only with synthetic data. The CSV below uses blank values to represent unknown area, price or city. Room counts must be numeric for this exercise.
+
+              ## Steps
+              1. Create the CSV in memory and load it. Expect four records and leading/trailing spaces in the header.
+
+                 ```python
+                 import io
+                 import pandas as pd
+
+                 raw = ' Area m2 ,price_thousand,city,rooms\n' \
+                       '80,240,North,2\n' \
+                       ' ,280,South,3\n' \
+                       '120, ,North,4\n' \
+                       '999,999, ,2\n'
+                 df = pd.read_csv(io.StringIO(raw))
+                 df.columns = df.columns.str.strip()
+                 print(df.columns.tolist())
+                 ```
+
+              2. Convert measurement fields to numeric and inspect blanks. The result should show one missing area and one missing price, not zero for either blank.
+
+                 ```python
+                 df['Area m2'] = pd.to_numeric(df['Area m2'], errors='coerce')
+                 df['price_thousand'] = pd.to_numeric(df['price_thousand'], errors='coerce')
+                 df['rooms'] = pd.to_numeric(df['rooms'], errors='coerce')
+                 print(df.isna().sum())
+                 ```
+
+              3. Create a missing-city indicator and an area review flag. Expect one missing city and one area exceeding your review threshold. Do not automatically drop the row.
+
+                 ```python
+                 df['city_missing'] = df['city'].isna().astype(int)
+                 df['city'] = df['city'].str.strip().fillna('Unknown')
+                 df['area_review'] = (df['Area m2'] > 500).fillna(False)
+                 print(df[df['area_review']])
+                 ```
+
+              4. Write a decision for each issue. A defensible exercise decision is to fill city with `Unknown`, retain missing measurements for a later training-only imputation step and review the `999` area and price together. Explain that unusual prices may be recorded in the wrong unit. Save the cleaned CSV and a `cleaning_log.md`.
+
+              5. Validate the audit counts. Expect all four original records to remain and the review flag to identify exactly one row.
+
+                 ```python
+                 assert len(df) == 4
+                 assert int(df['area_review'].sum()) == 1
+                 assert df['city'].notna().all()
+                 print('Cleaning audit passed')
+                 ```
+
+              ## Expected result
+              You have `cleaned.csv`, `cleaning_log.md` and a notebook. The log records original counts, changes, unresolved values and the rule that generated each flag. Retaining a row here means retaining it for review, not declaring it ready for production.
+
+              ## Stretch challenge
+              Add a deliberately malformed room value, inspect the coercion result and decide whether to impute or request a correction. Document why silently replacing an invalid string with zero would be misleading.
+
+              ## Troubleshooting
+              - A key error: print the stripped column names and match their exact spelling.
+              - Numeric summaries fail: convert string values with `to_numeric` before calculating.
+              - Missingness disappears unexpectedly: inspect whether zeros or empty strings were introduced during loading.
+
+              ## Safety and ethics
+              Keep the original export immutable and never infer a real person's attributes from missing fields. Synthetic teaching data does not establish the privacy requirements of a production dataset.
+          - slug: deliver-a-cleaning-report
+            kind: assessment
+            title: Data cleaning and quality report
+            summary: Clean a synthetic export and justify each decision with counts, a decision log and an audit trail.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A fictional support team provides a messy synthetic export of account records. It contains missing cities, invalid numeric measurements, inconsistent category spellings and suspicious values. Produce a cleaned dataset that another analyst can inspect, not a dataset with the most removed rows.
+
+              You may extend the lab CSV with your own synthetic errors. Preserve the original input separately. Explain how each issue was detected, whether it was resolved and what evidence would be required to resolve any remaining uncertainty.
+
+              ## What to deliver
+              Submit a link to a notebook and repository containing the following. Use `README.md` to locate the files and rerun the cleaning.
+
+              1. The immutable input, cleaned output and a cleaning log recording counts before and after each transformation.
+              2. Reproducible code with field names normalized explicitly, numeric conversions and documented missing-value policies.
+              3. A short EDA report with at least one summary table and two plots. Describe what the plots show without claiming causation.
+              4. A quality section identifying unresolved values, duplicate handling and potential effects on affected groups. State why synthetic records do not prove production privacy compliance.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Transformation correctness | 30% | Types, units and category handling are consistent and tested. | Main transformations work with minor gaps. | Silent coercions or inconsistent rules. |
+              | Audit trail | 25% | Original counts, decisions and output counts are traceable. | A useful log exists but has small omissions. | Changes cannot be inspected or reversed. |
+              | EDA and interpretation | 25% | Tables and plots support clear, limited conclusions. | Basic summaries answer part of the task. | Charts are unexplained or causal claims are unsupported. |
+              | Reproducibility | 10% | Another learner can rerun the result from saved inputs. | Setup is mostly documented. | Hidden state prevents rerunning. |
+              | Safety and privacy | 10% | Non-personal data and unresolved issues are explicit. | Basic privacy caveat is included. | Unsupported claims about safe personal data. |
+
+              ## Self-check before submitting
+              Confirm that invalid strings did not become zeros accidentally. Check whether every removed row has a documented reason. Verify that city standardization uses an explicit mapping and that the missing-city indicator still exists where needed.
+
+              ## Reflection
+              How could dropping imperfect rows change the dataset's coverage? Which decision would you request a domain expert to review?
+        quiz:
+          title: Data preparation quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which transformation is suitable for unordered city names?
+              explanation_md: One-hot encoding represents unordered categories without imposing an artificial numerical ranking.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: One-hot encoding fitted on training data.
+                  correct: true
+                - label: Replacing city names with arbitrary sequential integers.
+                  correct: false
+                - label: Treating missing cities as exact coordinates.
+                  correct: false
+            - kind: multi_choice
+              prompt_md: What should a cleaning decision log contain? Select all that apply.
+              explanation_md: The log needs both actions and evidence so another person can inspect or reverse them. Unsupported deletions undermine reproducibility.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Original missing-value counts.
+                  correct: true
+                - label: Reasons for transformations or row removal.
+                  correct: true
+                - label: Unresolved values and their handling.
+                  correct: true
+                - label: A guarantee that no further quality issues exist.
+                  correct: false
+            - kind: true_false
+              prompt_md: A scaler should be fitted using both training and test data to get the most accurate deployment estimate.
+              explanation_md: Fitting on test data leaks evaluation information. Fit on training data and reuse the learned parameters.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: An area value is unusually large. What should you do first?
+              explanation_md: Investigate source, units and plausibility before deciding whether to retain or remove the value.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: Check provenance, units and related fields.
+                  correct: true
+                - label: Delete it because large values are always errors.
+                  correct: false
+                - label: Replace it with the target label.
+                  correct: false
+            - kind: single_choice
+              prompt_md: Why should you not impute missing target labels during ordinary data cleaning?
+              explanation_md: Filling a target creates invented supervision and changes the evidence used to evaluate the model.
+              bloom: analyze
+              difficulty: hard
+              options:
+                - label: It can manufacture the labels the model is meant to learn.
+                  correct: true
+                - label: Target values can never contain missingness.
+                  correct: false
+                - label: Imputation is forbidden for every numeric field.
+                  correct: false
+      - slug: first-regression-models
+        title: First models and honest baselines
+        summary: Train linear regression and k-nearest neighbors on synthetic prices and interpret regression errors without exaggerated claims.
+        objectives:
+          - Train a model using separate training and test data.
+          - Calculate MAE and RMSE for numerical predictions.
+          - Compare two baselines and explain when a metric is appropriate.
+        estimated_minutes: 120
+        standards:
+          - name: Bloom's revised taxonomy
+            url: https://celt.iastate.edu/prepare-and-teach/design-your-course/blooms-taxonomy/
+            note: Learners apply training and evaluate model evidence.
+        lessons:
+          - slug: regression-and-baseline-metrics
+            kind: concept
+            title: Regression, nearest neighbors and baseline metrics
+            summary: Understand simple model families and how error measurements guide a practical model comparison.
+            duration_min: 25
+            resources:
+              - label: Google Machine Learning Crash Course
+                url: https://developers.google.com/machine-learning/crash-course
+                kind: link
+              - label: scikit-learn documentation
+                url: https://scikit-learn.org/stable/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson, you can explain linear regression and k-nearest neighbors.
+              You can interpret mean absolute error and root mean squared error in the units of the target.
+
+              ## Why this matters
+              The first model should make the evaluation process visible. A simple model gives you a reference point and exposes mistakes in data preparation. A complicated method is not automatically more suitable for a small dataset.
+
+              ## Core concepts
+              Linear regression learns a weighted relationship between features and a numerical target. A one-feature model has the form `prediction = b + w * feature`. Here, `b` is the intercept and `w` is the learned slope. With several features, each feature receives a coefficient and the predictions add those weighted contributions together.
+
+              Training estimates the weights to reduce squared residuals: the differences between observed and predicted targets. Input features need suitable encoding and, when using the basic unregularized estimator, avoiding severe duplicate or linearly dependent columns. Linear regression can fit nonlinear relationships only through appropriate feature construction or a nonlinear alternative.
+
+              k-nearest neighbors, or k-NN, predicts from nearby training examples. For regression, it averages the targets of the nearest neighbors. For classification, it commonly uses a majority vote. It needs a distance definition and scaling so that one large-range feature does not dominate the others. A larger neighborhood can reduce sensitivity to individual points but may smooth away useful local structure.
+
+              Mean absolute error, or MAE, is the average absolute residual. If prices are measured in thousands of dollars, MAE is also in thousands of dollars. It describes the typical absolute error and is less affected by a single large residual than mean squared error.
+
+              Root mean squared error, or RMSE, is the square root of the average squared residual. It is in target units but penalizes large errors more strongly. A higher RMSE than MAE is possible because the measures weight residuals differently; their numerical values need not rank models in the same way.
+
+              Accuracy measures the fraction of correct class predictions, not a regression error. Classification metrics such as precision and recall require separate interpretation. Always compare with a simple baseline, such as predicting the training-set mean price for every row. State the metric, split and relevant cost before declaring a result better.
+
+              ## Worked example
+              Suppose a model predicts monthly rents of 900, 1200 and 1500 currency units for three apartments. The recorded rents are 1000, 1100 and 1400. The residuals are -100, +100 and +100. Their absolute mean is approximately 100, while the RMSE is slightly above 100 because squaring emphasizes the larger residuals.
+
+              A constant baseline could predict the training-set mean for all apartments. Compare that baseline and your model using the same held-out rows. If an apartment price error of 100 units matters more for cheap apartments than expensive ones, discuss percentage error or a suitable cost function with the stakeholder.
+
+              ## Common mistakes
+              Comparing training error with another model's test error is not a fair comparison. Fitting k-NN's scaler on the complete dataset creates leakage. Changing units between models also changes the interpretation of regression errors. A zero price or rent prediction should be inspected rather than treated as a harmless mathematical result.
+
+              ## Key terms
+              - **Residual:** The difference between a recorded target and its prediction.
+              - **Coefficient:** A learned weight for a feature in a linear model.
+              - **Neighborhood:** The set of nearby examples used by k-NN.
+              - **MAE:** Mean absolute residual in target units.
+              - **RMSE:** Square root of mean squared residual.
+
+              ## Check your understanding
+              Which metric emphasizes large residuals more strongly?
+              Why does k-NN need a defined distance and suitable scaling?
+              What baseline would you use for a numerical prediction task?
+
+              ## Further reading
+              Read [Google's regression and classification guides](https://developers.google.com/machine-learning/crash-course). The [scikit-learn documentation](https://scikit-learn.org/stable/) covers linear regression, nearest neighbors and metric implementations.
+          - slug: predict-synthetic-house-prices
+            kind: lab
+            title: Predict synthetic house prices
+            summary: Fit linear regression and a k-NN regressor, calculate held-out error and compare both with a constant baseline.
+            duration_min: 50
+            resources:
+              - label: scikit-learn documentation
+                url: https://scikit-learn.org/stable/
+                kind: link
+            content_md: |
+              ## Goal
+              Build a small reproducible regression experiment. Compare two estimators with a constant baseline using the same synthetic data and test split. Do not interpret the generated relationship as evidence about real house prices.
+
+              ## Before you start
+              You need NumPy, pandas and scikit-learn from the previous labs. Allow about 50 minutes. No external dataset or API key is required. The synthetic target is `80 + 2 * area + 30 * rooms`, measured in thousands of currency units.
+
+              ## Steps
+              1. Generate data and split it once. Expect 8 training rows and 4 test rows with random state 42. Keep the split before fitting any model.
+
+                 ```python
+                 import numpy as np
+                 import pandas as pd
+                 from sklearn.model_selection import train_test_split
+
+                 X = np.array([
+                     [60, 2], [80, 2], [100, 3], [120, 3],
+                     [160, 4], [200, 4], [240, 5], [280, 5],
+                     [320, 6], [360, 6], [400, 7], [440, 7]
+                 ])
+                 y = 80 + 2 * X[:, 0] + 30 * X[:, 1]
+                 X_train, X_test, y_train, y_test = train_test_split(
+                     X, y, test_size=0.30, random_state=42
+                 )
+                 print(len(X_train), len(X_test))
+                 ```
+
+              2. Fit both models. Linear regression needs no scaling for this small numerical example. k-NN is placed in a pipeline so that its scaler is fitted only on training features.
+
+                 ```python
+                 from sklearn.linear_model import LinearRegression
+                 from sklearn.pipeline import make_pipeline
+                 from sklearn.preprocessing import StandardScaler
+                 from sklearn.neighbors import KNeighborsRegressor
+
+                 linear = LinearRegression().fit(X_train, y_train)
+                 knn = make_pipeline(
+                     StandardScaler(),
+                     KNeighborsRegressor(n_neighbors=3)
+                 ).fit(X_train, y_train)
+                 ```
+
+              3. Compute errors and print a comparison. Each value is an error in target units; the baseline predicts the training mean for every test row.
+
+                 ```python
+                 from sklearn.metrics import mean_absolute_error, mean_squared_error
+
+                 candidates = {
+                     'constant': lambda x: np.full(len(x), y_train.mean()),
+                     'linear': linear.predict,
+                     'knn': knn.predict
+                 }
+                 for name, predict in candidates.items():
+                     pred = predict(X_test)
+                     mae = mean_absolute_error(y_test, pred)
+                     rmse = np.sqrt(mean_squared_error(y_test, pred))
+                     print(name, 'MAE=', mae, 'RMSE=', rmse)
+                 ```
+
+              4. Write a short comparison. Explain whether each model improves over the baseline and why this generated linear relationship may favor linear regression. Report exact observed values from your run; do not copy a score from another environment.
+
+              5. Change `n_neighbors` to 1 and then 5 while keeping the same split. Expect results to change, sometimes unfavorably. Use these observations to discuss neighborhood size, not to select a final deployment model.
+
+              ## Expected result
+              You have code, printed metrics and a short interpretation in a notebook. You can explain why linear regression's fit is especially suitable for the generated target and why this does not establish real-world superiority.
+
+              ## Stretch challenge
+              Add random noise to the target with a fixed seed and repeat the experiment. Compare errors and discuss why a more complex estimator may not improve results consistently on very small samples.
+
+              ## Troubleshooting
+              - Poor k-NN results: verify that rows contain both area and rooms, and that scaling is inside the pipeline.
+              - A metric returns an unexpected unit: confirm the target remains in thousands, not the original currency unit.
+              - Reusing test rows in both model comparisons is intentional here; keep them untouched after choosing a method.
+
+              ## Safety and ethics
+              Synthetic house-price predictions are not appraisals. A real property model needs relevant data, validation for affected groups and clearly stated uncertainty.
+          - slug: compare-two-baseline-models
+            kind: assessment
+            title: Compare two baseline models
+            summary: Produce a reproducible regression report comparing linear regression, k-NN and a constant baseline.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A fictional property team wants a baseline rent estimator for a small synthetic teaching dataset. Establish a clear reference experiment, not a certification that the estimator is suitable for real tenants or landlords.
+
+              Use the synthetic data from the lab or generate your own with an explicit target equation. Split before fitting any preprocessing. Compare linear regression and k-nearest neighbors against a constant prediction. Choose settings on development data and keep test rows for the final comparison.
+
+              ## What to deliver
+              Submit a link to your notebook or repository. Include a README with package requirements and the command to rerun the experiment.
+
+              1. Reproducible dataset generation, a fixed split and a record of feature units. Explain which features are known at prediction time.
+              2. A comparison table with observed MAE and RMSE for every model, the baseline and the evaluation split. Do not substitute training errors for held-out errors.
+              3. A recommendation explaining whether added complexity is justified. Include one example prediction and its error, plus the effect of scaling on k-NN.
+              4. A limitations paragraph addressing small samples, synthetic labels and the difference between error units and percentage error.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Evaluation design | 25% | Split, units and preprocessing boundaries are explicit. | Main design is correct with minor gaps. | Test leakage or incompatible comparisons. |
+              | Metric interpretation | 30% | Errors are reported and interpreted in target units. | Values are calculated with a basic explanation. | Accuracy is confused with regression error. |
+              | Baseline comparison | 25% | Baseline and both models are compared fairly. | Comparison exists but trade-offs are thin. | No meaningful baseline or ranking evidence. |
+              | Reproducibility | 10% | Seeds and rerun instructions are sufficient. | Most configuration is saved. | Results cannot be regenerated. |
+              | Limitations | 10% | Claims match the synthetic experiment. | Basic limitation is stated. | Results are presented as real-world proof. |
+
+              ## Self-check before submitting
+              Confirm that k-NN's scaler is fitted only on training data. Check that the constant baseline uses a training statistic, not the test mean. Verify that every error value has a clear unit and that you have not selected the final model using test rows.
+
+              ## Reflection
+              Which observation would make you choose the simpler model? What additional evidence would you need before discussing the model with a real property user?
+        quiz:
+          title: Baseline regression quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which model predicts by averaging targets of nearby scaled examples?
+              explanation_md: k-nearest neighbors uses a defined neighborhood; for regression it averages neighboring targets.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: k-nearest neighbors regression.
+                  correct: true
+                - label: Principal component analysis alone.
+                  correct: false
+                - label: Confusion-matrix counting alone.
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which choices support a fair baseline comparison? Select all that apply.
+              explanation_md: Equal split, metric and preprocessing boundaries make differences attributable to modeling choices. Training a scaler on test data leaks evidence.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Use the same held-out rows.
+                  correct: true
+                - label: Use the same error definition.
+                  correct: true
+                - label: Fit preprocessing only on training data.
+                  correct: true
+                - label: Fit the scaler on every available row.
+                  correct: false
+            - kind: true_false
+              prompt_md: RMSE and MAE measure classification accuracy.
+              explanation_md: These are regression error measures, not the fraction of correctly classified labels.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: A price model has MAE of 12 thousand currency units. What does this mean?
+              explanation_md: MAE is the mean absolute prediction error and uses the target's units.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: The mean absolute error is 12 thousand currency units.
+                  correct: true
+                - label: The model predicts 12 percent of prices exactly.
+                  correct: false
+                - label: Every residual has exactly the same sign.
+                  correct: false
+            - kind: single_choice
+              prompt_md: Why can a complex model fail to beat a constant baseline?
+              explanation_md: Small samples, weak features or overfitting can make extra complexity add error rather than reduce it.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: Its learned relationships may not transfer better than the training mean.
+                  correct: true
+                - label: Complexity guarantees a lower test error.
+                  correct: false
+                - label: Baselines are immune to evaluation errors.
+                  correct: false
+    exam:
+      title: Beginner level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Which problem is classification?
+          explanation_md: Predicting a category from labeled examples is supervised classification.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: Assigning an email to spam or not spam using labeled examples.
+              correct: true
+            - label: Predicting a continuous monthly rent.
+              correct: false
+            - label: Discovering unlabeled groups without a target.
+              correct: false
+        - kind: true_false
+          prompt_md: A validation set helps choose settings before final test evaluation.
+          explanation_md: Validation provides development feedback while keeping the test set for final assessment.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: What should you do before treating a suspicious outlier as an error?
+          explanation_md: Inspect provenance, units and other fields before deciding whether a value needs correction.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: Investigate its source and plausibility.
+              correct: true
+            - label: Replace it with the label.
+              correct: false
+            - label: Delete it because outliers cannot be useful.
+              correct: false
+        - kind: true_false
+          prompt_md: Reusing test rows to choose a scaler is acceptable because scaling does not train the model.
+          explanation_md: Scalers learn from data, so fitting them on test rows leaks information into the development process.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: Which comparison is fair?
+          explanation_md: Candidate models need the same evaluation rows and metric definition.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Both models use identical held-out rows and target units.
+              correct: true
+            - label: One uses training error and the other uses test error.
+              correct: false
+            - label: One uses MAE in dollars and the other uses accuracy.
+              correct: false
+        - kind: single_choice
+          prompt_md: Why should you retain a cleaning audit trail?
+          explanation_md: The trail records transformations, their reasons and unresolved issues for review and reproduction.
+          bloom: apply
+          difficulty: hard
+          options:
+            - label: To document decisions and make their consequences inspectable.
+              correct: true
+            - label: To eliminate the need for a test split.
+              correct: false
+            - label: To guarantee labels are correct.
+              correct: false
+        - kind: true_false
+          prompt_md: k-NN predictions can change when features are scaled.
+          explanation_md: Scaling changes the distances used to find neighbors and can therefore change predictions.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: A synthetic target is exactly linear in two features. Which conclusion is defensible?
+          explanation_md: Linear regression has the correct form for that generated relationship. Results do not establish superiority on real data.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Linear regression is well matched to this target, but real-world generalization needs separate evidence.
+              correct: true
+            - label: The generated result proves all future prices follow the same equation.
+              correct: false
+            - label: k-NN must always outperform linear regression in production.
+              correct: false
+  - level: intermediate
+    title: 'Intermediate: evaluate, tune and justify models'
+    summary: Move beyond first predictions to classification evaluation, reproducible pipelines and defensible model-selection decisions.
+    outcomes:
+      - text: Analyze classification errors and select metrics suited to the decision's costs.
+        bloom: analyze
+      - text: Apply leakage-safe pipelines and hyperparameter search to tabular data.
+        bloom: apply
+      - text: Evaluate candidate models against baselines, group outcomes and reproducibility requirements.
+        bloom: evaluate
+    modules:
+      - slug: classification-evaluation
+        title: Classification, evaluation and cross-validation
+        summary: Learn classifiers, confusion matrices and threshold-sensitive metrics, then test robustness with stratified cross-validation.
+        objectives:
+          - Explain logistic regression and decision-tree classifiers.
+          - Calculate precision, recall and F1 from a confusion matrix.
+          - Use stratified cross-validation and inspect class-imbalance effects.
+        estimated_minutes: 120
+        standards:
+          - name: Bloom's revised taxonomy
+            url: https://celt.iastate.edu/prepare-and-teach/design-your-course/blooms-taxonomy/
+            note: Learners analyze errors rather than only report aggregate correctness.
+        lessons:
+          - slug: classification-metrics-and-cross-validation
+            kind: concept
+            title: Classification metrics and cross-validation
+            summary: Choose classification measures from the consequences of errors and evaluate models across multiple validation folds.
+            duration_min: 25
+            resources:
+              - label: scikit-learn model evaluation documentation
+                url: https://scikit-learn.org/stable/
+                kind: link
+              - label: Google Machine Learning Crash Course
+                url: https://developers.google.com/machine-learning/crash-course
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson, you can interpret a binary confusion matrix.
+              You can compare precision, recall and F1 and explain the role of stratification.
+
+              ## Why this matters
+              Accuracy can hide poor performance on an important class. A model that flags rare faults needs a different evaluation from one that filters routine messages. Define the operational cost of false positives and false negatives before selecting a metric.
+
+              ## Core concepts
+              **Logistic regression** learns a linear score for a feature vector, then transforms that score through a sigmoid function to produce a probability for one class. A threshold converts probabilities to predictions. The default threshold of 0.5 is a convention, not a requirement. A decision threshold can be chosen to balance error costs on validation data.
+
+              **Decision trees** repeatedly split examples using feature tests to improve class separation. They can represent nonlinear boundaries and interactions. Deep trees can memorize small training details, so restrict depth, leaf size or other complexity settings. Trees do not inherently require feature standardization.
+
+              A binary confusion matrix counts true positives, false positives, false negatives and true negatives. Positive means the class of interest, not the emotionally positive outcome. Choose that class explicitly. For a fault detector, a missed fault is a false negative; a false alarm is a false positive.
+
+              **Precision** is `TP / (TP + FP)`. Among predicted positives, how many were correct? **Recall** is `TP / (TP + FN)`. Among actual positives, how many were found? **F1** is their harmonic mean, `2 * precision * recall / (precision + recall)`. It balances the two but gives them equal weight. It cannot express an arbitrary business cost. Accuracy is `(TP + TN) / total`.
+
+              **ROC-AUC** summarizes how well scores rank positives above negatives across thresholds. It is threshold-independent and can look strong in a class-imbalanced dataset even when the default prediction threshold yields many false positives. Precision-recall analysis is often informative when positives are rare; report the baseline prevalence and actual threshold results too.
+
+              **Stratified k-fold cross-validation** divides development data into folds while preserving class proportions as closely as possible. Each fold serves as validation once. This gives several estimates and uses data more efficiently than one small split. Folds are not independent samples from a fresh deployment environment. For grouped or time-dependent data, use a split that prevents related records or future information from crossing folds.
+
+              ## Worked example
+              Imagine 100 invoices: 80 are overdue and 20 are not. A detector marks 68 as overdue: 64 overdue invoices and 4 on-time invoices. It misses 16 overdue invoices and correctly leaves 16 on-time invoices unmarked. Precision is 64/68; recall is 64/80; accuracy is 80/100. The counts are an arithmetic exercise, not a dataset result.
+
+              If a missed overdue invoice creates a much larger cost than a false alert, consider higher recall and inspect the additional false positives. An overall accuracy figure alone does not answer that decision.
+
+              ## Common mistakes
+              Reporting only accuracy on imbalanced classes obscures costly errors. Using test data to choose thresholds invalidates the final test claim. An AUC value does not choose a threshold for you. Taking one cross-validation mean without checking fold variation can hide unstable results.
+
+              ## Key terms
+              - **False positive:** A negative example incorrectly predicted positive.
+              - **False negative:** A positive example incorrectly predicted negative.
+              - **Precision:** Correct positives divided by all predicted positives.
+              - **Recall:** Correct positives divided by all actual positives.
+              - **F1:** Harmonic mean of precision and recall.
+              - **AUC:** A summary of ranking performance across possible thresholds.
+
+              ## Check your understanding
+              Which metric changes directly when you lower the positive threshold?
+              Why might a useful ranking model still need threshold adjustment?
+              Which splitting rule would you use when several rows come from the same customer?
+
+              ## Further reading
+              Explore the [scikit-learn evaluation guide](https://scikit-learn.org/stable/modules/model_evaluation.html) and [cross-validation guide](https://scikit-learn.org/stable/modules/cross_validation.html). Google's [classification section](https://developers.google.com/machine-learning/crash-course/classification) provides complementary explanations.
+          - slug: classifier-and-threshold-lab
+            kind: lab
+            title: Evaluate a classifier and its threshold
+            summary: Train a balanced logistic classifier, inspect cross-validated errors and compare two prediction thresholds.
+            duration_min: 50
+            resources:
+              - label: scikit-learn evaluation documentation
+                url: https://scikit-learn.org/stable/
+                kind: link
+            content_md: |
+              ## Goal
+              Train on a reproducible imbalanced synthetic classification dataset. Inspect a confusion matrix and compare threshold choices. Learn why a probability ranking and a binary decision are different outputs.
+
+              ## Before you start
+              Use the same Python environment as the beginner labs. Allow 50 minutes. The dataset is generated locally, with six features and an approximately imbalanced target. The generator's class weights are settings, not empirical findings.
+
+              ## Steps
+              1. Create the data and a stratified test split. Expect a training/test separation that preserves the intended class proportions as closely as possible.
+
+                 ```python
+                 import numpy as np
+                 from sklearn.datasets import make_classification
+                 from sklearn.model_selection import train_test_split
+
+                 X, y = make_classification(
+                     n_samples=300, n_features=6, n_informative=4,
+                     n_redundant=0, weights=[0.8, 0.2],
+                     class_sep=1.0, random_state=42
+                 )
+                 X_train, X_test, y_train, y_test = train_test_split(
+                     X, y, test_size=0.25, stratify=y, random_state=42
+                 )
+                 ```
+
+              2. Build the estimator and calculate cross-validated out-of-fold probabilities. The pipeline fits preprocessing inside each fold; test data remains unused.
+
+                 ```python
+                 from sklearn.pipeline import make_pipeline
+                 from sklearn.preprocessing import StandardScaler
+                 from sklearn.linear_model import LogisticRegression
+                 from sklearn.model_selection import StratifiedKFold, cross_val_predict
+
+                 model = make_pipeline(
+                     StandardScaler(),
+                     LogisticRegression(max_iter=1000, class_weight='balanced')
+                 )
+                 folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+                 probs = cross_val_predict(
+                     model, X_train, y_train, cv=folds, method='predict_proba'
+                 )[:, 1]
+                 ```
+
+              3. Evaluate probabilities at two thresholds. `class_weight='balanced'` changes the model's fitting objective; it does not automatically set the prediction threshold to 0.5.
+
+                 ```python
+                 from sklearn.metrics import (
+                     confusion_matrix, precision_score, recall_score, f1_score
+                 )
+
+                 for threshold in (0.5, 0.7):
+                     pred = (probs >= threshold).astype(int)
+                     print('threshold', threshold)
+                     print(confusion_matrix(y_train, pred, labels=[0, 1]))
+                     print('precision', precision_score(y_train, pred, zero_division=0))
+                     print('recall', recall_score(y_train, pred, zero_division=0))
+                     print('F1', f1_score(y_train, pred, zero_division=0))
+                 ```
+
+              4. Fit the pipeline on all training rows, then predict the test probabilities and apply your chosen threshold. This is the first evaluation of this model on held-out data. Compare the resulting matrix with your training-fold observations.
+
+              5. Record counts, metric definitions and threshold rationale. State which class is positive and what a false positive or false negative means. Do not copy a score from another run; report the actual values your environment produces.
+
+              ## Expected result
+              You have a notebook containing probability outputs, two confusion matrices, threshold-sensitive metrics and an error-cost discussion. A higher threshold can reduce positive predictions and change recall even if ranking performance is unchanged.
+
+              ## Stretch challenge
+              Plot the fraction of positives flagged against the fraction of true positives found as the threshold changes. Explain why the selected threshold depends on decision costs rather than only maximizing accuracy.
+
+              ## Troubleshooting
+              - Probability indexing fails: inspect `method='predict_proba'` and select the positive class's column.
+              - A fold has missing classes: use stratification or check that the dataset and labels are loaded correctly.
+              - A warning reports undefined precision: inspect predicted counts and pass an explicit `zero_division` policy.
+
+              ## Safety and ethics
+              This synthetic exercise does not justify automated decisions about people. A real classifier needs data-access review, group evaluation and a way to challenge consequential errors.
+          - slug: deliver-a-classification-evaluation
+            kind: assessment
+            title: Classification evaluation report
+            summary: Evaluate an urgent-ticket classifier with confusion matrices, threshold analysis and fold-level evidence.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A fictional support team wants a classifier that flags urgent tickets. Missing an urgent case creates a different cost from an unnecessary escalation. Use synthetic data from the lab or an explicitly generated alternative. Keep test rows unused while developing the classifier and threshold.
+
+              You are asked to explain the operating trade-off, not to claim the classifier is ready for unsupervised decisions. Define the positive class and state which failures a human reviewer should inspect.
+
+              ## What to deliver
+              Submit a link to a notebook or repository containing the following. A README should identify the dataset source, environment and rerun command.
+
+              1. A reproducible split and baseline comparison. Include the majority-class reference and at least one classifier fitted through a pipeline.
+              2. A metric table with confusion counts, precision, recall and F1, clearly labeled as development or final-test results. Include fold variation for the development estimate.
+              3. Two threshold choices with their confusion matrices and a rationale tied to false-positive and false-negative costs. Explain why a threshold change is separate from changing the model weights.
+              4. An error-review section identifying at least two misclassified examples or generated error patterns, their significance and what more evidence is needed.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Split and preprocessing | 25% | Validation and preprocessing boundaries are clean. | Core split is correct with minor gaps. | Labels or preprocessing leak into evaluation. |
+              | Metric calculation | 30% | Counts, classes and metric definitions are coherent. | Main values are correct with limited interpretation. | Accuracy alone or incorrect denominators. |
+              | Threshold analysis | 25% | Trade-offs are explicit and tied to user costs. | Thresholds are compared with a basic explanation. | Threshold selection lacks evidence. |
+              | Error analysis | 10% | Errors are inspected rather than only averaged. | Some examples are discussed. | No meaningful failure inspection. |
+              | Reproducibility | 10% | Seeds, versions and rerun steps are recorded. | Most setup is saved. | Hidden state prevents reproduction. |
+
+              ## Self-check before submitting
+              Confirm that the positive class is named consistently. Check that precision and recall use held-out predictions, not probability scores alone. Verify that thresholds were chosen on development data and that any test evaluation happens only after selection.
+
+              ## Reflection
+              Which error is more costly for this user? How would you involve that user in reviewing the threshold rather than selecting it from a single aggregate score?
+        quiz:
+          title: Classification evaluation quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does recall measure for the positive class?
+              explanation_md: Recall is correct positives divided by all actual positives.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: TP divided by TP plus FN.
+                  correct: true
+                - label: TP divided by TP plus FP.
+                  correct: false
+                - label: All correctly predicted rows divided by all rows.
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which practices preserve honest evaluation? Select all that apply.
+              explanation_md: Unseen final rows, preprocessing within folds and explicit error definitions protect the evaluation claim.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Keep test rows unused until final evaluation.
+                  correct: true
+                - label: Fit preprocessing inside cross-validation folds.
+                  correct: true
+                - label: Define the positive class and threshold policy.
+                  correct: true
+                - label: Choose thresholds after inspecting test outcomes.
+                  correct: false
+            - kind: true_false
+              prompt_md: A strong ROC-AUC guarantees good precision at every threshold.
+              explanation_md: Ranking performance and threshold-specific predictions are different. Precision can vary substantially across thresholds.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: When is stratified k-fold cross-validation especially useful?
+              explanation_md: Stratification maintains class representation across folds, helping inspect variability in rare-class performance.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: When class proportions vary across folds or positives are rare.
+                  correct: true
+                - label: When you want to replace all test data with training data.
+                  correct: false
+                - label: When every row is guaranteed independent and identical.
+                  correct: false
+            - kind: single_choice
+              prompt_md: Precision is 0.8 and recall is 0.6. What is their harmonic-mean F1?
+              explanation_md: F1 equals 2 multiplied by 0.8 and 0.6, divided by their sum, giving approximately 0.69.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Approximately 0.69.
+                  correct: true
+                - label: Exactly 0.70.
+                  correct: false
+                - label: Exactly 1.40.
+                  correct: false
+      - slug: ensembles-and-reproducible-pipelines
+        title: Ensembles and feature engineering
+        summary: Build leakage-safe tabular pipelines, compare tree ensembles and tune hyperparameters without contaminating the test set.
+        objectives:
+          - Explain bagging and gradient boosting at a practical level.
+          - Construct a ColumnTransformer with numerical and categorical handling.
+          - Tune a pipeline with cross-validation and audit leakage.
+        estimated_minutes: 120
+        standards:
+          - name: CRISP-DM (data mining methodology)
+            url: https://www.datascience-pm.com/crisp-dm-2/
+            note: Feature preparation and modeling are connected within one reproducible process.
+        lessons:
+          - slug: ensembles-features-and-tuning
+            kind: concept
+            title: Ensembles, feature engineering and tuning
+            summary: Understand how tree ensembles work, why pipelines prevent leakage and how search budgets affect model-selection evidence.
+            duration_min: 25
+            resources:
+              - label: scikit-learn documentation
+                url: https://scikit-learn.org/stable/
+                kind: link
+              - label: pandas documentation
+                url: https://pandas.pydata.org/docs/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson, you can distinguish random forests from gradient boosting.
+              You can design a pipeline and explain why preprocessing belongs inside hyperparameter search.
+
+              ## Why this matters
+              A fitted model is only one part of a usable experiment. The same transformations must be applied during training and prediction. Ensembles can capture useful tabular patterns, but only a clean comparison can show whether their added complexity helps.
+
+              ## Core concepts
+              A **random forest** combines trees trained on resampled data and restricted feature subsets. This bagging method reduces some instability. Tree count, depth, leaf size and feature sampling control complexity. More trees increase computation; they do not prevent leakage or bias.
+
+              **Gradient boosting** builds trees sequentially. Each new tree is fitted to improve the current model's training objective. For squared-error regression, the improvement target is related to residuals. For binary classification with log loss, the update targets the log-loss gradient rather than ordinary numerical residuals. A learning rate controls the contribution of each update, and the number of trees controls how many updates occur.
+
+              scikit-learn's `HistGradientBoostingClassifier` uses histogram-based tree construction. For this program, keep datasets small enough for a reproducible experiment. Tune learning rate, leaf count and iteration count together. Internal early stopping is a training heuristic, not a substitute for an untouched final test set.
+
+              Feature engineering turns raw fields into useful model inputs. Examples include log-transforming a positive monetary amount, deriving area per room or representing a category with one-hot columns. Every derived feature must be computable at prediction time. A feature that summarizes a future outcome can create leakage.
+
+              A **ColumnTransformer** routes each feature group to an appropriate transformation. Numeric columns might receive median imputation and standardization. Categorical columns might receive most-frequent imputation and one-hot encoding with `handle_unknown='ignore'`. A final estimator receives the combined transformed matrix.
+
+              **GridSearchCV** evaluates every specified combination. **RandomizedSearchCV** samples from supplied distributions or lists, useful when a full grid is too large. Both use cross-validation and fit preprocessing within each training fold. Their search score is a development estimate; the selected model must still be evaluated on held-out data.
+
+              Feature importance is diagnostic, not causal proof. Correlated features can make impurity or permutation importance unstable. Report the validation data and metric used.
+
+              ## Worked example
+              A churn table contains tenure, monthly fee and city. Treat city as categorical even if its levels are stored as strings. The pipeline should impute each numeric field separately, encode city and pass the combined features to one classifier.
+
+              ```python
+              from sklearn.compose import ColumnTransformer
+              from sklearn.pipeline import make_pipeline
+              from sklearn.impute import SimpleImputer
+              from sklearn.preprocessing import StandardScaler, OneHotEncoder
+
+              numeric = make_pipeline(SimpleImputer(strategy='median'), StandardScaler())
+              categorical = make_pipeline(
+                  SimpleImputer(strategy='most_frequent'),
+                  OneHotEncoder(handle_unknown='ignore')
+              )
+              preprocessor = ColumnTransformer([
+                  ('numeric', numeric, ['tenure', 'monthly_fee']),
+                  ('categorical', categorical, ['city'])
+              ])
+              ```
+
+              Search parameters for the final estimator use `estimator__parameter` names. For example, use `classifier__max_leaf_nodes` if that is the estimator's pipeline name. Fit the whole search object on training data only.
+
+              ## Common mistakes
+              Computing a target-dependent feature on the full dataset before splitting leaks labels. Selecting a model by its test score defeats the purpose of a final test. Tuning every available setting without a time or cost budget produces a search that is difficult to reproduce. Random search uses randomness, so record its seed.
+
+              ## Key terms
+              - **Bagging:** Combining models fitted to resampled training data.
+              - **Boosting:** Sequentially adding models that improve a training objective.
+              - **Hyperparameter:** A setting chosen before final model fitting.
+              - **ColumnTransformer:** A route for applying different transformations to different feature groups.
+              - **Permutation importance:** A diagnostic based on disrupting feature values and measuring the effect.
+
+              ## Check your understanding
+              Where should an imputer and encoder be fitted during a grid search?
+              Why might a target-derived feature create leakage?
+              What would you log to reproduce a randomized search?
+
+              ## Further reading
+              Read the [scikit-learn ensembles guide](https://scikit-learn.org/stable/modules/ensemble.html) and [tuning guide](https://scikit-learn.org/stable/modules/grid_search.html). Use the [pandas guide](https://pandas.pydata.org/docs/user_guide/index.html) to inspect feature values before modeling.
+          - slug: build-a-leakage-safe-pipeline
+            kind: lab
+            title: Build and tune a leakage-safe pipeline
+            summary: Create a synthetic churn dataset and tune a categorical/numerical preprocessing pipeline with cross-validation.
+            duration_min: 50
+            resources:
+              - label: scikit-learn pipeline documentation
+                url: https://scikit-learn.org/stable/
+                kind: link
+            content_md: |
+              ## Goal
+              Build a complete tabular experiment with raw feature groups, missing values, a simple baseline and a tuned gradient-boosting estimator. Test data stays separate from cross-validation and search.
+
+              ## Before you start
+              Use NumPy, pandas and scikit-learn from the earlier labs. Allow 50 minutes. All observations are synthetic. The score is a generated training signal, not evidence about real customers. Save this notebook for the next model-selection lab.
+
+              ## Steps
+              1. Generate 600 rows and split before inspecting feature-specific associations with the target. Expect both classes in the training and test partitions.
+
+                 ```python
+                 import numpy as np
+                 import pandas as pd
+                 from sklearn.model_selection import train_test_split
+
+                 rng = np.random.default_rng(42)
+                 frame = pd.DataFrame({
+                     'tenure': rng.integers(1, 72, 600),
+                     'monthly_fee': rng.uniform(10, 150, 600),
+                     'contacts': rng.poisson(2, 600),
+                     'city': rng.choice(['North', 'South', 'West'], 600)
+                 })
+                 score = 2.2 - 0.04 * frame['tenure'] + 0.03 * frame['contacts']
+                 prob = 1 / (1 + np.exp(-score))
+                 y = rng.binomial(1, prob)
+                 train, test, y_train, y_test = train_test_split(
+                     frame, y, test_size=0.25, stratify=y, random_state=42
+                 )
+                 ```
+
+              2. Define preprocessing and the estimator. Missing-value handling is included even though this generated table is complete, so the design is explicit. The constant baseline is defined from the training mean.
+
+                 ```python
+                 from sklearn.compose import ColumnTransformer
+                 from sklearn.pipeline import Pipeline, make_pipeline
+                 from sklearn.impute import SimpleImputer
+                 from sklearn.preprocessing import StandardScaler, OneHotEncoder
+                 from sklearn.ensemble import HistGradientBoostingClassifier
+
+                 numeric = make_pipeline(SimpleImputer(strategy='median'), StandardScaler())
+                 categorical = make_pipeline(
+                     SimpleImputer(strategy='most_frequent'),
+                     OneHotEncoder(handle_unknown='ignore')
+                 )
+                 preprocess = ColumnTransformer([
+                     ('numeric', numeric, ['tenure', 'monthly_fee', 'contacts']),
+                     ('categorical', categorical, ['city'])
+                 ])
+                 model = Pipeline([
+                     ('preprocess', preprocess),
+                     ('classifier', HistGradientBoostingClassifier(
+                         max_iter=60, learning_rate=0.05,
+                         max_leaf_nodes=7, random_state=42
+                     ))
+                 ])
+                 baseline = y_train.mean()
+                 ```
+
+              3. Run a small stratified grid search. Expect eight fitted parameter combinations, each evaluated across five folds. Keep the work budget bounded.
+
+                 ```python
+                 from sklearn.model_selection import GridSearchCV, StratifiedKFold
+
+                 search = GridSearchCV(
+                     model,
+                     {'classifier__max_iter': [30, 60],
+                      'classifier__max_leaf_nodes': [7, 15]},
+                     cv=StratifiedKFold(5, shuffle=True, random_state=42),
+                     scoring='average_precision', n_jobs=1, refit=True
+                 )
+                 search.fit(train, y_train)
+                 print(search.best_params_)
+                 print(search.best_score_)
+                 ```
+
+              4. Compare held-out results once with the constant baseline. Expect a table of precision, recall and F1, with the observed values taken from this run.
+
+                 ```python
+                 from sklearn.metrics import precision_score, recall_score, f1_score
+
+                 pred = search.predict(test)
+                 for name, values in {
+                     'constant': np.full(len(test), int(y_train.mean() >= 0.5)),
+                     'tuned': pred
+                 }.items():
+                     print(name,
+                           precision_score(y_test, values, zero_division=0),
+                           recall_score(y_test, values, zero_division=0),
+                           f1_score(y_test, values, zero_division=0))
+                 ```
+
+              5. Create a leakage checklist: split time, target exclusions, preprocessing fit boundary, search scoring and test use. Save the refitted pipeline and a short report. Search automatically refits the best estimator on all training rows by default.
+
+              ## Expected result
+              You have a tunable pipeline, a baseline comparison, chosen parameters and an experiment record. Average precision is used as the search objective; final binary predictions still depend on the estimator's threshold.
+
+              ## Stretch challenge
+              Add a deliberately unhelpful future-derived feature and demonstrate why it can distort training results. Remove it and document the leakage lesson; do not use it as a legitimate feature.
+
+              ## Troubleshooting
+              - Column mismatch: keep training and serving column names consistent.
+              - Unknown category: test `handle_unknown='ignore'` with a new valid category.
+              - Too many parallel workers: use `n_jobs=1` for this small bounded exercise.
+
+              ## Safety and ethics
+              Churn classification should not trigger punitive treatment automatically. Real deployments need permission review and evaluation of error rates across relevant groups.
+          - slug: submit-a-tuned-pipeline-project
+            kind: assessment
+            title: Tuned pipeline project
+            summary: Deliver a leakage-safe tabular pipeline with bounded tuning, a final test comparison and a reusable artifact.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A fictional retention team needs a reproducible churn experiment using synthetic customer features. Your task is to tune a classifier without consuming the test set during search. Demonstrate that the saved artifact applies the same feature handling as the training pipeline.
+
+              Use the generated dataset from the lab or create a similarly small synthetic dataset. Include at least one categorical feature and a numerical feature group. Keep the tuning budget bounded and define the search objective before viewing final-test outcomes.
+
+              ## What to deliver
+              Submit a link to a repository or notebook containing the following. The README must explain installation, data generation and how to rerun search and final evaluation.
+
+              1. A ColumnTransformer combining imputation, encoding and suitable scaling, with a final estimator and documented column types.
+              2. A baseline and a comparison between a simpler model and a tuned tree ensemble. Show development scores and the selected parameters without promising a fixed score.
+              3. A bounded search record with random seed where relevant, folds, parameter ranges and a leakage checklist covering split time, target exclusions and fitted-transform boundaries.
+              4. One final held-out evaluation and a saved pipeline artifact. Include an inference example using a new valid category and a note on dependency compatibility.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Preprocessing | 25% | Feature routes and unseen-category behavior are tested. | Main transformations are correct with minor gaps. | Feature groups or fitted statistics are mishandled. |
+              | Tuning discipline | 25% | Budget, scoring and development-only search are explicit. | Search runs but some decisions are poorly documented. | Test leakage or unbounded unreproducible search. |
+              | Baseline and artifact | 30% | Saved pipeline reproduces evaluation and handles new valid inputs. | Artifact works with small documentation gaps. | Model file cannot be loaded or preprocessing differs. |
+              | Reproducibility | 10% | Seeds, versions and commands are sufficient. | Most configuration is recorded. | Results depend on hidden state. |
+              | Limitations and privacy | 10% | Synthetic scope and production risks are explicit. | Basic limitations are stated. | Unsupported deployment or privacy claims. |
+
+              ## Self-check before submitting
+              Verify that target-derived features were not computed using test labels. Check that the selected estimator refits on all training rows after search. Test an unknown valid category through the saved artifact and confirm the same column order is used for serving.
+
+              ## Reflection
+              Did the tuning budget make the experiment more or less trustworthy? Which complexity would you remove if the team needed a simpler maintained baseline?
+        quiz:
+          title: Pipelines and ensembles quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does a random forest combine?
+              explanation_md: A random forest combines trees trained with resampling and feature-subset randomness.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Trees trained on resampled data with restricted feature subsets.
+                  correct: true
+                - label: A single tree with no resampling or feature randomness.
+                  correct: false
+                - label: Only one-hot encoders.
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which steps belong inside a leakage-safe search? Select all that apply.
+              explanation_md: Feature-specific fitting and evaluation routing must occur within each fold. Full-data target encoding leaks information.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Split raw data before fitting preprocessing.
+                  correct: true
+                - label: Fit imputers within training folds.
+                  correct: true
+                - label: Reuse fitted transformations for test data.
+                  correct: true
+                - label: Encode the target using all rows before splitting.
+                  correct: false
+            - kind: true_false
+              prompt_md: More boosting trees always improve held-out performance.
+              explanation_md: Additional iterations can overfit or fail to improve the objective on new observations.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: Which tool routes different feature groups through different transformations?
+              explanation_md: ColumnTransformer selects columns and applies specified transformation pipelines to them.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: ColumnTransformer.
+                  correct: true
+                - label: A confusion matrix.
+                  correct: false
+                - label: A hold-out row identifier.
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which feature would most clearly risk leakage in a churn model?
+              explanation_md: A future cancellation record directly reveals the outcome being predicted.
+              bloom: analyze
+              difficulty: hard
+              options:
+                - label: Cancellation date recorded after the prediction moment.
+                  correct: true
+                - label: Tenure measured at the prediction moment.
+                  correct: false
+                - label: City recorded before the prediction moment.
+                  correct: false
+      - slug: model-selection-and-responsibility
+        title: Model selection and responsible ML
+        summary: Compare models against baselines, examine group-level evidence and document a selection decision with limitations and accountability.
+        objectives:
+          - Compare cross-validation variation and bias/variance trade-offs.
+          - Evaluate group-level errors and specify suitable fairness checks.
+          - Produce a model card and reproducible selection memo.
+        estimated_minutes: 120
+        standards:
+          - name: Responsible AI principles (OECD AI Principles)
+            url: https://oecd.ai/en/ai-principles
+            note: Compare models with human oversight, privacy and accountability in mind.
+          - name: NIST AI Risk Management Framework 1.0 (voluntary guidance)
+            url: https://www.nist.gov/itl/ai-risk-management-framework
+            note: Map model risks and record evidence before approving use.
+        lessons:
+          - slug: comparing-models-and-documenting-risks
+            kind: concept
+            title: Compare models and document risks
+            summary: Choose a model using relevant evidence, not a single score, and explain fairness, reproducibility and model-card limits.
+            duration_min: 25
+            resources:
+              - label: Google Machine Learning fairness material
+                url: https://developers.google.com/machine-learning/crash-course
+                kind: link
+              - label: NIST AI Risk Management Framework 1.0
+                url: https://www.nist.gov/itl/ai-risk-management-framework
+                kind: link
+              - label: OECD AI Principles
+                url: https://oecd.ai/en/ai-principles
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson, you can compare candidates using validation evidence and error costs.
+              You can document intended use, group-level results and reproducibility requirements.
+
+              ## Why this matters
+              Model selection is a judgment supported by evidence. The highest validation score may belong to a model that is difficult to maintain, too slow or unreliable for a group of users. Document the trade-offs rather than implying that a metric removes all responsibility.
+
+              ## Core concepts
+              Start with simple baselines: a constant prediction, a linear model or a shallow tree. Compare candidates on identical folds and features. Report a relevant primary metric, uncertainty or fold variation and secondary measures. A small mean difference may be less meaningful than substantial variation across folds.
+
+              **Bias and variance** describe different error sources. High bias commonly leads to underfitting: the model is too constrained. High variance commonly leads to overfitting: small training changes produce large prediction changes. More complexity can reduce bias while increasing variance. Data quality and changing populations also cause errors.
+
+              **Fairness checks** require meaningful groups and a justified definition. Demographic parity compares positive prediction rates. Equal opportunity compares true-positive rates among groups with actual positives. These definitions can conflict. An aggregate accuracy score does not establish equal treatment. A disparity may reflect historical measurement quality rather than a property of the model alone.
+
+              Split or cross-validate by the unit that can leak information. If several records belong to one user, random row folds may put related observations in both training and validation. For temporal prediction, use past data to evaluate future periods. Classify failures before concluding that an error is random.
+
+              A **model card** is a concise record of a model's intended use, data, evaluation, limitations and responsible owner. Describe intended users, exclusions and the metric used. Include relevant subgroup results where lawful and meaningful. State when a dataset cannot support a fairness conclusion rather than filling gaps with assumptions.
+
+              **Reproducibility** requires more than a seed. Record library versions, preprocessing rules, split generation, feature definitions, search settings, artifact identity and commands to rerun. Fix random seeds for teaching experiments, while recognizing that hardware and library differences can still affect numerical results.
+
+              ## Worked example
+              Compare a logistic regression, a shallow decision tree and a gradient-boosting pipeline. Measure precision, recall, F1 and average precision on the same development folds. Average precision summarizes the precision-recall curve; it is different from threshold-specific precision.
+
+              Candidate A may be faster but less accurate. Candidate B may improve subgroup recall at a higher inference cost. Candidate C may be similarly effective and easier to maintain. Choose B only if the gain supports its cost and agreed subgroup review criteria.
+
+              Make assumptions explicit. For a support-ticket classifier, false negatives may delay help. For a billing anomaly detector, false positives may create unnecessary work. Define a human-review path for consequential cases.
+
+              ## Common mistakes
+              Choosing solely by test score after seeing it invites overfitting. Treating feature importance as a causal explanation can mislead. A fairness average hides differences between groups. Reproducing a notebook without its dataset version can give different inputs even when the code is unchanged.
+
+              ## Key terms
+              - **Underfitting:** A model that misses useful patterns even in development data.
+              - **Overfitting:** A model that fits training details that do not generalize.
+              - **Model card:** A structured record of intended use, evaluation and limitations.
+              - **Demographic parity:** Equal positive prediction rates across groups.
+              - **Equal opportunity:** Equal true-positive rates across groups with positives.
+              - **Artifact:** A saved model or related file required to reproduce its behavior.
+
+              ## Check your understanding
+              When would you favor a simpler model with a similar score?
+              Which group-level information is needed before assessing equal opportunity?
+              What would you record to rerun a cross-validation experiment?
+
+              ## Further reading
+              Read [Google's fairness material](https://developers.google.com/machine-learning/crash-course/fairness) and the [OECD AI Principles](https://oecd.ai/en/ai-principles). The [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) provides voluntary risk-management guidance.
+          - slug: compare-three-models
+            kind: lab
+            title: Compare three models with cross-validation
+            summary: Compare logistic regression, a shallow tree and gradient boosting, inspect fold variation and write a selection recommendation.
+            duration_min: 50
+            resources:
+              - label: scikit-learn model selection documentation
+                url: https://scikit-learn.org/stable/
+                kind: link
+            content_md: |
+              ## Goal
+              Compare three estimators on the synthetic churn dataset from the previous lab. Use identical development folds and the same preprocessing design. Recommend a candidate for further review rather than declaring a deployment approval.
+
+              ## Before you start
+              Open the previous lab notebook, restore its environment and regenerate its dataset with the same seed if needed. Allow 50 minutes. Retain the existing test rows for a future final experiment; do not use them to choose the model here.
+
+              ## Steps
+              1. Define three estimators and a shared preprocessor. Reuse the fitted-data-free ColumnTransformer from the previous lab. Expect the same input columns for all candidates.
+
+                 ```python
+                 from sklearn.linear_model import LogisticRegression
+                 from sklearn.tree import DecisionTreeClassifier
+                 from sklearn.ensemble import HistGradientBoostingClassifier
+
+                 candidates = {
+                     'logistic': LogisticRegression(
+                         max_iter=1000, class_weight='balanced'
+                     ),
+                     'tree': DecisionTreeClassifier(
+                         max_depth=4, min_samples_leaf=10, random_state=42
+                     ),
+                     'boosted': HistGradientBoostingClassifier(
+                         max_iter=40, learning_rate=0.05,
+                         max_leaf_nodes=7, random_state=42
+                     )
+                 }
+                 models = {
+                     name: make_pipeline(preprocess, estimator)
+                     for name, estimator in candidates.items()
+                 }
+                 ```
+
+              2. Evaluate each model on the same stratified folds. Expect a row per model, with mean and standard deviation for average precision and F1.
+
+                 ```python
+                 from sklearn.model_selection import cross_validate, StratifiedKFold
+
+                 folds = StratifiedKFold(5, shuffle=True, random_state=42)
+                 for name, model in models.items():
+                     result = cross_validate(
+                         model, train, y_train, cv=folds,
+                         scoring=['average_precision', 'f1']
+                     )
+                     for metric in ['average_precision', 'f1']:
+                         values = result[f'test_{metric}']
+                         print(name, metric, values.mean(), values.std())
+                 ```
+
+              3. Store the scores in a Markdown table. Explain why F1 is threshold-dependent and average precision summarizes multiple thresholds. Do not rank models from a single score without considering the costs and maintenance trade-offs.
+
+              4. Add the constant baseline to your report. Predict the majority class or the training prevalence decision. Record a limitation: this generated feature signal is controlled, so it cannot validate real-world churn detection.
+
+              5. Inspect one group summary using city. Split each validation fold by city and report positive counts and recall. Treat small groups as inconclusive; do not pretend that three synthetic city labels represent protected populations.
+
+                 ```python
+                 from sklearn.model_selection import cross_val_predict
+                 from sklearn.metrics import recall_score
+
+                 pred = cross_val_predict(models['logistic'], train, y_train, cv=folds)
+                 for city in train['city'].unique():
+                     mask = train['city'] == city
+                     print(city, int(mask.sum()),
+                           int(y_train[mask].sum()),
+                           recall_score(y_train[mask], pred[mask], zero_division=0))
+                 ```
+
+              ## Expected result
+              You have a comparison table, fold-variation discussion, baseline and an inconclusive-group-data note. Select one candidate for a documented decision memo, not solely because it has the largest printed score.
+
+              ## Stretch challenge
+              Use `model.get_params()` to record exact settings and an artifact manifest. Consider inference latency and memory needs; describe how you would measure them on deployment-like inputs.
+
+              ## Troubleshooting
+              - Scores differ from another run: check seeds, dataset generation and package versions.
+              - Undefined recall: inspect the group's positive count before interpreting the value.
+              - Pipeline name errors: print `get_params().keys()` and use actual step names.
+
+              ## Safety and ethics
+              Group labels and access rules need review before any real use. A result from synthetic cities cannot establish fairness, and the model should not make autonomous consequential decisions.
+          - slug: write-a-model-selection-memo
+            kind: assessment
+            title: Model selection memo
+            summary: Defend a model choice with validation evidence, operating trade-offs, risk analysis and a model card.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              You are advising a fictional support-analytics team on three candidate churn classifiers: logistic regression, a shallow decision tree and a gradient-boosting pipeline. The team wants a short recommendation it can review before approving further testing. Your task is to justify a choice, not to declare a production release.
+
+              Use the comparison notebook from the lab. If you change the dataset or settings, document the change and regenerate the comparison fairly. Keep the final test rows separate until a selection has been proposed. Include synthetic city-level outcomes only as a demonstration, not as evidence of fairness for real protected groups.
+
+              ## What to deliver
+              Submit a link to the memo and supporting repository. The reviewer should be able to locate the scores and reproduce them from the saved configuration.
+
+              1. A comparison table with baseline evidence, development metric means, variation and subgroup counts. Label small-group results inconclusive.
+              2. A selection memo naming the preferred candidate and explaining error costs, complexity, inference needs and when a simpler alternative would be appropriate.
+              3. A model card with intended use, users, data, evaluation, exclusions, responsible owner and unresolved risks. Describe how group information would be reviewed under appropriate permissions.
+              4. A reproducibility manifest containing seeds, library versions, data-generation procedure, split rules and model configuration. Note what evidence is still missing before consequential deployment.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Comparison evidence | 25% | Baseline, variation and group limits are fairly reported. | Main comparisons are complete with minor gaps. | Single score or test-based selection dominates. |
+              | Decision rationale | 30% | Error costs and operating trade-offs support the recommendation. | Recommendation has a basic rationale. | Choice lacks justification or misreads metrics. |
+              | Model card | 20% | Intended use, owner and limitations are actionable. | Card covers core fields but lacks detail. | Missing limitations or unsupported fairness claims. |
+              | Risk review | 15% | Risks have owners and evidence needed for review. | Risks are listed with partial responses. | No meaningful review process. |
+              | Reproducibility | 10% | Another analyst can regenerate the evidence. | Most configuration is recorded. | Hidden settings prevent review. |
+
+              ## Self-check before submitting
+              Distinguish average precision from threshold-specific precision. Check group positive counts and the owner. State that synthetic data does not prove real-world fairness or safety.
+
+              ## Reflection
+              Under what condition would you choose a slightly weaker but simpler model? Which remaining uncertainty needs a human domain expert rather than another automated metric?
+        quiz:
+          title: Model selection and responsibility quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What should guide model selection in addition to a validation metric?
+              explanation_md: Error costs, limitations, subgroup evidence and operating needs are part of a defensible selection decision.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: Intended use, error costs, group outcomes and operating constraints.
+                  correct: true
+                - label: The number of colorful charts in the report.
+                  correct: false
+                - label: The model with the longest name.
+                  correct: false
+            - kind: multi_choice
+              prompt_md: What should a model card record? Select all that apply.
+              explanation_md: Intended use, limitations and evaluation evidence support informed review and accountability.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Intended use and users.
+                  correct: true
+                - label: Dataset and evaluation limitations.
+                  correct: true
+                - label: A responsible owner.
+                  correct: true
+                - label: A claim of universal correctness.
+                  correct: false
+            - kind: true_false
+              prompt_md: Demographic parity and equal opportunity are always identical conditions.
+              explanation_md: One compares prediction rates, while the other compares true-positive rates. They measure different properties and may conflict.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: Which experiment reduces related-record leakage?
+              explanation_md: Keeping each entity's records in one split or fold prevents related observations from crossing boundaries.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Split by customer identifier using grouped validation.
+                  correct: true
+                - label: Randomize individual rows regardless of customer identity.
+                  correct: false
+                - label: Fit the encoder on the final test set.
+                  correct: false
+            - kind: single_choice
+              prompt_md: Two models have nearly equal validation means, but one varies greatly across folds. What should you do?
+              explanation_md: Similar means do not establish equal stability. Inspect variation, evidence and operating constraints before choosing.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Inspect fold variation and prefer a defensible stable choice if benefits justify its complexity.
+                  correct: true
+                - label: Always choose the model with the highest complexity.
+                  correct: false
+                - label: Ignore variation because averages contain all evidence.
+                  correct: false
+    exam:
+      title: Intermediate level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: What does precision divide by?
+          explanation_md: Precision divides correct positive predictions by all positive predictions.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: TP plus FP.
+              correct: true
+            - label: TP plus FN.
+              correct: false
+            - label: All examples in the dataset.
+              correct: false
+        - kind: true_false
+          prompt_md: A pipeline helps reuse the same fitted preprocessing during evaluation and prediction.
+          explanation_md: A pipeline binds transformations to the estimator so that learned parameters travel with the model.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Where should hyperparameter search fit imputers?
+          explanation_md: Preprocessing must be fitted within each training fold to avoid validation leakage.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Inside each cross-validation training fold.
+              correct: true
+            - label: On the final test set only.
+              correct: false
+            - label: On all rows before splitting.
+              correct: false
+        - kind: true_false
+          prompt_md: RandomizedSearchCV needs its seed recorded for reproducible search sampling.
+          explanation_md: Random search samples candidates using randomness, so its seed is part of the experiment configuration.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: A threshold increase reduces predicted positives. What is the likely effect on false positives?
+          explanation_md: Fewer positive predictions generally reduces the opportunity for false-positive flags, while some true positives may be missed.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: It may reduce false positives while also changing recall.
+              correct: true
+            - label: It guarantees no false positives and unchanged recall.
+              correct: false
+            - label: It makes ROC-AUC impossible to calculate.
+              correct: false
+        - kind: single_choice
+          prompt_md: Why can impurity feature importance be misleading with correlated features?
+          explanation_md: Correlated inputs can share useful signal, making importance unstable and harder to interpret causally.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: Shared information can make importance depend on which correlated feature the tree uses.
+              correct: true
+            - label: Correlation makes all features equally important in every model.
+              correct: false
+            - label: Trees cannot process correlated inputs at all.
+              correct: false
+        - kind: true_false
+          prompt_md: A model can be accurate overall while having materially different errors across relevant groups.
+          explanation_md: Aggregate correctness can hide differences in false-positive and false-negative rates across groups.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Validation means are nearly equal. Which conclusion is most defensible?
+          explanation_md: Small mean differences are not enough to settle the choice. Inspect uncertainty, error costs and maintainability.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Compare fold variation and operating trade-offs before choosing.
+              correct: true
+            - label: The more complex model is automatically safer.
+              correct: false
+            - label: The mean fully determines which model to deploy.
+              correct: false
+  - level: expert
+    title: 'Expert: train, transfer and operate models'
+    summary: Work with neural networks and pretrained encoders, then make deployment decisions through tests, monitoring and accountable governance.
+    outcomes:
+      - text: Explain neural-network training, optimization and regularization.
+        bloom: understand
+      - text: Apply a pretrained encoder and evaluate a transfer-learning experiment.
+        bloom: apply
+      - text: Create an end-to-end ML service with tested interfaces and a monitoring plan.
+        bloom: create
+    modules:
+      - slug: deep-learning-foundations
+        title: Deep learning foundations
+        summary: Train a small neural network with PyTorch and use loss curves, validation evidence and regularization to inspect training behavior.
+        objectives:
+          - Explain forward propagation, backpropagation and common optimization choices.
+          - Train a small MLP on a local synthetic dataset.
+          - Diagnose training behavior with loss curves and reproducible reports.
+        estimated_minutes: 120
+        standards:
+          - name: ACM Computing Curricula 2023
+            url: https://csed.acm.org/knowledge-areas/
+            note: Connect neural-network implementation with AI/ML foundations.
+          - name: Bloom's revised taxonomy
+            url: https://celt.iastate.edu/prepare-and-teach/design-your-course/blooms-taxonomy/
+            note: Explain training concepts and apply them in code.
+        lessons:
+          - slug: neural-networks-and-training
+            kind: concept
+            title: Neural networks, backpropagation and regularization
+            summary: Understand the training objective behind a small neural network and recognize evidence of overfitting.
+            duration_min: 25
+            resources:
+              - label: PyTorch tutorials and documentation
+                url: https://pytorch.org/
+                kind: link
+              - label: Google Machine Learning Crash Course
+                url: https://developers.google.com/machine-learning/crash-course
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson, you can describe forward propagation and the purpose of backpropagation.
+              You can explain how optimizer and regularization settings affect a training experiment.
+
+              ## Why this matters
+              Neural networks learn parameterized transformations rather than hand-written rules. Their flexibility requires disciplined training and evaluation. A falling loss is useful evidence only when you know the objective, data and validation procedure.
+
+              ## Core concepts
+              A multilayer perceptron, or **MLP**, stacks linear transformations and nonlinear activation functions. A layer computes `z = Wx + b`. The matrix `W` contains learned weights and `b` is a bias vector. Without a nonlinear activation between layers, a stack of linear transformations still has a linear form overall.
+
+              Common activations include ReLU, `max(0, z)`, for hidden layers. For binary classification, a sigmoid maps a score to a probability in the open interval from zero to one. For multiclass prediction, use a separate output score for each class and cross-entropy training rather than forcing mutually exclusive labels through independent sigmoids.
+
+              **Backpropagation** applies the chain rule to calculate how loss changes with respect to each parameter. The optimizer updates parameters after gradients. PyTorch automatic differentiation removes manual derivative coding but does not replace understanding the objective.
+
+              **Stochastic gradient descent**, or SGD, updates parameters from gradients calculated on training examples or batches. A learning rate controls update size. Momentum accumulates a direction; adaptive optimizers such as Adam scale updates using gradient statistics. AdamW is commonly used for weight decay. Optimizer choice depends on the task.
+
+              An **epoch** is one pass through the training set. A **batch** is a subset used for one update. With a fixed batch size, epoch length depends on dataset size. Shuffle training batches when appropriate, but keep validation data separate and deterministic. Track training and validation loss as the number of updates grows.
+
+              **Regularization** limits overfitting. Weight decay penalizes large parameter magnitudes through an added objective term. **Dropout** randomly disables activations during training to reduce reliance on particular units. At evaluation, use the model's evaluation mode so dropout is inactive; PyTorch's `model.eval()` handles module behavior. Use `torch.no_grad()` when you do not need parameter gradients during evaluation.
+
+              Fit normalization statistics on training data only. Apply those fixed statistics to validation, test and serving inputs. If validation loss worsens while training loss keeps falling, investigate overfitting and data differences. If both losses remain poor, the model may be underfitting or the inputs may be unsuitable. Compare with a simple tabular model before increasing network size.
+
+              ## Worked example
+              A small binary classifier projects features through a ReLU hidden layer. Its output layer produces a logit, and a sigmoid converts it to probability. Cross-entropy compares that probability with the label using a numerically stable implementation.
+
+              Train on synthetic features and inspect both loss curves. A validation plateau can justify bounded early stopping. Save the selected validation state before evaluating test data; do not repeatedly tune against the test set.
+
+              ## Common mistakes
+              Omitting hidden-layer activations creates a linear model despite extra layers. Evaluating with dropout active changes the objective being measured. Passing logits where probabilities are required changes API behavior. Resetting the seed without recording other settings gives only partial reproducibility.
+
+              ## Key terms
+              - **MLP:** A network with fully connected layers and nonlinear activations.
+              - **Gradient:** Slope of loss with respect to a parameter.
+              - **Logit:** An unnormalized output score before a probability transformation.
+              - **Batch size:** The number of training examples used in one update.
+              - **Epoch:** One pass through the training data.
+              - **Dropout:** Randomized training-time activation removal.
+
+              ## Check your understanding
+              Why does an MLP without hidden activations reduce to a linear model?
+              Why must evaluation disable training-time dropout?
+              What evidence separates a useful validation trend from an absolute loss value?
+
+              ## Further reading
+              Read the [PyTorch tutorials](https://pytorch.org/tutorials/) and [Google's neural-network material](https://developers.google.com/machine-learning/crash-course/neural-networks). Check optimizer and module APIs in the official documentation before copying training code.
+          - slug: train-a-small-pytorch-mlp
+            kind: lab
+            title: Train a small PyTorch MLP
+            summary: Train a CPU-friendly neural classifier on local synthetic data and create reproducible loss curves.
+            duration_min: 50
+            resources:
+              - label: PyTorch documentation
+                url: https://pytorch.org/
+                kind: link
+            content_md: |
+              ## Goal
+              Train a small multilayer perceptron without downloading a dataset or using a paid service. Inspect validation loss and save training curves. This is an implementation exercise, not a benchmark comparison.
+
+              ## Before you start
+              Use Python and your previous NumPy/pandas environment. Allow 50 minutes; dependency installation may take longer. A CPU is sufficient for this tiny model. The target is generated from the sign of the product of two features, giving a nonlinear relationship that a one-layer linear classifier can struggle to represent.
+
+              ## Steps
+              1. Install PyTorch and plotting support. Use the official installation instructions if your operating system needs a specific CPU wheel.
+
+                 ```bash
+                 pip install torch matplotlib
+                 ```
+
+              2. Generate data and split before calculating preprocessing statistics. Expect 280 training rows and 120 test rows, then a further validation split from training only.
+
+                 ```python
+                 import numpy as np
+                 import torch
+                 from sklearn.model_selection import train_test_split
+
+                 rng = np.random.default_rng(42)
+                 X = rng.normal(size=(400, 2))
+                 y = (X[:, 0] * X[:, 1] > 0).astype(int)
+                 X_train, X_test, y_train, y_test = train_test_split(
+                     X, y, test_size=0.30, stratify=y, random_state=42
+                 )
+                 X_train, X_val, y_train, y_val = train_test_split(
+                     X_train, y_train, test_size=0.10, stratify=y_train,
+                     random_state=42
+                 )
+                 mean, scale = X_train.mean(axis=0), X_train.std(axis=0)
+                 def tensorize(a, b):
+                     return (torch.tensor((a - mean) / scale, dtype=torch.float32),
+                             torch.tensor(b, dtype=torch.long))
+                 train = tensorize(X_train, y_train)
+                 val = tensorize(X_val, y_val)
+                 test = tensorize(X_test, y_test)
+                 ```
+
+              3. Define the model and training loop. Expect printed losses at five epoch checkpoints and the best validation state retained in memory.
+
+                 ```python
+                 import torch.nn as nn
+                 torch.manual_seed(42)
+                 model = nn.Sequential(nn.Linear(2, 32), nn.ReLU(),
+                                       nn.Dropout(0.1), nn.Linear(32, 2))
+                 optimizer = torch.optim.AdamW(model.parameters(), lr=0.01, weight_decay=0.0001)
+                 loss_fn = nn.CrossEntropyLoss()
+                 history, best_loss, best_state = [], float('inf'), None
+                 for epoch in range(30):
+                     model.train()
+                     optimizer.zero_grad()
+                     loss = loss_fn(model(train[0]), train[1])
+                     loss.backward()
+                     optimizer.step()
+                     model.eval()
+                     with torch.no_grad():
+                         val_loss = loss_fn(model(val[0]), val[1]).item()
+                         acc = (model(val[0]).argmax(1) == val[1]).float().mean().item()
+                     history.append((loss.item(), val_loss, acc))
+                     if val_loss < best_loss:
+                         best_loss = val_loss
+                         best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+                     if (epoch + 1) % 5 == 0:
+                         print(epoch + 1, loss.item(), val_loss, acc)
+                 model.load_state_dict(best_state)
+                 ```
+
+              4. Plot the two loss curves and evaluate the restored best model once on the test split. Expect a plot file and an accuracy value from this run, not a predetermined target score.
+
+                 ```python
+                 import matplotlib.pyplot as plt
+                 values = np.array(history)
+                 plt.plot(values[:, 0], label='train loss')
+                 plt.plot(values[:, 1], label='validation loss')
+                 plt.xlabel('Epoch'); plt.ylabel('Cross-entropy')
+                 plt.legend(); plt.tight_layout()
+                 plt.savefig('training_curves.png'); plt.close()
+                 with torch.no_grad():
+                     test_acc = (model(test[0]).argmax(1) == test[1]).float().mean().item()
+                 print('test accuracy', test_acc)
+                 ```
+
+              5. Write a training report. Include objective, split sizes, seed, optimizer, curves and an interpretation. Explain that low loss alone does not establish deployment readiness.
+
+              ## Expected result
+              You have a trained model, loss arrays, `training_curves.png` and a concise interpretation. Loss may not fall smoothly; investigate plateaus, instability and validation differences.
+
+              ## Stretch challenge
+              Compare two weight-decay settings on the same splits. Report held-out outcomes and explain what you would do differently with a much larger network.
+
+              ## Troubleshooting
+              - PyTorch installation fails: verify CPU wheel compatibility and the Python version.
+              - Gradients become unavailable: use `.detach()` or `.item()` when storing diagnostics.
+              - API mismatch: cross-entropy expects logits and integer class targets, not sigmoid probabilities.
+
+              ## Safety and ethics
+              This synthetic experiment does not certify fairness. Preserve test isolation and inspect training logs for sensitive information before sharing them.
+          - slug: submit-a-neural-training-report
+            kind: assessment
+            title: Neural-network training report
+            summary: Compare two regularization settings and explain training curves, validation choices and remaining limitations.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A fictional ML team is studying a small tabular neural classifier. You need to compare two regularization configurations and document how validation evidence supports stopping or model selection. This is a diagnostic training report, not a claim that the model is ready for a real service.
+
+              Reuse the lab dataset and fixed splits. Compare dropout disabled versus enabled, or compare two documented weight-decay values. Keep all other settings fixed unless you explicitly record a justified change. Select the validation state or stopping policy before the final test evaluation.
+
+              ## What to deliver
+              Submit a link to a notebook and short report. Include a reproducible manifest and a rerun command so the reviewer can regenerate the experiment.
+
+              1. A configuration table covering model architecture, activation, loss, optimizer, learning rate, batch size, epoch count, seed and regularization settings for both runs.
+              2. Training and validation loss curves, plus a labeled final-test metric for each selected configuration. Report observed outcomes; do not invent a benchmark or claim that one setting must always win.
+              3. A diagnostic explanation separating falling loss, underfitting, overfitting and data/evaluation differences. Identify at least two misclassified cases.
+              4. A reproducibility manifest and limitations section covering synthetic data, small sample size, evaluation isolation and the difference between saved parameters and a deployed service.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Experiment control | 25% | Configurations differ in declared ways and split boundaries are fixed. | Core settings are documented with minor gaps. | Hidden changes prevent comparison. |
+              | Training evidence | 30% | Curves and selected validation states support the interpretation. | Basic curves and metrics are reported. | Loss trend is missing or test data drives tuning. |
+              | Diagnostics | 25% | Error analysis connects evidence to plausible causes. | Basic diagnosis is offered. | Unsupported conclusions from one score. |
+              | Reproducibility | 10% | Seeds, versions and rerun steps are sufficient. | Most configuration is saved. | Results cannot be regenerated. |
+              | Limitations | 10% | Claims match the small synthetic experiment. | Basic scope limitation is stated. | Results are presented as deployment proof. |
+
+              ## Self-check before submitting
+              Confirm that `model.eval()` and gradient-free evaluation are used where appropriate. Check that dropout is active only during training. Verify that the best validation state is selected before the test result is examined and that every reported score names its split and objective.
+
+              ## Reflection
+              What would make a smoother training curve less useful than stable validation behavior? Which missing production evidence would you request before approving a service?
+        quiz:
+          title: Neural-network training quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does backpropagation calculate?
+              explanation_md: Backpropagation uses the chain rule to calculate gradients of loss with respect to parameters.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Parameter gradients for optimization.
+                  correct: true
+                - label: A confusion matrix without predictions.
+                  correct: false
+                - label: The data-collection legal basis.
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which practices support disciplined neural training? Select all that apply.
+              explanation_md: Fixed split boundaries, evaluation mode and validation-based selection reduce contamination and misleading measurements.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Fit normalization on training data only.
+                  correct: true
+                - label: Disable dropout during evaluation.
+                  correct: true
+                - label: Track validation loss.
+                  correct: true
+                - label: Choose settings repeatedly using test loss.
+                  correct: false
+            - kind: true_false
+              prompt_md: Stacking linear layers without nonlinear hidden activations creates a nonlinear network.
+              explanation_md: The composition of linear transformations is still linear, so extra layers alone do not add nonlinearity.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: What should you inspect when training loss falls but validation loss rises?
+              explanation_md: That pattern may indicate overfitting, but data differences and optimization choices also need inspection.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Both curves and the data/evaluation design.
+                  correct: true
+                - label: Only the largest training-loss value.
+                  correct: false
+                - label: Only the number of optimizer parameters.
+                  correct: false
+            - kind: single_choice
+              prompt_md: Why is a hard-coded target accuracy a weak lab conclusion?
+              explanation_md: An expected score without observed evidence hides run-specific results and treats a setting as a finding.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Report observed outcomes and their evaluation conditions instead.
+                  correct: true
+                - label: Copy a target score and label it measured.
+                  correct: false
+                - label: Infer deployment safety from one loss number.
+                  correct: false
+      - slug: transfer-learning-and-embeddings
+        title: Transfer learning, transformers and embeddings
+        summary: Understand pretrained representations, inspect attention and similarity concepts, and evaluate an experiment using frozen encoder features.
+        objectives:
+          - Explain CNNs, transfer learning and transformer attention.
+          - Generate embeddings and compare normalized vector similarity.
+          - Design and evaluate a small frozen-backbone transfer experiment.
+        estimated_minutes: 120
+        standards:
+          - name: ACM Computing Curricula 2023
+            url: https://csed.acm.org/
+            note: Connect neural architectures with practical feature reuse.
+        lessons:
+          - slug: transformers-and-transfer-learning
+            kind: concept
+            title: Transformers, transfer learning and embeddings
+            summary: Understand how pretrained models represent inputs and how training, retrieval and similarity differ.
+            duration_min: 25
+            resources:
+              - label: Hugging Face documentation
+                url: https://huggingface.co/docs
+                kind: link
+              - label: PyTorch documentation
+                url: https://pytorch.org/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson, you can distinguish frozen features from fine-tuning.
+              You can explain tokenization, attention and cosine similarity without treating embeddings as probabilities.
+
+              ## Why this matters
+              Pretrained models can provide useful representations without training a large network from random weights. Reusing them is an engineering choice with data, compute and licensing consequences. Retrieval, classification and generation have different outputs and need different evaluation.
+
+              ## Core concepts
+              **Convolutional neural networks**, or CNNs, reuse local filters across spatial positions. With small labeled image sets, reuse a pretrained CNN instead of training a large network from scratch.
+
+              **Transfer learning** reuses learned representations for a related task. A frozen backbone keeps its weights fixed and trains a new head. A **linear probe** fits a linear classifier on extracted features. Full fine-tuning updates backbone and head; partial fine-tuning updates selected layers.
+
+              A transformer encoder converts input tokens into contextual representations. **Tokenization** splits text into tokens or subword pieces. A tokenizer's vocabulary and special tokens must match the checkpoint. Text embeddings usually pool token representations, using a checkpoint-specific pooling method and normalization policy.
+
+              **Self-attention** lets tokens exchange information. For one head, compare a query with keys, scale scores by the square root of their dimension and apply softmax to obtain weights. Combine weights with values. Queries, keys and values are learned projections; multiple heads can learn different relationships.
+
+              Transformer computations can use substantial memory because attention scores scale with sequence length squared. Truncation, batching and a smaller supported checkpoint make experiments manageable. Position information is supplied through the architecture's positional encoding or mechanism, not automatically by the token identifiers alone.
+
+              **Fine-tuning** adapts a pretrained checkpoint to a supervised objective. The Hugging Face documentation covers task heads, `from_pretrained` loading and Trainer-based training. Use training-only augmentation and tune learning rates on development data. A pretrained model is not necessarily safe to deploy simply because it loads successfully.
+
+              An **embedding** is a numeric representation. For sentence retrieval, cosine similarity is `dot(a, b) / (norm(a) * norm(b))`. Normalize each vector first and then compare dot products. Similarity supports retrieval ranking; it is not a calibrated probability, proof of semantic truth or proof of causality. Different checkpoints can disagree on negation, language and domain terminology.
+
+              ## Worked example
+              A support search demo contains “reset my password,” “recover account access” and “delivery schedule.” Embed each text with one encoder, normalize the vectors and rank documents by cosine similarity to the query. The first two may be nearer than the delivery text, but actual ordering depends on the model. Inspect failures rather than assuming similarity equals relevance.
+
+              For a classification experiment, extract frozen features from labeled development data, fit a small logistic-regression head and evaluate on untouched test data. Report precision, recall, F1 and the baseline. Keep the encoder identity, pooling, max length and split rules in the experiment record.
+
+              ## Common mistakes
+              Pooling padded tokens without masking can distort sentence vectors. Comparing vectors from different embedding spaces is invalid. Updating all backbone weights when your budget assumes frozen features changes the experiment. Sharing personal text with an external service without permission creates a privacy risk.
+
+              ## Key terms
+              - **Checkpoint:** Saved model weights and associated configuration.
+              - **Token:** A unit produced by a tokenizer.
+              - **Attention:** Weighted exchange of information between token representations.
+              - **Frozen backbone:** A pretrained encoder whose weights are not updated.
+              - **Linear probe:** A linear classifier fitted on extracted features.
+              - **Cosine similarity:** Normalized dot product between two vectors.
+
+              ## Check your understanding
+              What changes when a frozen encoder is fine-tuned?
+              Why does padding require attention in pooling?
+              What evidence would distinguish a useful retriever from a merely high-scoring one?
+
+              ## Further reading
+              Use [Hugging Face's documentation](https://huggingface.co/docs) to inspect tokenizer, model and training guides. Check checkpoint cards for intended use, training data and licensing before selecting a model.
+          - slug: run-a-pretrained-embedding-demo
+            kind: lab
+            title: Run a pretrained embedding demo
+            summary: Generate normalized sentence embeddings, inspect similarity and test whether retrieval finds the intended support documents.
+            duration_min: 50
+            resources:
+              - label: Hugging Face documentation
+                url: https://huggingface.co/docs
+                kind: link
+            content_md: |
+              ## Goal
+              Use one public pretrained text encoder to rank three short documents. Demonstrate normalization and masked pooling without training a classifier or measuring invented performance. This lab requires no paid API key.
+
+              ## Before you start
+              Allow 50 minutes and use your PyTorch environment. Downloading and loading the public `sentence-transformers/all-MiniLM-L6-v2` checkpoint requires network access and storage. Check its model card and license first. The checkpoint is a particular embedding model; this is not an endorsement of universal correctness.
+
+              ## Steps
+              1. Install the supported libraries and load the tokenizer and encoder. Expect a small embedding model on CPU.
+
+                 ```bash
+                 pip install torch transformers
+                 python - <<'PY'
+                 from transformers import AutoTokenizer, AutoModel
+                 name = 'sentence-transformers/all-MiniLM-L6-v2'
+                 tokenizer = AutoTokenizer.from_pretrained(name)
+                 model = AutoModel.from_pretrained(name)
+                 model.eval()
+                 ```
+
+              2. Keep the following code in the same Python session and encode four texts. Expect one vector per sentence, with the encoder's hidden size as vector length.
+
+                 ```python
+                 import torch
+                 texts = [
+                     'Reset my password.',
+                     'Recover access to my account.',
+                     'What time does the delivery arrive?',
+                     'I forgot my login password.'
+                 ]
+                 batch = tokenizer(texts, padding=True, truncation=True,
+                                   max_length=128, return_tensors='pt')
+                 with torch.no_grad():
+                     states = model(**batch).last_hidden_state
+                     mask = batch['attention_mask'].unsqueeze(-1)
+                     vectors = (states * mask).sum(1) / mask.sum(1)
+                     vectors = torch.nn.functional.normalize(vectors, p=2, dim=1)
+                 print(vectors.shape)
+                 ```
+
+              3. Compute cosine similarities and rank the three documents against the first query. The normalized dot product should produce a similarity matrix and a document ordering from this run.
+
+                 ```python
+                 similarities = vectors @ vectors.T
+                 print(similarities)
+                 print(similarities[0, 1:].tolist())
+                 order = torch.argsort(similarities[0, 1:], descending=True)
+                 print([texts[int(i) + 1] for i in order])
+                 ```
+
+              4. Compare the ranking with your own relevance judgment. Write why each retrieval succeeds or fails. Diagonal similarities should be close to one; other values are model outputs, not fixed benchmark results. Record the checkpoint identity and library versions.
+
+              5. Try a negative or multilingual example. Keep the same tokenizer and pooling policy. Explain why a failure in negation or unfamiliar language may require a different checkpoint or evaluation set, not an invented accuracy claim.
+
+              ## Expected result
+              You have a saved notebook showing vectors, similarity values and retrieval ordering. The demonstration shows embedding-based ranking, not a trained support classifier or proof that all similar sentences mean the same thing.
+
+              ## Stretch challenge
+              Compare two supported embedding checkpoints on the same labeled retrieval examples. Report rank and relevance judgments, document any license or resource constraints and explain what still needs evaluation before deployment.
+
+              ## Troubleshooting
+              - Checkpoint download or authentication fails: check network access and the model's access requirements; public models do not require invented credentials.
+              - Pooling dimensions mismatch: inspect tokenizer outputs and encoder hidden states.
+              - Similarity is unchanged by padding: confirm the mask is used and `model.eval()` is active.
+
+              ## Safety and ethics
+              Use public, non-personal examples. Embedding services may receive raw text, so obtain permission and review data handling before sending workplace or personal content.
+          - slug: evaluate-a-transfer-learning-experiment
+            kind: assessment
+            title: Frozen-encoder transfer-learning experiment
+            summary: Evaluate a small linear probe on pretrained embeddings and inspect retrieval, baseline and failure evidence.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A fictional help desk needs a small text classifier that distinguishes requests for account access from general product questions. Build a transfer-learning experiment using frozen embeddings and a newly fitted linear head. This demonstrates feature reuse, not full transformer fine-tuning.
+
+              Author 30 to 40 short, non-personal messages with two labels. Split them into train, validation and test sets with class representation preserved. Use the cached lab encoder and record any substitution.
+
+              Freeze backbone weights. Fit a logistic-regression head on training embeddings; choose settings or a threshold using validation data, never test examples. This bounded experiment assumes dependencies and the encoder are cached.
+
+              ## What to deliver
+              Submit a link to a notebook and repository containing the following. Include the message-generation script so the dataset is reproducible.
+
+              1. A split manifest, encoder identity, tokenizer settings, sequence length, pooling, normalization and head configuration. Document any license and data-access constraints.
+              2. A baseline comparison and held-out metric table with actual precision, recall and F1. Keep labels and error counts visible; do not invent an accuracy benchmark.
+              3. At least three retrieval comparisons using normalized embeddings, including one confusing example. Explain relevance judgments separately from the raw similarity numbers.
+              4. A failure and resource report addressing negation, domain vocabulary, dataset size and memory or latency needs. State whether the result supports this demo only and what remains untested.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Representation choices | 25% | Encoder, masking, pooling and normalization are consistent. | Main representation details are recorded. | Mixed spaces or unexplained pooling. |
+              | Transfer experiment | 25% | Frozen backbone, split isolation and head fitting are clear. | Basic experiment runs correctly. | Backbone updates or test leakage contradict the design. |
+              | Evaluation and retrieval | 30% | Baseline, real held-out outcomes and relevant failures are reported. | Core metrics and retrieval examples exist. | Invented scores or unsupported success claims. |
+              | Reproducibility | 10% | Data, cache and versions can be recreated. | Most setup is documented. | Hidden inputs prevent reproduction. |
+              | Privacy and resources | 10% | Permissions, non-personal data and resource limits are explicit. | Basic safety and resource notes exist. | Unsupported privacy or production claims. |
+
+              ## Self-check before submitting
+              Confirm evaluation mode, masked pooling, isolated test data and reproducible held-out metrics. Reopen the notebook to verify reported results.
+
+              ## Reflection
+              Which failure suggests a retrieval-only explanation and which suggests a classification limitation? Would a different checkpoint or a small supervised fine-tuning experiment address the evidence gap?
+        quiz:
+          title: Transfer learning and embeddings quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does a frozen linear-probe experiment update?
+              explanation_md: A frozen backbone provides fixed features while the new classifier head is fitted.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: The classifier head, not the backbone weights.
+                  correct: true
+                - label: Every backbone parameter.
+                  correct: false
+                - label: The embedding-space definition on every request.
+                  correct: false
+            - kind: multi_choice
+              prompt_md: What must an embedding experiment record? Select all that apply.
+              explanation_md: Checkpoint identity, tokenization, pooling and normalization define the feature representation and its comparability.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Checkpoint identity and revision.
+                  correct: true
+                - label: Tokenizer and maximum sequence length.
+                  correct: true
+                - label: Pooling and normalization policy.
+                  correct: true
+                - label: A guarantee that unrelated domains will work.
+                  correct: false
+            - kind: true_false
+              prompt_md: Cosine similarity is a calibrated probability of relevance.
+              explanation_md: Cosine similarity measures vector orientation. It is not a calibrated probability unless an additional model and validation process justify that interpretation.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: Why mask padding when pooling sentence embeddings?
+              explanation_md: Padding tokens are not meaningful sentence content, so excluding them prevents them from changing the representation.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: To exclude meaningless padding positions from the pool.
+                  correct: true
+                - label: To increase the token count.
+                  correct: false
+                - label: To make similarity a probability.
+                  correct: false
+            - kind: single_choice
+              prompt_md: A retriever ranks a wrong document first. Which conclusion is defensible?
+              explanation_md: Inspect relevance labels, representation choices and examples rather than assuming a universal score proves success.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Evaluate relevance examples and investigate checkpoint and pooling choices.
+                  correct: true
+                - label: Ignore the error because cosine similarity is infallible.
+                  correct: false
+                - label: Report an invented accuracy to show improvement.
+                  correct: false
+      - slug: mlops-and-governance
+        title: MLOps, deployment and governance
+        summary: Build release contracts, compare serving patterns and design monitoring, privacy and rollback controls for an accountable service.
+        objectives:
+          - Create a model registry record and a tested serving contract.
+          - Plan batch and real-time deployment with drift and performance monitoring.
+          - Apply security, privacy and rollout controls to a small ML project.
+        estimated_minutes: 200
+        standards:
+          - name: NIST AI Risk Management Framework 1.0 (voluntary guidance)
+            url: https://www.nist.gov/itl/ai-risk-management-framework
+            note: Map, measure, manage and govern risks before release.
+          - name: Responsible AI principles (OECD AI Principles)
+            url: https://oecd.ai/en/ai-principles
+            note: Accountability and human oversight remain part of operation.
+          - name: GDPR principles (data protection)
+            url: https://gdpr.eu/
+            note: Review purpose, minimization, retention and data-subject obligations for EU processing.
+        lessons:
+          - slug: deploy-and-govern-an-ml-service
+            kind: concept
+            title: Deploy and govern an ML service
+            summary: Understand registry, serving, drift, rollout and governance decisions without assuming deployment is a final one-time event.
+            duration_min: 25
+            resources:
+              - label: NIST AI Risk Management Framework 1.0
+                url: https://www.nist.gov/itl/ai-risk-management-framework
+                kind: link
+              - label: OECD AI Principles
+                url: https://oecd.ai/en/ai-principles
+                kind: link
+              - label: GDPR principles reference
+                url: https://gdpr.eu/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson, you can describe a reproducible release and compare serving patterns.
+              You can choose monitoring signals and explain accountable governance controls.
+
+              ## Why this matters
+              A successful training notebook does not provide an API, data protection or a recovery plan. Production use needs an agreed contract, controlled changes and evidence that the system still meets its intended use. Deployment is an operating responsibility, not a finish line.
+
+              ## Core concepts
+              A **model registry** records identity, version, training configuration, data lineage, evaluation evidence, owner and approval state. Store metadata that reproduces the artifact and traces serving requests. A structured project file is sufficient for a small project.
+
+              **CI**, or continuous integration, checks code and model changes. Useful checks include installation, schema and leakage tests, evaluation, artifact integrity and model-card completeness. **CD**, or continuous delivery, prepares approved releases. Human approval can gate risky promotion after quality and security checks.
+
+              **Batch inference** processes stored inputs on a schedule and can exploit bulk computation. **Real-time inference** returns predictions during requests and needs latency, concurrency and availability controls. Both require training-compatible features and fitted preprocessing.
+
+              Use **shadow deployment** without acting on new outputs, or **canary deployment** for a controlled subset. A randomized **A/B test** compares groups with a predefined outcome, population, duration, uncertainty analysis and guardrails. Traffic share alone is incomplete experiment design.
+
+              Monitor service latency, errors and resource use alongside input schema, missingness, feature distributions and score distributions. **Data drift** means a distribution changes; it does not prove that model accuracy has degraded. Performance monitoring needs labels, whose arrival may lag. Sample labels for review with an appropriate process, then compare outcomes by relevant groups when lawful.
+
+              Set thresholds with stakeholders and record alert owners and responses. A release runbook should identify fallback behavior, artifact rollback and when to disable the model. Keep human review available for consequential errors.
+
+              ## Worked example
+              A support-ticket classifier returns a category and probability. Its interface validates input length and fields, rejects malformed requests and exposes a versioned endpoint. If probability exceeds a validated review threshold, a human reviews the case. That threshold is a chosen policy, not a fairness guarantee.
+
+              A monitor alerts on latency, missing fields or positive-rate shifts. Its owner investigates upstream data and preprocessing before changing the model. A release that fails quality gates is rolled back using a tested procedure.
+
+              **Governance** assigns decisions and evidence to accountable people. The NIST AI RMF's Map, Measure, Manage and Govern functions provide voluntary guidance. Privacy review covers purpose, legal basis, minimization, retention, deletion and applicable rights. For EU-relevant processing, assess GDPR requirements and obtain specialist advice where needed.
+
+              Secure service design includes least-privilege access, protected secrets, dependency review, input limits, authenticated endpoints where appropriate and restricted artifact storage. Treat model files and inputs as untrusted. Logs should avoid raw personal content and secrets.
+
+              ## Common mistakes
+              Monitoring input drift without checking outcomes can raise false alarms. Comparing non-randomized release groups can confound model effects with population differences. A fallback that requires the failed component to run is not useful.
+
+              ## Key terms
+              - **Model registry:** A record of model versions and release metadata.
+              - **Drift:** A change in data or feature distributions.
+              - **Shadow deployment:** Running predictions without acting on them.
+              - **Canary:** A limited release to a controlled subset.
+              - **Rollback:** Returning to a known working version or safe fallback.
+              - **Data lineage:** The documented origin and transformations of data.
+
+              ## Check your understanding
+              What evidence would you need before calling drift a quality failure?
+              Why might delayed labels limit performance monitoring?
+              Which controls would you test before exposing a real endpoint?
+
+              ## Further reading
+              Read [NIST's AI RMF](https://www.nist.gov/itl/ai-risk-management-framework), [OECD AI Principles](https://oecd.ai/en/ai-principles) and the [GDPR overview](https://gdpr.eu/what-is-gdpr/). Use the official Hugging Face deployment documentation when evaluating a hosting option.
+          - slug: test-a-model-release-contract
+            kind: lab
+            title: Test a model release contract
+            summary: Create a registry manifest and validate serving inputs with explicit schema, version and ownership records.
+            duration_min: 50
+            resources:
+              - label: NIST AI Risk Management Framework 1.0
+                url: https://www.nist.gov/itl/ai-risk-management-framework
+                kind: link
+              - label: OECD AI Principles
+                url: https://oecd.ai/en/ai-principles
+                kind: link
+            content_md: |
+              ## Goal
+              Write a release manifest and exercise input validation around the earlier tabular model. Demonstrate that deployment controls can be tested before exposing an endpoint. No cloud account or real API key is required.
+
+              ## Before you start
+              Allow 50 minutes. Use the synthetic churn pipeline from the intermediate labs and Python's standard library. Have a stakeholder agree on input limits and performance thresholds. Record those decisions without inventing a universal safety limit.
+
+              ## Steps
+              1. Write `model_release.yaml`. Use a versioned identifier, dataset fingerprint or ID, owner, preprocessing reference and draft approval state. Store actual run metrics and the selected threshold from your earlier notebook. A small registry file is acceptable for this exercise.
+
+                 ```yaml
+                 model_id: synthetic-churn-demo
+                 version: '0.1.0'
+                 owner: support-analytics
+                 data_id: synthetic-seed-42
+                 approval_state: draft
+                 input_max_rows: 100
+                 latency_target_ms: <latency-target-ms>
+                 minimum_f1: <minimum-f1>
+                 review_threshold: <validated-threshold>
+                 ```
+
+              2. Define a schema and validation function. Expect a valid record to pass and a missing field to return a clear error. Reject boolean values passed as numeric feature measurements.
+
+                 ```python
+                 required = {'tenure', 'monthly_fee', 'contacts', 'city'}
+                 numeric = {'tenure', 'monthly_fee', 'contacts'}
+                 cities = {'North', 'South', 'West', 'Unknown'}
+                 def validate(payload):
+                     missing = required - payload.keys()
+                     if missing:
+                         return ['missing: ' + str(sorted(missing))]
+                     errors = []
+                     for key in numeric:
+                         value = payload[key]
+                         if not isinstance(value, (int, float)) or isinstance(value, bool):
+                             errors.append('invalid number: ' + key)
+                     if payload['city'] not in cities:
+                         errors.append('unknown city category')
+                     return errors
+                 good = {'tenure': 24, 'monthly_fee': 55.0, 'contacts': 2, 'city': 'North'}
+                 print(validate(good))
+                 print(validate({'city': 'North'}))
+                 print(validate({**good, 'city': 'Unexpected'}))
+                 ```
+
+              3. Run contract assertions. Expect `[]`, one missing-field error and one category error. Add limits for payload size and text length if your service accepts text.
+
+                 ```python
+                 assert validate(good) == []
+                 assert validate({'city': 'North'}) == ['missing: ' + str(sorted(required - {'city'}))]
+                 assert validate({**good, 'city': 'Unexpected'}) == ['unknown city category']
+                 print('Contract checks passed')
+                 ```
+
+              4. Test the preprocessing handoff using a copy of the raw record, not a full-data refit. Unknown valid categories should follow your trained encoder policy. Keep invalid inputs outside the model call and document their fallback response.
+
+              5. Draft a monitoring table with signal, owner, alert rule and response for schema failures, latency, score-rate shift and labeled performance. Reference the release version. Define rollback conditions and a safe manual fallback. Keep labels and raw payloads out of logs unless explicitly permitted.
+
+              ## Expected result
+              You have `model_release.yaml`, contract tests and a monitoring/rollback draft. Passing contract tests establishes interface behavior, not predictive quality, security certification or legal compliance.
+
+              ## Stretch challenge
+              Add a test for an unexpected category and a dependency-change simulation. Explain how a schema mismatch can be caught before a model receives malformed input.
+
+              ## Troubleshooting
+              - A valid category fails: confirm serving and training vocabularies agree.
+              - Validation accepts a string: enforce the declared feature type explicitly.
+              - Metrics cannot be reproduced: rerun the saved split and preprocessing configuration rather than inventing values.
+
+              ## Safety and ethics
+              Never put secrets in the manifest. Test production access controls separately; local tests do not establish endpoint security or permission to process real personal data.
+          - slug: write-a-release-governance-memo
+            kind: assessment
+            title: ML release governance memo
+            summary: Produce an actionable release dossier with serving contracts, risk controls, rollout gates and rollback evidence.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A fictional analytics team has trained a churn classifier and wants a release recommendation. Its current evidence is a notebook, a pipeline artifact and local contract tests. Prepare a governance memo that identifies what is ready, what is missing and what must happen before any real endpoint is exposed.
+
+              Use your synthetic experiment; no cloud account is required. Review intended use, permissions and privacy scope. For EU-relevant personal data, identify GDPR questions for specialist review.
+
+              ## What to deliver
+              Submit a link to a repository or release dossier containing the following. Use a README to identify the model version and each supporting document.
+
+              1. A model registry record and model card covering version, owner, data lineage, evaluation evidence, intended use and unresolved limitations.
+              2. A versioned API contract with accepted fields, types, category policy, size limits, response format and safe behavior for unavailable models. Distinguish tested local behavior from untested shared deployment behavior.
+              3. A risk register with at least five risks, owners, evidence needed and mitigations. Include privacy, security, subgroup errors, drift and dependency or artifact failures.
+              4. A CI/CD and rollback plan with checks, human approvals, staging evidence and rollout conditions. Training completion alone is not release approval.
+              5. A monitoring plan specifying signal owners, review windows, response actions and a performance-label process. Explain why input drift alone cannot establish accuracy degradation.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Release evidence | 25% | Version, lineage, ownership and approval gates are traceable. | Core release records are present. | No clear owner or artifact lineage. |
+              | Contract and controls | 25% | Interface and security boundaries are explicit and testable. | Main controls are documented. | Unsafe defaults or undefined behavior. |
+              | Risk register | 20% | Relevant risks have evidence needs and accountable responses. | Risks are listed with partial responses. | Generic risks without owners. |
+              | Monitoring and rollout | 20% | Signals, outcome labels, rollout rules and fallback are actionable. | Basic monitoring and rollback exist. | Drift or a score is treated as automatic approval. |
+              | Reproducibility | 10% | Another reviewer can rerun checks and identify the approved version. | Setup is mostly recorded. | Hidden state prevents review. |
+
+              ## Self-check before submitting
+              Remove secrets and raw personal inputs. Test the fallback. Confirm thresholds were agreed before evaluation and small-group results are inconclusive, not fairness claims.
+
+              ## Reflection
+              What evidence would justify delaying release? Who should own the decision to disable the service, and how would you demonstrate that rollback works?
+          - slug: end-to-end-ml-service
+            kind: project
+            title: End-to-end ML service
+            summary: Build and demonstrate a small model service with a reproducible experiment, tested interface and accountable monitoring plan.
+            duration_min: 150
+            resources:
+              - label: NIST AI Risk Management Framework 1.0
+                url: https://www.nist.gov/itl/ai-risk-management-framework
+                kind: link
+              - label: OECD AI Principles
+                url: https://oecd.ai/en/ai-principles
+                kind: link
+            content_md: |
+              ## Capstone brief
+              Build a small ML service that turns a defined user need into reproducible predictions with a tested interface. A notebook plus API or local container works. Hosting is optional: evaluate the artifact and operating plan, not the number of cloud products used.
+
+              Choose a low-risk task such as synthetic churn scoring, support-ticket routing, or retrieval over a small permitted document collection. Keep scope small enough to finish and explain. This is a learning service, not an autonomous decision system. A human should review consequential errors.
+
+              ## Context and users
+              Describe the user and decision supported. For synthetic support classification, the user might be a coordinator seeking a category suggestion. State available prediction-time inputs, output meaning and excluded cases. Define the baseline and improvement criterion with the user.
+
+              Use synthetic, public or explicitly authorized non-sensitive data. Write a data card describing provenance, access terms, collection or generation rules, missingness, label meaning and known limitations. For a real dataset, document any licensing and privacy constraints. Do not collect personal text merely to make the demo look realistic.
+
+              Keep an untouched test set. If several examples come from the same source document or user, split by that unit. For temporal data, evaluate on later periods using an appropriate chronological split. Use validation or grouped folds for tuning. You may reuse the program's tabular experiment, but do not reuse its test rows for unrelated tuning decisions.
+
+              ## Requirements
+              The service must expose a versioned interface that accepts the documented input schema and returns a prediction, an appropriate score and the model version. Validate types, allowed categories, array sizes and text lengths. Return clear client errors for malformed input. Use `Unknown` or a documented safe policy for valid but unseen categories instead of silently changing feature meaning.
+
+              The artifact must include fitted preprocessing and model weights. Training and serving must use the same feature order, units, vocabulary and normalization policy. Run the model in evaluation mode and provide a baseline comparison on the held-out test data. Report suitable regression errors or classification precision, recall, F1 and average precision, with an explicit decision threshold where relevant.
+
+              Non-functional requirements include reproducible installation, bounded inference time, resource limits, useful error responses and an accessible demonstration. Set concrete service targets with the user rather than claiming an arbitrary target is safe. A report, notebook and command-line demonstration can be accessible through clear headings, readable tables and text descriptions of plots.
+
+              For a shared endpoint, require authentication and authorization appropriate to the risk, protect secrets in environment variables and disable public debugging. Limit request size, apply timeouts and restrict artifact and dependency access. Model files and user input are untrusted. Do not expose raw personal data or secrets in logs. Review privacy obligations, retention and deletion requirements before using real inputs.
+
+              ## Milestones
+              1. **Frame problem and data: 30 minutes.** Define users, baseline, metrics, exclusions, source and split rules. Identify leakage and failure costs.
+              2. **Train and evaluate: 50 minutes.** Build a pipeline, compare two candidates, choose settings on development evidence and evaluate the final model on test data.
+              3. **Implement and test: 40 minutes.** Integrate preprocessing and inference. Test schema, prediction shape, unknown categories, invalid inputs and safe fallback.
+              4. **Document and monitor: 30 minutes.** Write the model card, manifest and runbook. Test startup, resource limits, manual fallback and rollback. Total: 150 minutes.
+
+              ## Deliverables
+              Submit a link to a repository, project folder or notebook service containing the following. Include instructions that another learner can follow without hidden environment state.
+
+              - A runnable pipeline, artifact manifest, library versions, seeds, split configuration and dataset identity.
+              - A local API with startup/shutdown instructions, versioned input/output contract and baseline/held-out evaluation report.
+              - Model and data cards covering intended use, limitations, metrics, lawful group review, owner and privacy decisions.
+              - Tests covering validation, preprocessing, prediction shape, version reporting, malformed inputs and missing-model behavior.
+              - A runbook covering release, rollback, safe fallback, privacy/security review and staged rollout.
+
+              Keep large checkpoints and private data out of the submission where possible. Provide an authorized download or generation procedure and state any resource requirements. Never include real API keys, passwords or private tokens.
+
+              ## Evaluation rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Problem and data | 15% | Clear users, provenance, success criteria and leakage-aware split. | Minor evidence gaps. | Unsupported labels or contamination. |
+              | Modeling and baselines | 15% | Fair baseline comparison and observed held-out evidence. | Some trade-offs missing. | No baseline or test leakage. |
+              | Evaluation and responsibility | 15% | Relevant metrics, error analysis and honest limitations. | Limited group evidence. | Aggregate score only. |
+              | Service and artifact | 20% | Reproducible interface and reusable preprocessing. | Minor packaging gaps. | Hidden state or unreliable startup. |
+              | Tests and fallback | 15% | Success/failure tests and demonstrated fallback. | Some failure cases untested. | No meaningful tests. |
+              | Monitoring and governance | 20% | Actionable owners, signals, outcomes, rollout, privacy and rollback. | Partial response responsibilities. | No operating plan. |
+
+              ## Presentation
+              Prepare a five-minute demonstration and a concise architecture description. Show one valid request, one rejected request and one missing-model or fallback case. Explain the baseline, final test evidence, a failure example and a limitation that prevents unrestricted deployment. State what is simulated and what was actually tested.
+
+              A transcript, captions or a narrated walkthrough should communicate the same content as the demonstration. Describe the interface and operating flow in text so reviewers do not need to infer them from a screenshot. Reviewers should be able to inspect files and rerun the core evaluation.
+
+              ## Tips for success
+              Start with a working baseline before improving the model. A simpler service with honest evidence is preferable to a complicated notebook with no reproducible interface. Write the serving contract early so the model and API share the same assumptions. Record observed results with their configuration; do not invent benchmark numbers.
+
+              Test a clean restart and the rollback path. Treat monitoring thresholds as agreed hypotheses that need review after outcome data arrives. A passing test suite is not proof of privacy compliance or universal correctness. State the remaining risks and the decisions that require a human owner.
+        quiz:
+          title: MLOps and governance quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What should a model registry make traceable?
+              explanation_md: A registry connects model versions to data, configuration, evaluation and approval evidence.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Version, lineage, configuration and release approval.
+                  correct: true
+                - label: Only the developer's favorite color.
+                  correct: false
+                - label: A promise that performance cannot change.
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which controls belong in a deployment runbook? Select all that apply.
+              explanation_md: Monitoring owners, safe fallback and rollback make operational failures recoverable and accountable.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Monitoring signal owners and response steps.
+                  correct: true
+                - label: Tested rollback and safe fallback.
+                  correct: true
+                - label: Artifact version and release approval.
+                  correct: true
+                - label: Public access to private keys.
+                  correct: false
+            - kind: true_false
+              prompt_md: Input drift always proves that model accuracy has degraded.
+              explanation_md: Distribution changes are an investigation signal. Actual performance requires outcome evidence.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: Which rollout pattern runs predictions without using their outputs?
+              explanation_md: Shadow deployment evaluates a candidate silently rather than exposing its results as decisions.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Shadow deployment.
+                  correct: true
+                - label: Immediate universal replacement.
+                  correct: false
+                - label: Artifact deletion.
+                  correct: false
+            - kind: single_choice
+              prompt_md: Why can an A/B test require delayed evaluation?
+              explanation_md: Outcome labels may arrive after predictions, so analysis must wait for an appropriate observation window.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Some outcomes become observable only after later events.
+                  correct: true
+                - label: A/B tests never produce measurements.
+                  correct: false
+                - label: Model latency is irrelevant to outcomes.
+                  correct: false
+    exam:
+      title: Expert level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: What does PyTorch backward propagation calculate?
+          explanation_md: Backward propagation uses automatic differentiation and the chain rule to calculate parameter gradients.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: Gradients used by the optimizer.
+              correct: true
+            - label: The legal basis for data collection.
+              correct: false
+            - label: The final deployment owner's signature.
+              correct: false
+        - kind: true_false
+          prompt_md: A frozen backbone can support transfer learning through a new classifier head.
+          explanation_md: Frozen pretrained features can be used to fit a new head without updating backbone weights.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Why must evaluation disable dropout?
+          explanation_md: Evaluation should use the model's intended deterministic behavior, without randomized training-time activation removal.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Training-time dropout should not randomly alter evaluation predictions.
+              correct: true
+            - label: Dropout permanently deletes model parameters.
+              correct: false
+            - label: Evaluation never calculates predictions.
+              correct: false
+        - kind: true_false
+          prompt_md: Masking padded tokens is necessary when mean-pooling a sentence representation.
+          explanation_md: Masking prevents meaningless padding positions from contributing to the pooled vector.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Training loss falls while validation loss rises. What is a sensible next step?
+          explanation_md: Inspect both curves and validation evidence before selecting an appropriate stopping point or changing regularization.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: Investigate overfitting and use validation evidence to choose a stopping policy.
+              correct: true
+            - label: Keep training until validation loss is ignored.
+              correct: false
+            - label: Report test loss as training loss.
+              correct: false
+        - kind: single_choice
+          prompt_md: Under the same encoder, document A has a higher cosine similarity to a query than document B. What is the most defensible conclusion?
+          explanation_md: Higher normalized similarity ranks A above B within that retrieval setup. It does not establish a calibrated relevance probability or prove semantic equivalence.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: A ranks above B for this encoder, but relevance still needs evaluation.
+              correct: true
+            - label: A has a higher calibrated probability of being relevant.
+              correct: false
+            - label: A is semantically equivalent to the query in every context.
+              correct: false
+        - kind: true_false
+          prompt_md: Input drift is sufficient evidence to declare a model's accuracy has degraded.
+          explanation_md: Drift changes the input distribution, but actual performance requires outcome or label evidence.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: A new model passes training checks. Which release decision is most defensible?
+          explanation_md: Training checks do not cover the service contract, security, fallback or real operating evidence. Review these before consequential rollout.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Review contract, security, fallback and rollout evidence before approval.
+              correct: true
+            - label: Promote universally because training passed.
+              correct: false
+            - label: Disable rollback because the new model is newer.
+              correct: false

@@ -1,0 +1,122 @@
+# Internship roles shown on /internships. `program` links to a program slug.
+roles:
+  - slug: data-science-intern
+    title: Data Science Intern
+    team: Analytics & Data Science
+    program: data-science-analytics
+    location: Remote (global)
+    work_type: remote
+    duration: 12 weeks, 10–20 hours per week
+    stipend: Discussed during the interview
+    sort_order: 1
+    status: open
+    description_md: |
+      ## What you will do
+      Work with a mentor on a real analytics problem: frame the question, clean the data, analyse it and present findings. You will practise the workflow taught in the Data Science & Analytics program in a team setting.
+      ## Who it is for
+      Learners who have completed at least the beginner level of Data Science & Analytics (or can show equivalent work) and enjoy turning messy data into clear decisions.
+    requirements_md: |
+      - Completed the beginner level of Data Science & Analytics, or equivalent experience
+      - Comfort with Python (pandas) or a spreadsheet tool
+      - A public portfolio link (GitHub, notebook, blog or report)
+      - Ability to commit 10–20 hours per week for 12 weeks
+  - slug: machine-learning-intern
+    title: Machine Learning Intern
+    team: Machine Learning Engineering
+    program: machine-learning
+    location: Remote (global)
+    work_type: remote
+    duration: 12 weeks, 10–20 hours per week
+    stipend: Discussed during the interview
+    sort_order: 2
+    status: open
+    description_md: |
+      ## What you will do
+      Build, evaluate and document models with scikit-learn or PyTorch. You will prepare data, run experiments, write evaluation reports and present a reproducible result.
+      ## Who it is for
+      Learners comfortable with Python who want to move from tutorials to disciplined experimentation.
+    requirements_md: |
+      - Basic Python and statistics
+      - One completed project showing a trained model and its evaluation
+      - A link to your code or notebook
+      - Careful, honest reporting of results (no cherry-picking)
+  - slug: web-development-intern
+    title: Web Development Intern
+    team: Product & Engineering
+    program: web-development
+    location: Remote (global)
+    work_type: remote
+    duration: 10 weeks, 10–20 hours per week
+    stipend: Discussed during the interview
+    sort_order: 3
+    status: open
+    description_md: |
+      ## What you will do
+      Build accessible, responsive web pages and small features with HTML, CSS, JavaScript and React, including tests and a deployment.
+      ## Who it is for
+      Learners who enjoy building things people use and care about quality, accessibility and clean code.
+    requirements_md: |
+      - HTML, CSS and JavaScript fundamentals
+      - One deployed web project (any hosting)
+      - Familiarity with Git
+      - Interest in accessibility (WCAG 2.2 AA)
+  - slug: growth-marketing-intern
+    title: Growth Marketing Intern
+    team: Growth & Marketing
+    program: digital-marketing-growth
+    location: Remote (global)
+    work_type: remote
+    duration: 8 weeks, 8–15 hours per week
+    stipend: Discussed during the interview
+    sort_order: 4
+    status: open
+    description_md: |
+      ## What you will do
+      Research an audience, write content, design a small experiment and measure the result. You will learn to use analytics, UTMs and simple funnel reporting responsibly.
+      ## Who it is for
+      Learners who enjoy writing, research and data-informed marketing.
+    requirements_md: |
+      - A sample portfolio (blog post, campaign plan, social page or landing page)
+      - Comfort with spreadsheets and basic analytics
+      - Clear writing in English
+      - Respect for privacy and email consent rules
+  - slug: devops-cloud-intern
+    title: DevOps & Cloud Intern
+    team: Platform Engineering
+    program: cloud-devops
+    location: Remote (global)
+    work_type: remote
+    duration: 12 weeks, 10–20 hours per week
+    stipend: Discussed during the interview
+    sort_order: 5
+    status: open
+    description_md: |
+      ## What you will do
+      Containerise a small application, set up a CI pipeline, add health checks and logs, and write a runbook. You will learn to operate systems safely with small budgets.
+      ## Who it is for
+      Learners comfortable with a terminal who want to work on automation and reliability.
+    requirements_md: |
+      - Basic Linux and Git skills
+      - One project with a Dockerfile or CI workflow (optional but helpful)
+      - Careful attitude to security and secrets
+      - Willingness to document what you learn
+  - slug: ai-research-intern
+    title: AI & Generative AI Intern
+    team: Applied AI
+    program: generative-ai-llm
+    location: Remote (global)
+    work_type: remote
+    duration: 12 weeks, 10–20 hours per week
+    stipend: Discussed during the interview
+    sort_order: 6
+    status: open
+    description_md: |
+      ## What you will do
+      Explore a practical AI question: prompt design, retrieval-augmented generation, evaluation or safety review. You will document your approach, results and limitations clearly.
+      ## Who it is for
+      Learners interested in AI systems who value honest evaluation and responsible use.
+    requirements_md: |
+      - Basic Python
+      - A short written piece or notebook showing an AI experiment
+      - Ability to use API keys safely (never share them)
+      - Curiosity about safety, evaluation and ethics

@@ -1,0 +1,154 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_ENV: test
+
+jobs:
+  quality:
+    name: Lint, typecheck, tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: isa
+          POSTGRES_PASSWORD: isa
+          POSTGRES_DB: isa_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U isa" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://isa:isa@localhost:5432/isa_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --prefix web --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Format check
+        run: npm run format:check
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Content validation
+        run: npm run content:validate
+      - name: Unit and integration tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-build
+          path: |
+            dist
+            web/dist
+            migrations
+            content
+            public/badges
+          retention-days: 3
+
+  e2e:
+    name: Browser end-to-end (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: quality
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: isa
+          POSTGRES_PASSWORD: isa
+          POSTGRES_DB: isa_e2e
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U isa" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      E2E_DATABASE_URL: postgres://isa:isa@localhost:5432/isa_e2e
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm ci --prefix web --no-audit --no-fund
+      - name: Build
+        run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      # Playwright's webServer runs scripts/e2e-server.sh: resets the e2e database,
+      # seeds published programs, the demo learner and an owner account, then starts the app.
+      - name: Run Playwright suite
+        run: npx playwright test
+      - name: Upload Playwright report and traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: quality
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: isa
+          POSTGRES_PASSWORD: isa
+          POSTGRES_DB: isa_docker
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U isa" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t isa:ci .
+      - name: Smoke test container
+        run: |
+          docker rm -f isa >/dev/null 2>&1 || true
+          docker run -d --name isa \
+            --add-host=host.docker.internal:host-gateway \
+            -e NODE_ENV=development \
+            -e APP_SECRET=ci-only-secret-ci-only-secret-000 \
+            -e DATABASE_URL=postgres://isa:isa@host.docker.internal:5432/isa_docker \
+            -e PG_SSL_MODE=disable \
+            -e APP_ORIGIN=http://localhost:3000 \
+            -p 3000:3000 isa:ci
+          ok=0
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/readyz >/dev/null; then ok=1; break; fi
+            sleep 2
+          done
+          curl -fsS http://localhost:3000/healthz >/dev/null && curl -fsS http://localhost:3000/api/v1/meta >/dev/null
+          docker logs isa | tail -30
+          docker rm -f isa >/dev/null 2>&1 || true
+          if [ "$ok" != "1" ]; then echo "Container did not become ready"; exit 1; fi

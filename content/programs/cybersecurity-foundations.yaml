@@ -1,0 +1,2652 @@
+slug: cybersecurity-foundations
+title: Cybersecurity Foundations
+category: Cloud & Security
+accent: '#b8f57a'
+icon: SEC
+tagline: Understand threats, defend systems and respond with confidence.
+summary: Build practical defensive skills across personal devices, networks, web applications, operating systems and incident response. Progress from account protection to threat modeling, cloud identity and a small-organization security program. This draft uses authorized labs and realistic written scenarios to connect security concepts with evidence-based decisions.
+description_md: |
+  ## Who this is for
+  You want to understand cybersecurity and make defensible decisions without attacking systems you do not own. The beginner level starts with basic computer literacy. Intermediate work requires comfort using a browser, a command line and a virtual machine.
+
+  ## What you will learn
+  You will protect accounts, assess risks, explain network requests and respond to incidents. You will then apply secure coding principles, harden an operating system and design controls for cloud workloads. The expert level connects technical choices with business risk, privacy and a practical security roadmap.
+
+  ## How it works
+  Study the concept lesson, complete a supervised or local lab, and submit a linked assessment. You may use guided tutorials, but keep an evidence record of your own reasoning and results. The requested program estimate is 120 hours, including independent practice and revision; individual lesson durations describe focused activities rather than the entire study time.
+
+  ## Practice boundaries
+  Use your own devices, disposable local labs, PortSwigger Web Security Academy or OWASP Juice Shop. Obtain written permission before testing any organizational system. Never send malicious traffic, collect unnecessary personal data or use real credentials in evidence.
+
+  ## Assessment and certificates
+  Complete all required lessons and submit your assessment links. Pass each five-question module quiz at 70% with up to three attempts. Pass each eight-question level exam at 70% with up to two attempts, and obtain approval of the expert capstone for program completion. Certificates record academy completion; they are not external industry certifications or evidence of accreditation.
+
+  ## Review status
+  This is a draft pending expert review. Verify current tool documentation and applicable laws before adapting the practices to a real organization.
+prerequisites:
+  - Basic computer literacy
+  - Basic networking helpful
+standards:
+  - name: Bloom's revised taxonomy
+    url: 'https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/'
+    note: Outcomes and questions target distinct cognitive processes.
+  - name: NIST Cybersecurity Framework 2.0
+    url: 'https://www.nist.gov/cyberframework'
+    note: Defensive activities are organized around governance, identification, protection, detection, response and recovery themes.
+  - name: NIST SP 800-53 Rev. 5
+    url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final'
+    note: Selected security-control principles inform hardening and program design; this is not a compliance certification.
+  - name: OWASP Top 10 (2021)
+    url: 'https://owasp.org/Top10/'
+    note: Web application categories guide analysis, not a replacement for application-specific testing.
+  - name: OWASP ASVS
+    url: 'https://owasp.org/www-project-application-security-verification-standard/'
+    note: Verification requirements support evidence-based application reviews.
+  - name: CIS Controls
+    url: 'https://www.cisecurity.org/controls'
+    note: Prioritized safeguards inform organizational control selection.
+  - name: GDPR principles
+    url: 'https://gdpr.eu/'
+    note: Data minimization, lawful processing and privacy-by-design principles inform governance lessons.
+  - name: ISO/IEC 27001 principles (not certified)
+    url: 'https://www.iso.org/standard/82875.html'
+    note: Management-system concepts guide program design; no certification or conformity is claimed.
+  - name: MITRE ATT&CK
+    url: 'https://attack.mitre.org/'
+    note: Adversary behaviors support threat modeling and detection coverage discussions.
+  - name: Universal Design for Learning
+    url: 'https://udlguidelines.cast.org/'
+    note: Multiple representations, learner choices and accessible instructions support the learning design.
+estimated_hours: 120
+status: published
+badges: []
+levels:
+  - level: beginner
+    title: 'Beginner: protect your accounts and systems'
+    summary: Learn to recognize risk, explain web traffic and improve authentication and recovery practices. Use a personal setup and described phishing examples without exposing real credentials.
+    outcomes:
+      - text: Explain confidentiality, integrity and availability using concrete examples.
+        bloom: understand
+      - text: Identify threats, vulnerabilities, safeguards and account recovery needs in a personal setup.
+        bloom: apply
+      - text: Analyze HTTP and DNS observations to distinguish network behavior from a security conclusion.
+        bloom: analyze
+    modules:
+      - slug: security-mindset-and-cia
+        title: Security mindset and the CIA triad
+        summary: Build a risk vocabulary and assess a laptop and accounts using confidentiality, integrity, availability and least privilege. Turn concerns into practical safeguards and an honest assessment report.
+        objectives:
+          - Explain the CIA triad and distinguish threats, vulnerabilities and risks.
+          - Assess a personal setup with defense in depth and least privilege in mind.
+          - Prioritize affordable safeguards while preserving privacy and recovery.
+        estimated_minutes: 180
+        standards:
+          - name: NIST Cybersecurity Framework 2.0
+            url: 'https://www.nist.gov/cyberframework'
+            note: Govern, Identify, Protect, Detect, Respond and Recover organize the assessment.
+          - name: Bloom's revised taxonomy
+            url: 'https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/'
+        lessons:
+          - slug: security-mindset
+            kind: concept
+            title: The security mindset and the CIA triad
+            summary: Learn how to describe risks without guessing and choose proportionate safeguards.
+            duration_min: 30
+            resources:
+              - label: NIST Cybersecurity Framework 2.0
+                url: 'https://www.nist.gov/cyberframework'
+                kind: link
+              - label: CISA cybersecurity best practices
+                url: 'https://www.cisa.gov/cybersecurity-best-practices'
+                kind: link
+              - label: OWASP attack surface analysis cheat sheet
+                url: 'https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html'
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Define confidentiality, integrity and availability.
+              - Distinguish threats, vulnerabilities and risks.
+              - Choose safeguards for a laptop and online accounts.
+
+              ## Why this matters
+              Security starts with deciding what needs protection and what could happen if protection fails. A lost laptop may expose private files or prevent you from working. A modified invoice may cause a financial loss. A forgotten password may prevent access to essential accounts. Each case needs a different response.
+
+              ## Core concepts
+              Confidentiality means only authorized people can read information. Use access controls, encryption and careful sharing to protect it. Integrity means information and systems change only as intended. Updates, backups and change logs help detect or correct unwanted changes. Availability means services and data remain accessible to authorized users. Maintenance, reliable power and recoverable backups support this goal.
+
+              A threat is something that could cause harm, such as a malicious message or equipment failure. A vulnerability is a weakness that may allow harm, such as an outdated component or an account without MFA. Risk describes the chance and consequences of a threat using a vulnerability to affect your goals. You can assess risk qualitatively using low, medium or high ratings with a reason for each rating.
+
+              Defense in depth combines safeguards so one failure does not remove every protection. A password manager, MFA, software updates and a tested backup protect different failure modes. None proves that an incident cannot occur. Least privilege means granting only the access needed for a task, for the time needed. A temporary helper should not receive permanent administrative access to every service.
+
+              Attack surface is the set of ways someone could interact with or influence your system. Installed applications, exposed services, browser extensions and administrator accounts contribute. Reducing unused software can reduce exposure. Security protects systems and data; privacy concerns what information is collected, why it is used, who receives it and whether the person understands the choice.
+
+              ## Worked example
+              Your laptop holds course notes. A theft threat could exploit a missing disk lock and weak account protection. Confidentiality and availability are both affected. Add full-disk encryption, a strong device password, automatic locking and an offline backup. If the laptop is also used for an employer, request permission before changing managed settings.
+
+              ## Common mistakes
+              Rating every concern as critical makes prioritization difficult. A long password does not replace updates or MFA. Buying a tool does not establish that it is configured, monitored or recoverable. A backup stored only on the same laptop does not protect against its loss.
+
+              ## Key terms
+              - Threat: A potential source or event that could cause harm.
+              - Vulnerability: A weakness that could be used to cause harm.
+              - Risk: A reasoned assessment of likelihood and impact.
+              - Defense in depth: Multiple independent layers of protection.
+              - Least privilege: Access limited to what a task requires.
+
+              ## Check your understanding
+              1. Which CIA property matters most when an invoice is altered?
+              2. Which safeguard addresses device theft rather than password guessing?
+              3. How could collecting extra personal data increase privacy risk without improving security?
+
+              ## Further reading
+              Review the NIST framework themes and the CISA best-practices guidance in the resources above. Use the attack-surface cheat sheet to identify entry points rather than to attempt unauthorized access.
+          - slug: personal-risk-assessment
+            kind: lab
+            title: Assess risk in a personal setup
+            summary: Create a small evidence-based risk register for your own laptop and accounts.
+            duration_min: 60
+            resources:
+              - label: NIST Cybersecurity Framework 2.0
+                url: 'https://www.nist.gov/cyberframework'
+                kind: link
+              - label: CISA cybersecurity best practices
+                url: 'https://www.cisa.gov/cybersecurity-best-practices'
+                kind: link
+            content_md: |
+              ## Goal
+              Produce a risk register for a fictional or personal setup. Identify assets, entry points and safeguards without revealing credentials or collecting account data.
+
+              ## Before you start
+              You need 60 minutes, a text editor and permission to inspect your own device. Use the fictional setup below if you cannot or do not want to inspect a real device. Keep notes on your device, not in a public repository.
+
+              ## Steps
+              1. Record the assets. List a laptop, course notes, email and a backup location. Assign each a sensitivity label such as public, internal or personal. Expected result: each asset has an owner and a reason for its label.
+
+              2. List entry points. Include the login screen, browser extensions, email attachments and account recovery settings. Mark who can use each entry point. Expected result: you have a bounded inventory rather than an unlimited audit.
+
+              3. Consider threats and vulnerabilities separately. For example, theft can threaten the laptop; an old operating system creates a patch vulnerability. Do not label a possible attacker as a confirmed incident. Expected result: each concern has a plausible scenario and supporting observation.
+
+              4. Score likelihood and impact from 1 to 3. Explain the ratings in words. A theft risk may be medium likelihood and high impact. Missing updates may have higher likelihood but a different impact. Expected result: every score has a reason and the rating method is consistent.
+
+              5. Select two safeguards you can implement within two weeks. Prefer configuration changes, password-manager use and backup checks over expensive purchases. Record the owner, cost, review date and expected evidence. Expected result: every action has a completion test.
+
+              6. Draft the report structure. Include scope, three prioritized risks, residual risk and an acceptance decision. Explicitly list unverified assumptions. Expected result: another learner can follow the reasoning without your private account information.
+
+              ## Expected result
+              A table with asset, scenario, vulnerability, likelihood, impact, existing controls, proposed action and review date. The best entry should have evidence, a realistic fix and a named person responsible.
+
+              ## Stretch challenge
+              Create a separate risk entry for privacy. Ask whether collecting a birth date is necessary for a course signup and whether the data has a retention limit.
+
+              ## Troubleshooting
+              - If you cannot determine a likelihood, lower the confidence rating and explain what evidence is missing.
+              - If a change requires employer permission, propose the change instead of applying it.
+              - If a risk is not reduced quickly, document compensating controls and a temporary acceptance decision.
+
+              ## Safety and ethics
+              Inspect only your own authorized setup. Do not disable employer monitoring, expose ports or upload screenshots containing personal information.
+          - slug: security-assessment-report
+            kind: assessment
+            title: Submit a security assessment report
+            summary: Apply the risk assessment method to a small fictional setup and justify priorities.
+            duration_min: 60
+            resources:
+              - label: NIST Cybersecurity Framework 2.0
+                url: 'https://www.nist.gov/cyberframework'
+                kind: link
+            content_md: |
+              ## Task brief
+              A small tutoring service uses two laptops, one email account and a shared folder for course materials. Its owner wants better security but cannot replace every device. A laptop lacks automatic locking, the shared folder has broad access and backups have never been restored. Assume these are observations, not evidence of a breach.
+
+              ## What to deliver
+              - A one-page asset and attack-surface inventory.
+              - A risk register with at least four entries and a consistent rating method.
+              - A prioritized action plan with owner, cost, evidence and review date.
+              - A recovery check describing what to restore and how to verify it.
+              - A short residual-risk statement and two unanswered questions.
+
+              Submit a URL to your project or repository. A shared document is acceptable; remove credentials, personal identifiers and private screenshots. Include enough text for a reviewer to assess the work without running invasive tools.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Asset and risk analysis | 30% | Clear scope, evidence and reasoned ratings | Some assets and risks identified | Missing assets or unsupported ratings |
+              | Safeguards and priorities | 30% | Proportionate actions with owners and acceptance tests | Useful actions with incomplete ownership | Generic advice without priorities |
+              | Recovery and residual risk | 25% | Testable recovery plan and honest remaining exposure | Basic backup plan with limited testing | No recovery evidence or risk statement |
+              | Clarity and privacy | 15% | Readable, accessible and free of sensitive data | Mostly clear with minor omissions | Confidential data or unclear conclusions |
+
+              ## Self-check before submitting
+              Confirm that likelihood and impact are separate, controls are not described as guarantees and all required actions fit the stated constraints. Verify the link opens without special access.
+
+              ## Reflection
+              Which risk would you address first if only one hour were available? Explain the evidence and consequence behind that choice rather than naming the most alarming scenario.
+        quiz:
+          title: Security mindset quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: An invoice is changed without authorization. Which CIA property is directly affected?
+              explanation_md: Integrity concerns unauthorized or unintended changes to information. Confidentiality concerns disclosure and availability concerns access to the service.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Integrity
+                  correct: true
+                - label: Confidentiality
+                  correct: false
+                - label: Availability
+                  correct: false
+            - kind: true_false
+              prompt_md: Least privilege means every administrator should retain permanent access to all systems.
+              explanation_md: Least privilege limits access to the task and time required. Permanent broad administrative access increases exposure.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which actions support defense in depth for a personal laptop?
+              explanation_md: MFA and tested backups protect independent failure modes. Reusing one password across services adds another failure to one credential compromise.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Enable MFA on important accounts
+                  correct: true
+                - label: Test recovery from an offline backup
+                  correct: true
+                - label: Reuse one password for every account
+                  correct: false
+                - label: Keep updates enabled
+                  correct: true
+                - label: Ignore unused exposed services
+                  correct: false
+            - kind: true_false
+              prompt_md: Security and privacy are separate concerns, although they often support each other.
+              explanation_md: Security protects systems and data against harm. Privacy concerns appropriate collection and use of personal information, even when that information is secure.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: single_choice
+              prompt_md: A laptop can be stolen and contains sensitive notes. Which response is most proportionate?
+              explanation_md: Full-disk encryption protects stored data if the laptop is stolen, while recovery controls address loss of access. Removing all backups would worsen availability.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Enable full-disk encryption and test backup recovery
+                  correct: true
+                - label: Store the only backup on the same laptop
+                  correct: false
+                - label: Delete every backup to avoid unauthorized access
+                  correct: false
+
+      - slug: networks-and-web-for-defenders
+        title: Networks and web basics for defenders
+        summary: Follow a request from a browser to a service and interpret basic network evidence. Practice with DevTools, curl and dig without scanning or probing third-party systems.
+        objectives:
+          - Explain the roles of network layers, common protocols and basic device types.
+          - Inspect an HTTP request and a DNS lookup using authorized public documentation endpoints.
+          - Describe TLS and session controls without confusing encrypted transport with endpoint trust.
+        estimated_minutes: 180
+        standards:
+          - name: NIST Cybersecurity Framework 2.0
+            url: 'https://www.nist.gov/cyberframework'
+            note: Network observations support identification, detection and protection.
+          - name: OWASP Top 10 (2021)
+            url: 'https://owasp.org/Top10/'
+            note: Session and configuration concepts prepare later application analysis.
+          - name: Bloom's revised taxonomy
+            url: 'https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/'
+        lessons:
+          - slug: networks-web-basics
+            kind: concept
+            title: Networks, HTTP and sessions
+            summary: Explain common network protocols and the meaning of browser requests and responses.
+            duration_min: 30
+            resources:
+              - label: MDN HTTP headers reference
+                url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers'
+                kind: link
+              - label: MDN web documentation
+                url: 'https://developer.mozilla.org/en-US/'
+                kind: link
+              - label: CISA cybersecurity best practices
+                url: 'https://www.cisa.gov/cybersecurity-best-practices'
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain a browser request across the OSI and TCP/IP layers.
+              - Identify the roles of HTTP, DNS, SMTP and common network devices.
+              - Distinguish encryption in transit from trustworthy behavior.
+
+              ## Why this matters
+              Defenders need to know how legitimate traffic works before they can interpret unusual traffic. A blocked connection, an HTTP error and a DNS failure are different observations. Browser tools let you examine requests without guessing what happened.
+
+              ## Core concepts
+              The OSI model has seven layers. TCP/IP groups these functions into link, internet, transport and application layers. Layers help you describe a problem: a cable failure, routing issue, blocked port and application error are not the same thing. The models are useful explanations, not proof that every implementation maps exactly to them.
+
+              Routers forward traffic between networks. Switches connect devices within a local network and use Ethernet addresses to forward frames. A firewall applies traffic rules. A host firewall protects the device itself; a network firewall controls traffic at a network boundary. Rules should reflect an intended access policy, not simply block every connection.
+
+              DNS resolves names into records used by clients and services. A records commonly map names to IPv4 addresses; AAAA records map to IPv6. DNS does not establish that a destination is safe. SMTP is commonly used for email transfer. HTTPS carries HTTP over TLS and typically uses TCP port 443. HTTP/3 uses QUIC over UDP, so port and protocol assumptions need care.
+
+              An HTTP request contains a method, path, headers and sometimes a body. GET retrieves a representation; POST submits data for processing. The server returns a status and optional body. A 200 response means the request was successfully processed; 401 indicates missing or invalid authentication; 403 indicates the server refused authorization; 404 indicates the resource was not found. A response code alone does not establish a security result.
+
+              Cookies store browser-side state. A server can send Set-Cookie and a browser sends Cookie on relevant requests. Session cookies should use Secure, HttpOnly and an appropriate SameSite policy. Secure limits transmission to HTTPS, HttpOnly prevents ordinary JavaScript access and SameSite limits some cross-site sending. These settings complement server-side authorization and session expiration.
+
+              TLS protects application data in transit and authenticates the server certificate when correctly validated. A padlock does not prove that a site is legitimate or its operator is trustworthy. Phishing sites can obtain valid certificates. HSTS tells compatible browsers to require HTTPS for a host after the policy is received.
+
+              ## Worked example
+              Typing https://example.com into a browser starts name resolution, a connection and a TLS handshake. The browser sends an HTTP request for /. The response contains a status, headers and content. DevTools can show the request and timing. No TLS secret is required to observe that a request succeeded.
+
+              ## Common mistakes
+              A timeout may be caused by DNS, routing, a firewall or an unavailable server. Ping and traceroute may be filtered, so absence of replies is not proof of a blocked service. Disabling certificate validation to fix an error removes an important trust check.
+
+              ## Key terms
+              - Packet: A unit of network data with control information.
+              - DNS: A system for resolving names into records.
+              - HTTP: An application protocol for requests and responses.
+              - Cookie: Browser-managed state sent with relevant requests.
+              - TLS: A protocol providing protected, authenticated transport.
+
+              ## Check your understanding
+              1. Which evidence separates a DNS error from an HTTP error?
+              2. Why can a secure HTTPS connection lead to a malicious destination?
+              3. Which cookie flags matter when examining session protection?
+
+              ## Further reading
+              Use the MDN HTTP headers resource to inspect standard headers. Compare observed requests with the browser's network panel rather than assuming a header guarantees protection.
+          - slug: inspect-http-and-dns
+            kind: lab
+            title: Inspect a web request and DNS records
+            summary: Use browser DevTools, curl and dig to collect a small set of public network observations.
+            duration_min: 60
+            resources:
+              - label: MDN HTTP headers reference
+                url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers'
+                kind: link
+              - label: curl manual page
+                url: 'https://man7.org/linux/man-pages/man1/curl.1.html'
+                kind: link
+            content_md: |
+              ## Goal
+              Inspect a normal HTTPS request to the example.com documentation endpoint and record DNS observations. Produce a short map of the request and its limits as security evidence.
+
+              ## Before you start
+              Use a browser, a terminal with curl and optionally dig. On Windows, curl is commonly included; dig may be unavailable. Allow 60 minutes. A DNS-over-HTTPS lookup through a browser is an alternative, but record the different tool used.
+
+              ## Steps
+              1. Visit https://example.com in your browser. Open DevTools and select the Network panel. Reload the page and choose the document request. Expected result: you can inspect a request to example.com without using a scanning tool.
+
+              2. Record method, status, content type and request headers. Do not publish cookies or authorization values. Look for Host, User-Agent and Accept. Expected result: you have a readable request summary and no secrets in your notes.
+
+              3. Inspect response headers. Record Content-Security-Policy and Strict-Transport-Security if present. Check cookie flags only if a cookie is visible. Expected result: you distinguish observed headers from missing headers; missing is not automatically a vulnerability.
+
+              4. Fetch the same documentation endpoint from the terminal. This requests a public page, not a test of an application.
+              ```bash
+              curl --location --verbose https://example.com
+              ```
+              Expected result: curl shows connection and TLS details followed by the HTTP response. These are transport and response observations, not a penetration test.
+
+              5. Compare curl output with the browser. Explain why redirects, negotiated response formats and timing may differ. Expected result: you identify at least one difference or explain why the observations match.
+
+              6. Run a DNS lookup when dig is available.
+              ```bash
+              dig example.com A
+              dig example.com AAAA
+              ```
+              Expected result: if supported, records appear in the ANSWER section. Different results across resolvers or networks may be normal. If no records appear, record the response code and tool used.
+
+              7. Draw a four-part map: name resolution, connection, TLS handshake and HTTP response. Add a question for each unknown. Expected result: the map distinguishes observations from conclusions.
+
+              ## Expected result
+              A request diagram, header table and DNS notes with timestamps and tool versions. Your evidence should show one normal request rather than a broad scan.
+
+              ## Stretch challenge
+              Repeat with HTTP/2 if supported by your browser. Compare visible headers without interpreting protocol differences as weaknesses.
+
+              ## Troubleshooting
+              - If curl is missing, use the browser network panel and document the tool limitation.
+              - If dig is missing or DNS is filtered, record that result instead of claiming the host does not exist.
+              - If a proxy intercepts TLS, do not disable certificate checks; ask the administrator about the authorized proxy.
+
+              ## Safety and ethics
+              Request only a public documentation endpoint you are permitted to visit. Do not enumerate directories, run port scans or send authentication credentials.
+          - slug: network-security-map
+            kind: assessment
+            title: Submit a network security map
+            summary: Document a fictional small office's traffic paths and choose questions for a defensive review.
+            duration_min: 60
+            resources:
+              - label: MDN HTTP headers reference
+                url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers'
+                kind: link
+            content_md: |
+              ## Task brief
+              A small office has a router, switch, staff laptops and a web application behind HTTPS. Staff use email and DNS. The owner reports occasional access problems. No packet capture or application test has been performed.
+
+              ## What to deliver
+              - A labeled diagram of the client, network boundary, service and external dependencies.
+              - A request sequence for an HTTPS page, including DNS, connection, TLS and HTTP.
+              - A device and protocol table explaining each component's role.
+              - At least three diagnostic questions supported by the beginner lab observations.
+              - A TLS and cookie review checklist with clear limits.
+
+              Submit a URL to your project or repository. Use fictional hostnames and network addresses; do not include live credentials or internal production details. If you used your own normal browser request, include only the relevant sanitized summary.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Diagram and traffic sequence | 30% | Accurate labels and clear trust boundaries | Main path shown with small gaps | Confuses DNS, transport and HTTP |
+              | Protocol and device explanations | 25% | Roles and limits explained | Mostly correct with missing detail | Incorrect port or device functions |
+              | Evidence-based diagnosis | 25% | Questions distinguish hypotheses | Some useful checks without a sequence | Unsupported security conclusions |
+              | TLS and session checklist | 20% | Checks validation and required attributes | Basic flags and HTTPS noted | Assumes padlock proves trust |
+
+              ## Self-check before submitting
+              Verify the HTTPS path includes name resolution before connecting and TLS before HTTP. Check that cookie recommendations address Secure, HttpOnly and SameSite, and that no personal tokens are published.
+
+              ## Reflection
+              What additional evidence would you request if a browser reported a certificate error? Explain how you would preserve the user's security while investigating the cause.
+        quiz:
+          title: Networks and web quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What is a switch's primary role in a local Ethernet network?
+              explanation_md: A switch forwards frames between attached devices. A router forwards traffic between networks and is not the same device role.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Forward frames within the local network
+                  correct: true
+                - label: Translate every website's domain name
+                  correct: false
+                - label: Encrypt all application files
+                  correct: false
+            - kind: true_false
+              prompt_md: A valid TLS certificate proves that a website operator is honest.
+              explanation_md: TLS validates a certificate chain and hostname for protected transport. It does not establish the operator's intentions or whether the content is safe.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which observations help distinguish a DNS failure from an HTTP response?
+              explanation_md: DNS answers and lookup errors concern name resolution, while an HTTP status concerns the application response. A packet size alone does not identify either stage.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: A dig ANSWER section
+                  correct: true
+                - label: A DNS response code
+                  correct: true
+                - label: An HTTP response status
+                  correct: true
+                - label: The laptop screen brightness
+                  correct: false
+            - kind: true_false
+              prompt_md: A host firewall makes all other security controls unnecessary.
+              explanation_md: A host firewall controls some network traffic. It does not replace authentication, application authorization, patching or recovery.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: Which description of a Secure session cookie is correct?
+              explanation_md: Secure limits transmission to HTTPS connections. HttpOnly restricts ordinary JavaScript access, while server-side authorization still needs to be implemented.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: It is sent only over HTTPS when correctly implemented
+                  correct: true
+                - label: It makes the user an administrator
+                  correct: false
+                - label: It proves every request has valid authorization
+                  correct: false
+
+      - slug: authentication-phishing-and-backups
+        title: Authentication, phishing and backups
+        summary: Protect accounts with strong authentication and plan for recovery before an incident. Analyze described phishing messages and practice safe account and backup changes.
+        objectives:
+          - Explain password-manager use, MFA, passkeys and account recovery.
+          - Recognize social-engineering signs in described messages without following suspicious links.
+          - Create a personal security plan with tested backups and safe recovery procedures.
+        estimated_minutes: 180
+        standards:
+          - name: NIST Cybersecurity Framework 2.0
+            url: 'https://www.nist.gov/cyberframework'
+            note: Identity and backup controls support protection and recovery.
+          - name: CIS Controls
+            url: 'https://www.cisecurity.org/controls'
+            note: Account and data recovery safeguards inform the personal plan.
+          - name: Bloom's revised taxonomy
+            url: 'https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/'
+        lessons:
+          - slug: secure-authentication
+            kind: concept
+            title: Strong authentication and safe recovery
+            summary: Compare passwords, MFA, passkeys and phishing defenses while planning realistic account recovery.
+            duration_min: 30
+            resources:
+              - label: CISA cybersecurity best practices
+                url: 'https://www.cisa.gov/cybersecurity-best-practices'
+                kind: link
+              - label: OWASP authentication cheat sheet
+                url: 'https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html'
+                kind: link
+              - label: OWASP multifactor authentication cheat sheet
+                url: 'https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html'
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain password-manager use and MFA categories.
+              - Compare passkeys with other authentication methods.
+              - Build an account recovery plan and recognize phishing signs.
+
+              ## Why this matters
+              Accounts hold messages, payments, course work and identity data. Losing access can be as damaging as unauthorized disclosure. Good security therefore includes ways to recover control without weakening every account at once.
+
+              ## Core concepts
+              A password manager creates and stores unique passwords. You unlock it with a strong master password and preferably MFA. The encrypted vault may sync through the manager's service. Use an official application, inspect recovery instructions and enable automatic lock when available. Never send your vault export or recovery code to someone claiming to be support.
+
+              A long, unique passphrase is useful for the manager's master password. A short random password can be stored for each website. Reusing a password spreads the impact of one disclosure across services. Do not share passwords through chat, spreadsheets or screenshots.
+
+              MFA requires more than one factor category: knowledge such as a password, possession such as a security key or authenticator device, or a biometric characteristic. Two passwords are not two categories. TOTP codes change after a short interval and are generated from a shared secret. Phishing-resistant methods reduce reliance on a user recognizing a fake page. Passkeys use public-key authentication and are intended to resist common phishing attacks by binding credentials to a relying-party origin. Availability and recovery depend on the implementation and account setup.
+
+              A backup authentication factor can prevent lockout when a device is lost. Store recovery codes offline in a protected place and ensure trusted recovery contacts or methods are current.
+
+              Phishing uses messages that pressure or mislead you. A request to reset a password, inspect an unexpected invoice or keep a transfer confidential deserves scrutiny. Check the destination through a separate trusted route, such as an official app or a known bookmark. A matching display name and familiar logo do not establish the sender. Look for mismatched links, unexpected attachment types and urgency. Some convincing messages have none of these obvious warning signs.
+
+              Backups protect availability after loss, corruption or ransomware. Use the 3-2-1 idea: at least three copies, on two media types, with one separate from your main system's failure domain. A practical personal version may use the device, an external drive and an offline or protected remote copy. Keep at least one copy recoverable when the main device is compromised. Encrypt backup media where appropriate and safeguard recovery keys.
+
+              ## Worked example
+              A message says your cloud account will close unless you sign in today. Instead of following its link, open the provider's official site using a bookmark. Check account notifications and contact support through its official channel. The message may be legitimate, but the separate route verifies that safely.
+
+              ## Common mistakes
+              Two password prompts are not MFA. Keeping the only backup connected to an infected laptop weakens recovery. Saving MFA codes in the same unprotected screenshot folder as passwords makes one compromise more damaging. Never send an authenticator code to a caller.
+
+              ## Key terms
+              - Password manager: A tool that stores encrypted credentials.
+              - MFA: Authentication using multiple factor categories.
+              - TOTP: A time-based code derived from a shared secret.
+              - Passkey: A public-key credential used for account authentication.
+              - 3-2-1: A backup redundancy principle covering copies, media and separation.
+
+              ## Check your understanding
+              1. Why is a password-manager master password especially important?
+              2. How would you verify a suspicious account message without its link?
+              3. Which backup would you use if the main device were unavailable?
+
+              ## Further reading
+              Read the CISA guidance and the two OWASP cheat sheets in the resources. Use official account recovery documentation when setting up MFA or passkeys.
+          - slug: password-manager-mfa-and-phishing
+            kind: lab
+            title: Configure MFA and analyze three fictional messages
+            summary: Practice safe account protection and classify described phishing messages without interacting with real links.
+            duration_min: 60
+            resources:
+              - label: CISA cybersecurity best practices
+                url: 'https://www.cisa.gov/cybersecurity-best-practices'
+                kind: link
+              - label: OWASP multifactor authentication cheat sheet
+                url: 'https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html'
+                kind: link
+            content_md: |
+              ## Goal
+              Set up a password manager and MFA on an authorized account, then analyze three described messages. Produce a personal security plan without retaining authentication secrets.
+
+              ## Before you start
+              Allow 60 minutes, use an official password-manager application and an account you control. Read the provider's recovery instructions first. Use a local vault or an approved organization-managed account. If setup is unavailable, document a safe plan instead and do not claim you completed it.
+
+              ## Steps
+              1. Install a manager from its official website or approved app store. Create a strong master password and enable MFA where supported. Expected result: the vault opens and automatic lock is configured if available.
+
+              2. Record recovery setup in a sanitized checklist. Store recovery codes offline. Check that a second trusted device or recovery path is usable. Expected result: recovery is documented without publishing codes.
+
+              3. Add one test credential to the manager. Change a password only if safe and recoverable. Otherwise use a harmless placeholder and label the exercise as planning. Expected result: no real password appears in notes.
+
+              4. Enable MFA on one authorized account. Choose a supported authenticator app or security key. Record method, date and a recovery test without sharing a one-time code. Expected result: sign-in requires the second factor, or you have a clear blocker and remediation step.
+
+              5. Analyze these fictional messages. Do not open any link or reply.
+              ```text
+              Message A, fictional example:
+              Subject: Course access expires today
+              Body: An unfamiliar link claims your account will be deleted. There is no separate account notification.
+              Message B, fictional example:
+              Subject: Invoice for review
+              Body: A known supplier address requests an unexpected change to payment details and asks for secrecy. No verification was provided.
+              Message C, fictional example:
+              Subject: Workshop invitation
+              Body: A trusted organizer announces a workshop. You check the separate official event page before using the link.
+              ```
+              Expected result: A and B show unsafe pressure or unverified requests; C needs a separate check but has a safer verification path. None of these descriptions proves an actual attacker's identity.
+
+              6. Write a response for each message: ignore, verify separately or use a trusted page. Include a short explanation and a question to resolve uncertainty. Expected result: your reasoning separates message signs from a confirmed incident.
+
+              7. Design a backup check. Identify three copies, two media types and a separate failure domain. Schedule a test restore using a harmless file. Expected result: you have a recovery action and evidence field, not just a promise to back up.
+
+              ## Expected result
+              A sanitized checklist, three message analyses and a personal security plan with backup and recovery steps. No password, token, full recovery code or real phishing content is submitted.
+
+              ## Stretch challenge
+              Explain when you would choose a passkey instead of an authenticator app, including compatibility and recovery trade-offs.
+
+              ## Troubleshooting
+              - If MFA is blocked, use the official recovery route and ask the administrator; do not disable it everywhere.
+              - If TOTP fails, check device time and provider instructions.
+              - If backup restore fails, record the error, protect the source data and repair recovery before deleting old copies.
+
+              ## Safety and ethics
+              Configure only accounts you own or administer with permission. Never submit the phishing text to a third party or attempt to investigate its links.
+          - slug: personal-security-plan
+            kind: assessment
+            title: Submit a personal security plan
+            summary: Turn authentication and recovery observations into a proportionate personal action plan.
+            duration_min: 60
+            resources:
+              - label: CISA cybersecurity best practices
+                url: 'https://www.cisa.gov/cybersecurity-best-practices'
+                kind: link
+            content_md: |
+              ## Task brief
+              A learner has one work laptop, a personal laptop and several online accounts. Some passwords are reused, MFA is missing on email and the only backup is on the laptop. The learner has limited time and budget and must retain access during travel. These are assumptions for a fictional plan.
+
+              ## What to deliver
+              - An account inventory with sensitivity and priority, but no passwords.
+              - A password-manager, MFA and passkey adoption sequence with compatibility notes.
+              - A 3-2-1 backup and test-restore plan.
+              - A verified response process for suspicious messages.
+              - A 30-day review schedule with evidence and unresolved risks.
+
+              Submit a URL to your project or repository. Include a text checklist or shared document and only sanitized screenshots. If you used your own setup, remove personal identifiers and do not publish recovery secrets.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Account priorities and authentication | 30% | Sensitive accounts prioritized with safe recovery | Main steps present but incomplete | Broad advice without priorities |
+              | Backup and recovery | 30% | Separate copies and actual test method | Backup locations listed | Same-device copy only or no restore plan |
+              | Phishing verification | 25% | Separate trusted routes and clear escalation | Basic caution with uncertain verification | Promises safety based on logos or padlocks |
+              | Maintainability and privacy | 15% | Accessible checklist, owners and dates | Readable plan with minor gaps | Exposes secrets or lacks review |
+
+              ## Self-check before submitting
+              Verify that the plan never asks you to email an authenticator code, share a master password or store all recovery codes with the vault. Confirm that a second device or trusted recovery contact is addressed.
+
+              ## Reflection
+              Which protection would you enable first for email access and why? Describe how the plan remains usable if a phone is lost or travel network access fails.
+        quiz:
+          title: Authentication and backups quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which setup genuinely uses multiple MFA factor categories?
+              explanation_md: A password supplies knowledge and a security key supplies possession. Two passwords remain in one factor category.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Password plus security key
+                  correct: true
+                - label: Two different passwords
+                  correct: false
+                - label: Password stored in two folders
+                  correct: false
+            - kind: true_false
+              prompt_md: A password manager removes the need for device updates and secure recovery.
+              explanation_md: A manager reduces password reuse and stores unique credentials. Device security and account recovery remain separate requirements.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which backup arrangements fit the 3-2-1 idea?
+              explanation_md: The principle uses three copies, two media types and one copy separated from the main device's failure domain. Three folders on one laptop do not meet that separation.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Laptop, external drive and protected remote copy
+                  correct: true
+                - label: Laptop, external drive and offline drive
+                  correct: true
+                - label: Three folders on the same laptop
+                  correct: false
+                - label: Two drives plus an offline copy on a third medium
+                  correct: true
+            - kind: true_false
+              prompt_md: A backup should be tested by restoring data and checking that it is usable.
+              explanation_md: A successful copy operation does not show that the data can be recovered. A harmless-file restore checks access, format and recovery procedure.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: single_choice
+              prompt_md: You receive a message asking for an MFA code and account password. What should you do first?
+              explanation_md: The requester may be impersonating support, so use a separate trusted channel to verify. No legitimate support request justifies sharing both credentials and a live code.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: Verify through the official app or trusted support channel
+                  correct: true
+                - label: Send the code because the message looks urgent
+                  correct: false
+                - label: Reply with the password but hide the code
+                  correct: false
+    exam:
+      title: Beginner level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Which property is primarily lost if authorized users cannot access a working service?
+          explanation_md: Availability concerns access to systems and data. Integrity concerns changes and confidentiality concerns disclosure.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: Availability
+              correct: true
+            - label: Integrity
+              correct: false
+            - label: Confidentiality
+              correct: false
+        - kind: true_false
+          prompt_md: HTTPS protects the content of a request in transit against ordinary interception when TLS is correctly configured.
+          explanation_md: Correctly implemented TLS protects transport confidentiality and integrity. Endpoint compromise remains a separate risk.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: What does DNS primarily do before an HTTPS connection begins?
+          explanation_md: DNS resolves a hostname into records used by the client. The TLS handshake authenticates and protects the later connection.
+          bloom: understand
+          difficulty: medium
+          options:
+            - label: Resolve a name into usable address records
+              correct: true
+            - label: Encrypt every response body
+              correct: false
+            - label: Grant administrative rights to the browser
+              correct: false
+        - kind: true_false
+          prompt_md: An HTTP 403 response means the request was refused authorization, while 401 indicates an authentication problem.
+          explanation_md: These codes indicate authorization and authentication failures respectively. A server can also intentionally use them in other ways, so inspect the application context.
+          bloom: understand
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which choice best preserves access if the phone used for TOTP is lost?
+          explanation_md: Offline recovery codes and a documented recovery path reduce lockout risk. A code screenshot on the lost phone is not a reliable recovery strategy.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Keep protected offline recovery codes and test a trusted recovery method
+              correct: true
+            - label: Disable MFA on every account to avoid lockouts
+              correct: false
+            - label: Keep all codes only on the same phone
+              correct: false
+        - kind: single_choice
+          prompt_md: Two laptop risks are theft with high impact and minor annoyance from an old extension. Which response is most defensible?
+          explanation_md: Risk prioritization considers likelihood, impact and the safeguard's cost and effectiveness. Frequency of annoyance alone does not determine priority.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: Prioritize theft protection, explain residual exposure and schedule lower-risk cleanup
+              correct: true
+            - label: Treat both risks identically because both involve software
+              correct: false
+            - label: Ignore theft because only a confirmed theft creates risk
+              correct: false
+        - kind: single_choice
+          prompt_md: A convincing message asks you to verify payment details for a known supplier. What is the safest next step?
+          explanation_md: Verify using a separately obtained trusted contact route. The message and its provided contact information cannot independently establish the request's authenticity.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Confirm through a separate known contact channel before changing payment details
+              correct: true
+            - label: Trust the logo and send the change immediately
+              correct: false
+            - label: Forward your password to the listed support address
+              correct: false
+        - kind: single_choice
+          prompt_md: A plan enables MFA but does not test backups or recovery. What is the best assessment?
+          explanation_md: MFA addresses one authentication failure mode but availability still needs recovery controls. The plan needs a restore test and a documented path back into accounts.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: MFA is useful, but restore and recovery evidence is still missing
+              correct: true
+            - label: MFA proves the entire plan is complete
+              correct: false
+            - label: Backups should be deleted because MFA eliminates data loss
+              correct: false
+  - level: intermediate
+    title: 'Intermediate: test, harden and respond'
+    summary: Apply the beginner foundations to small authorized applications and operating systems. Analyze security evidence, prioritize fixes and build an incident response playbook.
+    outcomes:
+      - text: Apply input handling, authorization and security-header principles to application defects.
+        bloom: apply
+      - text: Analyze hardening choices and select proportionate Linux and Windows safeguards.
+        bloom: analyze
+      - text: Evaluate incident-response actions using logs, evidence integrity and recovery criteria.
+        bloom: evaluate
+    modules:
+      - slug: web-application-security
+        title: Web application security
+        summary: Explore OWASP application risks and practice in free, authorized labs. Connect each finding to a server-side fix, verification step and retest.
+        objectives:
+          - Explain the OWASP Top 10 (2021) categories and their relationship to common controls.
+          - Practice in authorized web security labs and record findings without exposing secrets.
+          - Recommend context-specific fixes and document residual risk.
+        estimated_minutes: 240
+        standards:
+          - name: OWASP Top 10 (2021)
+            url: 'https://owasp.org/Top10/'
+            note: Categories guide the application analysis and reporting.
+          - name: OWASP ASVS
+            url: 'https://owasp.org/www-project-application-security-verification-standard/'
+            note: Verification requirements provide a basis for fix and retest evidence.
+          - name: Bloom's revised taxonomy
+            url: 'https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/'
+        lessons:
+          - slug: secure-web-applications
+            kind: concept
+            title: Secure application inputs, access and sessions
+            summary: Connect OWASP risks to authorization, input handling, output encoding and defensive headers.
+            duration_min: 35
+            resources:
+              - label: OWASP Top 10 (2021)
+                url: 'https://owasp.org/Top10/'
+                kind: link
+              - label: OWASP ASVS verification standard
+                url: 'https://owasp.org/www-project-application-security-verification-standard/'
+                kind: link
+              - label: OWASP HTTP security headers cheat sheet
+                url: 'https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html'
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain common OWASP application risks using concrete data flows.
+              - Select authorization, validation, encoding and session controls.
+              - Evaluate the limits of a security header or scanner finding.
+
+              ## Why this matters
+              A web application receives untrusted input. It must decide who can perform each action and keep input from becoming executable instructions.
+
+              ## Core concepts
+              Authentication asks who you are. Authorization asks whether you may perform this action on this resource. Check authorization on the server for every protected operation. Hiding an administrator button in the browser does not prevent a direct request. Broken access control includes missing checks and trusting a user-supplied account or object identifier. Test ownership using your own synthetic users.
+
+              Injection occurs when untrusted input is interpreted as code or a query. Parameterized SQL statements keep values separate from query structure. Prepared parameters do not repair an unsafe table name or arbitrary SQL expression. Validate input shape, length and allowed format on the server. Then encode output for its destination: HTML, HTML attributes, URLs and JavaScript need different handling.
+
+              Cross-site scripting, or XSS, is an output-handling problem. Use correct HTML encoding and avoid unsafe rendering APIs. A Content Security Policy, or CSP, restricts which scripts and other resources a page loads. It complements safe rendering, not authorization or query binding. Test a compatible policy against application behavior.
+
+              Cross-site request forgery, or CSRF, abuses a browser's authenticated state during an unintended request. SameSite cookies reduce some cross-site sending. Combine suitable cookies, origin or token checks and safe HTTP methods for state changes. CORS controls browser exposure of cross-origin responses, not server-side authorization.
+
+              Server-side request forgery, or SSRF, happens when a server fetches a destination influenced by untrusted input. An attacker might reach a service the user could not access directly. Allow known destinations and egress routes, reject unsupported schemes and prevent redirects or DNS changes from bypassing the policy. Network egress rules add a second layer.
+
+              Misconfiguration includes debug output, excessive privileges and unintended services. Vulnerable components need supported versions, dependency inventories and a patch process. Integrity failures cover unsafe updates, untrusted dependencies and unverified pipelines. Authentication failures include weak recovery flows and missing rate controls. Cryptographic failures include exposed secrets or unsuitable password storage; do not invent custom cryptography.
+
+              Logging failures leave detection and investigation weak. Record security-relevant events with correlation identifiers, but exclude passwords, tokens and unnecessary personal data. Protect log access and retention. HSTS requires compatible browsers to use HTTPS for a host; deploy it on a correctly protected HTTPS site.
+
+              ## Worked example
+              A search form passes one application value to a database cursor. Parameter syntax depends on the database driver; do not quote the placeholder.
+              ```python
+              cursor.execute(
+                  "SELECT title FROM courses WHERE title = ?",
+                  (search_value,)
+              )
+              ```
+              Return results through a safe HTML renderer. Test valid searches, invalid types, long inputs and different user roles.
+
+              ## Common mistakes
+              An endpoint that returns 403 is not automatically safe; test the intended authorization rule. A CSP can be overly permissive or break functionality. A scanner may miss business-logic issues. Fixes need evidence from normal and boundary cases, not one successful request.
+
+              ## Key terms
+              - Authorization: A decision about access to a resource or action.
+              - Parameterization: Binding data separately from query structure.
+              - Contextual encoding: Making output safe for its intended destination.
+              - CSRF: An unintended authenticated cross-site request.
+              - SSRF: A server request influenced to reach an unintended destination.
+
+              ## Check your understanding
+              1. Which server check prevents one user reading another user's order?
+              2. Why does SameSite not replace CSRF verification?
+              3. Which control prevents SSRF reaching an unintended network destination?
+
+              ## Further reading
+              Use the OWASP Top 10 and ASVS resources to connect categories to verifiable requirements. Consult the header cheat sheet before adapting CSP or HSTS for a real application.
+          - slug: authorized-owasp-labs
+            kind: lab
+            title: Find and plan fixes in authorized web labs
+            summary: Work through guided web security labs and propose local code fixes with regression evidence.
+            duration_min: 60
+            resources:
+              - label: PortSwigger Web Security Academy
+                url: 'https://portswigger.net/web-security'
+                kind: link
+              - label: OWASP Top 10 (2021)
+                url: 'https://owasp.org/Top10/'
+                kind: link
+            content_md: |
+              ## Goal
+              Explore two guided lab exercises and design fixes for the vulnerable behaviors. Record impact, root cause and retest evidence without using the techniques against another person's system.
+
+              ## Before you start
+              Allow 60 minutes and use a modern browser. PortSwigger Web Security Academy provides free guided labs. If its service is unavailable, use OWASP Juice Shop running only on localhost, following its current official tutorial. Choose comparable login/search and untrusted-output exercises; record which environment you used.
+
+              ## Steps
+              1. Create a separate browser profile for labs. Do not install unknown extensions. Open the Academy, read the ethical guidance and select a beginner SQL-injection lab. Expected result: you have an isolated lab identity and an authorized target.
+
+              2. Follow the lab's guided lesson, then record why the behavior violates intended access or input handling. Summarize the impact instead of publishing working credentials or payloads. Expected result: your finding names the affected function and evidence, with no reusable secret.
+
+              3. Select a beginner cross-site-scripting lab. Work only in that lab and record the boundary between trusted application markup and untrusted data. Expected result: you can distinguish a rendering defect from a request that the server authorized incorrectly.
+
+              4. Build a local training example for a fix. Use a synthetic database and application variable, not a real account. The following query uses parameter binding supported by a compatible driver.
+              ```python
+              cursor.execute(
+                  "SELECT id FROM users WHERE email = ?",
+                  (email,)
+              )
+              ```
+              Expected result: the value is passed separately, and application code returns a constant synthetic result. This example is not a complete login system.
+
+              5. Write a safe-output test for local code. Confirm that a synthetic display value appears as text, not as an executable HTML element. If you build an HTML page, render the value through a safe text API and review it in a local browser. Expected result: the text remains text and the page does not run it as a script.
+
+              6. Draft an authorization test using two fictional users. User A owns record A; user B requests record A and must be refused. Expected result: the test checks server behavior, not whether a menu item is hidden. Do not test real accounts or change another user's data.
+
+              7. Record a retest plan for each finding: reproduction evidence, fix, expected behavior, boundary cases and reviewer. Expected result: every claim has a safe test and a limitation. Mark untested fixes honestly.
+
+              ## Expected result
+              Two lab summaries, two local fix designs and a regression checklist. Keep private session tokens and real credentials out of the document.
+
+              ## Stretch challenge
+              Explore an access-control lab using only the accounts and objects supplied by that lab. Explain why changing a visible identifier is not enough to prove authorization is broken.
+
+              ## Troubleshooting
+              - If a lab login fails, use its reset and account guidance; do not seek another user's session.
+              - If the local app will not start, use the documented Academy route instead of installing unverified packages.
+              - If a policy breaks rendering, document the compatibility issue and review the policy; do not disable all protection.
+
+              ## Safety and ethics
+              Use only authorized labs or systems you own. Do not publish exploit recipes, collect third-party data or scan production applications without written permission.
+          - slug: vulnerability-report-and-fixes
+            kind: assessment
+            title: Submit a vulnerability report and fixes
+            summary: Document application defects, proposed controls and a bounded verification plan.
+            duration_min: 60
+            resources:
+              - label: OWASP ASVS verification standard
+                url: 'https://owasp.org/www-project-application-security-verification-standard/'
+                kind: link
+            content_md: |
+              ## Task brief
+              A fictional helpdesk application exposes search results, profile links and an export feature. A reviewer describes possible missing object-ownership checks, unsafe output rendering and verbose errors. These are untested design concerns, not confirmed production incidents.
+
+              ## What to deliver
+              - Three findings with affected function, hypothesis, impact and evidence needed.
+              - A severity rationale that explains likelihood, exposure and business impact.
+              - One fix and regression test per finding, including authorization boundary cases.
+              - A lab evidence section identifying the authorized environment and sanitized result.
+              - A retest plan and residual-risk statement, including untested items.
+
+              Submit a URL to your project or repository. Remove account identifiers, session tokens and exploit payloads. Describe a safe reproduction or reference the supplied lab result instead of exposing attack instructions.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Findings and evidence | 30% | Clear hypotheses, impact and authorized evidence | Findings recorded with limited proof | Unsupported incident claims |
+              | Fixes and regression tests | 30% | Root-cause fixes with positive and negative cases | Some useful controls or tests | Surface-only fixes or no verification |
+              | Prioritization | 25% | Contextual severity and residual risk | Basic impact ranking | Severity based only on tool output |
+              | Safety and clarity | 15% | Sanitized evidence and readable report | Minor omissions | Secrets or unsafe instructions |
+
+              ## Self-check before submitting
+              Verify that every finding separates confirmed observations from hypotheses. Confirm the tests use synthetic users, do not disclose data and retest the underlying behavior rather than a single response code.
+
+              ## Reflection
+              Which finding requires a design change rather than a configuration change? Explain how you would obtain evidence of that change without disrupting users.
+        quiz:
+          title: Web application security quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which SQL protection separates query structure from an untrusted value?
+              explanation_md: Parameter binding treats the value as data rather than query structure. String-building workarounds do not provide that separation.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Use supported parameterized queries
+                  correct: true
+                - label: Remove all spaces from input
+                  correct: false
+                - label: Hide the search form
+                  correct: false
+            - kind: true_false
+              prompt_md: A restrictive Content-Security-Policy fixes missing server-side authorization.
+              explanation_md: CSP restricts browser resource loading and script execution. It cannot replace a server decision about whether a user may access a record.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which practices reduce SSRF exposure?
+              explanation_md: Destination allowlists and restricted egress limit unintended requests. Accepting every URL scheme removes protections, and redirects must also be checked.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Allow known required destinations
+                  correct: true
+                - label: Restrict outbound network routes
+                  correct: true
+                - label: Recheck redirect destinations against policy
+                  correct: true
+                - label: Allow every scheme for flexibility
+                  correct: false
+            - kind: true_false
+              prompt_md: A vulnerability report should describe the affected behavior and its impact without exposing live credentials.
+              explanation_md: Reviewers need reproducible, bounded evidence. Credentials and session tokens create additional harm and are unnecessary for the report.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: single_choice
+              prompt_md: A user submits an order identifier belonging to another user. What is the essential server check?
+              explanation_md: The server must authorize access to that object for the authenticated user. A hidden link, client-side validation or a 404 alone does not prove the access rule is enforced.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Verify ownership and the required permission for this operation
+                  correct: true
+                - label: Trust the identifier because it is a number
+                  correct: false
+                - label: Return a random page without checking access
+                  correct: false
+
+      - slug: linux-windows-hardening-and-cryptography
+        title: Linux and Windows hardening with cryptography basics
+        summary: Choose secure configurations for users, services, devices and keys. Practice on a disposable Linux VM and explain when to use hashing, encryption and signatures.
+        objectives:
+          - Explain patching, privilege separation, firewall rules and audit logging.
+          - Identify Windows device protections and their recovery dependencies.
+          - Distinguish cryptographic tools and justify key-management decisions.
+        estimated_minutes: 180
+        standards:
+          - name: NIST SP 800-53 Rev. 5
+            url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final'
+            note: Selected access, audit and protection principles guide hardening.
+          - name: CIS Controls
+            url: 'https://www.cisecurity.org/controls'
+            note: Configuration and vulnerability management inform the checklist.
+          - name: Bloom's revised taxonomy
+            url: 'https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/'
+        lessons:
+          - slug: hardening-and-crypto
+            kind: concept
+            title: Harden systems and use cryptography deliberately
+            summary: Explain proportionate operating-system controls and the differences between hashing, encryption and signatures.
+            duration_min: 35
+            resources:
+              - label: NIST SP 800-53 Rev. 5
+                url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final'
+                kind: link
+              - label: Linux manual pages
+                url: 'https://man7.org/linux/man-pages/'
+                kind: link
+              - label: OWASP TLS cheat sheet
+                url: 'https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html'
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain Linux and Windows hardening priorities and recovery dependencies.
+              - Distinguish hashing, encryption, signatures and password derivation.
+              - Select supported configurations without inventing cryptographic algorithms.
+
+              ## Why this matters
+              An application can be secure while its host is unpatched or its keys are exposed. Hardening reduces unnecessary services and privileges. Cryptographic choices must match the intended protection goal.
+
+              ## Core concepts
+              Patch supported operating systems, browsers and services. Read release notes and test important changes before rollout. Remove unused services only after checking dependencies.
+
+              Separate normal and administrative accounts. Use administrator access only for approved tasks. Review stale accounts, groups and service permissions. On Linux, use a supported package manager, scoped sudo policy and an administration-console backup. Check owner, group and mode rather than assuming 777 is convenient.
+
+              Protect SSH keys and the server. Use supported algorithms, a personal-key passphrase and appropriate file permissions. Do not disable password login until another authorized route works. Review root login and authentication settings, test configuration before reloading and keep a second console. Restrict SSH sources where possible.
+
+              A host firewall such as ufw enforces explicit inbound rules. Document needed services and sources, test local access and inspect effective rules. Firewalls do not replace application authorization.
+
+              Review Linux authentication and service logs. Configure relevant audit events where auditd is supported and protect log permissions. Windows Event Log captures system and security events; forwarding supports centralized review. Synchronize time and use correlation identifiers. Confirm event context and version rather than trusting an ID alone.
+
+              BitLocker protects supported Windows volumes when enabled and configured. Protect recovery keys and test authorized recovery. Microsoft Defender needs current definitions and suitable settings; a scan is not a guarantee. User Account Control supports elevation control, but does not replace least privilege.
+
+              | Tool | Purpose | Important limit |
+              | --- | --- | --- |
+              | Symmetric encryption | Protect confidentiality with a shared key | Anyone with the key can decrypt |
+              | Public-key encryption | Use a public key to encrypt and private key to decrypt | Private-key recovery and trust matter |
+              | Hashing | Produce a fixed-size digest | Not encryption or a standalone password-storage method |
+              | Keyed hashing | Authenticate a message with a secret | Depends on correct key management |
+              | Password derivation | Derive a key or verifier | Use a supported function, appropriate parameters and salt |
+              | Digital signature | Verify origin and integrity | Validate the signer's key and trust |
+
+              TLS combines public-key authentication with protected session keys and symmetric encryption. Certificate validation checks the chain and hostname. Keep private keys restricted, support rotation and revocation, and remove unused keys. Encrypted backups are useless without a recoverable key. Escrow or recovery access must be tightly authorized.
+
+              ## Worked example
+              Protect a backup against theft with supported encryption and a protected key. Retain an authorized recovery-key copy in a vault. Test a harmless-file restore; ciphertext alone cannot recover a lost key.
+
+              ## Common mistakes
+              A hash proves that observed bytes match a recorded digest, not that the file is safe. Changing algorithms without reviewing compatibility can break services. An administrator password does not fix unnecessary network exposure.
+
+              ## Key terms
+              - Patch: A supported update correcting or improving software.
+              - Least privilege: Access limited to the required task.
+              - Salt: A password-derivation input that varies outputs.
+              - Rotation: Replacing keys while preserving access.
+              - Recovery key: Protected material needed to restore access.
+
+              ## Check your understanding
+              1. Why should hashing not replace encryption for a private file?
+              2. What recovery route should exist before disabling SSH password login?
+              3. Which risk remains if the backup is encrypted but its key is lost?
+
+              ## Further reading
+              Use the Linux manual pages for specific commands and the TLS cheat sheet for supported transport configurations. Consult official Windows documentation before changing device encryption settings.
+          - slug: harden-linux-vm
+            kind: lab
+            title: Harden a disposable Linux VM
+            summary: Build a documented baseline, apply safe updates and restrict services on a local virtual machine.
+            duration_min: 60
+            resources:
+              - label: Linux manual pages
+                url: 'https://man7.org/linux/man-pages/'
+                kind: link
+              - label: CIS Controls
+                url: 'https://www.cisecurity.org/controls'
+                kind: link
+            content_md: |
+              ## Goal
+              Apply a small, reversible hardening checklist to a disposable Ubuntu or Debian VM. Record evidence of identity, updates, firewall state and a verified recovery path.
+
+              ## Before you start
+              Allow 60 minutes, use a local VM with a snapshot and a console you can access. Do not apply this lab to a remote production server. Keep the original state recoverable. Run commands in the VM terminal; choose supported software versions and review each change.
+
+              ## Steps
+              1. Record the baseline. Check the account, package list and supported release.
+              ```bash
+              id
+              cat /etc/os-release
+              dpkg-query -W -f='${binary:Package}\n' | sort > /tmp/packages-before.txt
+              ss -lnt
+              ```
+              Expected result: you have an unprivileged identity, release information, sorted packages and local listening TCP services. These files contain no authentication secrets.
+
+              2. Update supported software in the disposable VM.
+              ```bash
+              sudo apt-get update
+              sudo apt-get upgrade -y
+              ```
+              Expected result: supported packages update successfully. A failure is recorded rather than bypassed with unchecked repositories. Do not run a full release upgrade for this exercise.
+
+              3. Create a separate normal account only if your lab policy permits.
+              ```bash
+              sudo adduser secstudent
+              ```
+              Expected result: an interactive password prompt creates a nonadministrative account. Keep your existing administration console working; do not edit sudoers by hand.
+
+              4. Apply an explicit inbound firewall policy.
+              ```bash
+              sudo apt-get install -y ufw
+              sudo ufw default deny incoming
+              sudo ufw default allow outgoing
+              sudo ufw enable
+              sudo ufw status verbose
+              ```
+              Expected result: incoming traffic is denied by default and outgoing traffic is allowed. If you intentionally need SSH from another host, document and permit that source separately; this local-only exercise does not require an open SSH port.
+
+              5. Generate a disposable key for permission inspection.
+              ```bash
+              ssh-keygen -t ed25519 -f "$HOME/.ssh/lab_hardening_key"
+              chmod 600 "$HOME/.ssh/lab_hardening_key"
+              chmod 644 "$HOME/.ssh/lab_hardening_key.pub"
+              ls -l "$HOME/.ssh/lab_hardening_key"*
+              ```
+              Expected result: the private key is readable only by its owner; the public key is readable. Enter a test passphrase interactively. Do not paste it into the report.
+
+              6. Review, rather than blindly change, SSH configuration.
+              ```bash
+              grep -En '^(PasswordAuthentication|PermitRootLogin|PubkeyAuthentication)' /etc/ssh/sshd_config
+              ls -l /var/log/auth.log
+              ```
+              Expected result: configured directives or no matches appear, followed by a log path if present. Defaults may apply when directives are absent. If the log is missing, use `journalctl -n 5` and record the difference.
+
+              7. Restore a harmless file from the VM snapshot or a separately approved backup. Record the procedure, elapsed time and verification. Expected result: the test proves a recovery method without deleting the current working state.
+
+              ## Expected result
+              A baseline, update result, firewall output, key-permission output and recovery test. Explain any skipped change and its reason.
+
+              ## Stretch challenge
+              Plan a Windows hardening comparison covering BitLocker recovery, Defender updates and administrator separation. Use a separately authorized Windows lab; do not change the Linux VM to imitate Windows settings.
+
+              ## Troubleshooting
+              - If ufw is unavailable, use the VM's supported firewall tool and record the equivalent rules.
+              - If SSH settings are included from another file, inspect the effective configuration and official guidance before changing them.
+              - If the snapshot restore fails, stop and repair recovery before further changes.
+
+              ## Safety and ethics
+              Keep the VM local and authorized. Never publish private keys, disable a working administration route or alter employer-managed devices.
+          - slug: hardening-report
+            kind: assessment
+            title: Submit a hardening report
+            summary: Explain configuration choices, verification evidence and recovery dependencies.
+            duration_min: 60
+            resources:
+              - label: NIST SP 800-53 Rev. 5
+                url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final'
+                kind: link
+            content_md: |
+              ## Task brief
+              A fictional lab team uses a Linux VM with an unnecessary listening service and an SSH configuration that has not been reviewed. A Windows laptop has encryption recovery information in an undocumented location. Both teams need usable systems, not a checklist applied blindly.
+
+              ## What to deliver
+              - A baseline and inventory of the services, users and protections in scope.
+              - At least four hardening decisions with rationale, owner and rollback step.
+              - Evidence for effective firewall rules and key or device recovery.
+              - A supported update and logging review plan.
+              - A cryptographic selection section explaining one hashing and one encryption use.
+
+              Submit a URL to your project or repository. Sanitize hostnames, keys, passwords and personal identifiers. Include text evidence where possible; do not publish private-key files or raw authentication tokens.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Configuration analysis | 30% | Explicit exposure, purpose and least privilege | Main settings reviewed | Blind checklist or unsafe change |
+              | Verification and rollback | 30% | Effective state and recovery evidence | Some tests and rollback steps | No way back or untested claims |
+              | Cryptographic decisions | 25% | Correct purpose, key and recovery reasoning | Basic distinction with missing detail | Confuses hashing with encryption |
+              | Safety and clarity | 15% | Sanitized evidence and accessible report | Minor omissions | Leaks keys or credentials |
+
+              ## Self-check before submitting
+              Confirm the report identifies whether settings are configured, defaulted or untested. Check that encryption has a protected recovery path and that firewall claims use effective rules rather than intended rules only.
+
+              ## Reflection
+              Which hardening change carries the highest risk of disrupting access? Describe how you would test it without creating an unrecoverable lockout.
+        quiz:
+          title: Hardening and cryptography quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which use correctly matches hashing?
+              explanation_md: A digest can help verify that bytes match a recorded value. Hashing does not preserve recoverable plaintext for private-file encryption.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Compare a file digest with a trusted recorded digest
+                  correct: true
+                - label: Recover a file from a one-way hash
+                  correct: false
+                - label: Replace a backup encryption key with a digest
+                  correct: false
+            - kind: true_false
+              prompt_md: Patching every package guarantees that a system has no vulnerabilities.
+              explanation_md: Patching addresses supported software weaknesses but does not cover every configuration, design or zero-day risk. Authorization and recovery still need review.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which are legitimate Windows hardening tasks?
+              explanation_md: BitLocker, Defender and UAC support distinct protections when configured and recoverable. Allowing every user permanent administrator access does not support least privilege.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Protect the BitLocker recovery key
+                  correct: true
+                - label: Keep Defender definitions current
+                  correct: true
+                - label: Review UAC and administrator use
+                  correct: true
+                - label: Grant permanent administrator access to everyone
+                  correct: false
+            - kind: true_false
+              prompt_md: Encrypted backups need a protected, tested recovery path for their keys.
+              explanation_md: Encryption protects confidentiality but makes the key essential to recovery. Test restoration and protect authorized recovery access.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which firewall approach is most defensible for a small host?
+              explanation_md: Deny unnecessary inbound traffic and explicitly permit required services and sources. Opening all ports for convenience removes the intended boundary.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Explicit allow rules with a default-deny inbound policy
+                  correct: true
+                - label: Permit every inbound port but add a password
+                  correct: false
+                - label: Disable logging after enabling the firewall
+                  correct: false
+
+      - slug: incident-response-and-logging
+        title: Incident response and logging
+        summary: Follow a lifecycle from preparation to lessons learned and triage synthetic evidence. Build a playbook that preserves evidence, coordinates decisions and tests recovery.
+        objectives:
+          - Explain incident-response phases, roles and log sources.
+          - Analyze authored log samples without assuming an alert confirms an incident.
+          - Create a safe containment, recovery and communication playbook.
+        estimated_minutes: 240
+        standards:
+          - name: NIST Cybersecurity Framework 2.0
+            url: 'https://www.nist.gov/cyberframework'
+            note: Detection, response and recovery themes structure the playbook.
+          - name: OWASP logging cheat sheet
+            url: 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html'
+            note: Security event logging and protection inform triage.
+          - name: Bloom's revised taxonomy
+            url: 'https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/'
+        lessons:
+          - slug: incident-response-and-evidence
+            kind: concept
+            title: Respond methodically and preserve evidence
+            summary: Explain the incident-response lifecycle, useful log sources and safe decisions during phishing or ransomware.
+            duration_min: 30
+            resources:
+              - label: NIST Cybersecurity Framework 2.0
+                url: 'https://www.nist.gov/cyberframework'
+                kind: link
+              - label: CISA StopRansomware guidance
+                url: 'https://www.cisa.gov/stopransomware'
+                kind: link
+              - label: OWASP logging cheat sheet
+                url: 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html'
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain the NIST SP 800-61 overview lifecycle.
+              - Select evidence sources and describe their limits.
+              - Plan safe response and recovery decisions for a simulated incident.
+
+              ## Why this matters
+              During an incident you must act with incomplete information. Rushing to isolate, delete or restart can remove evidence or cause further disruption. A documented playbook helps you preserve safety while making decisions that another person can review.
+
+              ## Core concepts
+              The NIST SP 800-61 overview groups response into preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. Activities overlap. Containment limits spread, eradication removes the cause, and recovery restores trusted service. The post-incident review examines failures and improvements.
+
+              Preparation covers authority, contacts, logs, backups and practice. Assign a response lead, investigator, communications owner and decision maker. Keep contacts outside potentially unavailable systems. Define specialist escalation and approval for disruptive actions.
+
+              Logs provide evidence, not certainty. Linux syslog and journal show authentication and service events. Windows Event Log captures system and security events. Web logs may show time, source, path, status and size; user-agent values can be spoofed. Confirm timestamp format and timezone.
+
+              A SIEM aggregates and correlates logs, but poor source coverage or noisy rules can mislead. Start with an alert hypothesis, inspect raw events, then correlate identity, device and service activity. A failed login may be a typo. Repeated failures followed by unusual successful activity deserve escalation. Preserve both the original evidence and a copy used for analysis.
+
+              Indicators of compromise, or IoCs, may include an unexpected connection or service account export. They are observations, not proof of a particular attacker. A known file digest can help identify a sample, but a hash is not a safe file and hashing does not decrypt it. Document confidence and what would confirm or reject each hypothesis.
+
+              For phishing, save the original message through the authorized process, report it to the security team and use a separate trusted route to verify account activity. Do not open unknown attachments, forward credentials or run links outside an approved lab. If compromise is suspected, follow the organization's reset and session-revocation procedure.
+
+              Ransomware may combine encryption with extortion. Use CISA's StopRansomware guidance for official reporting resources. Disconnect only under authorized procedures; abrupt shutdown can destroy volatile evidence. Coordinate through a separate trusted channel. Protect recoverable backups before restoration. Payment does not establish reliable recovery.
+
+              Record the original file, hash, collection time, collector and access history. Log who held evidence and where it is stored. Restrict logs; share only what is necessary. Preserve evidence before host changes where feasible; document changes.
+
+              ## Worked example
+              At 10:01, a log shows three failed logins. At 10:03, a report service exports data twice. At 10:04, the same account as the failed logins successfully logs in from the external test address. This synthetic pattern warrants investigation. It does not establish that the external user was authorized or that data left the organization.
+
+              ## Common mistakes
+              Treating a SIEM alert as a confirmed breach, deleting the only logs to clean up, skipping backup protection or declaring recovery before validating access and monitoring. A communication update should say what is known, what is being checked and who owns the next action.
+
+              ## Key terms
+              - Incident: A confirmed or suspected event requiring response.
+              - Triage: Initial analysis to establish scope and priority.
+              - SIEM: A system aggregating and correlating security events.
+              - IoC: An indicator that can help assess possible compromise.
+              - Chain of custody: A record of evidence handling and transfer.
+
+              ## Check your understanding
+              1. What should containment protect before a destructive investigation?
+              2. Why is a failed-login count alone insufficient?
+              3. Which actions must be authorized before isolating or restoring a production service?
+
+              ## Further reading
+              Review the CISA ransomware resources and OWASP logging guidance in the resources. Use the NIST framework for response and recovery themes when drafting your playbook.
+          - slug: triage-simulated-incident
+            kind: lab
+            title: Triage a synthetic application incident
+            summary: Analyze authored JSON logs and produce a timeline, hypotheses and containment playbook.
+            duration_min: 60
+            resources:
+              - label: OWASP logging cheat sheet
+                url: 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html'
+                kind: link
+              - label: NIST Cybersecurity Framework 2.0
+                url: 'https://www.nist.gov/cyberframework'
+                kind: link
+            content_md: |
+              ## Goal
+              Triage a fictional application incident using read-only analysis. Identify the sequence, distinguish normal service activity from suspicious activity and write a response plan.
+
+              ## Before you start
+              Allow 60 minutes, use Python 3 and a text editor. The following JSON Lines records are authored training data, not real customer events. Paste them into a local file named `incident.jsonl` in an empty lab folder. Keep the file unchanged after hashing it.
+
+              ```jsonl
+              {"ts":"2026-01-15T10:00:00Z","source_ip":"192.0.2.10","account":null,"path":"/health","status":200,"bytes":20,"user_agent":"monitoring"}
+              {"ts":"2026-01-15T10:01:00Z","source_ip":"198.51.100.42","account":null,"path":"/login","status":401,"bytes":180,"user_agent":"browser"}
+              {"ts":"2026-01-15T10:01:01Z","source_ip":"198.51.100.42","account":null,"path":"/login","status":401,"bytes":180,"user_agent":"browser"}
+              {"ts":"2026-01-15T10:01:02Z","source_ip":"198.51.100.42","account":null,"path":"/login","status":401,"bytes":180,"user_agent":"browser"}
+              {"ts":"2026-01-15T10:01:04Z","source_ip":"198.51.100.42","account":null,"path":"/login","status":403,"bytes":150,"user_agent":"browser"}
+              {"ts":"2026-01-15T10:02:00Z","source_ip":"192.0.2.10","account":"alice","path":"/login","status":200,"bytes":220,"user_agent":"browser"}
+              {"ts":"2026-01-15T10:03:00Z","source_ip":"192.0.2.25","account":"svc-report","path":"/api/export","status":200,"bytes":600,"user_agent":"service"}
+              {"ts":"2026-01-15T10:03:01Z","source_ip":"192.0.2.25","account":"svc-report","path":"/api/export","status":200,"bytes":620,"user_agent":"service"}
+              {"ts":"2026-01-15T10:04:00Z","source_ip":"198.51.100.42","account":"alice","path":"/login","status":200,"bytes":220,"user_agent":"browser"}
+              {"ts":"2026-01-15T10:04:05Z","source_ip":"198.51.100.42","account":"alice","path":"/admin/settings","status":403,"bytes":150,"user_agent":"browser"}
+              ```
+
+              ## Steps
+              1. Record the scope and SHA-256 digest before analysis.
+              ```bash
+              sha256sum incident.jsonl
+              ```
+              Expected result: a digest identifies the original file. Record it separately and do not edit the original during this lab.
+
+              2. Run this read-only parser in the same directory.
+              ```python
+              import json
+              from pathlib import Path
+              rows = [json.loads(line) for line in Path('incident.jsonl').read_text().splitlines() if line]
+              print('rows', len(rows))
+              for code in (200, 401, 403):
+                  print(code, sum(row['status'] == code for row in rows))
+              exports = [row for row in rows if row['path'] == '/api/export' and row['status'] == 200]
+              print('exports', len(exports))
+              print('export accounts', sorted({row['account'] for row in exports}))
+              print('external success', sorted({row['account'] for row in rows if row['source_ip'] == '198.51.100.42' and row['status'] == 200}))
+              ```
+              Expected result: 10 rows, status counts 5, 3 and 2 for 200, 401 and 403; two exports; export account `svc-report`; external success account `alice`.
+
+              3. Build a UTC timeline with observation, source and confidence. Include the successful internal login and service exports rather than filtering them out. Expected result: the timeline exposes the sequence, including activity after the failures.
+
+              4. Draft hypotheses. Consider mistyped password, unexpected external authentication, an approved scheduled export or compromised service credentials. For each, list evidence to obtain from an authorized owner. Expected result: you have alternatives, not an unsupported attacker identity.
+
+              5. Write a playbook decision tree. State who approves account suspension, service isolation, session revocation and backup restoration. Use fictional contact roles, not live personal contacts. Expected result: high-impact decisions have owners and rollback considerations.
+
+              6. Specify safe evidence preservation: original digest, access log, timestamp, collector and restricted storage. Explain what should be collected before host changes. Expected result: the plan preserves useful evidence without promising to collect third-party systems.
+
+              ## Expected result
+              A timeline, four hypotheses, decision tree and preservation checklist. This dataset does not contain enough evidence to prove data theft or an attack.
+
+              ## Stretch challenge
+              Add a final denial record and explain how its absence changes your response threshold, not the conclusion about the earlier successful request.
+
+              ## Troubleshooting
+              - If the parser cannot find the file, check the current directory and filename.
+              - If JSON parsing fails, check quotes, commas and line breaks without editing the preserved original.
+              - If the digest differs, preserve both versions and document what changed.
+
+              ## Safety and ethics
+              Analyze only authored samples or authorized logs. Do not contact the displayed source, isolate a production system or reset accounts based on this fictional exercise.
+          - slug: incident-response-playbook
+            kind: assessment
+            title: Submit an incident response playbook
+            summary: Design a tested response process with clear evidence, authority and recovery criteria.
+            duration_min: 60
+            resources:
+              - label: CISA StopRansomware guidance
+                url: 'https://www.cisa.gov/stopransomware'
+                kind: link
+            content_md: |
+              ## Task brief
+              A fictional small business has cloud email, a web application and offline backups. A security alert reports unusual exports, but no incident has been confirmed. The business has no dedicated 24-hour security team and needs realistic escalation criteria.
+
+              ## What to deliver
+              - A response checklist covering preparation through lessons learned.
+              - Roles, escalation triggers and placeholders for contacts and authority.
+              - Log and evidence collection steps with chain of custody and privacy limits.
+              - Containment, restore and verification criteria, including rollback considerations.
+              - A communication outline and a tabletop test plan.
+
+              Submit a URL to your project or repository. Use sanitized training logs or a written scenario. Do not submit customer data, credentials, real contact details or unsupported attacker attribution.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Lifecycle and authority | 25% | Clear phases, owners and approval thresholds | Basic phases with incomplete escalation | Unassigned actions or destructive defaults |
+              | Evidence and triage | 25% | Preserves source, separates hypotheses | Useful log checks with gaps | Treats alerts as proof or loses evidence |
+              | Containment and recovery | 30% | Protects backups and verifies trusted restoration | Some recovery steps with unclear criteria | Untested restore or deleted backups |
+              | Communication and testing | 20% | Need-to-know updates and tabletop exercises | Basic reporting plan | No communication or exercise |
+
+              ## Self-check before submitting
+              Confirm that isolation is authorized, backups are protected before restoration and recovery includes service checks, credential review and monitoring. Verify external reporting steps reference the applicable jurisdiction rather than an invented requirement.
+
+              ## Reflection
+              What information would change your response from watchful analysis to emergency containment? Describe the evidence and authority needed before that decision.
+        quiz:
+          title: Incident response and logging quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which activity primarily removes the cause of an incident after containment?
+              explanation_md: Eradication addresses the underlying cause, such as the affected entry point or malicious component. Recovery restores trusted service afterward.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Eradication
+                  correct: true
+                - label: Recovery
+                  correct: false
+                - label: Communication
+                  correct: false
+            - kind: true_false
+              prompt_md: A SIEM alert always proves that an incident occurred.
+              explanation_md: SIEM rules can produce false positives and miss events because of poor data coverage. Analysts must inspect raw evidence and context.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which evidence-handling practices support investigation quality?
+              explanation_md: Hashes, UTC timestamps and limited access preserve and protect evidence. Deleting original logs destroys the source needed to verify the analysis.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Record a hash of the original evidence
+                  correct: true
+                - label: Normalize timestamps to UTC with timezone noted
+                  correct: true
+                - label: Restrict access to sensitive logs
+                  correct: true
+                - label: Delete original logs after copying them
+                  correct: false
+            - kind: true_false
+              prompt_md: Recovery should verify that restored service works and that monitoring continues.
+              explanation_md: Working service is necessary but not sufficient. Recovery should also confirm expected security state and detect renewed suspicious activity.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: single_choice
+              prompt_md: You receive a suspicious phishing email. What is the safest initial response?
+              explanation_md: Preserve the message through the authorized security process and verify account activity through a trusted channel. Following its links or forwarding credentials can create additional exposure.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Preserve and report it, then use a separate trusted verification route
+                  correct: true
+                - label: Open every attachment to determine intent
+                  correct: false
+                - label: Reply with your account password to test the sender
+                  correct: false
+    exam:
+      title: Intermediate level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: true_false
+          prompt_md: Authentication identifies the actor, while authorization determines permitted access to a resource.
+          explanation_md: These decisions answer different questions. An authenticated user may still lack permission for the requested action.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which statement correctly distinguishes symmetric encryption from hashing?
+          explanation_md: Symmetric encryption uses a shared key for decryption. Hashing produces a digest and is not a reversible method for recovering encrypted plaintext.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: Symmetric encryption uses a shared key; hashing is not encryption
+              correct: true
+            - label: Both always recover the original plaintext
+              correct: false
+            - label: Hashing requires a private key for decryption
+              correct: false
+        - kind: single_choice
+          prompt_md: A search value must remain data within a SQL query. What should you implement?
+          explanation_md: Supported parameter binding separates values from query structure. Server-side validation remains useful but is not a substitute for binding.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Server validation and supported parameterized queries
+              correct: true
+            - label: A hidden form field
+              correct: false
+            - label: Removal of every punctuation character from all input
+              correct: false
+        - kind: true_false
+          prompt_md: SameSite cookies can reduce some CSRF risk but do not replace origin or token checks where needed.
+          explanation_md: Cookie behavior varies with site relationships and browser handling. Server-side request verification remains important for sensitive state changes.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: A failed-login alert lacks success events, service logs and account context. What is the best next action?
+          explanation_md: Collect correlated authorized evidence before deciding the incident is confirmed. A failure count alone has limited diagnostic value.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: Inspect related logs and build a timeline with confidence labels
+              correct: true
+            - label: Declare a confirmed breach immediately
+              correct: false
+            - label: Delete the alert to reduce false positives
+              correct: false
+        - kind: single_choice
+          prompt_md: An application has no reported scanner findings but accepts another user's order identifier. What is the best assessment?
+          explanation_md: The object-ownership check is a security-critical behavior that a scanner may miss. Missing findings do not establish safe authorization.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: The scan is incomplete evidence; test server-side ownership authorization
+              correct: true
+            - label: The scanner guarantees no access-control issue exists
+              correct: false
+            - label: Adding a CSP removes the need to test ownership
+              correct: false
+        - kind: single_choice
+          prompt_md: A firewall is enabled, but its effective policy allows all inbound traffic. What is the strongest conclusion?
+          explanation_md: A running firewall does not establish a restrictive policy. Inspect effective rules and required sources and services before treating it as a control.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: The configuration needs review because enabled is not the same as restrictive
+              correct: true
+            - label: The host has no network risk
+              correct: false
+            - label: Encryption at rest fixes the permissive rule
+              correct: false
+        - kind: single_choice
+          prompt_md: During a ransomware exercise, which sequence is most defensible?
+          explanation_md: Authorized containment and evidence preservation protect investigation while backup protection supports recovery. Deleting backups or promising recovery for payment creates avoidable risk.
+          bloom: create
+          difficulty: hard
+          options:
+            - label: Preserve evidence, contain with approval, protect backups and validate recovery
+              correct: true
+            - label: Delete every log and assume a payment guarantees restoration
+              correct: false
+            - label: Restore without checking trusted state or monitoring
+              correct: false
+  - level: expert
+    title: 'Expert: design and govern security programs'
+    summary: Combine technical and organizational decisions into defensible security designs. Threat-model an application, review cloud permissions and build a small-organization program with measurable controls.
+    outcomes:
+      - text: Analyze application threats, trust boundaries and pentest scope.
+        bloom: analyze
+      - text: Evaluate cloud identity, network and supply-chain controls using least privilege.
+        bloom: evaluate
+      - text: Create an integrated security program with privacy controls, recovery and a roadmap.
+        bloom: create
+    modules:
+      - slug: threat-modeling-and-pentest-methodology
+        title: Threat modeling and pentest methodology
+        summary: Identify credible threats before implementation and turn findings into authorized test plans. Connect STRIDE and MITRE ATT&CK to evidence, severity and remediation.
+        objectives:
+          - Build a threat model with data flows, trust boundaries and STRIDE categories.
+          - Explain authorized pentest phases and the limits of vulnerability scoring.
+          - Design a scoped test plan and a report that supports safe remediation.
+        estimated_minutes: 240
+        standards:
+          - name: MITRE ATT&CK
+            url: 'https://attack.mitre.org/'
+            note: Behaviors inform threat scenarios and detection coverage.
+          - name: OWASP ASVS
+            url: 'https://owasp.org/www-project-application-security-verification-standard/'
+            note: Verification requirements inform test and reporting templates.
+          - name: NIST Cybersecurity Framework 2.0
+            url: 'https://www.nist.gov/cyberframework'
+            note: Identification and governance inform risk decisions.
+          - name: Bloom's revised taxonomy
+            url: 'https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/'
+        lessons:
+          - slug: threat-modeling-and-pentest
+            kind: concept
+            title: Model threats and define authorized testing
+            summary: Explain data-flow threats, STRIDE, attack paths, scoring and scoped pentest reporting.
+            duration_min: 35
+            resources:
+              - label: MITRE ATT&CK
+                url: 'https://attack.mitre.org/'
+                kind: link
+              - label: OWASP ASVS verification standard
+                url: 'https://owasp.org/www-project-application-security-verification-standard/'
+                kind: link
+              - label: NIST Cybersecurity Framework 2.0
+                url: 'https://www.nist.gov/cyberframework'
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Build a data-flow threat model with trust boundaries.
+              - Explain STRIDE and authorized pentest phases.
+              - Evaluate the difference between technical severity and business risk.
+
+              ## Why this matters
+              Threats are easier to address while architecture is changing. Threat modeling gives teams a shared picture of protected assets and trust changes. Pentesting checks assumptions within an authorized scope.
+
+              ## Core concepts
+              Define users, assets, administrators, external services and data flows. A data-flow diagram, or DFD, shows external entities, processes, data stores and labeled flows. A trust boundary marks a control transition, such as a browser calling an API. One network connection can cross several logical boundaries.
+
+              Ask what each flow needs, who controls it and what happens if it is abused. Rank scenarios by impact and exposure, then test assumptions. Keep the threat model updated.
+
+              STRIDE organizes six threat families:
+
+              - Spoofing threatens identity claims and authentication.
+              - Tampering threatens integrity of data or requests.
+              - Repudiation threatens accountability and audit evidence.
+              - Information disclosure threatens confidentiality.
+              - Denial of service threatens availability.
+              - Elevation of privilege threatens authorization boundaries.
+
+              Record each credible threat's asset, entry point, precondition, impact, control and verification. Explain why a threat is not practical in the current design instead of padding the model.
+
+              An attack tree starts with a harm, such as unauthorized export. Branches show possible paths and conditions. They do not establish probabilities or attacker identity. Compare controls and residual exposure.
+
+              MITRE ATT&CK catalogs observed adversary behaviors and techniques. Map relevant behaviors to prevention and detection opportunities, noting coverage gaps. A technique label does not identify a person or prove that behavior occurred. Use current official entries when reviewing specific techniques.
+
+              A pentest has phases: written authorization and scoping, reconnaissance, scanning, exploitation, and reporting. Follow agreed targets, authorized accounts, windows, exclusions and stop procedures. Unexpected sensitive data or instability requires stopping and notifying the owner. Exploitation is described conceptually here; do not reproduce recipes or attack third parties. Respect legal limits on collection, disclosure and retention.
+
+              CVSS describes technical vulnerability characteristics. Base metrics describe inherent properties; environmental metrics reflect deployment context. Severity is not the entire business risk. Exposure, impact, compensating controls and ownership matter. Document scoring assumptions.
+
+              Report each finding's impact, scope, safe evidence, root cause, remediation and retest criterion. Separate confirmed findings, hypotheses and unverified risks. Prefer design and authorization fixes. Follow coordinated disclosure and applicable requirements; publish sanitized information only with permission.
+
+              ## Worked example
+              A browser requests reports through an authenticated API. The backend trusts a browser-supplied identifier. A credible threat is cross-tenant report access. Verify server-side ownership authorization; record export events and a denied cross-tenant request as retest evidence.
+
+              ## Common mistakes
+              A generic checklist can miss the application's data flows. A pentest of a staging host does not authorize production testing. A scanner's severity does not authorize emergency disclosure of sensitive evidence.
+
+              ## Key terms
+              - Trust boundary: A place where data or control crosses a trust transition.
+              - STRIDE: Six categories for structuring threats.
+              - Attack tree: A branching model of paths to a harm.
+              - CVSS: A framework for scoring technical vulnerability characteristics.
+              - Rules of engagement: Agreed boundaries for authorized testing.
+
+              ## Check your understanding
+              1. Which trust boundary is crossed when a browser calls an API?
+              2. Why does a technique label not establish an attacker's identity?
+              3. What context should accompany a CVSS score in a business report?
+
+              ## Further reading
+              Review the ATT&CK catalog and ASVS verification requirements in the resources. Use the NIST framework to connect identified threats with governance and control decisions.
+          - slug: threat-model-and-pentest-plan
+            kind: lab
+            title: Threat-model an app and scope a test plan
+            summary: Create a bounded application threat model and pentest plan for a fictional local target.
+            duration_min: 60
+            resources:
+              - label: OWASP ASVS verification standard
+                url: 'https://owasp.org/www-project-application-security-verification-standard/'
+                kind: link
+              - label: MITRE ATT&CK
+                url: 'https://attack.mitre.org/'
+                kind: link
+            content_md: |
+              ## Goal
+              Produce a threat model and an authorization-ready pentest plan for a fictional report application. This lab is planning only; do not send attack traffic.
+
+              ## Before you start
+              Allow 60 minutes, a text editor and an optional diagram tool. Reuse a previous safe application lab only if its documentation and test environment are available. Use fictional users, local targets and synthetic data. No public endpoint testing is required.
+
+              ## Steps
+              1. Define scope and roles. The fictional app has two tenant users, an administrator and a report service. It reads synthetic records and sends report links by email. State what is excluded. Expected result: assets, owners and boundaries are explicit.
+
+              2. Draw four labeled components: browser, API, database and email provider. Add flows for login, report retrieval and report notification. Mark browser-to-API and API-to-provider boundaries. Expected result: each trust transition has a reason and owner.
+
+              3. Build a STRIDE matrix. Include tenant access, altered reports, missing audit events, leaked exports, resource exhaustion and administrator escalation. For each, state the scenario and a verification idea. Expected result: at least six threats have assets and plausible preconditions.
+
+              4. Draw an attack tree for unauthorized report export. Branches may include missing backend ownership checks or compromised service credentials. Describe these as possible conditions, not working exploits. Expected result: paths map to controls without claiming attacker identity.
+
+              5. Map two relevant behaviors to official ATT&CK entries. Use a current behavior entry for unexpected service-account activity and another for unusual data export, selecting appropriate entries from the site. Record the source, observed evidence and detection gap. Expected result: mappings are traceable, not invented technique IDs.
+
+              6. Write the pentest plan. Include the fictional local target, written owner approval requirement, permitted accounts and data, test window, local-only egress rules, exclusions, reporting contacts, stop conditions and cleanup. Use an explicit out-of-scope example such as the email provider. Expected result: another reviewer can tell exactly what may be tested.
+
+              7. Review a request to test the email provider. Your answer must be to stop and request a scope amendment or separate permission. Do not proceed because the provider appears to be part of the application. Expected result: the boundary decision is documented.
+
+              8. Add a sanitized report template with finding, impact, severity rationale, evidence, fix owner, due date and retest. Record that the lab produced no live exploitation result. Expected result: the plan separates planning from confirmed evidence.
+
+              ## Expected result
+              A data-flow diagram, STRIDE matrix, attack tree, scoped pentest plan and report template. These artifacts are ready for a fictional owner's review, not evidence of a performed test.
+
+              ## Stretch challenge
+              Add an availability threat from excessive report generation. Propose a bounded verification method and explain which production impact you would not measure.
+
+              ## Troubleshooting
+              - If a flow is unclear, ask the fictional owner or add an assumption rather than guessing.
+              - If a threat maps to several STRIDE categories, document the main concern and related impact.
+              - If an ATT&CK behavior seems plausible but lacks evidence, mark it as a hypothesis.
+
+              ## Safety and ethics
+              Test only owned or explicitly authorized local systems. Do not use real third-party accounts, collect unrelated data, bypass approval or reveal exploit details in a shared plan.
+          - slug: threat-model-and-pentest-template
+            kind: assessment
+            title: Submit a threat model and pentest report template
+            summary: Apply the expert method to a multi-role application and document evidence-based testing boundaries.
+            duration_min: 60
+            resources:
+              - label: OWASP ASVS verification standard
+                url: 'https://owasp.org/www-project-application-security-verification-standard/'
+                kind: link
+            content_md: |
+              ## Task brief
+              A fictional learning portal has learner, instructor and administrator roles. It stores course materials, issues export links and uses a service account to generate reports. Tenant isolation and administrator approval have not been verified. The owner wants a threat model and an assessment plan, not unrestricted testing.
+
+              ## What to deliver
+              - A scoped data-flow diagram with trust boundaries and assumptions.
+              - A STRIDE threat matrix with existing controls and verification ideas.
+              - An attack tree and at least two traceable ATT&CK behavior mappings.
+              - A pentest plan with authorization, permitted data, exclusions, stop rules and cleanup.
+              - A report template containing severity rationale, root cause, fix owner and retest criteria.
+
+              Submit a URL to your project or repository. Use synthetic evidence and fictional account identifiers. The template may record a proposed finding, but must clearly distinguish it from a confirmed result. Do not include exploit payloads or sensitive customer data.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Scope and threat model | 30% | Clear flows, boundaries and plausible threats | Main model present with gaps | Generic checklist or unclear assets |
+              | Behavior mapping and scoring | 25% | Traceable mappings and contextual severity | Some relevant mappings | Unsupported labels or score-only ranking |
+              | Testing authorization and safety | 25% | Explicit limits, exclusions and stop rules | Basic scope with incomplete controls | Unauthorized scope or unsafe collection |
+              | Report and retest quality | 20% | Sanitized evidence and actionable verification | Usable template with missing detail | No evidence, owner or retest |
+
+              ## Self-check before submitting
+              Confirm the plan states that testing requires permission and that any discovered secrets or unrelated data trigger an approved handling process. Verify the report does not treat an unperformed test as confirmed.
+
+              ## Reflection
+              Which threat is best addressed during design rather than through a late pentest? Explain the trade-off in development effort and future exposure.
+        quiz:
+          title: Threat modeling and pentest quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which STRIDE category is directly supported by an audit trail of who changed a record?
+              explanation_md: Repudiation concerns accountability and evidence of actions. Useful authenticated audit records help establish what happened and who authorized it.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Repudiation
+                  correct: true
+                - label: Availability
+                  correct: false
+                - label: Confidentiality
+                  correct: false
+            - kind: true_false
+              prompt_md: A trust boundary can exist where a browser calls an API even when both use HTTPS.
+              explanation_md: TLS protects transport but does not remove a logical change in who controls data or decisions. The API must still validate requests and authorize actions.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which elements belong in a scoped pentest plan?
+              explanation_md: Scope, authorized accounts, test windows and stop rules define permitted activity. A desire to find all issues does not authorize testing outside the agreement.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: In-scope targets and exclusions
+                  correct: true
+                - label: Authorized accounts and data
+                  correct: true
+                - label: Test windows and stop conditions
+                  correct: true
+                - label: Permission to expand targets without approval
+                  correct: false
+            - kind: true_false
+              prompt_md: A high CVSS score determines the entire business risk without considering deployment context.
+              explanation_md: Technical severity is one input. Exposure, impact, controls and ownership also affect business priority.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: An application calls a third-party email provider outside your test authorization. What should you do?
+              explanation_md: The provider is outside the permitted scope. Stop, document the boundary and request separate permission or a scope amendment.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: Stop and request authorization for that scope
+                  correct: true
+                - label: Test the provider because the app depends on it
+                  correct: false
+                - label: Expand scope silently and publish results later
+                  correct: false
+
+      - slug: cloud-security-and-identity
+        title: Cloud security and identity
+        summary: Design cloud controls around responsibility, least privilege and protected data flows. Review a simulated IAM policy without deploying resources or using real secrets.
+        objectives:
+          - Explain shared responsibility, identity boundaries and secrets management.
+          - Evaluate storage, network, logging and workload safeguards.
+          - Analyze supply-chain and CI/CD risks with evidence-based guardrails.
+        estimated_minutes: 240
+        standards:
+          - name: NIST SP 800-53 Rev. 5
+            url: 'https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final'
+            note: Access, audit and configuration principles inform cloud design.
+          - name: CIS Controls
+            url: 'https://www.cisecurity.org/controls'
+            note: Asset, access and software safeguards inform the architecture.
+          - name: Kubernetes security concepts
+            url: 'https://kubernetes.io/docs/concepts/security/'
+            note: Official concepts inform workload and control-plane review.
+          - name: Bloom's revised taxonomy
+            url: 'https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/'
+        lessons:
+          - slug: cloud-identity-and-supply-chain
+            kind: concept
+            title: Design cloud identity and protect the delivery chain
+            summary: Explain shared responsibility, IAM boundaries, workload security and secure CI/CD decisions.
+            duration_min: 35
+            resources:
+              - label: AWS security documentation
+                url: 'https://docs.aws.amazon.com/security/'
+                kind: link
+              - label: Kubernetes security concepts
+                url: 'https://kubernetes.io/docs/concepts/security/'
+                kind: link
+              - label: OWASP secure cloud architecture cheat sheet
+                url: 'https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html'
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain cloud responsibility and scoped identity permissions.
+              - Evaluate secrets, storage, network and workload safeguards.
+              - Analyze CI/CD guardrails and supply-chain dependencies.
+
+              ## Why this matters
+              Providers supply infrastructure, but you still own identity, configuration and data decisions. Excessive workload permissions can expose more than the application interface. Delivery security must protect software and deployment credentials.
+
+              ## Core concepts
+              Shared responsibility divides provider infrastructure duties from customer duties for identity, configuration and data. The split varies by service. Managed databases still require customer decisions about access, data handling and recovery.
+
+              Identity and Access Management, or IAM, defines principals and permissions. Users and workloads need different access. Use roles or managed identities where supported. Grant specific actions on specific resources. Review both role trust and resource policies; permission alone does not establish trusted identity.
+
+              Avoid long-lived shared credentials. Use approved federation or workload identity for short-lived authentication. Store secrets in a supported secret-management service and access them through authorized references or retrieval. Rotate, revoke and restrict credentials; exclude values from logs and artifacts. Follow provider guidance for environment-variable exposure.
+
+              Segment networks by required flows. Separate public entry points, private services and administration. Use scoped egress, security groups or equivalents, private connectivity and endpoint authorization. Validate routing and rule behavior. Cloud audit, access and service logs need suitable retention and restricted access.
+
+              Review storage resource policies, account safeguards, public-access settings and application behavior together. Encryption does not replace authorization. Misconfigured public buckets can expose content without application login.
+
+              For containers, use supported minimal images, updated dependencies and a compatible non-root runtime. Avoid unnecessary capabilities and privileged containers. Set resource limits and keep secrets out of layers. Scan known issues and verify remediation and runtime behavior.
+
+              In Kubernetes, protect control-plane access and scope role permissions and service accounts. Network policies require an enforcing implementation. Apply suitable Pod security and namespace separation. Encryption at rest and protected transport address different exposures.
+
+              Supply-chain controls cover dependencies, registries, build tools and deployment identities. Use lockfiles, reviewed versions or content digests, supported patches and trusted sources. Generate useful SBOM inventories and verify supported provenance. Signing adds evidence only when consumers validate it.
+
+              Secure CI/CD uses protected branches, required review, short-lived deployment identity, isolated builds and controlled promotion. Restrict deployment, protect secrets, log builds and detect exposed credentials. Test configuration changes and retain rollback or recovery. A build does not establish secure production state.
+
+              ## Worked example
+              A report reader needs only object reads. Grant GetObject on the required path, not storage administration. Maintain a separate public-access block baseline and supported HTTPS conditions. Retest reads and denied writes or listing.
+
+              ## Common mistakes
+              Public exposure is not the same as unauthorized exposure, but a public endpoint still needs an intended access policy. Encryption does not fix excessive permissions. An image scan does not review every source dependency or build secret.
+
+              ## Key terms
+              - Principal: An identity that can make a request.
+              - Workload identity: An identity associated with a running service.
+              - Least privilege: Access limited to the required operation and resource.
+              - Egress: Outbound network traffic from a workload or network.
+              - Provenance: Evidence about how an artifact was produced.
+
+              ## Check your understanding
+              1. Why does managed cloud infrastructure not remove data-access responsibilities?
+              2. Which permission should a report-reader lack?
+              3. What must a network policy do beyond existing as a file?
+
+              ## Further reading
+              Review provider IAM and workload documentation, Kubernetes security concepts and the OWASP cloud cheat sheet in the resources. Choose controls supported by the actual platform.
+          - slug: audit-simulated-iam-policy
+            kind: lab
+            title: Audit and fix a simulated cloud IAM policy
+            summary: Review fictional JSON permissions and propose scoped access without contacting a cloud account.
+            duration_min: 60
+            resources:
+              - label: AWS security documentation
+                url: 'https://docs.aws.amazon.com/security/'
+                kind: link
+              - label: OWASP secure cloud architecture cheat sheet
+                url: 'https://cheatsheetseries.owasp.org/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.html'
+                kind: link
+            content_md: |
+              ## Goal
+              Audit a fictional storage permission policy and create a read-only replacement for a report service. Practice resource scope, explicit trust and effective-policy reasoning without deploying anything.
+
+              ## Before you start
+              Allow 60 minutes, Python 3 and a text editor. Save this illustrative policy as `policy.json` in a private local folder. The account, role and bucket names are synthetic. This policy uses S3-style syntax; it is a teaching example, not a deployable production configuration.
+
+              ```json
+              {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Principal": {"AWS": "arn:aws:iam::111122223333:role/report-reader"},
+                    "Action": "s3:*",
+                    "Resource": [
+                      "arn:aws:s3:::example-training-bucket",
+                      "arn:aws:s3:::example-training-bucket/*"
+                    ]
+                  }
+                ]
+              }
+              ```
+
+              ## Steps
+              1. Inventory the request. The service generates reports from objects and never needs to create, delete or change them. Record required reads, forbidden writes and administrator exclusions. Expected result: read-only access is justified by the task.
+
+              2. Inspect policy structure with a read-only script.
+              ```python
+              import json
+              from pathlib import Path
+              policy = json.loads(Path('policy.json').read_text())
+              for statement in policy['Statement']:
+                  print(statement['Effect'], statement['Action'])
+                  print(statement['Resource'])
+              ```
+              Expected result: you see an allow statement, a service-wide wildcard and both bucket and object resources. No cloud API is called.
+
+              3. Write the finding: the reader can perform unrelated service operations. Identify why `s3:*` exceeds the report-generation requirement. Expected result: the finding names the permission boundary, not just a scanner severity.
+
+              4. Create `policy-fixed.json` with the following scoped statement. Keep the fictional principal unchanged for this exercise.
+              ```json
+              {
+                "Version": "2012-10-17",
+                "Statement": [
+                  {
+                    "Effect": "Allow",
+                    "Principal": {"AWS": "arn:aws:iam::111122223333:role/report-reader"},
+                    "Action": "s3:GetObject",
+                    "Resource": "arn:aws:s3:::example-training-bucket/reports/*",
+                    "Condition": {"Bool": {"aws:SecureTransport": "true"}}
+                  }
+                ]
+              }
+              ```
+
+              5. Validate JSON and compare actions and resources.
+              ```bash
+              python3 -m json.tool policy-fixed.json
+              ```
+              Expected result: valid JSON and a single read-only object permission. The HTTPS condition addresses transport policy, not every possible data-access rule.
+
+              6. Walk through a permission matrix. A report read on the prefix should be allowed; an object write, delete, bucket list or administrator action should be denied by this policy. Actual allowed list behavior needs a separate bucket-resource rule, so do not add listing unless required. Expected result: the matrix identifies the smallest requested change.
+
+              7. Write a trust-policy note. The resource policy names a role, but the role's identity provider, trust and deployment setup still need review. Add public-access block, secret and audit-log checks to the review plan. Expected result: you do not confuse a read-only resource policy with a complete cloud security program.
+
+              ## Expected result
+              An audit finding, scoped policy, JSON validation result, permission matrix and trust-policy review note. No resources are created or modified.
+
+              ## Stretch challenge
+              Write a separate fictional trust-policy example with an explicit approved principal and explain why `Principal: "*"` needs investigation. Do not enable that trust.
+
+              ## Troubleshooting
+              - If JSON parsing fails, check commas and quoted keys.
+              - If the object read seems denied, check prefix, resource type and actual trust configuration in the reviewed design.
+              - If you want to add `ListBucket`, explain the requirement and use the bucket resource rather than an object wildcard.
+
+              ## Safety and ethics
+              Keep all examples fictional and local. Do not install or use cloud credentials, change a real bucket, create public access or weaken production policies.
+          - slug: cloud-security-architecture
+            kind: assessment
+            title: Submit a cloud security architecture
+            summary: Design identity, data, network and delivery controls for a small analytics service.
+            duration_min: 60
+            resources:
+              - label: AWS security documentation
+                url: 'https://docs.aws.amazon.com/security/'
+                kind: link
+            content_md: |
+              ## Task brief
+              A fictional analytics team deploys an application in containers. A reporting service reads storage, humans administer the platform and a CI/CD pipeline deploys images. The team wants fewer secrets and clearer access boundaries without assuming all workloads are equally trusted.
+
+              ## What to deliver
+              - A diagram showing cloud responsibility, workload identities, data stores and trust boundaries.
+              - An IAM matrix for users and services with actions, resources and restrictions.
+              - Storage, secret, network, logging and monitoring controls with evidence fields.
+              - CI/CD and supply-chain guardrails, including deployment authority and rollback.
+              - At least three trade-offs, failure assumptions and recovery actions.
+
+              Submit a URL to your project or repository. Use fictional policies, account identifiers and architecture data. Do not include live credentials, subscription details or real infrastructure screenshots with sensitive settings.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Identity and responsibility | 30% | Scoped principals, trust and evidence | Main roles defined with gaps | Shared admin credentials or wildcard defaults |
+              | Data and network controls | 25% | Layered access and explicit flows | Some sensible controls | Encryption treated as authorization |
+              | Logging, delivery and recovery | 25% | Audited builds, monitoring and rollback | Basic controls and missing tests | Untrusted deployment or no recovery |
+              | Trade-offs and clarity | 20% | Platform limits and alternatives explained | Some limitations noted | Unsupported assumptions or unclear design |
+
+              ## Self-check before submitting
+              Verify that each service needs its permissions, secrets are not embedded in artifacts and audit access is restricted. Confirm the design identifies what a clean image scan and encrypted storage do not prove.
+
+              ## Reflection
+              Which control would you pilot first for the reporting service? Describe its expected evidence and the access or delivery impact if the team gets the boundary wrong.
+        quiz:
+          title: Cloud security and identity quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: A report reader needs only existing objects. Which permission is appropriate?
+              explanation_md: A scoped object-read permission matches the requirement. Service-wide wildcard permissions add unrelated write and administrative access.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Read-only access to the required object path
+                  correct: true
+                - label: All service actions on all resources
+                  correct: false
+                - label: Public object write permission
+                  correct: false
+            - kind: true_false
+              prompt_md: Encrypting stored data removes the need to authorize who may access it.
+              explanation_md: Encryption and access authorization address different exposures. Authorized users and services can read decrypted data, and an exposed key can change the risk.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which practices support workload and delivery security?
+              explanation_md: Short-lived identity, non-root runtime and scoped egress reduce exposure. Storing long-lived credentials in every image increases compromise and rotation difficulty.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Use approved short-lived workload identity
+                  correct: true
+                - label: Use a non-root runtime where compatible
+                  correct: true
+                - label: Restrict required outbound destinations
+                  correct: true
+                - label: Embed long-lived credentials in every image
+                  correct: false
+            - kind: true_false
+              prompt_md: A dependency scan alone establishes that a CI/CD pipeline is secure.
+              explanation_md: A scan addresses some known dependency issues. Pipeline identity, branch protection, secrets, permissions and artifact integrity still need review.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: A Kubernetes NetworkPolicy file exists but the cluster does not enforce it. What is the best conclusion?
+              explanation_md: Policy definition and enforcement are different. Verify the supported networking implementation and effective traffic behavior.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: Review enforcement and test effective traffic restrictions
+                  correct: true
+                - label: The file guarantees all traffic is blocked
+                  correct: false
+                - label: Adding image encryption replaces enforcement
+                  correct: false
+
+      - slug: governance-risk-privacy-and-program
+        title: Governance, risk, privacy and security programs
+        summary: Connect technical controls with owners, policy, supplier risk and evidence. Build a practical roadmap that includes privacy and measures whether safeguards work.
+        objectives:
+          - Explain risk treatment, control mapping and assessment evidence.
+          - Evaluate supplier risk and privacy-by-design requirements.
+          - Create a small-organization roadmap with useful security metrics.
+        estimated_minutes: 240
+        standards:
+          - name: NIST Cybersecurity Framework 2.0
+            url: 'https://www.nist.gov/cyberframework'
+            note: Outcomes and profiles organize program priorities.
+          - name: ISO/IEC 27001 principles (not certified)
+            url: 'https://www.iso.org/standard/82875.html'
+            note: Management-system principles inform policy, review and continual improvement.
+          - name: CIS Controls
+            url: 'https://www.cisecurity.org/controls'
+            note: Prioritized safeguards inform control selection and evidence.
+          - name: GDPR principles
+            url: 'https://gdpr.eu/'
+            note: Privacy principles guide data handling and design decisions.
+          - name: Bloom's revised taxonomy
+            url: 'https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/'
+        lessons:
+          - slug: governance-risk-and-privacy
+            kind: concept
+            title: Govern risk and design for privacy
+            summary: Explain risk registers, framework mapping, supplier oversight and evidence-based program metrics.
+            duration_min: 35
+            resources:
+              - label: NIST Cybersecurity Framework 2.0
+                url: 'https://www.nist.gov/cyberframework'
+                kind: link
+              - label: ICO organizational data-protection guidance
+                url: 'https://ico.org.uk/for-organisations/guide-to-data-protection/'
+                kind: link
+              - label: CIS Controls
+                url: 'https://www.cisecurity.org/controls'
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain risk treatment and evidence-based control mapping.
+              - Evaluate third-party and privacy requirements.
+              - Select program metrics that measure outcomes.
+
+              ## Why this matters
+              Security needs owners, decisions and resources, not just tools. A control can exist without working correctly. Privacy risks remain after encryption. Governance connects those concerns with priorities and review.
+
+              ## Core concepts
+              A risk register records scenario, likelihood, impact, controls, owner, treatment and review date. Assess inherent risk before treatment and residual risk afterward. Treatment can reduce, avoid, share or accept exposure. An authorized decision maker approves acceptance and review deadlines.
+
+              Governance assigns risk appetite, policy, budget and exception accountability. Policies define scope, responsibilities, required behavior and review. Keep a small usable policy set linked to procedures. Approval does not prove implementation; assess operation.
+
+              NIST CSF 2.0 organizes outcomes into Govern, Identify, Protect, Detect, Respond and Recover. Profiles describe current or target states. NIST SP 800-53 provides controls; ISO/IEC 27001 provides a management-system framework; CIS provides prioritized safeguards. Map requirements and evidence rather than assuming ID equivalence. Principles here do not certify conformity.
+
+              Assessments check design and implementation using interviews, configurations, logs and sampling. Record criterion, observation, evidence, owner, gap and remediation. Independence reduces bias. Track exceptions and overdue actions. Respect legal and data-protection limits.
+
+              Supplier risk considers access, criticality, contracts and recovery dependencies. Review least privilege, data location, incident notification, subcontractors, export and termination. Questionnaires are not assurance. Record supplier owners, review dates and escalation.
+
+              Privacy design starts with data flows and purpose. GDPR principles include lawfulness, fairness and transparency; purpose limitation; minimization; accuracy; storage limitation; integrity and confidentiality; and accountability. Confirm controller, processor and jurisdiction roles with qualified advice. Consent is not a blanket basis. Minimize data, define retention, protect deletion and exports, and use private defaults.
+
+              Classify sensitivity and purpose, using public, internal, confidential and personal-data categories as needed. Define access, storage and disposal. Backups and incident evidence may extend retention; review exceptions.
+
+              Awareness supports practical phishing reports, device protection and escalation. Role-specific exercises improve on completion alone. Offer accessible instructions and alternatives. Measure report quality and response.
+
+              Metrics include risk-tiered patch coverage, privileged MFA, detection time, restore success and access-review completion. Define denominator, source, owner and target. Avoid vanity percentages and unsupported benchmarks.
+
+              Sequence work by risk, dependencies, effort and resources. Record owners, budgets, evidence, acceptance criteria and reviews. Baseline first, close urgent gaps and build repeatable operations. Report exceptions and residual risk.
+
+              ## Worked example
+              A backup schedule exists but no restore succeeds. The control is only partially verified. Keep risk open, assign a restore test and record recovery time and gaps before accepting exposure.
+
+              ## Common mistakes
+              Copying a framework without scoping it creates unnecessary work. Measuring training attendance alone misses behavior. Assuming all privacy duties transfer to a cloud provider weakens accountability.
+
+              ## Key terms
+              - Risk register: A record of risks, owners and treatment decisions.
+              - Residual risk: Exposure remaining after controls or treatment.
+              - Control mapping: Connecting requirements to safeguards and evidence.
+              - Privacy by design: Building appropriate data protection into intended use.
+              - KPI: A measure used to track progress toward a defined outcome.
+
+              ## Check your understanding
+              1. Why is a backup schedule not proof of recoverability?
+              2. What evidence should accompany a supplier-risk decision?
+              3. Which metric would show whether awareness produces useful reports?
+
+              ## Further reading
+              Use the NIST CSF, CIS Controls and ICO guidance in the resources. Confirm current legal responsibilities and framework scopes before adapting the program.
+          - slug: risk-register-and-control-mapping
+            kind: lab
+            title: Build a risk register and control map
+            summary: Map fictional organizational risks to selected controls, evidence and review owners.
+            duration_min: 60
+            resources:
+              - label: NIST Cybersecurity Framework 2.0
+                url: 'https://www.nist.gov/cyberframework'
+                kind: link
+              - label: CIS Controls
+                url: 'https://www.cisecurity.org/controls'
+                kind: link
+            content_md: |
+              ## Goal
+              Create a small risk register, control map and privacy review for a fictional learning organization. Identify gaps between planned and verified controls.
+
+              ## Before you start
+              Allow 60 minutes, a spreadsheet or text editor, and the fictional organization below. Do not use real personal records or live supplier contracts. The organization has cloud email, shared course folders and laptops, with no dedicated security staff.
+
+              ## Steps
+              1. Define scope, stakeholders and assets. Include course files, account identities and a backup location. Record owners and exclude real payroll or customer data. Expected result: each asset has a purpose and sensitivity label.
+
+              2. Create a risk register with three entries: account compromise, course-data loss and accidental disclosure through a supplier. Use separate likelihood and impact ratings from 1 to 3, with written rationale. Expected result: each entry has scenario, owner, inherent risk and review date.
+
+              3. Choose treatment and residual-risk reasoning for each entry. Identify cost, dependencies and evidence needed before acceptance. Expected result: acceptance has an authorized role and expiry rather than an unowned promise.
+
+              4. Draft three short policies for access, retention and incident escalation. Include purpose, scope, owner and approval role. Expected result: a staff member can tell which procedure to follow and whom to contact.
+
+              5. Map each risk to relevant NIST CSF outcomes, such as Govern, Identify, Protect, Detect, Respond and Recover. Add a relevant CIS safeguard at outcome level with its current official description. Do not invent IDs or claim clause equivalence. Expected result: every mapping states requirement, evidence and owner.
+
+              6. Mark a backup control as implemented, but its restore test as unverified. Add a test action using a harmless file and approved restore procedure. Expected result: the register leaves residual risk open until evidence is recorded.
+
+              7. Review supplier access and data handling. Include export format, retention, incident notice, termination and deletion responsibilities. Expected result: the review names questions and evidence, not a blanket assurance claim.
+
+              8. Draw a minimal data flow from staff device to the supplier. Identify purpose, collected fields and retention. Decide which unnecessary fields can be excluded. Expected result: the privacy decision has a reason and a named owner.
+
+              ## Expected result
+              An asset list, three-entry risk register, three policies, a traceable control map, an open recovery finding and a supplier/privacy review.
+
+              ## Stretch challenge
+              Add a management review agenda covering risk appetite, overdue actions, budget and exceptions. Explain why the agenda is not an ISO certification.
+
+              ## Troubleshooting
+              - If framework terms differ, record the requirement in plain language before mapping.
+              - If a control has no evidence, label it unverified instead of complete.
+              - If a supplier cannot provide information, document the limitation and escalate by risk.
+
+              ## Safety and ethics
+              Use synthetic data and fictional contracts. Do not export real personal information, collect unnecessary details or imply that a control map establishes compliance.
+          - slug: program-roadmap
+            kind: assessment
+            title: Submit a security program roadmap
+            summary: Prioritize controls, operating responsibilities and metrics for a small organization.
+            duration_min: 60
+            resources:
+              - label: NIST Cybersecurity Framework 2.0
+                url: 'https://www.nist.gov/cyberframework'
+                kind: link
+            content_md: |
+              ## Task brief
+              A fictional small organization has unpatched laptops, incomplete privileged-account MFA and an untested backup. Staff use a cloud supplier for course email. Leadership wants a phased program with owners, budget estimates and explicit risks that remain open.
+
+              ## What to deliver
+              - A current-state summary with evidence and major dependencies.
+              - A risk register and control map linked to NIST CSF outcomes and selected CIS safeguards.
+              - A roadmap with priorities, owners, cost estimates, acceptance criteria and review dates.
+              - Privacy, supplier and incident-response responsibilities with escalation roles.
+              - A metrics dashboard specification with numerator, denominator, source and target.
+
+              Submit a URL to your project or repository. Use fictional findings and cost estimates labeled as planning assumptions. Remove customer data, credentials and live contracts.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Risk and control decisions | 30% | Prioritized evidence, residual risk and acceptance | Useful controls with missing links | Generic framework checklist |
+              | Roadmap and ownership | 30% | Sequenced work, resources and acceptance tests | Phases with incomplete dependencies | Unfunded vague promises |
+              | Privacy and supplier handling | 20% | Purpose, retention and escalation addressed | Basic data-handling review | Unnecessary collection or no review |
+              | Metrics and clarity | 20% | Defined measures and readable reporting | Basic measures with missing source | Completion counts alone |
+
+              ## Self-check before submitting
+              Confirm the plan distinguishes planned, implemented and verified controls. Check that recovery and supplier actions have owners and that metrics do not depend on unsupported industry benchmarks.
+
+              ## Reflection
+              Which measure would best reveal whether the program reduces risk rather than merely produces documents? Describe the evidence and decision it would support.
+          - slug: build-a-security-program
+            kind: project
+            title: Build a security program for a small organization
+            summary: Integrate assets, risks, controls, incident response, awareness, metrics and a roadmap into an owner-ready program.
+            duration_min: 150
+            resources:
+              - label: NIST Cybersecurity Framework 2.0
+                url: 'https://www.nist.gov/cyberframework'
+                kind: link
+              - label: CIS Controls
+                url: 'https://www.cisecurity.org/controls'
+                kind: link
+              - label: ICO organizational data-protection guidance
+                url: 'https://ico.org.uk/for-organisations/guide-to-data-protection/'
+                kind: link
+            content_md: |
+              ## Capstone brief
+              Build a practical security program for Cedar Learning Services, a fictional small organization offering online workshops. The organization needs clear ownership, proportionate safeguards and evidence that controls work. Integrate the assets, policies, lab results and planning templates from earlier lessons rather than starting another application or attacking a system.
+
+              Deliver an owner-ready program binder as a link to your project or repository. Use fictional data and clearly labeled assumptions. An approved capstone is required for program completion; the capstone does not claim professional certification or organizational accreditation. All practical evidence must come from owned devices or authorized labs.
+
+              ## Context and users
+              Cedar uses cloud email, staff laptops and shared course folders. Instructors manage workshops, administrators manage accounts and learners receive course updates. A part-time technical contact handles maintenance without a dedicated security team. The organization needs enough structure to operate consistently without overwhelming staff.
+
+              The scope covers course files, account identities, devices, backups and the email supplier's relevant customer responsibilities. Exclude real payroll, payment-card or clinical records. Identify where another party owns testing or investigation. Define privacy roles and applicable obligations with qualified advice; do not assume the academy's guidance is a legal determination.
+
+              Users need reliable course access and understandable privacy choices. Instructors need practical account and reporting procedures. The owner needs a costed plan and explicit residual risks. Record these different needs in the design so every control has a user and a purpose.
+
+              ## Requirements
+              ### Functional requirements
+              - Create an asset inventory with owner, sensitivity, location, dependencies and recovery priority. Draw the main data flows and account access paths.
+              - Perform a risk assessment with separate likelihood and impact rationale, existing controls, residual exposure, treatment owner and authorized acceptance.
+              - Select controls linked to NIST CSF outcomes and relevant CIS safeguards. Record NIST SP 800-53 principles where useful without inventing control IDs or claiming ISO certification.
+              - Define access, retention and incident policies. Map each required control to implementation evidence, an owner and a verification method.
+              - Produce an incident-response runbook covering preparation, detection, containment, eradication, recovery and lessons learned. Include authority, evidence handling, communication and supplier escalation.
+              - Create a role-specific awareness plan for phishing reports, device protection and safe escalation, with accessible materials and an exercise.
+              - Define security metrics with numerator, denominator, source, owner, baseline and target. Include at least one recovery measure and one practical behavior measure.
+              - Sequence the roadmap by risk, dependencies, effort, budget and acceptance criteria. Identify review dates and decisions needed from leadership.
+
+              ### Non-functional requirements
+              Protect evidence and logs with restricted access. Minimize personal information and define lawful-purpose and retention decisions. Use least privilege and protected secrets. Test backup recovery and ensure the plan preserves an offline or protected copy. Explain trade-offs between access, cost, reliability and operational effort. Use readable headings, plain language and accessible documents. This draft does not assert WCAG conformity.
+
+              ## Milestones
+              These 150-minute milestones use prior artifacts and templates. Gather missing information before the session rather than promising a complete organizational audit in this time.
+
+              1. Spend 25 minutes defining scope, inventory and data flows. Identify control gaps and the most consequential dependencies. Leave an assumption and owner list.
+              2. Spend 40 minutes updating the risk register, privacy decisions, policies and control map. Record current evidence, open gaps and authorized risk acceptance.
+              3. Spend 35 minutes drafting the incident runbook and a tabletop scenario. Add safe containment decisions, supplier escalation and a verified recovery test criterion.
+              4. Spend 35 minutes preparing awareness, metrics and the phased roadmap. Link each action to risk, budget, owner and acceptance evidence.
+              5. Spend 15 minutes reviewing the linked package for consistency, sensitive data and readability. Reconcile conflicting priorities and state what remains unverified.
+
+              ## Deliverables
+              - A program binder linking the scope, asset inventory and data-flow diagram.
+              - A risk register with treatment decisions and authorized residual-risk acceptance.
+              - Access, retention and incident policies with owners and review dates.
+              - A control map connecting requirements, safeguards, evidence and gaps.
+              - An incident-response runbook and tabletop exercise record using synthetic evidence.
+              - A role-specific awareness plan with accessible materials and behavior measures.
+              - A metrics specification with baselines, denominators and targets.
+              - A costed roadmap with dependencies, budgets, milestones and leadership decisions.
+
+              Keep all eight deliverables discoverable from one URL. Include a short index and a status legend for planned, implemented and verified work. Confirm reviewers can open the link without credentials or privileged access. Do not publish real logs, account identifiers or private key material.
+
+              ## Evaluation rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Scope, assets and data flows | 15% | Complete owners, dependencies and boundaries | Main assets and flows identified | Missing ownership or unclear scope |
+              | Risk, treatment and privacy | 20% | Evidence, residual risk and authorized decisions | Useful register with some gaps | Unsupported ratings or no acceptance |
+              | Controls and verification | 20% | Traceable mapping and tested evidence | Sensible controls with incomplete proof | Tool list or compliance claims only |
+              | Incident response and recovery | 15% | Preserves evidence and tests trusted recovery | Basic runbook and recovery steps | Destructive defaults or no escalation |
+              | Awareness, metrics and roadmap | 20% | Practical measures, resources and sequencing | Useful plan with missing dependencies | Attendance-only goals or vague promises |
+              | Clarity and evidence safety | 10% | Accessible, sanitized and internally consistent | Readable with minor omissions | Secrets, unclear links or unsupported claims |
+
+              ## Presentation
+              Prepare a 10-minute walkthrough for a fictional owner or peer, followed by five minutes of questions. Explain the main risk, one control gap, the recovery test, two metrics and the first roadmap priorities. Use the linked documents and a concise diagram. If presenting live, choose a reliable accessible format and provide the link in advance. No recording or live exploitation is required.
+
+              ## Tips for success
+              Start with the asset and data-flow map, because it anchors every later decision. Reuse earlier risk and architecture work. Mark assumptions and missing evidence plainly. Prioritize account protection and recoverability before optional tools. Keep policies short and connect them to actual procedures.
+
+              A complete program is not a stack of documents. Show who operates each control, what evidence proves it works and when the decision will be reviewed. Include residual risk and exceptions rather than claiming every issue is resolved. Reserve the final minutes for checking links and removing sensitive information.
+        quiz:
+          title: Governance, risk and privacy quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does residual risk describe?
+              explanation_md: Residual risk is exposure remaining after controls or treatment. It is not limited to the original unmitigated scenario.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Risk remaining after treatment and controls
+                  correct: true
+                - label: A backup schedule with no restore evidence
+                  correct: false
+                - label: A completed training attendance count
+                  correct: false
+            - kind: true_false
+              prompt_md: Consent is always the appropriate lawful basis for every personal-data use.
+              explanation_md: Lawful processing can rely on different bases depending on purpose and law. Privacy design requires a contextual assessment, not a blanket consent assumption.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which principles support privacy-by-design decisions?
+              explanation_md: Minimization, purpose limitation and defined retention reduce unnecessary data exposure. Unlimited collection regardless of purpose does not support privacy by design.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Collect only necessary data
+                  correct: true
+                - label: Define the intended purpose
+                  correct: true
+                - label: Define retention and deletion
+                  correct: true
+                - label: Retain every field indefinitely for flexibility
+                  correct: false
+            - kind: true_false
+              prompt_md: Awareness completion alone proves that staff can respond correctly to phishing.
+              explanation_md: Completion measures attendance, not behavior or response quality. Practical exercises and reporting outcomes provide stronger evidence.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: What is a defensible first step in a supplier-risk review?
+              explanation_md: Establish the supplier's access, data flows, purpose and recovery dependency. A generic questionnaire without that context cannot support a proportionate decision.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: Establish access, data purpose and recovery dependencies, then request evidence
+                  correct: true
+                - label: Assume every cloud supplier has identical responsibility
+                  correct: false
+                - label: Approve because the service uses HTTPS
+                  correct: false
+    exam:
+      title: Expert level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Which STRIDE category addresses a browser impersonating a privileged service identity?
+          explanation_md: Spoofing concerns false identity claims. Authentication and verified principal identity address this threat family.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: Spoofing
+              correct: true
+            - label: Repudiation
+              correct: false
+            - label: Availability
+              correct: false
+        - kind: true_false
+          prompt_md: In cloud shared responsibility, customers retain duties appropriate to the service they configure and data they handle.
+          explanation_md: Provider and customer duties vary by service. Managed infrastructure does not transfer every responsibility for identity, data or configuration.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: A cloud workload reads existing reports only. Which control best reflects least privilege?
+          explanation_md: Scope allowed actions and resources to the workload's purpose. Administrative wildcard access exceeds the requirement.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Read permission on the required object path
+              correct: true
+            - label: Storage administration for every object
+              correct: false
+            - label: Public write access for convenience
+              correct: false
+        - kind: true_false
+          prompt_md: A threat model should explain credible preconditions and proposed checks, not only list vulnerabilities.
+          explanation_md: Scenarios connect assets, pathways and impact to a verification decision. That context helps teams prioritize safeguards and assumptions.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: A policy requires collecting a birth date for adult workshop signup. What is the best privacy review question?
+          explanation_md: Purpose limitation and minimization ask whether the data is needed for the stated function. The answer must document a lawful basis and retention decision where required.
+          bloom: evaluate
+          difficulty: medium
+          options:
+            - label: Is this field necessary for the purpose, and what handling rules apply?
+              correct: true
+            - label: Does encryption remove every collection restriction?
+              correct: false
+            - label: Should we collect it because other websites do?
+              correct: false
+        - kind: single_choice
+          prompt_md: A high technical-severity finding affects a synthetic test account with no sensitive data. What should the report do?
+          explanation_md: Separate technical severity from contextual business impact and exposure. Document assumptions instead of automatically declaring an organization-wide emergency.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Explain the score and contextual impact before prioritizing remediation
+              correct: true
+            - label: Treat every high score as identical business impact
+              correct: false
+            - label: Omit the deployment context and retest criteria
+              correct: false
+        - kind: single_choice
+          prompt_md: A CI/CD pipeline scans dependencies but still has broad deployment credentials. What is the strongest assessment?
+          explanation_md: Dependency scanning covers one risk class. Scoped deployment identity, protected branches, secrets handling and controlled promotion also require evidence.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: The scan is useful but pipeline authorization remains a separate control gap
+              correct: true
+            - label: A clean scan guarantees the pipeline cannot deploy unsafe code
+              correct: false
+            - label: Broader deployment permissions improve least privilege
+              correct: false
+        - kind: single_choice
+          prompt_md: Leadership wants a single attendance percentage to prove security-program effectiveness. What is the best response?
+          explanation_md: Outcome measures need defined denominators, evidence and decision owners. Combine awareness completion with practical behavior, control operation and residual-risk review.
+          bloom: create
+          difficulty: hard
+          options:
+            - label: Add outcome and control-operation measures, with sources and targets
+              correct: true
+            - label: Report attendance alone as proof of reduced risk
+              correct: false
+            - label: Remove all other measures to simplify reporting
+              correct: false
