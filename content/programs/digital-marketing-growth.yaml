@@ -1,0 +1,2356 @@
+slug: digital-marketing-growth
+title: Digital Marketing & Growth
+category: Business & Growth
+accent: '#ffb86b'
+icon: MK
+tagline: Attract, convert and retain customers with measurable marketing.
+summary: Build a practical understanding of digital marketing, from customer needs and search visibility to measurement, conversion and lifecycle growth. Progress from small marketing plans to experiments, automation and business-level growth decisions using realistic projects and ethical practices.
+description_md: |
+  ## Who this is for
+  This program is for aspiring marketers, small-business owners and professionals who need to connect customer needs to measurable marketing. You can start without previous marketing experience.
+
+  ## What you will learn
+  You will plan campaigns, create useful content, measure customer journeys, design paid acquisition and build growth experiments. At expert level, you will connect automation, positioning and unit economics to a sustainable growth plan.
+
+  ## How it works
+  Each module combines a concept lesson, a practical lab and a project-based assessment. You can use a simulated business if you do not have permission to publish or advertise for a real organization.
+
+  ## Learning standards and accessibility
+  Objectives use Bloom's revised taxonomy. Accessibility targets WCAG 2.2 principles, while marketing consent, inclusion and evidence-based claims are treated as practical requirements. The UDL framework guides the use of clear language, examples and multiple ways to demonstrate learning.
+
+  ## Certificates and how to earn them
+  The platform can issue its own level certificates after the required lessons and projects are completed and the level exam is passed at 70% or higher. Its program certificate requires the full program to be completed. These are academy credentials, not external industry certifications.
+
+  ## Assessment and support
+  Module quizzes allow three attempts; level exams allow two. You submit links to your work and use the rubrics to revise your decisions. Review the supplied references when a tool or legal requirement is unfamiliar.
+
+  ## Draft status
+  This is a draft learning program pending expert review. Tool interfaces, advertising policies and privacy requirements can change. Check official documentation and obtain local professional advice before using campaigns with real customer data or money.
+prerequisites:
+  - Basic computer literacy
+  - Interest in business and customers
+standards:
+  - name: Bloom's revised taxonomy
+    url: https://www.bloomstaxonomy.net/
+    note: Objectives and quizzes use the cognitive process categories.
+  - name: GDPR principles (email consent)
+    url: https://gdpr.eu/
+    note: Consent, minimization and data rights are taught as principles, not as legal advice.
+  - name: WCAG 2.2 (accessible marketing content)
+    url: https://www.w3.org/TR/WCAG22/
+    note: Accessibility targets apply to marketing pages, emails and campaigns.
+  - name: Google's E-E-A-T / Search Quality Rater Guidelines
+    url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+    note: Experience, expertise, authoritativeness and trust are treated as content-quality considerations, not a guaranteed ranking formula.
+  - name: Universal Design for Learning
+    url: https://udlguidelines.cast.org/
+    note: Multiple representations and ways to demonstrate learning support inclusive teaching.
+estimated_hours: 100
+status: published
+badges: []
+levels:
+  - level: beginner
+    title: 'Beginner: marketing foundations'
+    summary: Understand customers and the funnel, improve a search-focused page, and create a consent-based social and email campaign plan.
+    outcomes:
+      - text: Explain an audience, value proposition and customer journey in plain language.
+        bloom: understand
+      - text: Apply an SEO checklist and basic consent practices to sample marketing assets.
+        bloom: apply
+      - text: Compare channels and funnel metrics when choosing a starting marketing plan.
+        bloom: analyze
+    modules:
+      - slug: marketing-funnel-fundamentals
+        title: Marketing fundamentals and the funnel
+        summary: Connect customer needs to a clear value proposition, choose suitable channels and identify the measurements that matter.
+        objectives:
+          - Define an ideal customer profile and the customer journey.
+          - Explain CAC, lifetime value and conversion rate.
+          - Create a one-page marketing plan with goals and limits.
+        estimated_minutes: 150
+        standards:
+          - name: Bloom's revised taxonomy
+            url: https://www.bloomstaxonomy.net/
+            note: Concepts are recalled, explained and applied.
+          - name: Universal Design for Learning
+            url: https://udlguidelines.cast.org/
+            note: Use a verbal, visual or written representation of the funnel.
+        lessons:
+          - slug: marketing-funnel-concept
+            kind: concept
+            title: From customer needs to a measurable funnel
+            summary: Learn how audience needs, journey stages and business metrics guide a simple marketing plan.
+            duration_min: 25
+            resources:
+              - label: Google Search Central documentation
+                url: https://developers.google.com/search/docs
+                kind: link
+              - label: Nielsen Norman Group UX resources
+                url: https://www.nngroup.com/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain the difference between an audience and an ideal customer profile.
+              - Map an awareness-to-retention journey to useful marketing actions.
+              - Calculate a basic conversion rate and describe acquisition cost.
+
+              ## Why this matters
+              Marketing starts with a person who has a problem, not with a channel. A clear offer helps you decide where to communicate and what to measure. Without a goal, you may collect attention that never becomes useful business activity.
+
+              ## Core concepts
+              An **ideal customer profile (ICP)** describes the kind of customer your offer is designed for. It can include the problem, context, buying role and relevant constraints. Use evidence from interviews, support conversations or permitted customer research. A broad demographic label such as "people aged 25–40" does not explain what the person needs.
+
+              A **value proposition** explains the benefit you can deliver and why it fits that need. It should be specific enough to test. "We help small gardening businesses collect booking requests without taking phone calls all day" is more useful than "we unlock growth." Claims about results need evidence and clear limits.
+
+              A **customer journey** describes how someone moves from noticing a problem toward a decision and continued use. Awareness means discovering an option. Consideration means comparing alternatives. Decision means choosing and buying or booking. Retention means continuing to receive value after the purchase. 
+
+              | Stage | Customer question | Useful starting asset |
+              | --- | --- | --- |
+              | Awareness | Is there a solution to my problem? | Clear introductory article or social post |
+              | Consideration | Which option fits my needs? | Comparison page, demo or FAQ |
+              | Decision | What will I receive and what is the risk? | Offer, price explanation and booking step |
+              | Retention | How do I get continuing value? | Onboarding guide and support message |
+
+              Select channels by audience fit, available effort and evidence. Search can help people looking for an existing answer. Social content can build familiarity and demonstrate usefulness. Email can support a list that has agreed to receive messages. 
+
+              | Metric | Definition | Watch out for |
+              | --- | --- | --- |
+              | Conversion rate | Conversions divided by eligible sessions or visitors, multiplied by 100 | Do not divide by people who never reached the relevant step |
+              | Customer acquisition cost (CAC) | Acquisition spend divided by newly acquired customers in the same defined period | Include relevant acquisition costs and separate customers from leads |
+              | Lifetime value (LTV) | Expected contribution from a customer relationship over its defined lifetime | Do not assume the first purchase equals lifetime value |
+
+              ## Worked example
+              A simulated booking service spends 200 currency units on campaigns that produce 20 new customers. CAC is 200 ÷ 20 = 10 currency units per customer. If 400 qualifying visitors complete a booking, conversion rate is 20 ÷ 400 × 100 = 5%. These figures describe a plan, not a proven industry benchmark.
+
+              ## Common mistakes
+              You may write a slogan before defining the audience problem. You may choose every channel at once. You may also count email sign-ups as paid customers, which makes acquisition cost look lower. Define the event first, then compare the numerator and denominator consistently.
+
+              ## Key terms
+              - **Audience:** People you address with marketing.
+              - **ICP:** The specific customer segment your offer is designed to serve.
+              - **Conversion:** A defined action with business value.
+              - **Funnel:** The sequence from discovery to purchase and retention.
+              - **Retention:** Continued customer value or use after the first purchase.
+
+              ## Check your understanding
+              What evidence would help you improve an ICP? Which funnel stage needs a different asset? How would you check that a conversion definition matches your goal?
+
+              ## Further reading
+              Explore [Google Search Central](https://developers.google.com/search/docs) for discovery and visibility. Review [Nielsen Norman Group](https://www.nngroup.com/) for customer-centered design and journey thinking.
+          - slug: marketing-funnel-plan-lab
+            kind: lab
+            title: Build a one-page marketing plan
+            summary: Create a practical marketing plan for a simulated local workshop business using a simple template.
+            duration_min: 60
+            content_md: |
+              ## Goal
+              Produce a one-page plan that connects one audience problem to one offer, a small channel mix and measurable next actions. Use a simulated repair-skills workshop. Do not publish messages or spend money.
+
+              ## Before you start
+              Allow 60 minutes. Use a document or spreadsheet editor and a timer. You need no analytics account. Keep an assumptions column so that guesses remain visible. Choose a total campaign budget of 300 currency units and a planning period of four weeks.
+
+              ## Steps
+              1. **Describe the customer.** Write a profile for a person who wants to repair a household item but lacks confidence. State the problem, current alternative and one barrier to booking. Expected result: a paragraph with observable needs rather than stereotypes.
+              2. **Draft the value proposition.** Use this structure: for [audience], [offer] helps [need] by [specific method], without [unnecessary constraint]. Example: "For first-time repair learners, a guided workshop helps you practise a household repair in one session, without needing specialist tools." Expected result: one testable offer statement.
+              3. **Map four journey stages.** Add awareness, consideration, decision and retention rows. Give each row a customer question and one asset. Expected result: a funnel table with no unexplained gaps.
+              4. **Choose two channels.** Compare search, social content and email. Select two based on audience fit and your available time. Assign each an asset, weekly action and owner. Expected result: a short channel plan, not an unlimited list.
+              5. **Set a budget and event.** Use 200 for channel acquisition and 100 for content preparation. Define a booking request as your conversion. State that an enquiry is not yet a paid customer. Expected result: one event definition and a transparent budget.
+              6. **Create a calculation sheet.** Use the formulas below with your own scenario assumptions. Replace the target customers with a realistic small number. Expected result: a booking conversion rate and planned CAC expressed with units.
+              7. **Add decision rules.** State when to continue, revise or stop an activity. Include a consent requirement for email collection. Expected result: decisions that use both evidence and limits.
+
+              ```text
+              Booking conversion rate = booking requests / qualifying visitors × 100
+              Planned CAC = acquisition spend / new paying customers
+              ```
+
+              ## Expected result
+              Your one-page plan names the customer, offer, two channels, a budget and a measurable action. It also includes assumptions and review dates. You can explain why each action belongs in the journey.
+
+              ## Stretch challenge
+              Replace your assumed visitor count with two scenarios: fewer visitors and lower conversion. Recalculate planned CAC. Explain which assumption you would test first without changing everything at once.
+
+              ## Troubleshooting
+              If the offer sounds vague, add the specific customer problem and method. If the plan is crowded, remove activities without a clear journey purpose. If CAC looks surprisingly low, check whether you included new paying customers rather than leads. If you cannot name an owner, reduce scope until one person can complete the work.
+
+              ## Safety and ethics
+              Use simulated information only. Do not upload personal data to public templates. Avoid guaranteed results, pressured countdowns and hidden fees. Give customers a clear explanation of the offer and an easy way to decline marketing.
+          - slug: marketing-funnel-assessment
+            kind: assessment
+            title: Funnel analysis for a simulated business
+            summary: Analyze a small booking funnel and recommend one evidence-led improvement using a submission-ready project.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A simulated gardening workshop has a clear landing page and a booking form. The owner believes the page needs a complete redesign. Your task is to analyze the journey before recommending changes.
+
+              Use these planning figures: 1,000 qualifying landing-page visitors; 150 request a workshop brochure; 60 of those visitors attend a demo; 12 of those visitors complete a booking. This is one simple funnel, not proof of behavior for every visitor. The campaign acquisition cost was 240 currency units.
+
+              ## What to deliver
+              Submit a link to your project document or repository. Include a funnel table with counts and stage-to-stage rates. Calculate overall visitor-to-booking conversion and acquisition cost per new customer. Explain what the figures cannot tell you. Recommend one next investigation or improvement and define its success measure.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Calculations | 30 | Counts, rates and CAC use clear definitions and correct arithmetic | Minor formatting issue but conclusions remain correct | Major definition or arithmetic error |
+              | Journey analysis | 25 | Connects stages to customer questions and evidence limits | Describes the drop-offs with a basic explanation | Confuses stages or invents causes |
+              | Recommendation | 25 | Chooses one relevant test with a metric, owner and stopping rule | Gives a plausible improvement without all controls | Recommends a redesign without justification |
+              | Communication | 20 | Clear document, units and sources of assumptions | Mostly readable with small gaps | Ambiguous or misleading presentation |
+
+              ## Self-check before submitting
+              Check that every denominator is eligible for the stage. Keep leads separate from paying customers. Do not claim that a low conversion rate proves the cause. Include your assumptions and a proposed review period.
+
+              ## Reflection
+              Which stage would you investigate first, and why? What qualitative information might help you understand the numbers? Which recommendation would you remove if the budget or team time were lower?
+        quiz:
+          title: Marketing foundations quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which statement best describes an ideal customer profile?
+              explanation_md: An ICP connects a customer segment to the problem and context your offer serves. A demographic range alone does not explain buying needs.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: A description of the customer problem, context and relevant needs
+                  correct: true
+                - label: A list of every channel available to marketers
+                  correct: false
+                - label: The number of visitors to your website
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which actions help someone compare alternatives during consideration?
+              explanation_md: Comparisons, demos and clear FAQs help customers evaluate fit. A welcome onboarding guide mainly supports people who have already chosen the offer.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: An accurate feature comparison
+                  correct: true
+                - label: A clear product demo
+                  correct: true
+                - label: An FAQ explaining fit and limits
+                  correct: true
+                - label: An onboarding guide sent only after purchase
+                  correct: false
+            - kind: true_false
+              prompt_md: A paid lead and a new paying customer are always the same thing.
+              explanation_md: A lead is a prospect; a paying customer has completed a purchase. Acquisition cost must name the customer event being measured.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: 200 qualifying visitors produce 10 bookings. What is the booking conversion rate?
+              explanation_md: Divide 10 bookings by 200 qualifying visitors and multiply by 100. The result is 5%.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 5%
+                  correct: true
+                - label: 20%
+                  correct: false
+                - label: 10%
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which activity belongs most directly to retention?
+              explanation_md: A helpful onboarding guide supports continuing value after purchase. Introductory discovery and comparison assets mainly support earlier stages.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: A helpful onboarding guide for new customers
+                  correct: true
+                - label: A broad introductory article for strangers
+                  correct: false
+                - label: A competitor comparison shown before purchase
+                  correct: false
+      - slug: content-seo-basics
+        title: Content and SEO basics
+        summary: Create helpful content that matches search intent, improves discoverability and follows a practical on-page checklist.
+        objectives:
+          - Distinguish informational, comparison and transactional search intent.
+          - Apply on-page and technical SEO basics to sample pages.
+          - Produce a content brief grounded in helpfulness and evidence.
+        estimated_minutes: 145
+        standards:
+          - name: Google's E-E-A-T / Search Quality Rater Guidelines
+            url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+            note: Apply experience, expertise, authoritativeness and trust as content-quality considerations.
+          - name: WCAG 2.2 (accessible marketing content)
+            url: https://www.w3.org/TR/WCAG22/
+            note: Use meaningful headings, alt text and readable content.
+        lessons:
+          - slug: content-seo-concept
+            kind: concept
+            title: Helpful content and SEO fundamentals
+            summary: Understand search intent, content structure and technical basics without relying on ranking shortcuts.
+            duration_min: 25
+            resources:
+              - label: Google Search Central documentation
+                url: https://developers.google.com/search/docs
+                kind: link
+              - label: web.dev performance and accessibility guidance
+                url: https://web.dev/
+                kind: link
+              - label: Google guidance on creating helpful content
+                url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Identify the user's likely search intent before choosing keywords.
+              - Improve a page's title, headings, links and image alternatives.
+              - Explain how sitemaps, robots directives and page speed affect discoverability.
+
+              ## Why this matters
+              A page that ranks for the wrong intent can attract visitors who do not need the offer. A page that hides useful answers can lose them after arrival. Search engine optimization (SEO) is the work of making content understandable, accessible and relevant to search.
+
+              ## Core concepts
+              **Search intent** is what the person needs when searching. An informational query seeks an explanation. A comparison query seeks alternatives and trade-offs. A transactional query seeks a specific action, purchase or local service. The wording is a clue, not a guarantee; check the results and user context when you can.
+
+              Build a **keyword list** from the audience's language and your useful expertise. Group closely related phrases that need similar answers. A content brief states the reader, intent, promised answer, evidence, call to action and acceptance criteria. It prevents a team from producing a page that only repeats the keyword.
+
+              **On-page SEO** helps people and search engines understand a page:
+
+              - Write one clear title and a concise description of the page. A meta description can influence the search snippet, but it is not a direct ranking control.
+              - Use descriptive headings in a logical hierarchy. The page's main heading should identify the topic.
+              - Give each meaningful image a text alternative that explains its purpose. Decorative images should not distract assistive technology.
+              - Use descriptive internal links such as "read the booking requirements", rather than repeated "click here".
+              - Put the main answer near the start when appropriate, then add evidence, examples and limits.
+
+              **E-E-A-T** means experience, expertise, authoritativeness and trust. A first-person repair guide may demonstrate experience. A health or finance article needs qualified review. Explain who created the page, what they know and how claims were checked. E-E-A-T is a quality consideration, not a standalone ranking score you can buy.
+
+              For **local SEO**, make business details consistent across the website and relevant profiles. Describe location, service area and booking process accurately. Do not create many pages for places where the business does not offer the service.
+
+              **Technical basics** make content discoverable. A sitemap lists pages you want search engines to consider. A robots.txt file communicates crawling rules, but does not hide content from every user. Page speed and reliable navigation reduce friction. These controls are not substitutes for useful content.
+
+              ## Worked example
+              A page titled "Our amazing services" becomes "Guided garden-repair workshops in Riverside." A descriptive heading says what learners practise and what is included. A booking link names the next step. An image alternative explains "A participant practising a repair with a workshop instructor." The page includes workshop dates, pricing and a cancellation policy. These changes make the offer understandable; they do not guarantee rankings.
+
+              ## Common mistakes
+              You may cram the same keyword into every heading. You may write alt text like "image-123.jpg", or claim expertise without evidence. You may also expect publishing a sitemap to instantly index a page. Search systems process pages on their own schedule.
+
+              ## Key terms
+              - **Search intent:** The need behind a query.
+              - **SEO:** Improving how search systems find and understand relevant pages.
+              - **Content brief:** A plan defining the reader, answer and evidence.
+              - **Sitemap:** A list of URLs submitted to search systems.
+              - **E-E-A-T:** Experience, expertise, authoritativeness and trust.
+
+              ## Check your understanding
+              What intent does your target query suggest? Which part of the page currently prevents understanding? What evidence would make your answer more trustworthy?
+
+              ## Further reading
+              Use [Google Search Central](https://developers.google.com/search/docs), its [helpful-content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), and [web.dev](https://web.dev/) for technical and accessibility improvements.
+          - slug: content-seo-page-lab
+            kind: lab
+            title: Optimize a sample article with an SEO checklist
+            summary: Improve a fictional workshop article using a repeatable on-page checklist and a plain HTML example.
+            duration_min: 60
+            content_md: |
+              ## Goal
+              Revise a sample page so readers can understand the topic and find the booking action. Use a fictional gardening workshop article. Focus on helpfulness, accessibility and basic search structure.
+
+              ## Before you start
+              Allow 60 minutes. Use a text editor and a document for notes. You need no live website. Do not copy a competitor's page. The sample is deliberately weak so that you can practise a revision.
+
+              ```html
+              <html lang="en">
+                <head><title>Stuff</title></head>
+                <body>
+                  <h1>Amazing services</h1>
+                  <img src="photo.jpg">
+                  <p>We do repairs. Click here.</p>
+                </body>
+              </html>
+              ```
+
+              ## Steps
+              1. **Name the reader and intent.** Write a sentence explaining who needs the page and the question it should answer. Expected result: a reader profile such as first-time repair learners.
+              2. **Create the checklist.** Include title, description, main heading, supporting headings, image alternative, internal link, mobile readability and clear call to action. Add an evidence row. Expected result: eight or more checks you can apply again.
+              3. **Rewrite the structure.** Replace the main heading with a specific topic. Add a short answer about who the workshop is for. Use a second heading for what participants practise. Expected result: a page someone can scan without guessing.
+              4. **Repair the image.** Add an alternative explaining a relevant scene, or mark the image as decorative if it adds no information. Use `alt="..."` with your own descriptive text. Expected result: the image has an appropriate accessible purpose.
+              5. **Improve the action.** Replace "Click here" with "View workshop dates and booking requirements". State that a booking request is not yet a confirmed purchase. Expected result: an understandable next step with no hidden obligation.
+              6. **Check the technical fields.** Write a concise title and description, a proposed sitemap entry and a note on crawling. For robots.txt, record `Disallow: /private/` as an example of a restricted path. Do not use it on the whole site. Expected result: clear technical notes rather than commands copied blindly.
+              7. **Test and score.** Open the revised HTML in a browser if available. Check keyboard navigation and narrow-screen reading. Record each checklist result as pass, revise or not applicable. Expected result: an audit with a reason for every decision.
+
+              ## Expected result
+              Your revised page explains the topic, names the audience and offers a clear next action. The checklist contains specific checks rather than "make it SEO-friendly". You can explain which changes help people and which help search systems.
+
+              ## Stretch challenge
+              Write a five-line content brief for a comparison article about workshop formats. Include what should not be claimed and what evidence would be needed before publishing.
+
+              ## Troubleshooting
+              If the page sounds like a slogan, add concrete details about the offer. If headings all say the same thing, reorganize them around reader questions. If an image alternative repeats "image", describe its information or mark it decorative. If a link is unclear out of context, rewrite its label.
+
+              ## Safety and ethics
+              Use fictional images and details. Do not add testimonials, credentials or statistics without evidence. Keep marketing content accessible and avoid promising outcomes or rankings.
+          - slug: content-seo-assessment
+            kind: assessment
+            title: SEO content brief for a real or simulated business
+            summary: Produce a search-focused content brief with evidence needs, on-page requirements and a review plan.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A small repair workshop wants to answer questions from people deciding whether to attend. Choose a real business only if you have permission to study it. Otherwise, use the simulated gardening workshop. Select one realistic topic such as "how to choose a beginner repair workshop".
+
+              ## What to deliver
+              Submit a link to your brief in a document or repository. Include the intended reader and search intent. Define the central question and a specific answer the page can support. Propose the title, description, main heading, supporting headings and an internal link. List at least two evidence needs and how they would be checked.
+
+              Explain the appropriate call to action and its limits. Include a proposed sitemap entry and a short accessibility checklist. Add how you will review search traffic, booking requests and reader feedback without treating correlation as proof.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Audience and intent | 25 | Defines a clear reader question and stage | Names a plausible reader with limited context | Topic is vague or intent is unclear |
+              | Content structure | 25 | Title, headings and answer match the reader | Basic structure is usable | Generic wording or missing key elements |
+              | Evidence and trust | 25 | Claims have sources and review steps | Lists some evidence but misses limits | Makes unsupported promises |
+              | Accessibility and measurement | 25 | Includes specific checks and relevant measures | Covers both areas at a basic level | Omits accessibility or uses rankings as the only goal |
+
+              ## Self-check before submitting
+              Ensure the brief describes a useful answer, not just keywords. Remove claims you cannot verify. Check that the page has one primary action. Make the measurement definitions explicit. Review the link in an incognito browser to confirm access.
+
+              ## Reflection
+              What makes this page more useful than a generic competitor page? Which part needs an expert reviewer? How would you change the brief if the audience mainly uses mobile devices or assistive technology?
+        quiz:
+          title: Content and SEO quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: A search seeks a comparison of two workshop formats. What is the likely intent?
+              explanation_md: A comparison request needs alternatives and trade-offs to support a decision. It is mainly a consideration-stage question rather than a simple purchase request.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Comparison or consideration intent
+                  correct: true
+                - label: Transactional intent only
+                  correct: false
+                - label: A request to purchase immediately with no comparison
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which changes improve on-page search clarity?
+              explanation_md: Specific titles, logical headings and useful internal links clarify the page. Repeating keywords in every heading adds noise instead of clarity.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: A specific, descriptive page title
+                  correct: true
+                - label: A logical heading hierarchy
+                  correct: true
+                - label: Descriptive internal link text
+                  correct: true
+                - label: The same keyword repeated in every heading
+                  correct: false
+            - kind: true_false
+              prompt_md: Publishing a sitemap guarantees that every listed page will rank immediately.
+              explanation_md: A sitemap helps search systems discover URLs. It does not guarantee indexing, rankings or immediate processing.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: Which image alternative is most useful?
+              explanation_md: Alternative text should explain the image's meaningful content. A filename or generic word such as image does not convey that content.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: A learner practising a repair with an instructor
+                  correct: true
+                - label: photo.jpg
+                  correct: false
+                - label: image
+                  correct: false
+            - kind: true_false
+              prompt_md: Robots.txt can prevent every visitor from seeing private content.
+              explanation_md: Robots.txt communicates crawling preferences; it is not an authentication or authorization system. Private information needs access controls.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+      - slug: social-email-basics
+        title: Social media and email basics
+        summary: Choose suitable social platforms and build a consent-based email plan with a useful calendar and welcome sequence.
+        objectives:
+          - Select platforms using audience needs and available capacity.
+          - Plan a consistent four-week content calendar.
+          - Apply consent, transparency and unsubscribe practices to email campaigns.
+        estimated_minutes: 155
+        standards:
+          - name: GDPR principles (email consent)
+            url: https://gdpr.eu/
+            note: Treat consent as an explicit choice and apply minimization and opt-out practices.
+          - name: WCAG 2.2 (accessible marketing content)
+            url: https://www.w3.org/TR/WCAG22/
+            note: Use readable text, meaningful links and accessible email structure.
+        lessons:
+          - slug: social-email-concept
+            kind: concept
+            title: Social content and permission-based email
+            summary: Learn platform selection, content planning, email list practices and deliverability fundamentals.
+            duration_min: 25
+            resources:
+              - label: Mailchimp Help Center
+                url: https://mailchimp.com/help/
+                kind: link
+              - label: GDPR.eu compliance resources
+                url: https://gdpr.eu/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Choose a social channel using audience needs and team capacity.
+              - Create a calendar with clear purpose and a realistic workload.
+              - Explain why permission, authentication and easy opt-out matter in email.
+
+              ## Why this matters
+              Social content and email serve different jobs in a customer journey. Social posts can introduce useful ideas and show how an offer works. Email can deliver information to people who have chosen to hear from you. Neither is permission to contact everyone who has ever visited your website.
+
+              ## Core concepts
+              Choose platforms by where your audience already spends time and how you can help. A professional networking platform may support business credibility. A visual platform may suit examples of physical work. A community platform may support discussion. Tool popularity is not enough: select a channel you can maintain and measure.
+
+              A **content calendar** gives each post a purpose. Include the audience question, format, call to action and review date. Mix useful explanations, demonstrations, behind-the-scenes information and relevant offers.  **Engagement** includes meaningful replies and questions, not only likes. Respond usefully and avoid deleting fair criticism unless it violates stated moderation rules.
+
+              An **email list** is a set of contacts with documented permissions and preferences. Use a **double opt-in** process when your consent workflow requires confirmation by email. A visitor enters an address, confirms through a message, and only then receives the relevant marketing. Keep evidence of the choice. Explain what messages they will receive and how often. Double opt-in reduces mistaken sign-ups; it does not make consent valid by itself.
+
+              Under GDPR principles, marketing consent should be freely given, specific, informed and recorded. Provide an understandable privacy notice. Offer an easy unsubscribe and respect it promptly.  Do not make unrelated marketing consent a hidden condition of receiving a basic service. Legal requirements depend on location, relationship and message type; consult the applicable rules before production use.
+
+              For US promotional email, CAN-SPAM requires accurate identification, a valid postal address, a functional opt-out and prompt handling of unsubscribe requests. It does not mean every commercial email requires prior opt-in. GDPR and email privacy rules can impose additional requirements. Transactional messages such as order confirmation are different from promotional messages, but they still need accurate content and careful data handling.
+
+              **Subject lines** should accurately describe the message. Specific wording often helps people decide whether to open.  Avoid misleading claims, excessive punctuation and artificial urgency.
+
+              **Deliverability** is whether a message reaches the inbox rather than being blocked or filtered. Send from a reputable service, authenticate your domain, maintain accurate lists and remove repeated hard bounces. Use clear consent and easy opt-out. 
+
+              ## Worked example
+              A workshop uses one social calendar and one email sequence. Week one explains how to choose a class. Week two demonstrates a repair skill. Week three shares a trainer's experience without inventing a testimonial. Week four invites readers to view dates. A welcome email restates the promise, links to the privacy notice and explains how to unsubscribe. Subscribers receive only the content they requested.
+
+              ## Common mistakes
+              You may import old contacts without permission. You may hide unsubscribe links. You may also confuse engagement with business value or publish the same message everywhere. Define each campaign's audience and desired action before creating content.
+
+              ## Key terms
+              - **Content calendar:** A dated plan of purposeful posts or messages.
+              - **Double opt-in:** A sign-up followed by confirmation of permission.
+              - **Unsubscribe:** A request to stop marketing messages.
+              - **Deliverability:** The chance a message reaches its intended inbox.
+              - **Hard bounce:** A delivery failure indicating a permanently invalid address.
+
+              ## Check your understanding
+              Which platform best fits your audience's question? What permission evidence will you retain? How will you make an unsubscribe request easy and reliable?
+
+              ## Further reading
+              Review [Mailchimp's Help Center](https://mailchimp.com/help/) for audience, email and automation documentation. Use [GDPR.eu](https://gdpr.eu/) to review data-protection principles and obtain local advice for production campaigns.
+          - slug: social-email-calendar-lab
+            kind: lab
+            title: Create a four-week social calendar and welcome email
+            summary: Build a repeatable social plan and write a consent-based welcome message for a simulated workshop.
+            duration_min: 60
+            content_md: |
+              ## Goal
+              Produce a four-week social calendar and one welcome email. Use the simulated gardening workshop. The goal is useful communication and a clear booking path, not maximum posting volume.
+
+              ## Before you start
+              Allow 60 minutes. Use a spreadsheet or table and a draft email document. Choose one social platform based on the intended adult learners. Reserve no advertising budget. Do not create an account or collect real email addresses.
+
+              ## Steps
+              1. **Define the channel hypothesis.** Write who you serve, which platform you will test and why. State one measurable goal such as booking-page visits. Expected result: a reason for the choice and a single primary metric.
+              2. **Create the calendar columns.** Use date, audience question, format, message purpose, call to action, owner and review note. Use twelve posts across four weeks. Expected result: a readable schedule, not a long backlog of random ideas.
+              3. **Assign a balanced mix.** Include four helpful explanations, four demonstrations, two trust-building updates and two direct booking invitations. Use truthful content only. Expected result: twelve planned posts with a purpose for each.
+              4. **Write three sample posts.** For each, state the reader problem, useful content and next action. Keep claims specific. Expected result: drafts that can be reviewed before publication.
+              5. **Write the welcome email.** Restate the sign-up promise, explain how often messages arrive, link to the privacy notice and booking information, and include a simple unsubscribe statement. Expected result: a welcome message that does not surprise the reader.
+              6. **Define permission handling.** Describe your double opt-in trigger, consent record and removal process. State what happens when someone declines confirmation. Expected result: a written flow that does not send marketing before permission is established.
+              7. **Review capacity and accessibility.** Estimate production time per week. Check that text is readable and links describe their destination. Expected result: a feasible plan with at least two accessibility checks.
+
+              ```text
+              Welcome sign-up → confirmation request → permission recorded
+              → welcome email → subscribed preferences → easy unsubscribe
+              No confirmation → no marketing sequence
+              ```
+
+              ## Expected result
+              Your plan contains twelve purposeful posts, a welcome draft and a clear permission flow. It identifies one platform and explains why it is worth testing. The welcome email helps the reader understand what to expect.
+
+              ## Stretch challenge
+              Create a plain-text version of the welcome email. Ensure the message still makes sense without images or colour. List what you would change if replies become repetitive questions.
+
+              ## Troubleshooting
+              If you run out of ideas, return to reader questions rather than posting more slogans. If the calendar is too large, reduce frequency. If the welcome email contains several unrelated offers, keep one clear purpose. If opt-out handling is unclear, write the process before drafting more messages.
+
+              ## Safety and ethics
+              Use simulated contacts. Keep marketing consent separate from necessary service messages. Do not scrape addresses, buy lists without documented permission, or send messages that look like personal replies when they are automated.
+          - slug: social-email-campaign-assessment
+            kind: assessment
+            title: Email campaign plan with clear consent
+            summary: Plan a small promotional campaign with permission evidence, message design and measurement rules.
+            duration_min: 55
+            content_md: |
+              ## Task brief
+              A simulated repair workshop has a list of subscribers who asked for booking updates. It wants to announce a new class format without overwhelming the audience. The owner proposes importing old event contacts. Your task is to evaluate that proposal and design a smaller, permission-based campaign.
+
+              ## What to deliver
+              Submit a link to a project document. Include the audience and campaign purpose. Specify the permission evidence you would require for each contact. Describe the sign-up and confirmation workflow, including what happens if confirmation is missing. Explain the privacy notice and unsubscribe process.
+
+              Draft one subject line, a short email body and a single primary call to action. Separate this promotional campaign from any necessary booking confirmation. Define the metric you would use to judge the campaign and the observations that would not prove success. Add an accessibility check and a review date.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Consent and data handling | 30 | Documents permission, preferences, notice and removal process | Covers permission and unsubscribe with minor gaps | Suggests importing contacts without a valid basis |
+              | Message clarity | 25 | Accurately describes the offer and gives one useful next action | Message is understandable but less focused | Misleading subject or unclear obligation |
+              | Measurement | 25 | Defines a relevant metric, denominator and limits | Names a metric without clear interpretation | Uses only opens or likes without context |
+              | Accessibility and review | 20 | Includes practical checks and a revision plan | Provides basic checks | Omits accessibility or treats results as guaranteed |
+
+              ## Self-check before submitting
+              Ensure you never treat a past purchase or a form entry as automatic permission for all future marketing. Check that the subject matches the content. Test links, unsubscribe wording and keyboard reading where possible. Do not include real personal addresses.
+
+              ## Reflection
+              What would you do if the permission history is incomplete? How could a smaller list support better relevance? Which part of the campaign requires review before it reaches customers?
+        quiz:
+          title: Social and email fundamentals quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which reason is strongest for choosing a social platform?
+              explanation_md: Audience fit and the ability to provide useful content matter more than tool popularity. A sustainable channel should support a clear purpose and your team's capacity.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: Your audience needs help there and you can sustain useful posts
+                  correct: true
+                - label: It is the most popular tool regardless of audience
+                  correct: false
+                - label: You want to publish the same message everywhere
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which items make a content calendar more useful?
+              explanation_md: A purpose, audience question and owner help turn the calendar into a practical plan. A rule to sell in every post does not improve audience usefulness.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: The reader question
+                  correct: true
+                - label: A clear purpose for the post
+                  correct: true
+                - label: An assigned owner
+                  correct: true
+                - label: A rule that every post must sell immediately
+                  correct: false
+            - kind: true_false
+              prompt_md: A confirmed sign-up through double opt-in makes separate privacy and consent requirements irrelevant.
+              explanation_md: Confirmation supports the consent process, but it does not remove notice, data-minimization or legal-basis requirements. The full consent workflow and applicable rules still matter.
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: What should happen when a contact declines the confirmation email?
+              explanation_md: Declining confirmation should prevent the marketing sequence. Confirmation is not established simply because an address was entered in a form.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: Do not start the marketing welcome sequence
+                  correct: true
+                - label: Send the full sequence anyway
+                  correct: false
+                - label: Treat the address as fully confirmed
+                  correct: false
+            - kind: true_false
+              prompt_md: Removing repeated hard bounces helps protect list quality and sender reputation.
+              explanation_md: A hard bounce signals a permanently invalid address. Removing those addresses reduces repeated failed deliveries.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+    exam:
+      title: Beginner level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: What is a value proposition?
+          explanation_md: A value proposition explains the benefit and fit for a defined customer need. It is more specific than a general slogan.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: An explanation of the benefit and why it fits a customer need
+              correct: true
+            - label: A list of all available marketing channels
+              correct: false
+            - label: The number of daily social posts
+              correct: false
+        - kind: true_false
+          prompt_md: A sitemap guarantees that a page will rank first.
+          explanation_md: A sitemap supports discovery, not guaranteed ranking. Rankings depend on many factors outside your control.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: 400 eligible visitors produce 20 conversions. What is the conversion rate?
+          explanation_md: Twenty divided by 400 equals 0.05, or 5%. The denominator must represent visitors eligible for that conversion.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: 5%
+              correct: true
+            - label: 20%
+              correct: false
+            - label: 0.5%
+              correct: false
+        - kind: single_choice
+          prompt_md: Which change most directly improves image accessibility?
+          explanation_md: A meaningful alternative explains the image's purpose for people using assistive technology. A filename is not a useful description.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Add a text alternative describing meaningful image content
+              correct: true
+            - label: Repeat the filename as the alternative
+              correct: false
+            - label: Remove all text alternatives
+              correct: false
+        - kind: true_false
+          prompt_md: An unsubscribe request should be respected under the described email consent principles.
+          explanation_md: Withdrawal of marketing permission must stop the relevant promotional messages. Necessary service messages are handled separately under their applicable rules.
+          bloom: understand
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which recommendation is best supported by a low conversion rate alone?
+          explanation_md: A low rate identifies a problem worth investigating, not its cause. Further research should examine intent, experience and measurement quality before a major redesign.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: Investigate the funnel and collect more evidence before redesigning everything
+              correct: true
+            - label: Assume the price is the only possible cause
+              correct: false
+            - label: Conclude that every visitor wants the product
+              correct: false
+        - kind: single_choice
+          prompt_md: Which acquisition-cost calculation is most consistent with measuring new customers?
+          explanation_md: CAC divides relevant acquisition spend by newly acquired paying customers. Leads and attendees are different events.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Acquisition spend divided by new paying customers
+              correct: true
+            - label: Acquisition spend divided by all email subscribers
+              correct: false
+            - label: Lifetime revenue divided by all visitors
+              correct: false
+        - kind: true_false
+          prompt_md: Double opt-in removes the need to explain how often promotional email will be sent.
+          explanation_md: A useful consent process also explains the nature and frequency of messages. Confirmation does not replace clear expectations.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+
+  - level: intermediate
+    title: 'Intermediate: acquisition and measurement'
+    summary: Define reliable analytics, design a paid campaign with an accessible landing page, and build a prioritized experimentation plan.
+    outcomes:
+      - text: Create a measurement plan with event definitions, KPIs and data-quality checks.
+        bloom: create
+      - text: Design a search campaign and landing page using audience needs and conversion principles.
+        bloom: create
+      - text: Evaluate growth hypotheses and prioritize tests using expected value and evidence limits.
+        bloom: evaluate
+    modules:
+      - slug: analytics-measurement
+        title: Analytics and measurement
+        summary: Turn business goals into observable events, consistent campaign labels and useful reports with known limitations.
+        objectives:
+          - Define GA4 events, conversions and campaign UTMs.
+          - Build a KPI tree and measurement dashboard outline.
+          - Identify attribution limits and common data-quality problems.
+        estimated_minutes: 145
+        standards:
+          - name: Bloom's revised taxonomy
+            url: https://www.bloomstaxonomy.net/
+            note: Apply measurement definitions and analyze evidence quality.
+          - name: GDPR principles (email consent)
+            url: https://gdpr.eu/
+            note: Minimize collected data and control access to analytics information.
+        lessons:
+          - slug: analytics-measurement-concept
+            kind: concept
+            title: Events, KPIs and dependable measurement
+            summary: Learn how analytics connects campaign actions to business outcomes without overstating attribution.
+            duration_min: 25
+            resources:
+              - label: Google Analytics Help Center
+                url: https://support.google.com/analytics/
+                kind: link
+              - label: Google Ads Help Center
+                url: https://support.google.com/google-ads/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Translate a business goal into an event, property and reporting need.
+              - Use UTMs consistently and explain attribution limitations.
+              - Review a KPI tree and identify likely data-quality problems.
+
+              ## Why this matters
+              A report is only useful when its definitions match the decision you need to make. If two teams mean different things by a conversion, a dashboard can look convincing while sending work in the wrong direction. Measurement begins with a question, not with collecting every available field.
+
+              ## Core concepts
+              **Google Analytics 4 (GA4)** organizes interaction around events and parameters. An event represents something that happened, such as viewing a page or submitting an eligible form. A parameter supplies structured details, such as a form identifier. A **conversion** is an event configured as a valuable business action. A page view and a completed purchase are not interchangeable.
+
+              A practical **tracking plan** specifies the event name, trigger, useful parameters, owner, expected destination and privacy controls. Use consistent naming and a version history. Avoid personal identifiers or sensitive free text in analytics. Track the few actions needed for decisions, then document what remains unmeasured.
+
+              **UTM parameters** label links so analytics can group traffic. Standard fields are `utm_source`, `utm_medium`, `utm_campaign`, and optional `utm_content` or `utm_term`. Use lowercase, stable campaign names. A source identifies the referring source; medium describes the type of traffic. A missing or malformed label can make a campaign look organic or unassigned.
+
+              | Link purpose | Example source | Example medium |
+              | --- | --- | --- |
+              | Welcome email | workshop_newsletter | email |
+              | Sponsored search | search_platform | cpc |
+              | Sponsored social post | social_platform | paid_social |
+
+              A **dashboard** should answer specific questions. Start with one primary KPI, relevant supporting metrics and a time comparison. Include denominators, date range, filters and definitions. Separate acquisition, activation, retention and revenue reporting. A large chart without a decision question is decoration.
+
+              A **KPI tree** connects the business outcome to levers:
+
+              ```text
+              Paying customers
+                = qualified traffic × visitor-to-booking rate × attendance-to-paid rate
+              Contribution
+                = paying customers × contribution per customer − acquisition and delivery costs
+              ```
+
+              These are diagnostic relationships, not claims that all factors are independent. Choose the lever a team can actually influence.
+
+              **Attribution** estimates how credit is assigned to touchpoints. First-click and last-click models describe different rules; neither proves that one channel alone caused a sale. Customers may see several messages, ask colleagues or convert later. Use attribution as one view alongside incrementality experiments and business results. Marketing mix modeling can complement measured data, but requires appropriate inputs and expertise.
+
+              ## Worked example
+              A workshop wants more paid bookings. Its tree tracks qualifying landing-page visits, booking requests and attendance-to-paid rate. The team defines `booking_submit` with a booking type parameter and excludes staff tests. A weekly report compares bookings with the same period last week and checks for missing campaign labels. A rise in requests without a rise in attendance prompts investigation rather than a celebration.
+
+              ## Common mistakes
+              You may count duplicate button clicks as several customers. You may change event definitions during a comparison period. You may trust a dashboard without checking consent, missing data or spam. Keep a small set of clear checks before interpreting the numbers.
+
+              ## Key terms
+              - **Event:** A recorded interaction or activity.
+              - **Parameter:** A named detail attached to an event.
+              - **UTM:** A set of labels describing a campaign link.
+              - **KPI:** A measure linked to an important goal.
+              - **Attribution:** A rule for allocating credit among touchpoints.
+              - **Data quality:** The accuracy, completeness and consistency of recorded data.
+
+              ## Check your understanding
+              What business decision needs this report? Which event might fire twice? Which channel comparison is vulnerable to consent-related missing data?
+
+              ## Further reading
+              Explore [Google Analytics Help](https://support.google.com/analytics/) for event, report and privacy documentation. Review [Google Ads Help](https://support.google.com/google-ads/) for conversion measurement and campaign reporting.
+          - slug: analytics-kpi-lab
+            kind: lab
+            title: Define events, UTMs and a KPI sheet
+            summary: Build a small tracking plan and spreadsheet with formulas and data-quality checks for a simulated business.
+            duration_min: 60
+            content_md: |
+              ## Goal
+              Create a measurement specification that another team member could implement. Use a simulated workshop selling paid places. Work with planning figures; no analytics installation is required.
+
+              ## Before you start
+              Allow 60 minutes. Use a spreadsheet editor and a text document. You need no account access or API key. Use fictional contacts and non-sensitive sample events. Read the privacy and consent requirements before defining data fields.
+
+              ## Steps
+              1. **Write the decision question.** Ask whether an email campaign produces attended, paid bookings rather than just form submissions. Expected result: a business question with a clear period and audience.
+              2. **Define the primary conversion.** Record `booking_submit`, its trigger and a booking identifier. State how you prevent staff tests and duplicate clicks from being counted as unique bookings. Expected result: one reliable definition with a duplicate rule.
+              3. **Add supporting events.** Define `booking_page_view` and `booking_paid`. Specify event names, parameters, owners and where the events belong in the journey. Expected result: a tracking table with no email addresses or names.
+              4. **Build a sample link.** Use the example below with a fictional campaign. Keep labels lowercase and consistent. Expected result: a readable labelled URL, not a working payment link.
+              5. **Create a weekly KPI sheet.** Use the columns below and add two weeks of sample data. Calculate booking rate, attendance-to-paid rate and paid bookings. Expected result: a sheet with counts, rates and clearly stated assumptions.
+              6. **Define a comparison view.** Group paid bookings by labelled campaign and by missing-label traffic. Explain why unlabelled traffic is not automatically organic. Expected result: a report that makes data gaps visible.
+              7. **Add quality checks.** Check duplicate events, missing parameters, date-range consistency and consent effects. Record an owner and response for each check. Expected result: a measurement review list ready for a weekly meeting.
+
+              ```text
+              https://workshop.example/book?utm_source=workshop_newsletter&utm_medium=email&utm_campaign=spring_repair
+              Booking rate = unique booking submissions / eligible visits × 100
+              Paid bookings = attended bookings marked paid once
+              ```
+
+              | Week | Eligible visits | Unique requests | Attended | Paid bookings |
+              | --- | --- | --- | --- | --- |
+              | 1 | 300 | 30 | 18 | 12 |
+              | 2 | 320 | 32 | 20 | 14 |
+
+              ## Expected result
+              You have a named conversion, supporting events, a labelled campaign link and a KPI sheet. Your plan identifies ownership and limitations. The calculations use consistent denominators and treat the sample figures as assumptions.
+
+              ## Stretch challenge
+              Add a consent-pending group that cannot yet be classified. Decide how your reports show it and explain why removing the group could bias results. Do not change the original numbers without recording the reason.
+
+              ## Troubleshooting
+              If booking rate differs between teammates, compare event trigger and denominator definitions. If traffic is unassigned, check label spelling, blank fields and accidental overwrites. If paid bookings exceed attendance, inspect duplicate payment updates and timing. If the dashboard has too many metrics, remove fields not used in a decision.
+
+              ## Safety and ethics
+              Keep names, email addresses, payment details and confidential order notes out of analytics. Use fictional data. Limit access to necessary team members and explain measurement in the privacy notice.
+          - slug: analytics-measurement-assessment
+            kind: assessment
+            title: Measurement plan for a customer journey
+            summary: Produce a measurement specification and KPI view that supports a specific marketing decision.
+            duration_min: 55
+            content_md: |
+              ## Task brief
+              A simulated workshop wants to know whether email subscribers become paying attendees. Recent dashboards count brochure downloads as bookings. The team also compares channels despite missing campaign labels and different reporting periods.
+
+              ## What to deliver
+              Submit a link to your measurement plan. Include the primary decision question and the target journey. Define one primary conversion and two supporting events, with trigger, parameters, owner and duplicate rule. List information you deliberately will not collect.
+
+              Provide a consistent UTM naming convention and a KPI tree. Describe a weekly dashboard with dates, filters, denominators and definitions. Include an attribution limitation and one proposed way to check incremental business impact. Add three data-quality checks with responses and owners.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Event design | 25 | Clear triggers, parameters, owners and deduplication | Basic definitions with minor gaps | Counts unrelated events as one outcome |
+              | KPI and reporting | 25 | KPI tree, consistent dates and explicit denominators | Usable metrics but incomplete context | Ambiguous metrics or inconsistent periods |
+              | Attribution and quality | 30 | Explains credit limits and proposes appropriate validation | Names attribution and some quality risks | Treats attribution as proof of cause |
+              | Privacy and communication | 20 | Minimizes data and explains decisions clearly | Basic privacy coverage | Collects unnecessary identifiers or hides gaps |
+
+              ## Self-check before submitting
+              Check that your tracking plan can be implemented without sensitive fields. Confirm that paid bookings are recorded once. Explain how unlabelled or consent-pending data appear. Use a fictional dataset and label any assumptions.
+
+              ## Reflection
+              Which metric might look good while business results worsen? What would you need to learn before recommending more budget? How would you keep the plan useful without turning the dashboard into a data dump?
+        quiz:
+          title: Analytics and measurement quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which item should come first in a tracking plan?
+              explanation_md: A business decision determines which events and reports matter. A tool inventory or unlimited event list does not define the measurement purpose.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: The decision question and intended outcome
+                  correct: true
+                - label: Every field available in the analytics tool
+                  correct: false
+                - label: The largest chart the dashboard can display
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which practices improve campaign labelling?
+              explanation_md: Stable naming, lowercase values and documented fields make links easier to compare. Changing spelling for each sender creates fragmented reports.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Use stable campaign names
+                  correct: true
+                - label: Keep source and medium consistent
+                  correct: true
+                - label: Document the labels
+                  correct: true
+                - label: Change label spelling for each team member
+                  correct: false
+            - kind: true_false
+              prompt_md: Last-click attribution proves that the last channel alone caused the sale.
+              explanation_md: Last-click is a credit rule, not proof of causal contribution. Multiple touchpoints and other factors may influence a purchase.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: Which information should not be sent to analytics as an event parameter?
+              explanation_md: A customer's email address is personal information and should not be placed in event parameters. A form identifier can help group events without exposing the person's identity.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: A customer email address
+                  correct: true
+                - label: A non-sensitive form identifier
+                  correct: false
+                - label: A booking type category
+                  correct: false
+            - kind: true_false
+              prompt_md: Duplicate booking events can make conversion counts look higher than unique customer actions.
+              explanation_md: Repeated clicks can trigger several events for one booking attempt. A documented deduplication rule helps measure unique actions.
+              bloom: analyze
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+      - slug: paid-ads-landing-pages
+        title: Paid ads and landing pages
+        summary: Design a focused search campaign and accessible landing page, with clear budgets, messaging and measurement rules.
+        objectives:
+          - Explain search and social advertising concepts and privacy limits.
+          - Write ad copy and a landing-page wireframe aligned with search intent.
+          - Plan a small controlled test with a budget and stop conditions.
+        estimated_minutes: 150
+        standards:
+          - name: WCAG 2.2 (accessible marketing content)
+            url: https://www.w3.org/TR/WCAG22/
+            note: Landing-page actions and content must work for keyboard and assistive-technology users.
+          - name: Nielsen Norman Group UX guidance
+            url: https://www.nngroup.com/
+            note: Use customer research and usability heuristics to review the page.
+        lessons:
+          - slug: paid-ads-landing-page-concept
+            kind: concept
+            title: Buy relevant attention and make the next step clear
+            summary: Learn campaign structure, ad copy, conversion design and controlled spending for acquisition.
+            duration_min: 25
+            resources:
+              - label: Google Ads Help Center
+                url: https://support.google.com/google-ads/
+                kind: link
+              - label: Meta Business Help Center
+                url: https://www.facebook.com/business/help
+                kind: link
+              - label: Nielsen Norman Group UX guidance
+                url: https://www.nngroup.com/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain the difference between search and social acquisition.
+              - Match an ad's promise to a landing page's content.
+              - Choose a test budget, conversion metric and stopping rule.
+
+              ## Why this matters
+              Paid campaigns let you test demand before committing to a large content plan.  You need to compare acquisition cost with valuable actions and ensure the page delivers the promise that prompted the click.
+
+              ## Core concepts
+              **Google Search advertising** places sponsored results in response to searches. A campaign groups ads around a goal and budget. An ad group groups related targeting and creative. Keywords, match types and negative keywords shape eligible searches.  
+
+              **Meta advertising** uses campaign, ad set and ad structures. A campaign states a goal; an ad set contains delivery, budget and targeting decisions; an ad carries the creative. Its audience options and available features vary by region, account and objective. Treat delivery choices as hypotheses, not guaranteed access to precise personal attributes.
+
+              Privacy changes, consent requirements and platform policy affect targeting and measurement. Do not assume you can target people using sensitive characteristics or use every available customer list. Check permitted use, necessary notice and deletion practices. Avoid sending unnecessary personal data into pixels or conversion integrations. A consent-management tool can support a compliant workflow, but it does not guarantee compliance.
+
+              **Ad copy** should name the relevant need, explain the offer and give one accurate next step. Use the audience's language, include limits and avoid unverifiable promises. Search copy should match the query. Social creative should work in context.
+
+              A **landing page** is the page people reach after clicking. A useful conversion sequence is:
+
+              | Area | Reader question | Content |
+              | --- | --- | --- |
+              | Opening | Is this for me? | Specific audience and offer |
+              | Explanation | What will I receive? | Format, scope and practical details |
+              | Evidence | Can I trust it? | Truthful author information and transparent policies |
+              | Action | What happens next? | One clear form or booking action |
+              | Reassurance | What are the limits? | Price, cancellation and support details |
+
+              **Conversion rate optimization (CRO)** improves the proportion of eligible visitors who complete a valuable action. Review customer questions, mobile layout, page speed, form labels and error messages. Do not remove necessary information just to make a form look short.
+
+              **Testing** compares alternatives with a clear hypothesis and metric. Change one major variable at a time where practical.  
+
+              ## Worked example
+              A searcher uses "beginner gardening workshop". The ad says "Practise a guided garden repair with a qualified instructor. View dates and included materials." The page explains price, difficulty, location, dates and accessibility arrangements. The call to action is "Request a place". A confirmation page defines the event. A plan reserves a limited budget and states what evidence would justify continuing.
+
+              ## Common mistakes
+              You may promise a free trial that the page does not offer. You may count add-to-cart as a completed purchase. You may also widen keywords without negative terms or start several unrelated changes at once. Name the conversion, audience and budget before launch.
+
+              ## Key terms
+              - **CPC:** Cost per click, a common paid-search billing metric.
+              - **CPM:** Cost per thousand impressions, often used for display or social delivery.
+              - **Conversion page:** A destination recording a defined valuable action.
+              - **CRO:** Improving conversion from eligible traffic.
+              - **Bidding:** Rules or settings used to compete for ad placements.
+              - **Budget:** The spending limit assigned to a campaign or account.
+
+              ## Check your understanding
+              Does the ad promise the same offer as the page? Which objection needs an answer before booking? What result would cause you to pause rather than expand spend?
+
+              ## Further reading
+              Review [Google Ads Help](https://support.google.com/google-ads/) and [Meta Business Help](https://www.facebook.com/business/help) for current policy and campaign documentation. Use [Nielsen Norman Group](https://www.nngroup.com/) to review conversion and usability principles.
+          - slug: paid-ads-landing-page-lab
+            kind: lab
+            title: Design a search campaign and landing-page wireframe
+            summary: Create a campaign specification, accessible page outline and sample budget for a simulated workshop.
+            duration_min: 60
+            content_md: |
+              ## Goal
+              Design one focused campaign for beginner repair learners. Produce a campaign plan and a text wireframe. Do not create a live ad account or spend money.
+
+              ## Before you start
+              Allow 60 minutes. Use a text editor or drawing tool and a spreadsheet. Choose a fictional total acquisition budget of 200 currency units for a short pilot. Do not copy a competitor's creative or use unverified testimonials.
+
+              ## Steps
+              1. **State the search need.** Choose a beginner-focused query and describe the user's stage. Write the offer and one conversion event. Expected result: a focused audience, intent and goal.
+              2. **Draft campaign settings.** Record geography, campaign period, daily cap, account spending limit and an owner. Explain who checks spend. Expected result: a spending plan that no learner can accidentally launch.
+              3. **List targeting and exclusions.** Include related keywords, proposed negative keywords and language settings. Record why each exclusion belongs. Expected result: a small relevant list with a rationale.
+              4. **Write three ad variants.** Each needs an accurate headline, supporting description and page match. Keep the core offer consistent while testing a meaningful message difference. Expected result: three reviewable drafts, not live ads.
+              5. **Draw the landing page.** Use the wireframe below. Add audience, offer, price, evidence, form and accessibility notes. Expected result: a logical page outline in reading order.
+              6. **Define the action.** Explain field labels, the submit label, success page and error state. State that the action requests a place rather than taking payment. Expected result: a complete form journey including failure handling.
+              7. **Set budget and stop rules.** Allocate the 200-unit budget across the pilot period. Define what would cause review or pause. Avoid treating a fixed number of clicks as proof of conversion quality. Expected result: a documented budget and decision rule.
+
+              ```text
+              [Specific audience and offer]
+              [What participants practise]
+              [Date, price and included materials]
+              [Truthful instructor and policy information]
+              [Labelled form fields] [Request a place]
+              [Accessible support contact]
+              Success: request received, no payment taken
+              ```
+
+              ## Expected result
+              Your plan connects one search need to one offer and one page action. The wireframe includes necessary information and a success message. Your budget has an owner and clear stop rules. The page's promise matches every ad draft.
+
+              ## Stretch challenge
+              Create a second wireframe variant for readers who are unsure which workshop format fits. Explain what would be tested and which metrics would remain fixed.
+
+              ## Troubleshooting
+              If the campaign is too broad, remove unrelated topics. If the ad copy has unsupported claims, replace them with factual offer details. If the page asks for unnecessary fields, justify each remaining field. If the action has no confirmation, define the user's next expected state.
+
+              ## Safety and ethics
+              Use fictional accounts and copy. Never enter payment credentials into a training document. Explain the booking request, costs and cancellation policy. Do not use misleading scarcity or conceal accessibility limitations.
+          - slug: paid-campaign-assessment
+            kind: assessment
+            title: Campaign plan for a controlled acquisition pilot
+            summary: Design and defend a small paid-search pilot with page requirements, measurement and spending controls.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A simulated workshop has a limited budget and wants paying attendees, not simply brochure requests. The owner wants to advertise everywhere immediately. You must design a small search pilot that can reveal whether the offer fits the intended audience.
+
+              ## What to deliver
+              Submit a link to your campaign plan. Include the customer need, search intent and offer. Specify geography, dates, one conversion event and an acquisition budget. Define targeting, exclusions, three ad-copy variants and the landing-page content order. Provide a text wireframe with an accessible form, success state and error state.
+
+              Explain how you will track spending and paid bookings. State what would justify continuing, revising or stopping. Describe one privacy check and one usability check. Add a measurement limitation and what evidence you would gather before expanding the channel.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Offer and targeting | 25 | Clear audience need, relevant searches and exclusions | Basic audience and keywords with gaps | Broad targeting without rationale |
+              | Campaign and budget | 25 | Specific settings, owner, limits and stop rules | Budget exists but controls are incomplete | No safe spending plan |
+              | Landing page and accessibility | 30 | Complete content sequence and usable action states | Page is usable with minor omissions | Hidden conditions or inaccessible action |
+              | Measurement and evidence | 20 | Defines customer outcomes and incremental validation | Names useful metrics | Equates clicks with profitable growth |
+
+              ## Self-check before submitting
+              Check that each ad makes the same offer as the page. Confirm that the booking action and confirmation are unambiguous. Make privacy checks explicit. Use fictional money and customer details. Do not claim that a test will guarantee success.
+
+              ## Reflection
+              Which assumption could waste the most budget? What evidence would change your audience or message? How would you keep the pilot small while learning something useful?
+        quiz:
+          title: Paid acquisition and landing-page quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What should a landing page primarily deliver after a search ad click?
+              explanation_md: The page should continue the promise and help the intended reader take the relevant action. A generic homepage may make that match harder.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: A clear continuation of the ad's promise and next step
+                  correct: true
+                - label: A list of every service the business offers
+                  correct: false
+                - label: A completely unrelated sign-up offer
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which elements improve conversion-page clarity?
+              explanation_md: Price, scope, audience fit and one next action help readers decide. Hiding costs can create avoidable uncertainty.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Clear pricing and scope
+                  correct: true
+                - label: A specific audience statement
+                  correct: true
+                - label: One primary action
+                  correct: true
+                - label: Hidden fees until after the request
+                  correct: false
+            - kind: true_false
+              prompt_md: A high click count proves that a campaign acquires profitable customers.
+              explanation_md: Clicks show interaction, not completed valuable actions. You also need conversion, cost and customer-quality evidence.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: Which privacy practice is appropriate before using ad conversion integrations?
+              explanation_md: Minimize data and review consent, permitted use and necessary notices. A platform feature does not remove these responsibilities.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Review data minimization, consent and platform permissions
+                  correct: true
+                - label: Send every customer record to maximize tracking
+                  correct: false
+                - label: Assume the ad tool decides all legal requirements
+                  correct: false
+            - kind: true_false
+              prompt_md: A stopping rule should be agreed before a paid test begins.
+              explanation_md: A pre-agreed rule reduces decisions based only on early favourable results. It also helps control spending and protect customers.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+      - slug: growth-experimentation-cro
+        title: Growth experimentation and CRO
+        summary: Generate research-backed hypotheses, prioritize tests and design A/B experiments with credible metrics and guardrails.
+        objectives:
+          - Write testable hypotheses using research evidence.
+          - Plan sample size, randomization, analysis and stopping rules.
+          - Prioritize an experimentation roadmap with ICE or PXL.
+        estimated_minutes: 150
+        standards:
+          - name: Universal Design for Learning
+            url: https://udlguidelines.cast.org/
+            note: Offer multiple ways to describe research findings and demonstrate test designs.
+        lessons:
+          - slug: growth-experimentation-concept
+            kind: concept
+            title: Experiments that can change a decision
+            summary: Learn how research, prioritization and valid test design turn conversion ideas into useful evidence.
+            duration_min: 25
+            resources:
+              - label: Nielsen Norman Group UX guidance
+                url: https://www.nngroup.com/
+                kind: link
+              - label: CXL article on PXL prioritization
+                url: https://cxl.com/blog/better-way-prioritize-ab-tests/
+                kind: link
+              - label: Google Analytics Help Center
+                url: https://support.google.com/analytics/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Turn funnel observations into specific hypotheses.
+              - Plan sample size, assignment and guardrails for an A/B test.
+              - Compare ICE and PXL without confusing priority with certainty.
+
+              ## Why this matters
+              A team can improve conversion by answering a customer question, not by redesigning everything. Experiments connect a proposed change to evidence. They work best when the team first understands where people struggle and what a successful result would change.
+
+              ## Core concepts
+              Start with **funnel analysis**. Compare stage-to-stage rates, absolute losses and segment patterns. Then use **qualitative research** to understand why. Interviews can reveal concerns and decision criteria. Surveys can check how common a concern is. Heatmaps can suggest where attention or interaction occurs, but they do not reveal motivation or prove causation. Review them alongside session recordings only where consent and access rules allow.
+
+              A **hypothesis** states a proposed change and the reason it may work:
+
+              ```text
+              Because beginners cannot see what is included, showing materials
+              beside the price should improve completed booking requests
+              for eligible visitors, without lowering paid attendance.
+              ```
+
+              This is testable. "Make the page better" is not.
+
+              An **A/B test** randomly assigns comparable units to a control and a variant. Use visitors or another appropriate unit, with a consistent assignment rule.  Define the eligible population and conversion window before launch.
+
+              **Sample size** depends on baseline rate, minimum detectable effect, significance level, power and assignment design. A significance level of 5% controls the false-positive rate under the test's assumptions. Power describes the probability of detecting an effect of the specified size if that effect exists. It is not the probability that a winning variant is true.
+
+              
+
+              ```text
+              n per group ≈ ((z_alpha/2 + z_beta)^2 ×
+                (p_control(1 − p_control) + p_variant(1 − p_variant))) /
+                (p_variant − p_control)^2
+              ```
+
+              
+
+              A **guardrail** protects customer experience or business economics. Examples include error rate, refund rate, support burden and contribution after acquisition costs. 
+
+              Fix the analysis window and primary metric before examining results. Repeatedly checking and stopping at a favourable result inflates false positives.  An inconclusive result is useful if it identifies assumptions to examine next.
+
+              ## Prioritization and ethics
+              **ICE** means impact, confidence and ease. Agree on a scoring scale and the evidence behind each score.  **PXL** is CXL's framework using specific criteria such as evidence from research, noticeability, reach and implementation effort. Its exact criteria can be adapted; document the version used.
+
+              Run safety or usability fixes before optimizing persuasion. Do not test hidden fees, fake scarcity or confusing opt-outs. Define rollback and accessibility checks before launch. Low-traffic pages may be better served by research and a staged usability improvement than an underpowered test.
+
+              ## Worked example
+              Interviews suggest learners need a clear materials list. A hypothesis proposes showing it next to price. The team plans a two-week analysis window, one primary booking metric and paid-attendance guardrails. The calculated sample size is larger than current traffic, so the team starts with usability research and records the test as a later option.
+
+              ## Common mistakes
+              You may treat a heatmap as proof of intent. You may run several overlapping changes without a clear attribution plan. You may also stop early or change the primary metric. Choose a decision, define its measurement, then interpret the result.
+
+              ## Key terms
+              - **Hypothesis:** A reasoned, testable proposed explanation.
+              - **Randomization:** Assigning units using a random process.
+              - **Power:** The ability to detect a specified effect under stated assumptions.
+              - **Guardrail:** A metric protecting against harmful side effects.
+              - **ICE:** Impact, confidence and ease prioritization.
+              - **PXL:** A research- and implementation-criteria-based test prioritization framework.
+
+              ## Check your understanding
+              What customer question supports your hypothesis? What sample size would your traffic support? Which result would lead you to stop for customer harm?
+
+              ## Further reading
+              Use [Nielsen Norman Group](https://www.nngroup.com/) for research methods, [CXL's PXL explanation](https://cxl.com/blog/better-way-prioritize-ab-tests/) for prioritization, and [Google Analytics Help](https://support.google.com/analytics/) for reporting concepts.
+          - slug: growth-experimentation-lab
+            kind: lab
+            title: Design three A/B tests with hypotheses, metrics and sample sizes
+            summary: Build a prioritized experimentation plan and calculate an illustrative sample size using Python.
+            duration_min: 60
+            content_md: |
+              ## Goal
+              Create three research-backed hypotheses and choose one that fits the available traffic and budget. Use a simulated workshop booking page. No live experiment is required.
+
+              ## Before you start
+              Allow 60 minutes. Use Python 3, a spreadsheet and a text document. You need the standard `math` module only. Assume 6,000 eligible visitors per four-week planning period and a fictional budget of 400 currency units. These are scenario assumptions, not guaranteed traffic.
+
+              ## Steps
+              1. **Create research notes.** Write three fictional interview observations about missing materials, unclear prices and form concerns. Separate observations from assumptions. Expected result: evidence notes that lead to possible changes.
+              2. **Write three hypotheses.** For each, state the evidence, proposed change, primary metric, expected direction and guardrails. Use one major change per test. Expected result: three testable statements.
+              3. **Calculate sample sizes.** Run the code below for each baseline and proposed rate. Record the chosen significance, power and planning assumptions. Expected result: counts per group for each scenario.
+              4. **Compare capacity.** Divide available eligible traffic between two equal groups and compare the result with required sample size. Record whether a reliable test is feasible. Expected result: a traffic-feasibility decision.
+              5. **Choose a prioritization method.** Use ICE or PXL with documented criteria. Include cost, implementation effort, customer harm and evidence. Expected result: a ranked list with reasons, not only numeric scores.
+              6. **Specify the chosen test.** Record randomization unit, eligible population, control, variant, primary conversion, analysis window and stopping policy. Expected result: another analyst could implement the design.
+              7. **Plan interpretation.** Write what you will do after a win, loss or inconclusive result. Include a rollback trigger and a research fallback. Expected result: decisions before data can bias interpretation.
+
+              ```python
+              import math
+              z_alpha = 1.959963984540054  # two-sided 5% significance
+              z_beta = 0.8416212335729143  # 80% power
+              baseline = 0.10
+              variant = 0.12
+              variance = baseline * (1 - baseline) + variant * (1 - variant)
+              n = math.ceil((z_alpha + z_beta)**2 * variance / (variant - baseline)**2)
+              print('Eligible visitors per group:', n)
+              print('Total visitors for equal groups:', 2 * n)
+              ```
+
+              ## Expected result
+              With those illustrative inputs, the approximation gives 3,839 per group and 7,678 total. That exceeds the assumed traffic. The point is to learn before spending, not force a test to fit. The chosen program may need research, a usability change or a different decision window.
+
+              ## Stretch challenge
+              Repeat the calculation for a larger proposed difference. Explain whether a bigger difference makes a test easier to detect and why a larger sample does not guarantee an important business gain.
+
+              ## Troubleshooting
+              If Python raises a division-by-zero error, check that the proposed rate differs from baseline. If the plan lacks a control, add one before comparing outcomes. If sample requirements are impractical, state that and choose an alternative. If one change affects many metrics, define the primary metric and guardrails separately.
+
+              ## Safety and ethics
+              The formula is a planning approximation, not proof a test is valid. Confirm randomization, independence, power and analysis with an analyst. Do not expose customers to misleading changes. Use fictional research rather than recording people without permission.
+          - slug: experimentation-roadmap-assessment
+            kind: assessment
+            title: Experimentation roadmap for a booking funnel
+            summary: Submit a prioritized research and experiment roadmap with feasible designs and clear decision rules.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A simulated repair workshop has 6,000 eligible visitors per month. Its team proposes testing colours, removing prices and adding several urgency messages. Interview notes suggest uncertainty about materials and cancellation terms. The primary goal is paid attendance, not simply more requests.
+
+              ## What to deliver
+              Submit a link to your roadmap. Include a funnel analysis that names relevant stage denominators. Create three hypotheses with evidence, change, metric and guardrail. Prioritize them using ICE or PXL, documenting your criteria and reasoning.
+
+              For the leading test, specify the randomization unit, control, variant, sample-size inputs, planning calculation, analysis window and stopping rule. Show whether the traffic is feasible. If it is not, propose a qualitative research or usability step instead. Define how you will handle a win, loss or inconclusive result. Include one accessibility and one ethics check.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Hypotheses and research | 25 | Three clear, evidence-based, testable hypotheses | Plausible hypotheses with limited evidence | Vague changes or invented motives |
+              | Prioritization | 20 | Criteria, trade-offs and business constraints are explicit | Basic ranking with some rationale | Highest score is treated as certain success |
+              | Test validity | 30 | Randomization, power, window and guardrails are coherent | Mostly valid design with minor omissions | Changing metrics or stopping selectively |
+              | Decision and inclusion | 25 | Handles feasibility, inconclusive results, accessibility and harm | Basic decision and inclusion checks | Ignores traffic limits or customer risks |
+
+              ## Self-check before submitting
+              Check that your primary metric reflects paid attendance or is explicitly a separate diagnostic metric. Do not mix them without explanation. Use eligible visitors as the denominator. Confirm that the planned sample size matches the assignment design. Keep your assumptions visible and remove misleading urgency ideas.
+
+              ## Reflection
+              Which idea would you drop if it harmed trust? What research could change your ranking? How would you record an inconclusive result so the team learns rather than repeating the same work?
+        quiz:
+          title: Growth experimentation quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which hypothesis is the most testable?
+              explanation_md: A testable hypothesis names a reason, a change, an audience and an expected outcome. A general instruction to improve everything is not specific enough.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: Beginners need the materials list near price; showing it should improve bookings without reducing attendance
+                  correct: true
+                - label: Make the whole site more modern
+                  correct: false
+                - label: Add every possible feature at once
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which factors affect the required sample size for an A/B test?
+              explanation_md: Baseline conversion, proposed effect, significance and power influence sample-size planning. Brand colour preference does not replace these statistical inputs.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Baseline conversion rate
+                  correct: true
+                - label: Minimum detectable effect
+                  correct: true
+                - label: Chosen significance level
+                  correct: true
+                - label: Chosen statistical power
+                  correct: false
+            - kind: true_false
+              prompt_md: A heatmap by itself proves why visitors failed to book.
+              explanation_md: A heatmap can show interaction patterns but does not establish motivation or causation. Research and appropriate analysis are needed.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: Which action is a guardrail during a conversion test?
+              explanation_md: A guardrail protects against harmful side effects, such as reduced paid attendance. A click improvement alone does not protect the business outcome.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Monitor paid attendance and stop if customer harm appears
+                  correct: true
+                - label: Ignore refunds while clicks rise
+                  correct: false
+                - label: Change the main metric whenever it helps
+                  correct: false
+            - kind: true_false
+              prompt_md: A high PXL score means a test will definitely win.
+              explanation_md: PXL prioritizes research-backed candidates using explicit criteria. Its score does not predict the experimental result.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+    exam:
+      title: Intermediate level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: What is the purpose of a tracking plan?
+          explanation_md: A tracking plan documents what will be measured, why and how. It prevents inconsistent definitions and unnecessary data collection.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: Document events, triggers, parameters and ownership for decisions
+              correct: true
+            - label: Collect every possible personal field
+              correct: false
+            - label: Remove the need to check data quality
+              correct: false
+        - kind: true_false
+          prompt_md: Unassigned traffic is automatically organic traffic.
+          explanation_md: Missing or malformed campaign labels can leave traffic unassigned. That does not establish its original source.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: 300 eligible visitors produce 18 paid bookings. What is the booking conversion rate?
+          explanation_md: Eighteen divided by 300 equals 0.06, or 6%. The denominator contains visitors eligible for the defined booking action.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: 6%
+              correct: true
+            - label: 18%
+              correct: false
+            - label: 3%
+              correct: false
+        - kind: single_choice
+          prompt_md: An ad promises an included materials kit. What should the landing page do?
+          explanation_md: The landing page should explain the same offer and any relevant conditions. Consistency helps visitors evaluate what they will actually receive.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Clearly explain the included kit and offer conditions
+              correct: true
+            - label: Remove all details about materials
+              correct: false
+            - label: Offer an unrelated product instead
+              correct: false
+        - kind: true_false
+          prompt_md: Random assignment and a predefined analysis window help make an A/B comparison fair.
+          explanation_md: Random assignment reduces systematic differences, and a predefined window limits selective analysis. These design choices still need valid measurement and appropriate statistical analysis.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: A test improves requests but reduces paid attendance. What should the team do first?
+          explanation_md: Customer harm and business guardrails take priority over a primary conversion lift. Review the result and pause the risky variant while investigating.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Review and pause the variant under the predefined guardrail policy
+              correct: true
+            - label: Scale it because requests increased
+              correct: false
+            - label: Hide the attendance decline
+              correct: false
+        - kind: single_choice
+          prompt_md: Required sample size exceeds available traffic. Which response is most appropriate?
+          explanation_md: State the feasibility limit and choose an alternative, such as research or a usability change. Pretending an underpowered test will reliably detect the target effect does not solve the constraint.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Record the constraint and choose research or a staged usability change
+              correct: true
+            - label: Treat a few clicks as a valid conclusive A/B test
+              correct: false
+            - label: Remove the control group
+              correct: false
+        - kind: true_false
+          prompt_md: A campaign with precise targeting settings is guaranteed to comply with privacy rules.
+          explanation_md: Targeting settings do not determine compliance. Consent, minimization, notices, permitted use and applicable law still need review.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+
+  - level: expert
+    title: 'Expert: lifecycle systems and growth leadership'
+    summary: Design permission-aware lifecycle automation, create a defensible brand strategy, and lead growth using unit economics, governance and an integrated business plan.
+    outcomes:
+      - text: Create a lifecycle program with consent, segmentation and reliable CRM events.
+        bloom: create
+      - text: Evaluate brand positioning, offers and customer trust.
+        bloom: evaluate
+      - text: Analyze growth loops, retention cohorts and contribution economics.
+        bloom: analyze
+      - text: Create a growth plan with priorities, budgets, experiments and governance.
+        bloom: create
+    modules:
+      - slug: marketing-automation-crm
+        title: Marketing automation and CRM
+        summary: Connect lifecycle stages, CRM events and preference-aware automation so each customer receives relevant, permission-based messages.
+        objectives:
+          - Model contacts, relationships, consent and lifecycle events.
+          - Design a five-step nurture flow with clear triggers and exit conditions.
+          - Apply segmentation, personalization and email authentication safeguards.
+        estimated_minutes: 155
+        standards:
+          - name: GDPR principles (email consent)
+            url: https://gdpr.eu/
+            note: Maintain lawful basis, minimization, preferences and data-rights processes.
+          - name: WCAG 2.2 (accessible marketing content)
+            url: https://www.w3.org/TR/WCAG22/
+            note: Automation templates must preserve readable and operable content.
+        lessons:
+          - slug: marketing-automation-concept
+            kind: concept
+            title: Lifecycle architecture and permission-aware CRM
+            summary: Learn how CRM records, lifecycle triggers and automation decisions work together without confusing contact data with permission.
+            duration_min: 25
+            resources:
+              - label: HubSpot resource library
+                url: https://www.hubspot.com/resources
+                kind: link
+              - label: Mailchimp Help Center
+                url: https://mailchimp.com/help/
+                kind: link
+              - label: GDPR.eu compliance resources
+                url: https://gdpr.eu/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain the core CRM entities and event relationships.
+              - Design lifecycle automation with conditions and exit rules.
+              - Review consent, personalization and email-authentication controls.
+
+              ## Why this matters
+              Automation can repeat a mistake as easily as it repeats a useful message. A reliable lifecycle program depends on clean customer records, explicit permissions and predictable event handling. It should reduce unnecessary work while helping customers receive relevant information.
+
+              ## Core concepts
+              A **customer relationship management (CRM)** system stores customer relationships and interactions. A practical data model distinguishes an account or organization, a contact, a purchase or booking, and an event or interaction. A relationship can change: a contact may belong to several accounts, or move between lifecycle stages. Use stable identifiers and avoid creating a new record for every message.
+
+              **Consent is data**, not a hidden workflow assumption. Store the permission purpose, timestamp, evidence reference, channel and withdrawal status. Keep necessary transactional records separately from marketing preferences. A preference center lets customers choose relevant message types without unnecessarily forcing them to leave all essential service messages.
+
+              **Segmentation** groups people by relevant behavior and context. Lifecycle stages such as new, active, at-risk and returning customer are more useful than a single permanent label.  Minimize demographic or sensitive data unless there is a clear purpose and lawful basis.
+
+              **Lead scoring** estimates fit or readiness for a sales conversation. Rules may consider an expressed need, relevant activity or stage. Scores should be explainable and reviewed for false positives.  A score does not give permission to contact anyone.
+
+              **Personalization** adapts content to known preferences and context. A safe starting point is choosing a relevant guide, language or booking reminder. Include fallback content when a field is missing. 
+
+              A **nurture sequence** is a planned series of helpful messages. Each step needs a purpose, eligible audience, trigger, delay, condition and exit rule. Define what happens after a purchase, unsubscribe or support complaint. Retries need an idempotency key or another duplicate-protection mechanism so a repeated event does not book twice or send twice.
+
+              **Deliverability safeguards** include authenticated sending domains and accurate list hygiene. **SPF** authorizes sending servers; **DKIM** signs messages so receivers can verify certain message elements; **DMARC** lets a domain owner publish a policy and request reports, with alignment checks. These mechanisms work together but do not guarantee inbox placement. Review them with your email administrator.
+
+              HubSpot and Mailchimp expose different objects, integrations and automation limits. Choose tools based on required workflows, data ownership, access control and maintenance cost. Do not assume one platform's labels or features map directly to another.
+
+              ## Worked example
+              A subscriber confirms email permission, receives a guide, then views workshop dates. After a delay, the flow sends one reminder only if permission remains and there is no booking. A confirmed booking exits the promotion flow and enters service onboarding. A cancellation does not automatically restore marketing permission. Every message links to preferences and support.
+
+              ## Common mistakes
+              You may send a sequence based only on a form entry. You may treat every activity as purchase intent. You may also overwrite opt-out status during an import or launch a reminder before checking that the booking was cancelled. Define the source of truth and conflict rules.
+
+              ## Key terms
+              - **CRM:** A system for customer relationships and interactions.
+              - **Lead score:** An explainable estimate of fit or readiness.
+              - **Segment:** A group selected by documented rules.
+              - **Nurture flow:** A planned series of helpful lifecycle messages.
+              - **Idempotency:** Safe repeated processing of the same event.
+              - **DMARC:** A domain email policy and reporting framework.
+
+              ## Check your understanding
+              Which record owns consent status? Which event must stop a message? How would your workflow behave if an import contains outdated preferences?
+
+              ## Further reading
+              Review [HubSpot resources](https://www.hubspot.com/resources), [Mailchimp Help](https://mailchimp.com/help/) and [GDPR.eu](https://gdpr.eu/). Ask your email administrator to check authentication configuration before sending to real contacts.
+          - slug: lifecycle-automation-lab
+            kind: lab
+            title: Design a five-step lifecycle automation flow
+            summary: Build a permission-aware nurture specification with branching, exits, retries and maintenance checks.
+            duration_min: 60
+            content_md: |
+              ## Goal
+              Specify a five-step flow from confirmed subscription to a useful booking reminder. Use a simulated workshop CRM. The design must prevent marketing messages to unconfirmed or unsubscribed contacts and stop unnecessary reminders after booking.
+
+              ## Before you start
+              Allow 60 minutes. Use a document editor and a simple flow diagram. Do not connect real CRM credentials. Record all customer and event examples as fictional. Choose a small tool configuration in principle, but do not assume a feature exists until you check its documentation.
+
+              ## Steps
+              1. **Model the minimum records.** Define contact ID, consent purpose, consent status, event timestamp and booking status. Explain which field is the source of truth. Expected result: a small data model with no sensitive marketing fields.
+              2. **Define entry and exit conditions.** Start only after confirmed email permission. Exit on unsubscribe, complaint, invalid permission or confirmed booking where appropriate. Expected result: an explicit eligibility rule.
+              3. **Specify the five actions.** Use the flow below. Include the purpose, message content, delay and condition for each action. Expected result: five distinct steps with no open-ended reminders.
+              4. **Add duplicate protection.** Use an event ID and a rule to suppress already processed events. Describe what happens when the same sign-up event arrives twice. Expected result: one consent record and no duplicate welcome message.
+              5. **Define failure handling.** Route a failed update to a review queue. Do not retry a marketing message indefinitely. Specify who checks the queue and how missing consent is treated. Expected result: a bounded failure policy.
+              6. **Draft preference and message content.** Explain message categories, frequency, unsubscribe and fallback personalization. Use `{{first_name | 'learner'}}` only as pseudocode. Expected result: understandable messages without sensitive data.
+              7. **Test on paper.** Walk through confirm, decline, duplicate event, booking, unsubscribe and missing email. Record expected actions. Expected result: a test matrix that catches permission and timing errors.
+
+              ```yaml
+              entry: email_confirmed
+              steps:
+                1: send welcome_guide
+                2: wait_2_days_then_send_workshop_fit_guide
+                3: wait_3_days_if_no_booking_then_send_dates
+                4: wait_2_days_if_no_booking_then_send_single_reminder
+                5: wait_7_days_if_no_booking_then_send_closeout
+              exits: unsubscribe, complaint, confirmed_booking, invalid_consent
+              repeat: never_repeat_after_completion
+              ```
+
+              ## Expected result
+              Your flow has five purposeful steps, clear delays, explicit conditions and exits. A declined confirmation never enters the flow. A booking stops irrelevant reminders. A repeated event does not duplicate the welcome message or create conflicting consent records.
+
+              ## Stretch challenge
+              Add a re-booking flow for customers who request marketing after a completed workshop. Explain why the new flow needs its own eligibility rule rather than silently reusing an old subscription.
+
+              ## Troubleshooting
+              If a message arrives without permission, check the entry condition and import conflict policy. If two flows send reminders, identify ownership and precedence. If a booked customer receives marketing, inspect event delay and booking update timing. If a retry sends duplicates, add idempotency and test the same event twice.
+
+              ## Safety and ethics
+              Keep credentials out of the document. Use least-privilege access and log only necessary data. Do not automate false personal replies or endless reminders. Preserve complaint handling and required service messages under their separate applicable rules.
+          - slug: lifecycle-program-assessment
+            kind: assessment
+            title: Lifecycle program design for a workshop business
+            summary: Submit a permission-aware lifecycle design with segments, message logic, data controls and test cases.
+            duration_min: 55
+            content_md: |
+              ## Task brief
+              A simulated workshop imports contacts from several years of events. Some contacts purchased, some only requested brochures, and some have no consent history. The owner wants a personalized sequence that sends messages until people buy. Design a safer lifecycle program.
+
+              ## What to deliver
+              Submit a link to your program design. Include a CRM data model with contacts, relationships, events and consent records. Define segment rules and their update frequency. Design a five-step nurture flow with entry, delay, message purpose, conditions and exits.
+
+              Provide a preference-center approach, personalization fallback and handling of outdated imports. Explain who owns consent status and how duplicate events and failed updates are managed. Include a brief deliverability and access-control checklist. Create six test cases covering confirmation, decline, duplicate sign-up, purchase, unsubscribe and missing data.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Data and permissions | 30 | Clear model, lawful basis, conflict rules and minimization | Basic model and consent logic with gaps | Import or message without valid permission |
+              | Lifecycle logic | 25 | Coherent steps, branches, delays and exits | Flow works with minor ambiguities | Endless reminders or missing stops |
+              | Reliability and security | 25 | Idempotency, failure handling, access and authentication checks | Some reliability or security controls | Duplicates, exposed data or missing safeguards |
+              | Testing and communication | 20 | Specific test cases and explainable decisions | Basic tests and usable documentation | No permission or edge-case tests |
+
+              ## Self-check before submitting
+              Check that purchase history alone does not establish marketing permission. Do not silently overwrite opt-outs during an import. Use fictional addresses and event IDs. Confirm that preferences and transactional messages have separate purposes. Have someone unfamiliar with the flow trace each test case.
+
+              ## Reflection
+              Which failure could affect the most people? What evidence would you need before activating the flow? How would you simplify it if a tool cannot support the necessary conditions reliably?
+        quiz:
+          title: Marketing automation and CRM quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: A customer makes a purchase after previously unsubscribing. What should happen to marketing permission?
+              explanation_md: A purchase does not automatically restore the withdrawn marketing permission. Any new subscription needs the appropriate permission process and applicable legal basis.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: Keep the marketing permission withdrawn unless a valid new subscription is established
+                  correct: true
+                - label: Automatically restore all marketing messages
+                  correct: false
+                - label: Delete necessary transaction records without review
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which details belong in a consent record?
+              explanation_md: Purpose, timestamp, evidence and withdrawal status make permission auditable. A purchase amount alone does not document permission to send marketing.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Marketing purpose
+                  correct: true
+                - label: Consent timestamp
+                  correct: true
+                - label: Evidence reference
+                  correct: true
+                - label: Withdrawal status
+                  correct: false
+            - kind: true_false
+              prompt_md: SPF, DKIM and DMARC together guarantee inbox delivery.
+              explanation_md: These mechanisms support sender authentication and domain policy. Reputation, content, list quality and receiver filtering still affect delivery.
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: Which control helps prevent a repeated event from sending a welcome twice?
+              explanation_md: An idempotency key lets the system recognize a previously processed event. Merely retrying faster does not prevent duplicate processing.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Use an event ID with a duplicate-suppression rule
+                  correct: true
+                - label: Remove the event timestamp
+                  correct: false
+                - label: Allow unlimited retries
+                  correct: false
+            - kind: true_false
+              prompt_md: A lead score can help prioritize conversations but does not itself authorize marketing messages.
+              explanation_md: A lead score estimates fit or readiness. Permission, applicable law and preferences remain separate requirements.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+      - slug: brand-strategy-positioning
+        title: Brand strategy and positioning
+        summary: Define a defensible customer position, express it through consistent messaging and design offers that support trust and sustainable economics.
+        objectives:
+          - Analyze customer needs and competitors to choose a clear position.
+          - Build a positioning statement and messaging house.
+          - Evaluate pricing, offer design, proof and accessible brand assets.
+        estimated_minutes: 150
+        standards:
+          - name: WCAG 2.2 (accessible marketing content)
+            url: https://www.w3.org/TR/WCAG22/
+            note: Brand assets and conversion actions should meet accessible colour, text and interaction requirements.
+          - name: Universal Design for Learning
+            url: https://udlguidelines.cast.org/
+            note: Messaging supports different language needs and multiple ways of understanding.
+        lessons:
+          - slug: brand-strategy-concept
+            kind: concept
+            title: Position the brand around a real customer need
+            summary: Learn positioning, messaging architecture, offer design and trustworthy storytelling for consistent brand decisions.
+            duration_min: 25
+            resources:
+              - label: Nielsen Norman Group UX guidance
+                url: https://www.nngroup.com/
+                kind: link
+              - label: WCAG 2.2 accessibility guidance
+                url: https://www.w3.org/TR/WCAG22/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Compare alternatives through customer needs rather than slogans.
+              - Write a positioning statement and a messaging house.
+              - Review an offer for trust, value and accessible expression.
+
+              ## Why this matters
+              A brand helps people understand what to expect. If every channel uses a different promise, customers cannot tell what the business offers. A clear position makes marketing choices easier: it tells you which audience to serve, which claims to prove and which offers to reject.
+
+              ## Core concepts
+              **Positioning** is the place you choose in a customer's understanding relative to alternatives. Start with the audience need, current alternatives and a distinguishing value you can support. 
+
+              A **positioning statement** is an internal decision tool. For [segment], who needs [problem], [brand] is [category] that delivers [benefit] through [method], unlike [alternatives], with [proof]. A short version can guide external copy, but the full statement does not have to appear on the website.
+
+              A **competitive analysis** compares relevant customer needs, offer scope, pricing, booking experience and published policies. Separate observed facts from assumptions.  Do not turn the analysis into unverified criticism or copied claims.
+
+              A **messaging house** organizes the position:
+
+              | Layer | Purpose | Example |
+              | --- | --- | --- |
+              | Core promise | The main benefit to the segment | Practise a repair with clear guidance |
+              | Pillars | Three reasons to believe it | Qualified instruction, small scope, transparent terms |
+              | Proof | Evidence supporting each pillar | Trainer profile, materials list, policy page |
+              | Voice | How it should sound | Clear, patient and practical |
+
+              **Brand voice** is a consistent way of expressing the brand. It includes tone, vocabulary and what not to say. Adjust tone for context and use plain language.
+
+              **Pricing and offer design** connect customer value to delivery costs. Consider fixed fee, subscription, deposit or tiered scope. Define exactly what is included, what is optional and when payment occurs. A tiered offer should solve different needs, not merely hide essential information in the cheapest tier.
+
+              Evaluate contribution after delivery costs and acquisition costs, not only headline price. Model a range of attendance, cancellation and acquisition outcomes. A premium price needs a believable service level; a low price may undermine the ability to deliver that service.
+
+              **Storytelling and social proof** should explain a real customer problem, the action taken and the outcome, with permission and context. Testimonials need authenticity and should disclose incentives where relevant. 
+
+              **Brand assets** include colours, typography, imagery, icons and templates. Provide text alternatives and do not rely only on colour to communicate meaning. Use readable contrast, usable controls and plain-language labels. UDL supports offering content in accessible formats rather than assuming one representation fits everyone.
+
+              ## Worked example
+              A workshop chooses a patient-guidance position. Its promise is practising one repair in a supported session. Pillars are qualified instruction, a clear materials list and transparent cancellation terms. The offer includes a materials fee explicitly. A trainer profile provides proof without inflated credentials. Email and page templates use the same promise and a calm voice.
+
+              ## Common mistakes
+              You may position by claiming to be best without evidence. You may make three offers with unclear differences. You may also copy a slogan and assume it explains the business. Test whether a customer can restate the benefit and compare it with an alternative.
+
+              ## Key terms
+              - **Positioning:** The chosen customer understanding of the brand.
+              - **Messaging house:** An organized promise, pillars, proof and voice.
+              - **Offer:** The scope, price and terms customers receive.
+              - **Social proof:** Evidence from customers or other credible sources.
+              - **Brand voice:** Consistent language and tone choices.
+
+              ## Check your understanding
+              Which need should the brand own? What proof supports the promise? Which offer detail could change a customer's decision?
+
+              ## Further reading
+              Review [Nielsen Norman Group](https://www.nngroup.com/) for customer understanding and [WCAG 2.2](https://www.w3.org/TR/WCAG22/) for accessible communication and interaction.
+          - slug: brand-messaging-kit-lab
+            kind: lab
+            title: Build a positioning and messaging kit
+            summary: Create a practical positioning statement, messaging house and accessible offer outline for a simulated brand.
+            duration_min: 60
+            content_md: |
+              ## Goal
+              Produce a messaging kit that a writer, designer and campaign owner can use consistently. Use a simulated repair workshop. Work from customer needs rather than invented competitor weaknesses.
+
+              ## Before you start
+              Allow 60 minutes. Use a document editor and a spreadsheet or text diagram. Choose one audience segment and one offer. You do not need permission to use a real brand. Record facts, assumptions and evidence gaps separately.
+
+              ## Steps
+              1. **Choose the segment and problem.** Describe first-time adult repair learners and their concern about being able to complete a project. Expected result: one focused customer problem.
+              2. **Compare alternatives.** List three alternatives such as self-guided practice, a video course and a local workshop. Use your own evidence notes or clearly labelled assumptions. Expected result: a comparison of needs and scope, not unverified claims about named competitors.
+              3. **Write the positioning statement.** Complete the structure below with a supportable difference. Explain what you are choosing not to promise. Expected result: one specific internal positioning statement.
+              4. **Create the messaging house.** Write a core promise, three pillars and a proof item for each. Remove any pillar without evidence. Expected result: a diagram or table that a team can use.
+              5. **Define voice rules.** Include three do statements and three do-not statements. Add a calm support-message example and a plain-language version. Expected result: language guidance that survives different contexts.
+              6. **Outline the offer.** Record price, materials cost, duration, group size if relevant, cancellation terms and what is not included. Use fictional values. Expected result: transparent scope with no hidden conditions.
+              7. **Review assets and proof.** Propose accessible colour and text rules. Write one fictional testimonial clearly labelled as fictional training material, or leave testimonials out. Expected result: proof requirements and a realistic asset checklist.
+
+              ```text
+              For [first-time repair learners] who [want to try a practical project],
+              [workshop brand] is [guided workshop]
+              that [supports one small repair] through [clear instruction],
+              unlike [unsupported self-guided practice],
+              with [materials list and trainer profile].
+              ```
+
+              ## Expected result
+              Your kit connects customer needs, position, promise and offer. Each pillar has proof or an explicit evidence gap. The voice guidance works for promotional and support contexts. Brand colours are not the only way to convey meaning.
+
+              ## Stretch challenge
+              Create a second offer for returning learners. Explain why the audience and promise differ. Show which assets can be reused and which need new proof.
+
+              ## Troubleshooting
+              If the position sounds like every competitor, name a concrete need or delivery choice. If a pillar has no evidence, remove it or record the research needed. If the voice feels forced, write a factual support message first. If the offer hides fees, make them visible and reassess the price.
+
+              ## Safety and ethics
+              Do not invent certifications, customer stories or competitor failures. Keep accessible text alternatives and visible focus styles in the proposed kit. Explain any subscription, deposit or renewal clearly.
+          - slug: brand-strategy-assessment
+            kind: assessment
+            title: Brand strategy deck outline
+            summary: Submit a defensible brand strategy with customer position, messaging, offer economics and trust requirements.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A simulated workshop has grown through referrals but its website, email and classroom materials use different promises. Some prices exclude materials. The owner wants a premium position without adding a more expensive service level. Create a strategy outline that improves consistency and protects trust.
+
+              ## What to deliver
+              Submit a link to your strategy deck or equivalent document. Include audience needs, alternatives and evidence. Write a positioning statement, a messaging house with proof and voice rules, and a channel application example. Define offer scope, pricing assumptions and contribution considerations.
+
+              Explain how you would use customer stories with permission and how you would represent incentives. Include an accessibility checklist for brand assets and a plan to test understanding with five fictional review profiles. Identify what the team must stop saying and what evidence is still missing.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Positioning and evidence | 25 | Specific, supportable differentiation and relevant alternatives | Plausible position with incomplete evidence | Generic claims or invented comparisons |
+              | Messaging consistency | 25 | Promise, pillars, proof and voice work across channels | Basic consistency with minor gaps | Contradictory or misleading messages |
+              | Offer and economics | 25 | Transparent scope, price assumptions and contribution logic | Offer is usable but some costs unclear | Hidden costs or premium claim without delivery support |
+              | Trust and accessibility | 25 | Permission-aware proof and practical inclusive asset checks | Basic trust and accessibility coverage | Fabricated stories or inaccessible design |
+
+              ## Self-check before submitting
+              Check that a reader can state the benefit and difference in plain language. Make every fee visible. Remove testimonials or credentials without evidence. Do not make a premium claim without a clear service-level rationale. Check the deck's text size, contrast and reading order.
+
+              ## Reflection
+              Which message would you remove to reduce confusion? What customer evidence would challenge your positioning? How would you measure whether consistency improves understanding rather than just brand familiarity?
+        quiz:
+          title: Brand strategy and positioning quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What is the strongest basis for a positioning decision?
+              explanation_md: A useful position connects a specific customer need to a supportable difference. Being louder than competitors does not explain customer value.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: A customer need and a supportable difference from alternatives
+                  correct: true
+                - label: A slogan with no evidence
+                  correct: false
+                - label: The colour competitors dislike
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which items belong in a messaging house?
+              explanation_md: Promise, pillars, proof and voice organize consistent communication. Unverified testimonials should not be added as proof.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: Core promise
+                  correct: true
+                - label: Supporting pillars
+                  correct: true
+                - label: Evidence for claims
+                  correct: true
+                - label: Brand voice
+                  correct: false
+            - kind: true_false
+              prompt_md: A brand position can describe a better customer experience without claiming a new invention.
+              explanation_md: Differentiation can come from service, method, convenience or trust. The position does not need to promise novelty.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which offer change improves transparency?
+              explanation_md: Showing required fees and included scope helps customers understand the actual price. Hiding necessary costs until later damages trust.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Show required fees and clearly define included materials
+                  correct: true
+                - label: Hide required fees until checkout
+                  correct: false
+                - label: Use vague wording to avoid commitment
+                  correct: false
+            - kind: true_false
+              prompt_md: Customer colour preferences are enough to make a brand asset accessible.
+              explanation_md: Accessible design also requires contrast, meaningful non-colour cues, text alternatives and usable interactions. A favourite colour is not an accessibility test.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+      - slug: growth-leadership-unit-economics
+        title: Growth leadership and unit economics
+        summary: Evaluate sustainable growth through referral loops, retention cohorts, contribution economics and disciplined experimentation governance.
+        objectives:
+          - Model CAC, contribution-based lifetime value and payback.
+          - Analyze growth loops, cohorts and forecast assumptions.
+          - Build an integrated growth plan with budgets, governance and ethical safeguards.
+        estimated_minutes: 240
+        standards:
+          - name: GDPR principles (email consent)
+            url: https://gdpr.eu/
+            note: Growth systems must minimize personal data and preserve rights and access controls.
+          - name: WCAG 2.2 (accessible marketing content)
+            url: https://www.w3.org/TR/WCAG22/
+            note: Acquisition and retention experiences must remain accessible.
+          - name: Universal Design for Learning
+            url: https://udlguidelines.cast.org/
+            note: The capstone supports varied evidence formats and accessible presentation.
+        lessons:
+          - slug: growth-leadership-concept
+            kind: concept
+            title: Build growth that survives retention and economics
+            summary: Learn growth loops, cohort economics, forecasting and governance for sustainable customer acquisition.
+            duration_min: 30
+            resources:
+              - label: Google Analytics Help Center
+                url: https://support.google.com/analytics/
+                kind: link
+              - label: Nielsen Norman Group UX guidance
+                url: https://www.nngroup.com/
+                kind: link
+              - label: GDPR.eu compliance resources
+                url: https://gdpr.eu/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Compare referral mechanics with sustainable growth loops.
+              - Calculate contribution-based lifetime value and acquisition payback.
+              - Review forecasts, attribution and experiment governance.
+
+              ## Why this matters
+               Customers may leave, costs may rise or acquisition may depend on expensive discounts. A growth leader connects acquisition, retention and cash use. The decision is where to invest, what to stop and which assumptions need validation.
+
+              ## Core concepts
+              A **growth loop** reuses the output of one activity as an input to the next. A referral loop begins with a satisfied customer, an invitation mechanism, a qualified new customer and another useful relationship. Measure invitation eligibility, invitation rate, successful referrals and contribution. High invitation volume is not growth if the new customers are unprofitable or spam recipients.
+
+              Referral and viral mechanics need clear incentives and honest messaging. Offer an incentive only where permission and applicable rules allow.  A loop is sustainable only when customer quality, delivery capacity and economics hold.
+
+              **CAC** is acquisition spend divided by new customers acquired in the same defined period. Include relevant campaign production, media and acquisition-tool costs. Avoid comparing a numerator that includes salary with a denominator that counts only paid purchases without documenting that choice.
+
+              **Lifetime value (LTV)** should use expected customer contribution over a defined lifetime. Contribution means revenue after the relevant variable delivery and service costs, with refunds and payment costs accounted for. A contribution-based LTV is more useful than revenue-only LTV:
+
+              Expected contribution LTV uses contribution per retained period and expected retained periods. Payback uses cumulative contribution recovered against CAC.
+
+              Use the period and assumptions consistently. Payback estimates how long cumulative contribution takes to recover acquisition cost. Revenue payback is a different measure. If payments are delayed or refunds are common, include those effects.
+
+              **Cohort retention** follows customers who started in the same period. Measure the percentage who remain active or purchase in later periods.  
+
+              **Forecasting** starts with explicit assumptions for traffic, conversion, acquisition cost, retention and delivery capacity. Build low, base and high scenarios, then update them with evidence.  
+
+              **Attribution and MMM** provide different views. Attribution and MMM give different views of credit. Use experiments and business outcomes to validate decisions.
+
+              A growth team needs acquisition, content, product or service, analytics and decision ownership. Define who approves tests, owns customer safety and controls access to data. Review hypotheses, budgets and stopping rules before launch. Keep rollback procedures and a decision log.
+
+              Avoid dark patterns: concealed costs, difficult cancellation, false scarcity and shame-based opt-outs. An ethical growth plan can still be ambitious. It treats trust, accessibility and customer agency as operating requirements.
+
+              ## Worked example
+              A workshop offers 10 currency units of contribution per retained monthly period and spends 30 to acquire a customer. Simple payback is three periods before adjustments. A referral discount raises acquisition volume, but if referred customers have weaker retention, the team must recalculate contribution and capacity rather than scale automatically.
+
+              ## Common mistakes
+              You may equate a viral coefficient above one with guaranteed profitability. You may compare old and new cohorts without accounting for discounts. You may also reward experiments that shift costs into support or refunds. Measure the full outcome and review assumptions.
+
+              ## Key terms
+              - **Growth loop:** An activity whose outputs feed another cycle.
+              - **Contribution:** Revenue less relevant variable delivery and service costs.
+              - **CAC payback:** The time to recover acquisition cost from contribution.
+              - **Cohort:** Customers grouped by their starting period.
+              - **MMM:** Marketing mix modeling using aggregated data and controls.
+              - **Guardrail:** A limit protecting outcomes beyond the primary metric.
+
+              ## Check your understanding
+              Which loop would you test with limited traffic? What cost could your forecast miss? Who can pause a harmful experiment?
+
+              ## Further reading
+              Use [Google Analytics Help](https://support.google.com/analytics/) for reporting definitions, [Nielsen Norman Group](https://www.nngroup.com/) for customer research, and [GDPR.eu](https://gdpr.eu/) for data-protection principles. Confirm economic assumptions with your finance team.
+          - slug: growth-economics-lab
+            kind: lab
+            title: Model a referral loop and acquisition payback
+            summary: Build a small economic model, compare retention assumptions and identify capacity and measurement limits.
+            duration_min: 60
+            content_md: |
+              ## Goal
+              Produce a simple growth-loop model and acquisition-payback sheet for a simulated workshop. Compare a base scenario with a referral-heavy scenario. 
+
+              ## Before you start
+              Allow 60 minutes. Use Python 3 or a spreadsheet. Standard Python libraries are enough. Assume a monthly subscription-style offer for the economic exercise. Use fictional costs, customers and traffic. Do not upload real customer records.
+
+              ## Steps
+              1. **State the model boundary.** Write the offer, reporting period and which costs count as acquisition versus delivery. Decide whether the figures represent customers or bookings. Expected result: a consistent unit and cost definition.
+              2. **Map the loop.** Write customer receives value → invites eligible contacts → contacts choose to consider → qualified customers join → value supports another invitation. Add where consent and complaint monitoring apply. Expected result: a loop diagram with feedback conditions.
+              3. **Create the base inputs.** Use CAC 30, monthly revenue 40, contribution margin 25%, retention probability 50% for the second month, 40% for the third month and zero thereafter. Retention probabilities here are conditional continuation assumptions. Expected result: a documented input table.
+              4. **Calculate contribution and payback.** Run the code. Record contribution per retained period and the cumulative month when acquisition cost is recovered. Expected result: an approximate payback month, not a guaranteed profit estimate.
+              5. **Estimate cohort contribution.** Apply the conditional retention probabilities to a starting cohort. Subtract the acquisition costs. Record the result and explain why this finite model may understate or overstate longer lifetimes. Expected result: a transparent short-horizon scenario.
+              6. **Compare referral assumptions.** Increase acquisition volume by 20%, lower CAC to 24, but lower second-month retention to 45% and third-month retention to 35%. Keep all other assumptions unchanged. Expected result: a second scenario that tests both volume and quality.
+              7. **Add capacity and decision rules.** Define maximum monthly places, support hours and a rollback threshold. Choose which evidence would justify more spend. Expected result: a growth recommendation grounded in service limits.
+
+              ```python
+              cac = 30
+              revenue = 40
+              margin = 0.25
+              retention = [1.0, 0.50, 0.40]
+              contribution = revenue * margin
+              cumulative = 0
+              cohort_value = 0
+              for month, keep in enumerate(retention, start=1):
+                  cumulative += contribution
+                  cohort_value += 1000 * keep * contribution
+                  print(month, 'retained share:', keep, 'cumulative contribution per starter:', cumulative)
+              print('Contribution per retained period:', contribution)
+              print('Three-month cohort contribution less acquisition cost:', cohort_value - 1000 * cac)
+              ```
+
+              ## Expected result
+              Contribution is 10 per retained period. Simple unadjusted payback is three periods. The model provides a finite cohort view and a referral comparison. You can explain why higher acquisition volume does not automatically improve contribution or reduce service risk.
+
+              ## Stretch challenge
+              Add payment delays, refund costs and a higher delivery cost for referred customers. Explain which forecast variable would most change your spending decision.
+
+              ## Troubleshooting
+              If payback looks too good, check that revenue has not been labelled as contribution. If cohort values double unexpectedly, check whether retention is being applied twice. If acquisition cost includes unrelated costs, separate or explicitly document them. If the model ignores capacity, add a monthly maximum before recommending growth.
+
+              ## Safety and ethics
+              These are illustrative inputs, not forecasts for a real business. Validate assumptions with actual permitted data and finance expertise. Keep referral messages opt-in, avoid spam and explain incentives clearly.
+          - slug: growth-leadership-assessment
+            kind: assessment
+            title: Growth investment decision memo
+            summary: Submit a budget recommendation that combines retention, acquisition economics, experimentation and operating safeguards.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A simulated workshop wants to double acquisition spending after a successful referral campaign. Its average acquisition result mixes discounts, returning customers and new subscribers. The team has not compared cohort retention or delivery capacity. Create a decision memo before approving additional spend.
+
+              ## What to deliver
+              Submit a link to your memo and model. Include an audit of the reported CAC and contribution definitions. Show one acquisition forecast with explicit traffic, conversion, cost and retention assumptions. Compare two scenarios and identify the most uncertain input. Include a referral-loop description with customer quality and capacity limits.
+
+              Define one acquisition experiment and one retention improvement. Give primary metrics, guardrails, owners, sample-size or feasibility considerations, and decision rules. Include a budget with an opportunity cost, a stop policy and an attribution limitation. Add a data-access, consent and dark-pattern review.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Economic reasoning | 30 | Correct contribution logic, payback and scenario assumptions | Useful model with minor omissions | Revenue treated as profit or inconsistent units |
+              | Growth strategy | 25 | Loops, cohorts and capacity inform priorities | Plausible plan with limited evidence | Scales volume without retention quality |
+              | Experiment governance | 25 | Clear owners, controls, budgets and stopping rules | Basic governance with gaps | Approves spend without valid measures |
+              | Ethics and communication | 20 | Minimizes data, avoids dark patterns and explains limits | Basic safeguards and readable memo | Conceals costs, data risk or uncertainty |
+
+              ## Self-check before submitting
+              Check that new customers, retained periods and acquisition costs have consistent definitions. Do not assume referral customers behave like paid-search customers. Confirm that delivery capacity can support the forecast. Use fictional or permitted anonymized data and remove secrets from the model.
+
+              ## Reflection
+              What would you choose to learn before doubling spend? Which cost would change your recommendation? How would you document an experiment that failed so the team does not repeat it without new evidence?
+          - slug: growth-plan-capstone
+            kind: project
+            title: Growth plan for a real or simulated business
+            summary: Create an integrated marketing and growth plan with audit, strategy, channels, experiments, measurement, budget and an accessible presentation.
+            duration_min: 150
+            content_md: |
+              ## Capstone brief
+              Create a practical growth plan for a small business, using a real organization only with permission or a simulated organization built from clearly labelled assumptions. The plan must attract suitable customers, convert them responsibly and retain them with sustainable contribution. It is a draft for review, not permission to launch campaigns or collect personal data.
+
+              A suitable simulated business is a workshop that sells places, offers repeat sessions and acquires customers through search, email and referrals. You may choose another small business if its customer journey and offer are understandable. Do not invent market statistics, competitor credentials or case-study results. Keep every assumption visible and distinguish observed evidence from estimates.
+
+              ## Context and users
+              Describe the customer problem, buying stage, current alternatives and one priority audience. Explain how your offer differs in a supportable way. Identify the people who operate the business: acquisition owner, content owner, service or product owner, analyst and decision maker. State the skills and time available.
+
+              Define the main funnel from discovery to booking, paid attendance and retention. Record known data gaps and the evidence you would gather next. A marketing plan without a clear user and decision context becomes a channel list. Your users include customers who need accessible information, clear prices and an easy way to stop promotional contact.
+
+              ## Requirements
+              **Functional requirements:** Provide a positioning statement and messaging house. Choose two or three channels with a reason for each. Define landing-page content, consent-based email, referral rules and a retention action. Specify one acquisition experiment and one retention experiment. Include a KPI tree, attribution view and a reporting cadence.
+
+              Build a simple budget and contribution model. State acquisition costs, delivery costs, expected conversion, retention and cash timing. Compare a base and downside scenario. Identify capacity constraints and the result that would cause the team to pause spending.
+
+              **Non-functional requirements:** Apply WCAG 2.2 principles to the customer journey. Include readable text, meaningful labels, keyboard-operable actions, focus visibility and text alternatives. Test error messages and confirmation states. Do not rely on colour alone.
+
+              **Privacy and security requirements:** Minimize data, document consent purposes, limit access and keep secrets out of shared documents. Explain how preferences, deletion requests and failed updates are handled. Apply GDPR principles where relevant and check local requirements before production use. Keep transactional messages separate from promotional permissions.
+
+              Your plan must explain how it avoids hidden fees, forced subscriptions, difficult cancellation, fake scarcity and misleading testimonials. Growth must preserve customer agency.
+
+              ## Milestones
+              1. **Audit and evidence — 25 minutes.** Define the business, audience, offer, funnel and assumptions. Identify missing evidence and capacity limits. Leave with a one-page context summary.
+              2. **Strategy and channel choices — 40 minutes.** Write positioning, messaging, channel rationale and a four-week activity sequence. Assign owners and estimate work. Remove channels the team cannot maintain.
+              3. **Measurement and economics — 40 minutes.** Build the KPI tree, experiment specifications and contribution model. Calculate payback and sensitivity under documented assumptions. Choose a budget that matches the downside case.
+              4. **Risk review and presentation — 45 minutes.** Complete consent, accessibility, failure and rollback checks. Finalize the plan, test document access and prepare an eight-minute presentation. Check that every claim is supported or labelled as an assumption.
+
+              ## Deliverables
+              Submit a link to your project containing:
+
+              - A context and customer-journey summary.
+              - Positioning and messaging guidance.
+              - A channel plan with owner, audience, content, action and measurement.
+              - Two experiment specifications with controls and stopping rules.
+              - A measurement plan and contribution forecast with scenario assumptions.
+              - A budget, capacity limit and spending approval process.
+              - Consent, security, accessibility and dark-pattern review.
+              - A short presentation and a list of unresolved questions for expert review.
+
+              You may use a spreadsheet, repository or document site. Make files accessible without paid access or secrets. Explain the route through your evidence so a reviewer can follow the decisions.
+
+              ## Evaluation rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Customer and strategy | 20 | Clear user need, supportable position and coherent channel choices | Basic fit with limited evidence | Generic audience or unsupported promises |
+              | Experiments and measurement | 20 | Valid designs, explicit denominators, guardrails and decision rules | Useful plan with minor gaps | Equates traffic or clicks with growth |
+              | Economics and budget | 20 | Contribution, payback, scenarios and capacity are consistent | Simple model with stated limitations | Ignores cost, retention or cash timing |
+              | Inclusion, consent and security | 20 | Practical controls and accessible customer journey | Basic safeguards with some gaps | Exposes data, hides choices or ignores accessibility |
+              | Communication and integration | 20 | One coherent plan and clear presentation | Understandable with minor inconsistencies | Missing links, unclear assumptions or conflicting plans |
+
+              ## Presentation
+              Prepare an eight-minute explanation of the audience, position, acquisition plan, retention plan, economics and main risk. Include a two-minute question session. Use an accessible document with headings, readable text and alternatives to visual explanations. Explain what you would test first and why.
+
+              A reviewer should be able to answer: Which customer will benefit? What will the business spend? How will it know the plan worked? What stops it when a guardrail fails? What evidence is still missing?
+
+              ## Tips for success
+              Start with one audience and one primary action. Keep the channel mix small enough to operate. Reuse a consistent funnel and denominator definition. Calculate contribution rather than treating revenue as profit. Record assumptions before choosing an attractive forecast.
+
+              Treat the review as an opportunity to improve the decision. A credible plan can recommend waiting for data or reducing spend. Rehearse the failure cases as carefully as the successful ones. The strongest submission makes responsible growth understandable to both the customer and the person approving the budget.
+        quiz:
+          title: Growth leadership and unit economics quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which calculation provides a contribution-based LTV input?
+              explanation_md: Contribution starts with revenue after relevant variable delivery and service costs. Revenue alone does not show what the business keeps.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Revenue per retained period multiplied by its contribution margin
+                  correct: true
+                - label: Total revenue with every delivery cost ignored
+                  correct: false
+                - label: Visitors divided by social followers
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which measures help assess a referral growth loop?
+              explanation_md: Invitation rate, successful referrals and referred-customer contribution help assess loop quality. Follower count alone does not show successful customer acquisition or economics.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Invitation rate
+                  correct: true
+                - label: Successful qualified referrals
+                  correct: true
+                - label: Referred-customer contribution
+                  correct: true
+                - label: Total social followers alone
+                  correct: false
+            - kind: true_false
+              prompt_md: A viral coefficient above one guarantees long-term profitability.
+              explanation_md: Viral growth describes a potential feedback mechanism, not profit. Retention, service cost, incentives and capacity can offset growth.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: single_choice
+              prompt_md: With contribution of 10 per period and CAC of 30, what is simple unadjusted payback?
+              explanation_md: Thirty divided by ten equals three periods. Payment delays, refunds and delivery costs can change the actual recovery timing.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Three periods
+                  correct: true
+                - label: Ten periods
+                  correct: false
+                - label: One-third of a period
+                  correct: false
+            - kind: true_false
+              prompt_md: A retention experiment should have a predefined guardrail for customer harm or support cost.
+              explanation_md: Retention goals can create pressure to conceal cancellation or add repeated messages. Guardrails protect customer agency and broader business outcomes.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+    exam:
+      title: Expert level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: What should determine entry into a promotional nurture flow?
+          explanation_md: The flow needs confirmed eligibility and the relevant marketing permission. Buying a service or visiting a page does not replace that permission process.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: The relevant marketing permission and eligibility conditions
+              correct: true
+            - label: Any contact existing in the CRM
+              correct: false
+            - label: A lead score alone
+              correct: false
+        - kind: true_false
+          prompt_md: A messaging house helps teams apply the same position across channels.
+          explanation_md: A messaging house organizes the promise, pillars, proof and voice. These elements help writers and designers make consistent choices.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Monthly contribution per retained customer is 20 and CAC is 60. What is simple unadjusted payback?
+          explanation_md: Sixty divided by twenty equals three monthly periods. Refunds, delayed payment and service costs can change actual recovery timing.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Three months
+              correct: true
+            - label: Twenty months
+              correct: false
+            - label: One-third of a month
+              correct: false
+        - kind: single_choice
+          prompt_md: Which CRM design best supports reliable automation?
+          explanation_md: Stable IDs, documented consent and duplicate-safe events let the workflow act consistently. Multiple conflicting records and missing stops make automation unreliable.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Use stable IDs, consent records and duplicate-safe events with explicit exits
+              correct: true
+            - label: Create a new contact for every message
+              correct: false
+            - label: Let every flow send reminders regardless of purchase status
+              correct: false
+        - kind: true_false
+          prompt_md: Cohort retention can reveal changes that one blended average hides.
+          explanation_md: Cohorts group customers by starting period. Comparing later behavior can show whether newer customers retain differently from earlier groups.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Referral volume increases but referred customers have weaker contribution. What should the team do?
+          explanation_md: Reassess customer quality, contribution and capacity before scaling. Volume alone does not establish sustainable growth.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Recalculate contribution and capacity before approving more referral spend
+              correct: true
+            - label: Scale because more referrals always mean more profit
+              correct: false
+            - label: Remove retention from the model
+              correct: false
+        - kind: single_choice
+          prompt_md: Which brand position is strongest?
+          explanation_md: A position is strongest when it fits a real need and has a supportable difference. An unsupported premium label or copied slogan does not establish a defensible position.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Clear guidance for a defined learner need, supported by trainer expertise and transparent terms
+              correct: true
+            - label: The best workshop, with no evidence or explanation
+              correct: false
+            - label: A premium brand because the colour looks expensive
+              correct: false
+        - kind: true_false
+          prompt_md: A responsible growth plan can recommend reducing spend while evidence remains incomplete.
+          explanation_md: A plan should respect cash, customer safety and uncertainty. Waiting for evidence or reducing spend can be a sound decision.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false

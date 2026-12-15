@@ -1,0 +1,2761 @@
+slug: data-science-analytics
+title: Data Science & Analytics
+category: Data & AI
+accent: '#ffb86b'
+icon: DS
+tagline: Turn data into decisions with statistics, analysis and storytelling.
+summary: Learn to ask clear questions, work with tabular data and make evidence-based recommendations. Build from descriptive analysis and Python to experiments, causal reasoning, forecasting and production analytics governance.
+description_md: |
+  ## Who this is for
+  This program is for people beginning a career in analysis, product analysts, researchers and professionals who need to make decisions from data. You need basic computer literacy and algebra. Spreadsheet familiarity is helpful, but you will learn the necessary Python foundations here.
+
+  ## What you will learn
+  You will audit data, calculate statistics, clean tables and build charts. You will design experiments, evaluate uncertainty and communicate findings to stakeholders. The expert level covers causal study design, forecasting and analytics engineering with documented, tested and privacy-aware workflows.
+
+  ## How it works
+  Each module combines a concept lesson, a hands-on lab and a realistic assessment. Practice with synthetic data so that you can reproduce results without exposing personal information. Use the lab as support for the assessment, then extend your work independently.
+
+  ## Standards and progression
+  The curriculum uses CRISP-DM for analysis workflows, DAMA-DMBOK for data management and ACM CS2023 as a curriculum reference. Objectives use Bloom's revised taxonomy. GDPR principles guide privacy-aware work. These references describe teaching and practice; they do not certify this academy or your work.
+
+  ## Certificates and completion
+  Complete each lesson and pass the module quizzes and level exam at 70% to earn academy level certificates. Quiz attempts are limited to three; exam attempts are limited to two. Complete all three levels and obtain approval for the end-to-end capstone to earn the program completion certificate. These are academy completion credentials, not external industry certifications or accreditation.
+
+  ## Time and evidence
+  The program is planned for 110 study hours, including independent practice, revision and project work. The listed lesson durations cover the guided core and do not represent every study hour. Keep a portfolio showing your question, decisions, code, results and limitations.
+
+  ## Draft pending expert review
+  This content is a draft pending expert review. The academy banner marks this status. Check tool documentation and local privacy or research requirements before using a workflow with real organizational or personal data.
+prerequisites:
+  - Basic computer literacy
+  - Basic algebra
+  - Spreadsheet familiarity helpful
+standards:
+  - name: Bloom's revised taxonomy
+    url: https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/
+    note: Objectives distinguish understanding, application and higher-order analysis and evaluation.
+  - name: CRISP-DM (Cross-Industry Standard Process for Data Mining)
+    url: https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining
+    note: Analysis projects use business understanding, data work, evaluation and deployment as an iterative process.
+  - name: DAMA-DMBOK (Data Management Body of Knowledge)
+    url: https://www.dama.org/cpages/body-of-knowledge
+    note: Data quality, metadata, governance and security are taught as management practices, not a certification requirement.
+  - name: ACM Computing Curricula 2023
+    url: https://csed.acm.org/
+    note: Data science topics and applied work align with curriculum guidance; no accreditation is claimed.
+  - name: GDPR principles
+    url: https://gdpr.eu/
+    note: Purpose limitation, minimization, lawful processing and security inform the examples; this is not legal advice.
+  - name: Universal Design for Learning
+    url: https://udlguidelines.cast.org/
+    note: Learners can use spreadsheets or code, text or spoken explanations, and additional practice time.
+estimated_hours: 110
+status: published
+badges: []
+levels:
+  - level: beginner
+    title: 'Beginner: foundations of analysis'
+    summary: Understand the meaning of data, calculate basic statistics and use pandas to produce a reproducible sales analysis.
+    outcomes:
+      - text: Describe data types, measurement units, data quality and the CRISP-DM workflow.
+        bloom: understand
+      - text: Calculate descriptive statistics and choose charts that answer a stated question.
+        bloom: apply
+      - text: Use pandas to clean, join and summarize tabular data.
+        bloom: apply
+    modules:
+      - slug: data-literacy
+        title: Data literacy and the analysis workflow
+        summary: Define useful questions, inspect tabular data and plan an ethical analysis before calculating a result.
+        objectives:
+          - Distinguish numeric, categorical and datetime data and state a table's row meaning.
+          - Audit completeness, validity and duplicates in a small dataset.
+          - Draft an analysis plan with a decision, measure, population and limitations.
+        estimated_minutes: 135
+        standards:
+          - name: CRISP-DM (Cross-Industry Standard Process for Data Mining)
+            url: https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining
+          - name: GDPR principles
+            url: https://gdpr.eu/
+        lessons:
+          - slug: data-literacy-concept
+            kind: concept
+            title: From a business question to evidence
+            summary: Build a careful analysis plan by defining the question, checking the data and naming the limits of your evidence.
+            duration_min: 25
+            resources:
+              - label: pandas documentation and data structure guides
+                url: https://pandas.pydata.org/docs/
+                kind: link
+              - label: DAMA data management reference
+                url: https://www.dama.org/cpages/body-of-knowledge
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Identify the decision an analysis should support.
+              - Describe the row meaning and data types in a table.
+              - Write an analysis plan with checks, measures and limitations.
+
+              ## Why this matters
+              A polished chart cannot repair an unclear question. Start by asking who will use the result and what they need to decide. "Are sales good?" is too vague. "Did net sales per order fall last month compared with the preceding month?" gives you a population, measure and comparison.
+
+              ## Core concepts
+              A dataset is a collection of observations. A table organizes those observations into rows and variables into columns. State the row meaning before analysis. One row might represent an order, a customer or a store-month. Row count answers different questions in each case.
+
+              Numeric values support arithmetic, but a numeric customer identifier is only a label. Categorical values group observations, such as region or channel. Datetime values represent an event time or a calendar date. Store the original unit: dollars or euros, minutes or seconds, kilograms or pounds. Preserve the unit in names and reports.
+
+              Data quality is fit for a purpose. Completeness asks whether required values exist. Validity asks whether a value follows a known rule, such as a nonnegative quantity. Consistency asks whether related fields agree. Uniqueness depends on the intended grain: duplicate customer IDs may be errors, while repeated customers on separate orders may be legitimate. Missingness can be random, conditional on a group or related to the outcome. A zero is not automatically missing. An outlier can be a valid expensive order.
+
+              CRISP-DM has six phases: business understanding, data understanding, data preparation, modeling, evaluation and deployment. They are iterative. Finding bad dates during preparation can send you back to data understanding. Modeling includes descriptive analysis and statistical tests, not only machine learning. Evaluation checks whether the evidence answers the original question.
+
+              Privacy starts at collection. Use the minimum relevant data for a stated purpose. Restrict access and remove unnecessary identifiers from analysis copies. A pseudonymous ID still identifies a person indirectly and may be personal data. Record what the data means, who owns it and when it can be deleted. GDPR principles do not replace a legal assessment of the specific use.
+
+              ## Worked example
+              An order file contains order_id, customer_id, region, order_date, amount and refund_amount. Each order_id should occur once. The row grain is one order. The analysis period is a calendar month, not a customer lifetime.
+
+              For completed orders, net sales equal amount minus refund_amount. Refund rate is refunded order count divided by orders eligible for refunds. Use an order-level indicator and exclude incomplete orders, documenting the exclusion. Do not calculate the mean of a rate column without checking how many orders contribute to each rate.
+
+              If 20 of 1,000 eligible orders were refunded, refund rate is 20 / 1,000 × 100 = 2%. Label the period and population. Check that order IDs are unique and dates parse. Compare the eligible denominator with total orders before publishing the result.
+
+              ## Common mistakes
+              Treating every row as a customer, summing percentages, dropping missing rows without review and using an ambiguous metric such as "sales". Store the definition, denominator and period beside every headline figure.
+
+              ## Key terms
+              - **Grain:** The entity represented by one row.
+              - **Metric:** A precisely defined numerical measure.
+              - **Data quality:** How well data fits the analysis purpose.
+              - **Missingness:** An absent value; its cause needs investigation.
+
+              ## Check your understanding
+              1. What decision would net sales per order help someone make?
+              2. Which checks would you run before trusting an order total?
+              3. How would you avoid collecting a customer's email address when it is unnecessary?
+
+              ## Further reading
+              Explore the [pandas data structure guide](https://pandas.pydata.org/docs/) and the [DAMA-DMBOK overview](https://www.dama.org/cpages/body-of-knowledge). Read the [CRISP-DM process overview](https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining).
+          - slug: data-literacy-lab
+            kind: lab
+            title: Audit a small order dataset
+            summary: Generate a small synthetic CSV, inspect its schema and document an exploratory audit.
+            duration_min: 50
+            resources:
+              - label: Official Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+              - label: pandas input and output documentation
+                url: https://pandas.pydata.org/docs/
+                kind: link
+            content_md: |
+              ## Goal
+              Audit a small order file using Python or a spreadsheet. Find missing values, duplicate order IDs, invalid quantities and date problems. Produce a short data dictionary and analysis plan.
+
+              ## Before you start
+              Allow about 50 minutes. Use a local Python environment with pandas, or a spreadsheet if you prefer. Create a practice directory inside your own project workspace. You will write practice files there, not in the academy repository. The data below is synthetic.
+
+              ## Steps
+              1. In Python, generate and save the CSV. Use this command and script:
+
+              ```python
+              import pandas as pd
+              orders = pd.DataFrame({
+                  "order_id": ["A1", "A2", "A2", "A3", "A4", "A5", "A6"],
+                  "customer_id": ["C1", "C2", "C2", None, "C4", "C5", "C6"],
+                  "region": ["North", "South", "South", "East", "West", None, "North"],
+                  "order_date": ["2026-01-01", "2026-01-02", "2026-01-02",
+                                 "not-a-date", "2026-01-04", "2026-01-05", "2026-01-06"],
+                  "quantity": [1, 2, 2, 1, -3, 1, 2],
+                  "unit_price": [20.0, 10.0, 10.0, 15.0, 5.0, 8.0, 4.0],
+                  "status": ["complete", "complete", "complete", "complete",
+                             "complete", "cancelled", "complete"]
+              })
+              orders.to_csv("orders.csv", index=False)
+              df = pd.read_csv("orders.csv", dtype={"order_id": "string"})
+              print(df.info())
+              ```
+
+              Expected result: seven rows and seven columns; order_id is a string, not a calculated number.
+
+              2. Check missingness and duplicates. `print(df.isna().sum())` shows three fields with missing values. `print(df[df.duplicated("order_id", keep=False)])` returns both A2 rows. This is a finding, not permission to delete one row automatically.
+
+              3. Parse dates without guessing invalid values:
+
+              ```python
+              dates = pd.to_datetime(df["order_date"], errors="coerce")
+              print(df.loc[dates.isna(), ["order_id", "order_date"]])
+              ```
+
+              Expected result: A3 appears because its date is invalid. Decide whether to correct it using a trusted source or exclude it and explain the decision.
+
+              4. Validate numeric fields. `print(df.loc[df["quantity"] <= 0, ["order_id", "quantity"]])` identifies A4's negative quantity. Flag cancelled records separately; do not treat cancellation as proof that a negative quantity is valid.
+
+              5. Write a data dictionary with every column, its type, unit, permitted values and known issues. State one row's meaning. Draft a three-sentence analysis plan linking a business question to a measure and a limitation.
+
+              ## Expected result
+              Your audit identifies duplicate IDs, missing customer/region values, one invalid date and a nonpositive quantity. You can name what requires correction, exclusion or further investigation.
+
+              ## Stretch challenge
+              Use spreadsheet filters to reproduce the checks. Add a rule requiring unit_price >= 0 and decide what to do when a row violates it.
+
+              ## Troubleshooting
+              - **File not found:** Confirm the working directory with `import os; print(os.getcwd())`. Keep orders.csv in that directory or use an explicit path.
+              - **Unexpected date format:** Inspect the original text before parsing. Specify a format when the source format is known.
+              - **Missing values look like zeros:** Preserve a zero if it is a valid observed value. Do not replace all gaps with zero.
+
+              ## Safety and ethics
+              Use the synthetic file. Do not add real names or emails. Save only the fields needed for this exercise.
+          - slug: data-literacy-assessment
+            kind: assessment
+            title: Write an analysis plan
+            summary: Deliver a concise plan that turns a realistic order-quality problem into an auditable decision.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A retail operations lead wants to compare monthly net sales per order. The order export contains duplicate IDs, inconsistent regions, cancelled orders and dates in more than one format. The lead also wants a customer breakdown but has not explained how missing customer IDs will be used.
+
+              Your task is to write an analysis plan, not calculate the final sales result. Treat the export as synthetic for this assessment. You may use your audit from the lab.
+
+              ## What to deliver
+              A three-to-five-page document or a readable notebook plus a short written plan.
+
+              1. A decision statement, intended user and analysis period.
+              2. A data dictionary defining row grain, units, types and quality rules.
+              3. A plan for handling duplicates, cancellations, invalid dates and missing regions. Explain exclusions.
+              4. One metric definition and one proposed chart. State what would make the result misleading.
+              5. A privacy, access and limitation section. Explain why customer details are or are not needed.
+
+              Submit a link to your project, notebook or repository. The link must be accessible to the assessor; do not publish personal data or secrets.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Question and user | 20% | Decision, measure and period are precise | Question is understandable but one element is vague | No clear decision |
+              | Data definitions and checks | 30% | Grain, units and validation rules are complete | Main checks are present with a small gap | Major ambiguities remain |
+              | Handling and interpretation | 20% | Exclusions and denominator are justified and reproducible | Handling is stated but thinly justified | Results would be misleading |
+              | Privacy and limitations | 20% | Minimal data and relevant risks are documented | General privacy language is present | No appropriate safeguards |
+              | Communication | 10% | Another analyst can execute the plan | Plan is mostly usable | Instructions are unclear |
+
+              Weights total 100%. All criteria must be addressed; a strong chart cannot replace a missing plan.
+
+              ## Self-check before submitting
+              - Does every row in the source have one clearly defined meaning?
+              - Did you distinguish missing values from zero and invalid values from outliers?
+              - Can you reproduce the numerator and denominator of your metric?
+              - Have you removed unnecessary personal identifiers from shared examples?
+              - Does the plan state how data problems could change the decision?
+
+              ## Reflection
+              Explain one assumption that needs confirmation from the operations lead. Describe how you would revise the plan if that assumption were wrong.
+        quiz:
+          title: Data literacy quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: A table has one row per store-month. What does a row count measure?
+              explanation_md: Row count measures store-month observations, not customers or transactions.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Number of store-month observations
+                  correct: true
+                - label: Number of unique customers
+                  correct: false
+                - label: Number of individual products
+                  correct: false
+            - kind: true_false
+              prompt_md: A missing region should be replaced with the most common region without review.
+              explanation_md: Replacing missing values without review can create false information and hide a data quality problem.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Select the useful checks for an order dataset.
+              explanation_md: Grain, duplicates and units determine whether the data is suitable for the intended calculation.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Check the meaning of one row
+                  correct: true
+                - label: Check duplicate order identifiers
+                  correct: true
+                - label: Confirm measurement units
+                  correct: true
+                - label: Ignore every zero because it must be missing
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which statement best describes CRISP-DM?
+              explanation_md: CRISP-DM supports iteration between business understanding, data work, evaluation and deployment.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: An iterative analysis workflow with six phases
+                  correct: true
+                - label: A rule that forbids returning to data preparation
+                  correct: false
+                - label: A requirement to use machine learning
+                  correct: false
+            - kind: true_false
+              prompt_md: Removing a person's name guarantees that their data is anonymous.
+              explanation_md: Other fields and combinations of fields can still identify a person or make them reidentifiable.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+
+      - slug: statistics-essentials
+        title: Statistics essentials
+        summary: Use descriptive statistics, distributions and sampling concepts to describe data without overstating certainty.
+        objectives:
+          - Calculate and interpret center, spread, percentiles and missing-value-aware summaries.
+          - Explain sampling variation, correlation and confounding.
+          - Produce a statistics memo with charts and limitations.
+        estimated_minutes: 135
+        standards:
+          - name: Bloom's revised taxonomy
+            url: https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/
+        lessons:
+          - slug: statistics-concept
+            kind: concept
+            title: Describe data and interpret uncertainty
+            summary: Learn what common summaries reveal, when distributions differ and why an association is not a causal effect.
+            duration_min: 25
+            resources:
+              - label: Official Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+              - label: matplotlib documentation
+                url: https://matplotlib.org/stable/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Interpret center, spread and percentiles in a stated population.
+              - Explain sampling variation and the limits of observational comparisons.
+              - Distinguish correlation from a causal claim.
+
+              ## Why this matters
+              "Average spending rose" leaves out the population, period and variation. A useful summary supports a specific question. Descriptive statistics summarize observed data. Inferential statistics reason about a wider population, with uncertainty.
+
+              ## Core concepts
+              The mean is the sum divided by the number of nonmissing observations. The median is the middle ordered value. In an even-sized sample it is the average of the two middle values. The mode is the most frequent value. A small number of very large purchases can pull the mean above the median. This does not make the mean wrong; it measures a different feature.
+
+              Variance summarizes squared deviations from the mean. Standard deviation is its square root and is expressed in the original units. Report zero or small spread explicitly, especially when all values are equal. Quartiles divide ordered data into four groups. A simple percentile estimate can interpolate between neighboring values. The interquartile range is Q3 minus Q1. Outlier rules such as values beyond Q1 minus 1.5 × IQR are flags for review, not proof of errors.
+
+              Histograms show value frequency in bins. Bin choices and scale affect appearance. Boxplots summarize quartiles and can mark flagged values, but hide sample size and detailed shape. Count plots suit categories. Lines suit ordered time series. Inspect counts with averages: a mean for a group with very few observations is more uncertain.
+
+              Sampling variation means estimates change across samples. Larger samples generally reduce standard error when observations are independent and the sampling process is suitable, but a large biased sample remains biased. Standard deviation describes individual spread; standard error describes uncertainty in an estimated mean and is estimated by standard deviation divided by the square root of sample size for an independent random sample.
+
+              Correlation measures the direction and strength of a linear association. A correlation coefficient lies between -1 and 1; zero linear correlation does not rule out a curved relationship. A relationship can reflect a shared cause, selection or coincidence. Before claiming causation, identify the treatment, outcome and a defensible comparison design.
+
+              ## Worked example
+              Spending values in a synthetic sample are 10, 20, 30, 40 and 1,000 currency units. Their sum is 1,100 and there are five observations. The mean is 220. The median is 30. The high value raises the mean, but does not tell you whether the value is valid.
+
+              The sorted data gives Q1 = 20 and Q3 = 40 using linear interpolation at the middle quartile positions. IQR is 20. The upper review threshold is 40 + 1.5 × 20 = 70. The value 1,000 is flagged for investigation. Inspect the order to decide whether it reflects a data error or a genuine purchase.
+
+              Ice-cream sales and air-conditioning sales may correlate because warm weather affects both. Neither purchase directly causes the other merely because their correlation is positive.
+
+              ## Common mistakes
+              Replacing gaps with zero, dropping missing values without reviewing their cause and calling an outlier an error. Avoid causal language for an observational comparison unless your design supports it. State the currency, period and denominator for every financial summary.
+
+              ## Key terms
+              - **Mean:** Arithmetic average of observed values.
+              - **Median:** Middle ordered observation.
+              - **Standard deviation:** Square root of variance, in original units.
+              - **Confounding:** A shared influence that can distort a comparison.
+              - **Sampling variation:** Change in estimates across different samples.
+
+              ## Check your understanding
+              1. When would median spending be more informative than mean spending?
+              2. Why does a histogram need a stated bin size and population?
+              3. What information would you need before interpreting a spending correlation causally?
+
+              ## Further reading
+              Consult the [Python statistics documentation](https://docs.python.org/3/) and [matplotlib plot guidance](https://matplotlib.org/stable/). Compare a histogram with a boxplot of the same values.
+          - slug: statistics-lab
+            kind: lab
+            title: Calculate summaries and inspect distribution shape
+            summary: Compute descriptive statistics, create charts and investigate a flagged value in a synthetic dataset.
+            duration_min: 50
+            resources:
+              - label: Official Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+              - label: matplotlib documentation
+                url: https://matplotlib.org/stable/
+                kind: link
+            content_md: |
+              ## Goal
+              Produce a descriptive profile of synthetic order spending. Report center, spread, missingness and a flagged outlier. Then explain what the numbers do and do not establish.
+
+              ## Before you start
+              Use Python with pandas and matplotlib, or a spreadsheet with charting tools. Allow 50 minutes. Use your practice directory. If you completed the audit lab, keep its file unchanged and use a separate analysis copy.
+
+              ## Steps
+              1. Run this script to create the practice dataset:
+
+              ```python
+              import pandas as pd
+              import matplotlib.pyplot as plt
+              amounts = pd.Series([10, 20, 30, 40, 1000, None])
+              summary = amounts.describe(percentiles=[0.25, 0.75])
+              print(summary)
+              print("Nonmissing observations:", amounts.count())
+              print("Missing observations:", amounts.isna().sum())
+              print("Sample standard deviation:", amounts.std())
+              ```
+
+              Expected result: five nonmissing observations, one missing value, a mean of 220 and a median of 30. pandas describes sample standard deviation. Do not label it population standard deviation.
+
+              2. Inspect a second seven-observation table with one missing amount and one missing region. North has two amounts of 15; South has 20, 25 and 30; East has one amount of 50. The final amount and region are missing. Inspect counts before means.
+              
+              ```python
+              df = pd.DataFrame({"amount": pd.Series([15, 15, 20, 25, 30, 50, None]),
+                                 "region": pd.Series(["North", "North", "South", "South", "South", "East", None])})
+              print(df.groupby("region", dropna=False)["amount"].agg(["count", "mean", "median"]))
+              ```
+              
+              Expected result: North count 2 and mean 15; South count 3 and mean 25 with sample standard deviation 5; East count 1 and mean 50. The missing-region group has one row but zero nonmissing amounts.
+
+              3. Plot a histogram using a clearly stated bin width. For these small data, 200-unit bins show the broad gap between 40 and 1,000, but coarse bins hide small differences.
+
+              ```python
+              ax = amounts.dropna().plot.hist(bins=[0, 200, 400, 600, 800, 1000, 1200],
+                  edgecolor="black", title="Spending in synthetic orders")
+              ax.set_xlabel("Order amount (currency units)")
+              ax.set_ylabel("Number of orders")
+              plt.tight_layout()
+              plt.savefig("spending-histogram.png", dpi=150)
+              plt.close()
+              ```
+
+              Expected result: one chart file. Most observations fall in the first bin; the extreme value occupies the last bin.
+
+              4. Compute quartiles from step 1. You should get Q1 = 20 and Q3 = 40. With the interpolation rule from the concept lesson, flag values above 70. Do not delete the flagged value.
+
+              5. Write a short memo explaining the difference between the two spending views, the effect of the extreme observation and the small group sizes. Use explicit units.
+
+              ## Expected result
+              You have a reproducible summary, a chart and a justified outlier investigation. Your memo does not describe the synthetic sample as the spending of all real customers.
+
+              ## Stretch challenge
+              Calculate the same summaries excluding the flagged value. Compare both results and explain why excluding it might change a business decision.
+
+              ## Troubleshooting
+              - **NaN in the result:** Empty values are skipped by many pandas aggregations. Review nonmissing counts and specify how gaps should be handled.
+              - **Blank or absent plot:** Use a noninteractive backend such as `matplotlib.use("Agg")` before importing pyplot when running on a server.
+              - **Conflicting outlier rules:** State your rule and percentile interpolation method. Avoid comparing rules that were calculated differently without explanation.
+
+              ## Safety and ethics
+              Do not treat flagged values as fraud evidence. Investigate validity before making judgments about people.
+          - slug: statistics-assessment
+            kind: assessment
+            title: Write a statistics memo
+            summary: Interpret a spending summary and explain the limits of an observational comparison.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A team compares average order spending for two synthetic regions over the same period. North has two orders, with mean spending of 15 currency units. South has three orders, with mean spending of 25 currency units and sample standard deviation of 5. Some orders have missing amounts and regions, and a separate order was cancelled.
+
+              The team asks whether moving customers to South causes higher spending. You cannot answer that question from these region labels alone.
+
+              ## What to deliver
+              Submit a link to a statistics memo, notebook or repository containing the following work:
+
+              1. A table of nonmissing counts, mean, median and spread for each region. Use your lab data or clearly stated synthetic assumptions.
+              2. One chart that helps compare the regions and one sentence explaining its limitations.
+              3. A discussion of missing amounts and cancelled orders. State how the denominator changes.
+              4. A causal-language review. Rewrite the team's causal question as an association question.
+              5. Two alternative explanations and a short plan for obtaining stronger evidence.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Calculation and definitions | 25% | Statistics and denominators are correct and labeled | Minor labeling gap | Incorrect summaries or units |
+              | Distribution interpretation | 25% | Spread, group size and outlier effects are explained | Main features are covered | Mean alone drives interpretation |
+              | Missing and cancelled data | 20% | Handling is explicit and justified | Some handling is documented | Data are silently dropped or zero-filled |
+              | Causal reasoning | 20% | Association and confounding are clearly distinguished | Causal wording is corrected | Region comparison is claimed to prove causation |
+              | Communication | 10% | Memo is clear, concise and decision-oriented | Mostly understandable | Claims cannot be audited |
+
+              Weights total 100%. All criteria must be addressed.
+
+              ## Self-check before submitting
+              - Did you state the period, population, currency and number of observations?
+              - Did you distinguish standard deviation from sampling uncertainty?
+              - Is a missing value still distinguishable from zero?
+              - Did you use "associated with" rather than "caused" without a causal design?
+              - Could a teammate reproduce the summary from your documented inputs?
+
+              ## Reflection
+              What would you need to learn about assignment, customer mix and seasonality before claiming that the region comparison identifies a causal effect? Describe a randomized comparison that could address those concerns.
+        quiz:
+          title: Statistics essentials quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What is the median of 10, 20, 30, 40, 1000?
+              explanation_md: The ordered middle value is 30. The extreme value raises the mean but not the median in this example.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: '30'
+                  correct: true
+                - label: '220'
+                  correct: false
+                - label: '1000'
+                  correct: false
+            - kind: true_false
+              prompt_md: A zero linear correlation means the variables have no possible curved relationship.
+              explanation_md: Correlation measures linear association; it can be zero while a meaningful nonlinear relationship exists.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which checks improve a spending summary?
+              explanation_md: Units, nonmissing counts and missingness diagnoses make the summary interpretable.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Confirm the currency and period
+                  correct: true
+                - label: Report nonmissing observation counts
+                  correct: true
+                - label: Review the cause of missing amounts
+                  correct: true
+                - label: Assume all large values are data errors
+                  correct: false
+            - kind: single_choice
+              prompt_md: Two activities rise together because warm weather affects both. What is the most defensible description?
+              explanation_md: The shared weather influence can explain the association without either activity causing the other.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: They are positively associated, with a shared influence
+                  correct: true
+                - label: One activity causes the other
+                  correct: false
+                - label: Their correlation proves the common cause
+                  correct: false
+            - kind: true_false
+              prompt_md: Standard deviation and standard error of the mean measure the same thing.
+              explanation_md: Standard deviation measures individual spread; standard error describes uncertainty in an estimated mean.
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+
+      - slug: python-pandas-basics
+        title: Python and pandas basics
+        summary: Use dataframes, filters, joins and grouped aggregations to create a reproducible sales notebook.
+        objectives:
+          - Load, select, filter and sort tabular data with pandas.
+          - Clean types, handle dates and join tables without multiplying observations unexpectedly.
+          - Summarize sales by group and document analysis assumptions.
+        estimated_minutes: 135
+        standards:
+          - name: ACM Computing Curricula 2023
+            url: https://csed.acm.org/
+        lessons:
+          - slug: pandas-concept
+            kind: concept
+            title: Think in tables and dataframes
+            summary: Learn the pandas operations that turn raw tabular data into transparent, reusable summaries.
+            duration_min: 25
+            resources:
+              - label: Official Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+              - label: pandas user guide
+                url: https://pandas.pydata.org/docs/
+                kind: link
+              - label: dplyr data manipulation documentation
+                url: https://dplyr.tidyverse.org/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain rows, columns and indexes in a pandas DataFrame.
+              - Use selection, filtering, aggregation and joins with explicit assumptions.
+              - Document types, dates and missing-value handling in a notebook.
+
+              ## Why this matters
+              Spreadsheets make small tables visible. Code lets you repeat the same transformations and trace how a number was produced. Python is general-purpose; pandas supplies labeled tabular data structures. You still need a data plan and domain understanding.
+
+              ## Core concepts
+              A Series is a labeled one-dimensional array. A DataFrame combines columns with a shared index. The index identifies rows within the table, but it is not necessarily an order ID or customer ID. Preserve meaningful identifiers as explicit columns.
+
+              Use `df["amount"]` to select a column. Use `.loc` for row and column labels, and `.iloc` for integer positions. For a Boolean mask, `df.loc[df["status"] == "complete", ["order_id", "amount"]]` selects complete-order rows and two columns. Use `&` with parentheses to combine masks; `and` does not combine pandas Series elementwise.
+
+              Filters do not necessarily create independent data. A canceled order may still appear in amount totals. Exclusions need a reason and a recorded denominator. Sorting changes presentation, not which rows exist. Duplicate IDs may indicate repeated exports, repeated events or different row grain. Define uniqueness first.
+
+              Aggregation maps many rows to fewer summary rows. `groupby` creates groups, and `agg` calculates summaries within them. Choose whether missing keys form their own group. Count measures nonmissing values; `size` counts rows. A region missing from the export is different from a region labeled "Unknown".
+
+              Joins match rows using keys. A one-to-one join expects unique keys on both sides. A many-to-one join expects unique keys on the lookup side and repeated keys on the fact side. `validate` checks these expectations. A nonmatching left join preserves fact rows with missing lookup values. A matchless order may indicate an unknown product, not a valid product category.
+
+              Dates are not numbers or arbitrary strings. Convert source dates with `pd.to_datetime` and an explicit format when known. Preserve a timezone if events need it. Check invalid values with `errors="coerce"` and review the resulting gaps. Decide whether incomplete periods belong in a monthly comparison.
+
+              ## Worked example
+              A products table has unique product_id, category and unit_price. An orders table has repeated product_id values because a customer can buy a product on several orders. Joining category by product_id is many-to-one: multiple order rows can share one lookup row.
+
+              Net sales by category are the sum of valid quantity × unit_price, with refund handling defined separately. If missing category labels should be retained for investigation, use `dropna=False` in groupby and show their row count. Do not silently omit them and then describe the result as all sales.
+
+              A notebook should contain the source version, row counts before and after cleaning, the metric definition, key code and a short result. Use a seed when generating random synthetic data. A rerun should produce the same inputs and the same conclusions.
+
+              ## Common mistakes
+              Replacing IDs with zeros, filtering after totals, using a nonunique join key without checking and sorting before a calculation that requires original order. A sort used only for a report should not erase a meaningful date sequence.
+
+              ## Key terms
+              - **DataFrame:** A labeled two-dimensional table.
+              - **Boolean mask:** True/false values used to select rows.
+              - **Aggregation:** Calculation of a summary within each group.
+              - **Join:** Combining tables through matching keys.
+              - **Notebook:** A document mixing explanatory text, code and output.
+
+              ## Check your understanding
+              1. Why can an order index differ from a product ID?
+              2. What happens to unmatched fact rows in a left join?
+              3. Which counts would you show before and after an exclusion?
+
+              ## Further reading
+              Read the [pandas user guide](https://pandas.pydata.org/docs/), the [Python standard library](https://docs.python.org/3/) and [dplyr's data manipulation verbs](https://dplyr.tidyverse.org/). The same table logic transfers across tools.
+          - slug: pandas-lab
+            kind: lab
+            title: Clean and summarize synthetic sales
+            summary: Join an order table to product categories, validate keys and calculate sales by region.
+            duration_min: 50
+            resources:
+              - label: pandas input and output documentation
+                url: https://pandas.pydata.org/docs/
+                kind: link
+              - label: Official Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+            content_md: |
+              ## Goal
+              Build a small reproducible notebook that reads CSV files, cleans dates, joins categories and calculates net sales by region. Keep invalid and unmatched rows visible until you have made a documented decision.
+
+              ## Before you start
+              Allow 50 minutes. Install pandas if needed with `python -m pip install pandas`. Use a local practice directory. The following CSV content is synthetic and intentionally includes a duplicate ID and a missing category match.
+
+              ## Steps
+              1. Create orders.csv with this exact content:
+
+              ```csv
+              order_id,customer_id,region,order_date,product_id,quantity,amount,refund_amount,status
+              A1,C1,North,2026-01-01,P1,2,40,0,complete
+              A2,C2,South,2026-01-02,P2,1,20,5,complete
+              A2,C2,South,2026-01-02,P2,1,20,5,complete
+              A3,C3,East,bad-date,P3,1,30,0,complete
+              A4,C4,West,2026-01-04,P9,1,10,0,complete
+              A5,C5,North,2026-01-05,P1,1,20,0,cancelled
+              A6,C6,South,2026-01-06,P2,2,40,0,complete
+              ```
+
+              2. Create products.csv:
+
+              ```csv
+              product_id,category
+              P1,Books
+              P2,Stationery
+              P3,Office
+              ```
+
+              3. Read the tables and inspect the grain:
+
+              ```python
+              import pandas as pd
+              orders = pd.read_csv("orders.csv", dtype={"order_id": "string"})
+              products = pd.read_csv("products.csv", dtype={"product_id": "string"})
+              print("Source rows:", len(orders))
+              print("Duplicate order IDs:", orders["order_id"].duplicated().sum())
+              print(products["product_id"].is_unique)
+              ```
+
+              Expected result: seven source rows, one duplicate row beyond the first A2 and True for lookup uniqueness. Do not delete A2 until you verify whether the repeat is a legitimate source duplication.
+
+              4. Check the original twice rather than relying on the duplicate. For this lab, assume a trusted audit confirms the repeated A2 export row is accidental. Drop that exact duplicate, retain canceled A5 in an audit count and exclude it from completed sales. After both actions, five complete-order rows remain. If your source facts differ, document your alternative handling.
+
+              ```python
+              orders = orders.drop_duplicates()
+              audit = orders.copy()
+              orders = orders.loc[orders["status"] == "complete"].copy()
+              orders["order_date"] = pd.to_datetime(orders["order_date"], format="%Y-%m-%d", errors="coerce")
+              print("Complete rows before date filtering:", len(orders))
+              ```
+
+              Expected result: five rows before date filtering. Invalid A3 date becomes missing; inspect it before exclusion.
+
+              5. Join with key validation, then apply the stated date and category rules:
+              
+              ```python
+              joined = orders.merge(products, on="product_id", how="left", validate="many_to_one")
+              print(joined.loc[joined["category"].isna(), ["order_id", "product_id"]])
+              valid = joined.loc[joined["order_date"].notna() & joined["category"].notna()].copy()
+              valid["net_sales"] = valid["amount"] - valid["refund_amount"]
+              print(valid.groupby("region", dropna=False)["net_sales"].agg(["count", "sum"]))
+              ```
+              
+              Expected result: A4 is unmatched with a missing category. Three rows remain in the main analysis. North has one order and net sales 40; South has two orders and net sales 55. Keep invalid A3 and unmatched A4 in the audit.
+
+              ## Expected result
+              Your notebook distinguishes duplicate handling, cancellations, invalid dates and unmatched categories. It reports counts and net sales with a stated denominator.
+
+              ## Stretch challenge
+              Calculate by product and add a weekly summary. Decide how missing dates and incomplete weeks should be reported.
+
+              ## Troubleshooting
+              - **Merged key dtype mismatch:** Inspect dtypes and normalize IDs before joining. String "001" and numeric 1 may not match.
+              - **Unexpected merged row count:** Run validate and inspect duplicated lookup keys. A failed join is an analysis signal.
+              - **Refund exceeds amount:** Check refund eligibility and status; do not clip negative net sales silently.
+
+              ## Safety and ethics
+              Keep cancellation reasons and personal identifiers out of public notebooks. Save a local audit summary rather than raw sensitive exports.
+          - slug: pandas-assessment
+            kind: assessment
+            title: Deliver a sales analysis notebook
+            summary: Produce an auditable notebook that answers a net-sales question using clean tables and transparent exclusions.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A small retailer wants to understand net sales by product category and region for its synthetic January export. The export contains duplicate order IDs, one canceled order, an invalid date and an order without a product match. The operations lead wants a reusable analysis rather than a one-off figure.
+
+              Use your own synthetic tables. Keep all rows needed for the audit. For the main result, use complete, valid orders within the stated period. Treat the duplicate in the lab as accidental only if you document that assumption.
+
+              ## What to deliver
+              Submit a link to a notebook or repository containing:
+
+              1. A question and metric definition, including net-sales formula, period, currency and row grain.
+              2. A reproducible data-loading and cleaning section. Show counts before and after each major exclusion.
+              3. A validated many-to-one product join and a category-by-region summary.
+              4. One chart or compact table, plus a short explanation of an unmatched category or missing region.
+              5. A limitations section and instructions for rerunning the analysis on a new export.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Reproducibility | 25% | Inputs and code rerun cleanly with documented assumptions | Minor setup instructions missing | Results cannot be reproduced |
+              | Cleaning and grain | 25% | Duplicates, dates, statuses and denominators are handled explicitly | Main rules present with a small gap | Silent row changes or invalid joins |
+              | Analysis correctness | 25% | Formula and grouped results are correct | Minor presentation issue | Material calculation error |
+              | Insight and limitations | 15% | User receives a decision-relevant explanation and caveats | Basic interpretation is present | No useful interpretation |
+              | Code clarity and privacy | 10% | Readable, focused and free of unnecessary personal data | Mostly clear | Hard to audit or unsafe to share |
+
+              Weights total 100%. Preserve an audit trail and do not copy results without the code that produced them.
+
+              ## Self-check before submitting
+              - Does the notebook explain why each excluded row was excluded?
+              - Are nonmissing counts shown for every reported net-sales total?
+              - Are identifiers kept as explicit strings where needed?
+              - Did you verify that each product lookup row is unique?
+              - Can the analysis accept a replacement CSV without editing the core logic?
+
+              ## Reflection
+              Identify one cleaning choice that could change the business conclusion. Explain what source evidence would justify your choice and how you would test the sensitivity of the result.
+        quiz:
+          title: Python and pandas quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which pandas method loads a CSV into a DataFrame?
+              explanation_md: pandas.read_csv reads delimited text and returns a DataFrame.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: pd.read_csv
+                  correct: true
+                - label: pd.group_csv
+                  correct: false
+                - label: pd.save_series
+                  correct: false
+            - kind: true_false
+              prompt_md: A left join always guarantees that every result row matches a lookup row.
+              explanation_md: Left joins preserve all fact rows. Missing lookup keys can produce missing values in matched columns.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which practices make a pandas analysis reproducible?
+              explanation_md: Explicit inputs, defined grain and documented exclusions let another analyst repeat the result.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: State the source and version
+                  correct: true
+                - label: Document metric definitions
+                  correct: true
+                - label: Record exclusions and counts
+                  correct: true
+                - label: Hide the code used for totals
+                  correct: false
+            - kind: single_choice
+              prompt_md: Orders have repeated product IDs; products has unique product IDs. What join validation suits the merge?
+              explanation_md: Many order rows can match one unique lookup row, so many_to_one is the appropriate expectation.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: many_to_one
+                  correct: true
+                - label: one_to_one
+                  correct: false
+                - label: one_to_many
+                  correct: false
+            - kind: true_false
+              prompt_md: Coercing bad dates to missing means you can safely exclude them without documenting the decision.
+              explanation_md: Coercion makes invalid dates visible, but exclusion changes the population and still requires justification.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+    exam:
+      title: 'Beginner level exam'
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: What should you establish before counting rows in a dataset?
+          explanation_md: The row grain determines what one observation represents and what a count measures.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: The meaning of one row
+              correct: true
+            - label: The chart color
+              correct: false
+            - label: The length of the title
+              correct: false
+        - kind: true_false
+          prompt_md: A zero value may be a valid observation rather than missing data.
+          explanation_md: A zero can mean an observed quantity or amount of zero. Review the definition instead of replacing it automatically.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: What does CRISP-DM recommend about returning to earlier phases?
+          explanation_md: The workflow is iterative; evaluation and data findings can require revising earlier work.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Return when evidence requires revision
+              correct: true
+            - label: Never return after modeling begins
+              correct: false
+            - label: Return only after publishing results
+              correct: false
+        - kind: single_choice
+          prompt_md: Which statistic is the median of 5, 8, 10, 12, 100?
+          explanation_md: The middle observation in sorted order is 10; the large value affects the mean more strongly.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: '10'
+              correct: true
+            - label: '27'
+              correct: false
+            - label: '12'
+              correct: false
+        - kind: true_false
+          prompt_md: A many-to-one merge can duplicate fact rows when several facts share one lookup key.
+          explanation_md: Reusing the same lookup values for several fact rows is legitimate, but it increases row count when joining facts to a single lookup.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which operation filters pandas rows to completed orders?
+          explanation_md: A Boolean mask selects rows whose status equals complete.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: df.loc[df["status"] == "complete"]
+              correct: true
+            - label: df.sort_values("status")
+              correct: false
+            - label: df.groupby("status")
+              correct: false
+        - kind: true_false
+          prompt_md: A high correlation alone proves that one variable causes the other.
+          explanation_md: Correlation alone does not identify a causal effect; shared causes and selection can explain an association.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: A chart reports a dramatic average increase, but the supporting notebook omits denominators and exclusions. What is the best response?
+          explanation_md: The evidence cannot be fully audited. Request row counts, metric definitions and exclusion rules before accepting the interpretation.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Request an audit of definitions, counts and exclusions
+              correct: true
+            - label: Accept it because the chart is visually convincing
+              correct: false
+            - label: Increase the axis font and publish immediately
+              correct: false
+  - level: intermediate
+    title: 'Intermediate: experiments and communication'
+    summary: Explore datasets, evaluate evidence from experiments and turn metrics into clear stakeholder decisions.
+    outcomes:
+      - text: Design readable exploratory visualizations and identify misleading comparisons.
+        bloom: analyze
+      - text: Interpret hypothesis tests, uncertainty and experiment power.
+        bloom: evaluate
+      - text: Build a dashboard-backed narrative with defined KPIs and data quality checks.
+        bloom: create
+    modules:
+      - slug: exploratory-visualization
+        title: Exploratory analysis and visualization
+        summary: Explore distributions, relationships and data problems before selecting a chart that serves the audience.
+        objectives:
+          - Choose plots for distributions, categories and relationships.
+          - Investigate outliers and apparent relationships without assuming causation.
+          - Apply readable labels, accessible color and honest scales.
+        estimated_minutes: 135
+        standards:
+          - name: Universal Design for Learning
+            url: https://udlguidelines.cast.org/
+            note: Provide a text alternative and multiple representations of each visual result.
+        lessons:
+          - slug: exploratory-visualization-concept
+            kind: concept
+            title: Explore data before explaining it
+            summary: Use distributions and comparisons to form questions, then design charts that make those questions understandable.
+            duration_min: 25
+            resources:
+              - label: pandas exploratory analysis guide
+                url: https://pandas.pydata.org/docs/
+                kind: link
+              - label: matplotlib documentation
+                url: https://matplotlib.org/stable/
+                kind: link
+              - label: seaborn statistical graphics documentation
+                url: https://seaborn.pydata.org/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Match a plot to a distribution, category or relationship question.
+              - Diagnose missing values, unusual observations and aggregated comparisons.
+              - Design a chart with readable labels, honest scales and an accessible alternative.
+
+              ## Why this matters
+              Exploratory data analysis, or EDA, reveals what needs investigation. It does not replace a hypothesis or an analysis plan. Inspect counts, types, missingness and summaries.
+
+              ## Core concepts
+              Inspect each numeric variable with a histogram, quantiles and a few actual values. Inspect categories with counts before rates. Plotting a percentage from ten observations and a percentage from a thousand observations on the same scale hides their different evidence. Add counts in tooltips, labels or an accompanying table.
+
+              A scatter plot explores two numeric variables. A line chart suits values ordered through time, provided you keep the actual time spacing. A bar chart compares values across categories; length encodes quantity. Avoid a line connecting unordered categories. Heatmaps can summarize a grid of rates, but labels and color scales must remain readable.
+
+              Relationships can reflect composition. A combined population can show a higher rate than another population even when every corresponding subgroup has a lower rate. This is Simpson's paradox, a reversal of a comparison after groups are combined. Check weights and subgroup counts. Do not pick whichever view supports the desired conclusion.
+
+              Outliers may be real events, errors or mixed units. Inspect source records and related fields before changing them. A missing label can hide a group. Map missingness by relevant category and time. If missing values are concentrated in one channel, dropping them changes that channel's representation.
+
+              A useful chart has a question-led title, labeled axes, stated units and a readable scale. Show zero where a zero baseline is meaningful for length comparisons. A zoomed time series can be acceptable when changes are small, but state the range. Avoid dual axes with unrelated scales. Color is supplementary, not the only cue: use direct labels, line styles or markers. A colorblind-friendly palette helps, but contrast and actual color combinations still need testing. Provide a concise text description of the result and its limitations.
+
+              ## Worked example
+              Two segments contribute different numbers of visits. Segment A has 90 X visits, with 9 conversions, and 10 Y visits, with 9 conversions. Segment B has 10 X visits, with 8 conversions, and 90 Y visits, with 9 conversions.
+
+              A converts 18 of 100 visits, or 18%. B converts 17 of 100 visits, or 17%. Within X, A converts 10%, compared with B's 80%. Within Y, A converts 90%, compared with B's 10%. The combined comparison reverses because segment mix differs.
+
+              An EDA view should show subgroup denominators and a weighted combined rate. A plain overall bar chart would be easy to misread. A short result could say: "A's overall rate is higher, but B performs better within each displayed segment. The total differs because the segments have different visit counts."
+
+              ## Common mistakes
+              Counting missing groups twice, treating all outliers as errors, connecting unordered categories and presenting a scatter plot as proof of causation. Avoid hiding group counts, truncating axes without explanation and encoding categories only by red/green. Export charts with sufficient resolution and retain the code that created them.
+
+              ## Key terms
+              - **EDA:** Exploration to identify patterns, anomalies and useful questions.
+              - **Composition:** The mix of subgroups in a population.
+              - **Simpson's paradox:** An aggregate comparison that reverses within subgroups.
+              - **Text alternative:** A written explanation of the relevant information in a chart.
+
+              ## Check your understanding
+              1. Which chart would you choose for conversion by channel with unequal sample sizes?
+              2. How would you investigate a cluster of missing region values?
+              3. When would a zero-baseline rule be inappropriate?
+
+              ## Further reading
+              Review the [pandas analysis guide](https://pandas.pydata.org/docs/), [matplotlib tutorials](https://matplotlib.org/stable/) and [seaborn documentation](https://seaborn.pydata.org/). Practice explaining one chart without relying on its color.
+          - slug: exploratory-visualization-lab
+            kind: lab
+            title: Explore a conversion dataset
+            summary: Build a reproducible EDA notebook that reveals a subgroup paradox and tests chart readability.
+            duration_min: 50
+            resources:
+              - label: matplotlib documentation
+                url: https://matplotlib.org/stable/
+                kind: link
+              - label: seaborn documentation
+                url: https://seaborn.pydata.org/
+                kind: link
+            content_md: |
+              ## Goal
+              Explore a synthetic conversion dataset, inspect counts and rates, and produce a chart and written insight that reveal the effect of segment composition.
+
+              ## Before you start
+              Allow 50 minutes. Use a local Python environment with pandas, matplotlib and seaborn. Install missing packages with `python -m pip install pandas matplotlib seaborn`. Use a practice directory. All observations are synthetic.
+
+              ## Steps
+              1. Build the dataset from explicit observations so that no real people are needed:
+
+              ```python
+              import pandas as pd
+              import matplotlib.pyplot as plt
+              rows = []
+              cells = [("A", "X", 90, 9), ("A", "Y", 10, 9),
+                       ("B", "X", 10, 8), ("B", "Y", 90, 9)]
+              for group, segment, n, converted in cells:
+                  rows.extend({"group": group, "segment": segment,
+                               "converted": True} for _ in range(converted))
+                  rows.extend({"group": group, "segment": segment,
+                               "converted": False} for _ in range(n - converted))
+              df = pd.DataFrame(rows)
+              print(df.groupby(["group", "segment"], dropna=False)["converted"].agg(["count", "mean"]))
+              ```
+
+              Expected result: four subgroup counts of 90, 10, 10 and 90. Means are 0.10, 0.90, 0.80 and 0.10 for A/X, A/Y, B/X and B/Y respectively.
+
+              2. Calculate combined rates with an explicit denominator:
+
+              ```python
+              totals = df.groupby("group")["converted"].agg(["count", "sum", "mean"])
+              print(totals)
+              print(df["converted"].isna().sum())
+              print(df.duplicated().sum())
+              ```
+
+              Expected result: A converts 18 of 100 visits; B converts 17 of 100. Mean columns are proportions, not percentages. There are no missing outcomes. The duplicate count may exceed zero because identical visit records are indistinguishable in this small synthetic file; do not label every identical row an erroneous duplicate.
+
+              3. Create a subgroup-rate chart with labels, a 0–1 axis and readable category names:
+
+              ```python
+              rates = df.groupby(["group", "segment"])["converted"].mean().unstack()
+              ax = rates.plot.bar(rot=0, color=["#0072B2", "#E69F00"])
+              ax.set_ylim(0, 1)
+              ax.set_ylabel("Conversion proportion")
+              ax.set_xlabel("Assigned group")
+              ax.set_title("Conversion by group and segment (0–100%)")
+              plt.tight_layout()
+              plt.savefig("conversion-eda.png", dpi=150)
+              plt.close()
+              ```
+
+              Expected result: a PNG with two bars per group. Both the color and segment label identify the subgroup.
+
+              4. Write a text alternative. Include the segment mix, the rates and the difference between the combined and subgroup comparisons. Identify the limitation: the group labels do not establish how visits were assigned.
+
+              5. Add a data-quality table containing count, missingness, rate definition and known caveats. Keep the code, chart and explanation together.
+
+              ## Expected result
+              You can explain why A's combined conversion rate is higher while B's rate is higher in both segments. You do not present the comparison as a causal experiment.
+
+              ## Stretch challenge
+              Replace the bar chart with a small labeled table and a dot plot. Explain which version makes denominators easiest to read.
+
+              ## Troubleshooting
+              - **Empty plot:** Verify that the groupby keys exist and are spelled correctly. Print the source columns before plotting.
+              - **Axis ends at 1.0 but labels say percent:** Use "proportion" until you multiply values by 100 deliberately.
+              - **Seaborn version warning:** Keep the example in pandas/matplotlib if a seaborn parameter differs. Check installed documentation rather than guessing.
+
+              ## Safety and ethics
+              Do not add demographic traits to a synthetic exercise and use them to judge people. Report rates by group size before suggesting interventions.
+          - slug: exploratory-visualization-assessment
+            kind: assessment
+            title: Present exploratory insights
+            summary: Deliver a short insight presentation that combines charts, denominators and a defensible recommendation.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A product team asks why its overall conversion rate leads a competitor's rate, although the competitor's rate is higher within both reported channels. The team has synthetic visit counts by channel and wants to decide where to investigate next. It does not yet know whether any intervention would work.
+
+              Use your lab data or a clearly documented synthetic dataset. You may present the analysis as slides or a notebook with presentation-ready pages.
+
+              ## What to deliver
+              Submit a link to your presentation, notebook or repository.
+
+              1. A question, population, period and metric definition.
+              2. A full EDA summary covering counts, missingness, distribution or category balance, and one investigated anomaly.
+              3. A chart with readable labels, an honest scale and a text alternative.
+              4. A weighted overall comparison and a subgroup comparison. Explain composition in plain language.
+              5. A recommendation for the next investigation, with two limitations and a stakeholder question.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Question and data scope | 20% | Population and metric are unambiguous | Scope is mostly clear | Population or denominator is missing |
+              | EDA and data quality | 25% | Counts, gaps and anomalies are investigated | Basic checks are present | Data problems are ignored |
+              | Interpretation | 25% | Composition and subgroup differences are explained correctly | Main comparison is understandable | Paradox is hidden or causation is implied |
+              | Chart design and accessibility | 20% | Labels, scale and text alternative work together | Chart is mostly readable | Key meaning depends on color or unclear labels |
+              | Decision and communication | 10% | Recommendation is specific and evidence-linked | A reasonable next step is proposed | No actionable conclusion |
+
+              Weights total 100%. All criteria must be addressed.
+
+              ## Self-check before submitting
+              - Does the overall chart show counts as well as rates?
+              - Can a reader identify the channel, group and denominator behind each result?
+              - Did you distinguish exploration from confirmatory testing?
+              - Does the text alternative communicate the actual finding?
+              - Have you removed unnecessary personal or customer-level data?
+
+              ## Reflection
+              Which additional data or comparison would you request before suggesting a product change? Explain why a larger chart or a different color would not resolve a weak study design.
+        quiz:
+          title: Exploratory analysis and visualization quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which plot best explores a numeric distribution?
+              explanation_md: A histogram displays the frequency of numeric values within stated bins.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Histogram
+                  correct: true
+                - label: Line connecting unordered category names
+                  correct: false
+                - label: Pie chart of raw IDs
+                  correct: false
+            - kind: true_false
+              prompt_md: Dropping missing values can change which subgroup a dataset represents.
+              explanation_md: Missingness can vary by subgroup, so deletion changes composition and coverage.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which choices improve chart accessibility?
+              explanation_md: Clear labels, contrast and non-color cues make meaning easier to perceive and interpret.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: State units and denominator
+                  correct: true
+                - label: Use direct labels and markers
+                  correct: true
+                - label: Provide a concise text alternative
+                  correct: true
+                - label: Rely only on red and green
+                  correct: false
+            - kind: single_choice
+              prompt_md: Group A has a higher combined rate, while group B has higher rates in every subgroup. What should you investigate?
+              explanation_md: Different subgroup weights can reverse the combined comparison; show composition and denominators.
+              bloom: analyze
+              difficulty: hard
+              options:
+                - label: Subgroup counts and population composition
+                  correct: true
+                - label: Only the combined bar's color
+                  correct: false
+                - label: A different title that hides subgroups
+                  correct: false
+            - kind: true_false
+              prompt_md: Every value flagged by an outlier rule should be deleted before analysis.
+              explanation_md: Outliers can be valid values or mixed units. Review their source and meaning before excluding them.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+
+      - slug: hypothesis-testing-ab-testing
+        title: Hypothesis testing and A/B testing
+        summary: Set up experiments, interpret statistical evidence and choose whether a measured difference supports a decision.
+        objectives:
+          - Formulate hypotheses and select an appropriate test.
+          - Interpret p-values, confidence intervals, power and multiple-testing issues.
+          - Produce an experiment decision memo with practical significance and limitations.
+        estimated_minutes: 135
+        standards:
+          - name: CRISP-DM (Cross-Industry Standard Process for Data Mining)
+            url: https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining
+        lessons:
+          - slug: hypothesis-testing-concept
+            kind: concept
+            title: Ask what uncertainty would mean
+            summary: Understand null models, p-values and confidence intervals before running a test or declaring an experiment successful.
+            duration_min: 25
+            resources:
+              - label: SciPy statistics documentation
+                url: https://docs.scipy.org/doc/scipy/
+                kind: link
+              - label: statsmodels documentation
+                url: https://statsmodels.org/stable/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Write a null hypothesis and an alternative before collecting evidence.
+              - Interpret a p-value and a confidence interval correctly.
+              - Plan sample size, power and multiple-testing safeguards.
+
+              ## Why this matters
+              A higher conversion rate may reflect chance, instrumentation differences or real change. Hypothesis testing assesses evidence under a specified model. It does not choose the business action. Record the metric, population, decision threshold and stopping rule before inspecting outcomes.
+
+              ## Core concepts
+              The null hypothesis specifies a reference such as no difference in mean outcome. The alternative states what departures matter. A two-sided alternative allows either direction; a one-sided alternative requires a justified directional question. Prefer a neutral setup unless the direction and consequences are known in advance.
+
+              A p-value is the probability, assuming the null model and relevant assumptions hold, of obtaining a result at least as extreme as the observed result. "Extreme" depends on the test statistic and alternative. It is not the probability that the null is true, nor the probability of replicating the result. A small p-value does not measure effect size.
+
+              Confidence intervals express uncertainty around an estimated effect. For a 95% confidence interval procedure, repeated random samples and the same method would cover the true population parameter in approximately 95% of repetitions under its assumptions. For a particular observed interval, coverage is a property of the procedure, not a 95% chance that a fixed parameter lies inside it.
+
+              Independent-sample t-tests compare means; Welch's version allows unequal group variances. Paired tests compare paired differences, not merely two separate samples. Use proportions tests for independent binary outcomes, often via normal approximations with adequate expected counts. Chi-square tests assess independence in contingency tables, not causation. Very small expected cells or dependence among observations can invalidate ordinary tests.
+
+              Power is the probability of rejecting the null under a specified alternative, sample size, variance and significance level. Plan an effect that matters to the business. Higher power requires more information or a larger effect. More tests increase false-positive opportunities; plan a correction. Bonferroni tests each comparison at alpha divided by its count to control familywise error, but is conservative.
+
+              ## Worked example
+              A synthetic experiment assigns customers randomly to control or treatment and records whether they convert. Control converts 10 of 100; treatment converts 15 of 100. The observed difference is five percentage points in favor of treatment.
+
+              You can calculate a Welch-style comparison of proportions using software. The standard error combines each group's estimated variance divided by its sample size. A 95% interval communicates uncertainty in the mean difference; for binary outcomes it estimates the probability difference. Use a validated implementation rather than computing an approximate p-value mentally.
+
+              A team might care only about differences larger than two percentage points. Report the observed difference, interval, decision rule and likely instrument problems. Check randomization, exposure and missing outcomes before deciding.
+
+              ## Common mistakes
+              Peeking until p falls below the threshold, comparing many segments and reporting only winners, treating p < 0.05 as proof of importance and ignoring a broken assignment. State the analysis population before results arrive. Intention-to-treat analysis uses original assignment; a usage-based comparison can change the question.
+
+              ## Key terms
+              - **Null hypothesis:** A specified no-difference or reference model.
+              - **P-value:** Tail probability under that model, given the observed statistic.
+              - **Confidence interval:** An uncertainty interval produced by a stated procedure.
+              - **Power:** Probability of detecting a specified effect under a stated alternative.
+              - **Practical significance:** Whether the effect matters for the decision.
+
+              ## Check your understanding
+              1. What must be defined before you run an experiment?
+              2. Why is a statistically significant effect not automatically a launch decision?
+              3. How does testing many outcomes change the chance of false positives?
+
+              ## Further reading
+              Review [SciPy's statistics API](https://docs.scipy.org/doc/scipy/) and [statsmodels tests and diagnostics](https://statsmodels.org/stable/). Inspect each function's assumptions and default alternative before using it.
+          - slug: hypothesis-testing-lab
+            kind: lab
+            title: Analyze a synthetic A/B test
+            summary: Estimate a treatment effect, calculate an interval and compare it with a practical decision threshold.
+            duration_min: 50
+            resources:
+              - label: SciPy statistics documentation
+                url: https://docs.scipy.org/doc/scipy/
+                kind: link
+            content_md: |
+              ## Goal
+              Analyze a synthetic customer-level conversion experiment. Calculate group counts and conversion rates, estimate the difference, inspect a Welch interval and write a cautious decision memo.
+
+              ## Before you start
+              Allow 50 minutes. Use Python with pandas, NumPy and SciPy. Install missing packages with `python -m pip install pandas numpy scipy`. Use a practice directory. The experiment is simulated; no product performance claim is being tested.
+
+              ## Steps
+              1. State your plan before running the code: compare randomized treatment with control, use converted customers as the denominator, exclude missing outcomes from the primary estimate and report missingness separately. The practical threshold is a two-percentage-point lift; define this as a noninferiority/benefit decision aid, not a formal noninferiority test. Assume a one-sided benefit question for the interval illustration below.
+
+              2. Generate independent binary outcomes:
+
+              ```python
+              import numpy as np
+              import pandas as pd
+              from scipy import stats
+              rng = np.random.default_rng(42)
+              n = 2000
+              treated = rng.random(n) < 0.5
+              probabilities = np.where(treated, 0.10, 0.08)
+              converted = rng.random(n) < probabilities
+              df = pd.DataFrame({"treated": treated.astype(int), "converted": converted})
+              print(df.groupby("treated")["converted"].agg(["count", "mean"]))
+              ```
+
+              Expected result: two approximately equal groups and treatment conversion near 10%, control near 8%. Exact counts vary with the installed random-number implementation; do not assume fixed percentages.
+
+              3. Calculate the observed difference and Welch test. Use `equal_var=False` because the method allows unequal variances.
+
+              ```python
+              a = df.loc[df["treated"] == 1, "converted"]
+              b = df.loc[df["treated"] == 0, "converted"]
+              estimate = a.mean() - b.mean()
+              test = stats.ttest_ind(a, b, equal_var=False, alternative="greater")
+              print("Treatment minus control:", estimate)
+              print("One-sided p-value:", test.pvalue)
+              ```
+
+              Expected result: a positive observed difference near two percentage points. The printed p-value is a model-based tail probability, not a success probability.
+
+              4. Calculate a one-sided 95% Welch interval:
+
+              ```python
+              se = np.sqrt(a.var(ddof=1) / len(a) + b.var(ddof=1) / len(b))
+              critical = stats.t.ppf(0.95, test.df)
+              lower = estimate - critical * se
+              upper = estimate + critical * se
+              print("One-sided 95% interval:", (lower, upper))
+              print("Missing outcomes:", df["converted"].isna().sum())
+              ```
+
+              Expected result: a finite interval around the observed difference and zero missing outcomes. For a one-sided interval, the upper endpoint is not a finite 95% upper confidence bound.
+
+              5. Compare lower with 0.02. Decide whether the observed data establishes the practical threshold under this model. A p-value below 0.05 does not imply that the lower endpoint exceeds 0.02.
+
+              ## Expected result
+              You report counts, the mean difference, the one-sided interval and the decision limitation. You do not describe the simulation as evidence about a real product.
+
+              ## Stretch challenge
+              Use a two-sided test and a two-sided interval. Explain why the interval endpoint and interpretation change. Simulate a no-effect scenario and a smaller sample to observe uncertainty.
+
+              ## Troubleshooting
+              - **NaN estimate:** Check that both groups have observations and nonmissing outcomes.
+              - **Very small p-value:** Inspect effect size, sample size and instrument assumptions; p alone is not a business result.
+              - **Different counts after rerun:** Confirm that the seed and assignment rule match. Software-version changes can alter random streams.
+
+              ## Safety and ethics
+              Use synthetic outcomes only. Record the planned metric and stopping rule; do not repeatedly regenerate samples until a favorable p-value appears.
+          - slug: hypothesis-testing-assessment
+            kind: assessment
+            title: Write an experiment decision memo
+            summary: Deliver a decision memo that separates statistical evidence, practical usefulness and assignment risks.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A product manager wants to launch a checkout change because its synthetic treatment group appears to convert better. You receive assignment counts, outcome counts and a simple data dictionary. Some customers appear in both groups, and several treatment users never saw the new screen. The manager also wants to select the best of many subgroup results.
+
+              The practical benefit threshold is two percentage points. The team's uncertainty budget is a 95% interval. You must not invent missing outcomes or assume the assignment problem has disappeared.
+
+              ## What to deliver
+              Submit a link to your notebook or repository containing:
+
+              1. A pre-analysis plan with hypothesis, metric, analysis population, practical threshold and stopping rule.
+              2. A reproducible estimate and interval using the supplied data or a labeled synthetic dataset.
+              3. A reconciliation of assignment, exposure and outcome counts. Distinguish original assignment from observed usage.
+              4. A clear recommendation: continue investigation, revise the design or launch under a stated rule. If evidence is insufficient, say so.
+              5. A multiple-testing and subgroup section explaining why the largest attractive subgroup is not automatically the final decision.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Design and metric | 25% | Hypotheses, denominator and stopping rule are explicit | Plan is mostly clear | Results drive an unplanned test |
+              | Statistical analysis | 25% | Effect, uncertainty and assumptions are interpreted correctly | Main calculation is sound | P-value is misinterpreted |
+              | Data and assignment integrity | 25% | Cross-group and exposure problems are addressed | Problems are identified but handling is incomplete | Invalid groups are analyzed as valid |
+              | Decision and practical significance | 15% | Recommendation reflects both uncertainty and business threshold | Decision is reasonable but weakly supported | Launch is recommended from p alone |
+              | Communication and limitations | 10% | Memo is concise and auditable | Main points are understandable | Key limitations are missing |
+
+              Weights total 100%. All criteria must be addressed.
+
+              ## Self-check before submitting
+              - Are assignment and exposure counts shown separately?
+              - Does the interval support the stated practical threshold?
+              - Did you fix a correction plan before choosing subgroup winners?
+              - Did you document model assumptions and instrumentation problems?
+              - Would you still accept the conclusion if the test statistic were much smaller but the effect remained the same?
+
+              ## Reflection
+              Which design change would most improve the experiment's credibility? Explain how you would prioritize that change against collection time, sample size and user risk.
+        quiz:
+          title: Hypothesis testing and A/B testing quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does a p-value mean in a two-sided test?
+              explanation_md: It is the probability of a statistic at least as extreme in either direction under the null model and its assumptions.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: A tail probability under the null model
+                  correct: true
+                - label: The probability the null is true
+                  correct: false
+                - label: The percentage of users who prefer treatment
+                  correct: false
+            - kind: true_false
+              prompt_md: An interval must contain zero to be compatible with the null at every confidence level.
+              explanation_md: Compatibility depends on the null value, interval level and procedure. An interval may exclude zero at 95% and include it at 99%.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Select factors that generally increase power for a specified alternative.
+              explanation_md: A larger effect, more independent observations or lower outcome variance can increase the chance of detecting that specified effect.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Larger treatment effect
+                  correct: true
+                - label: More independent observations
+                  correct: true
+                - label: Lower outcome variance
+                  correct: true
+                - label: Less precise measurement with more noise
+                  correct: false
+            - kind: single_choice
+              prompt_md: A practical benefit threshold is two percentage points, but the interval includes harm and large gains. What is the best conclusion?
+              explanation_md: The data and interval do not establish the planned practical benefit. Report uncertainty rather than declaring the launch proven.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: Evidence is insufficient to establish the practical threshold
+                  correct: true
+                - label: The threshold is met because the point estimate exceeds it
+                  correct: false
+                - label: The launch risk is zero because the test ran
+                  correct: false
+            - kind: true_false
+              prompt_md: Testing many subgroups without a preplanned correction increases the chance of a false positive.
+              explanation_md: More comparisons create more opportunities to find a chance association under the null.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+
+      - slug: dashboards-data-storytelling
+        title: Dashboards and data storytelling
+        summary: Define useful KPIs and build a concise narrative that connects evidence to a stakeholder decision.
+        objectives:
+          - Define metrics with consistent grain, period and denominator.
+          - Choose dashboard views for monitoring, diagnosis and decision support.
+          - Write an executive summary with data quality checks and recommendations.
+        estimated_minutes: 135
+        standards:
+          - name: DAMA-DMBOK (Data Management Body of Knowledge)
+            url: https://www.dama.org/cpages/body-of-knowledge
+        lessons:
+          - slug: dashboards-data-storytelling-concept
+            kind: concept
+            title: Build a decision-oriented data story
+            summary: Connect audience, metric definitions and dashboard evidence through a short narrative that makes recommendations clear.
+            duration_min: 25
+            resources:
+              - label: Google Analytics help documentation
+                url: https://support.google.com/analytics
+                kind: link
+              - label: pandas documentation
+                url: https://pandas.pydata.org/docs/
+                kind: link
+              - label: matplotlib documentation
+                url: https://matplotlib.org/stable/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Define KPIs with an owner, unit, grain, period and denominator.
+              - Distinguish monitoring, diagnosis and decision-support views.
+              - Draft a stakeholder report with a recommendation, evidence and limitations.
+
+              ## Why this matters
+              A dashboard is useful when it helps someone answer a question. Ask who uses the view, which decisions it supports and what happens when a number changes. Include refresh frequency, source ownership and the date of the latest complete data.
+
+              ## Core concepts
+              A key performance indicator, or KPI, is a measure tied to a stated goal. Define it precisely. Orders per customer is total valid orders divided by distinct customers in the same period. Revenue per customer uses revenue. Neither is automatically a measure of profit. A refund rate needs a refunded-order numerator and an eligible-order denominator. Define eligibility and period before publishing.
+
+              Monitoring answers whether a metric is within an expected range. Diagnosis helps identify contributing groups or stages. Decision support compares options or tests a proposed change. A page can serve several purposes, but users need clear labels and drill-down paths. A funnel view needs consistent denominators and clear definitions of visits, users and conversion events. Tool defaults, consent, tracking gaps and reporting scope can affect what is observed.
+
+              Narrative structure follows the audience's decision: state the question, show the relevant evidence, explain what changed, then recommend an action. Lead with the main finding and its uncertainty. A good executive summary says what is known, what is not known and what decision is requested. Keep supporting charts below the summary.
+
+              Data quality checks belong beside the dashboard. Check missing keys, duplicates, source freshness, metric totals and suspicious jumps. Compare totals with the source system where possible. A test can pass while the source remains incomplete. Track expected vs actual row counts and flag late-arriving records. State how null outcomes are treated rather than allowing a chart to imply a complete denominator.
+
+              Accessibility and privacy are part of design. Provide text descriptions, readable labels, keyboard-accessible controls where applicable and a table alternative. Avoid tiny filters, essential hover-only information and category-only colors. Publish only the detail the audience needs. A public dashboard should not expose customer names, precise locations or sensitive event histories. Collect feedback from a stakeholder who must make the decision.
+
+              ## Worked example
+              A monthly notebook shows 100 orders and 1,000 currency units of revenue in January, followed by 120 orders and 960 units in February. Order count increased by 20%. Revenue fell by 40 units, or 4%. February also has 13 distinct customers, compared with 10 in January.
+
+              Orders per customer is 100 / 10 in January and 120 / 13 in February. Do not claim a customer retention improvement: the customers could differ, and monthly activity is not the same as retention. The recommendation could be to investigate why more orders did not produce more revenue. Check whether this is price, product mix, cancellations or refunds before suggesting a cause.
+
+              ## Common mistakes
+              Showing lifetime values beside monthly values, changing denominators without labels and treating a dashboard as a source of truth merely because it refreshes automatically. Avoid burying limitations in a footnote and recommending a cause from a trend. Use consistent dates, timezones and currency where needed.
+
+              ## Key terms
+              - **KPI:** A measure connected to a stated goal.
+              - **Monitoring:** Checking whether a metric is within an expected range.
+              - **Diagnosis:** Investigating the groups or stages behind a result.
+              - **Executive summary:** A short account of the decision, evidence and next action.
+
+              ## Check your understanding
+              1. What makes a KPI different from an arbitrary number?
+              2. Which dashboard view helps an executive choose a next action?
+              3. How would you make a chart understandable without hover details?
+
+              ## Further reading
+              Review [Google Analytics help](https://support.google.com/analytics), [pandas documentation](https://pandas.pydata.org/docs/) and [matplotlib guidance](https://matplotlib.org/stable/). Inspect definitions and reporting scope in whichever tool you use.
+          - slug: dashboards-data-storytelling-lab
+            kind: lab
+            title: Build a dashboard-backed sales narrative
+            summary: Produce a small KPI table, chart and executive summary with explicit metric and quality checks.
+            duration_min: 50
+            resources:
+              - label: Google Analytics help documentation
+                url: https://support.google.com/analytics
+                kind: link
+              - label: matplotlib documentation
+                url: https://matplotlib.org/stable/
+                kind: link
+            content_md: |
+              ## Goal
+              Create a local dashboard-style notebook showing monthly orders, revenue and distinct customers. Add a quality check and a one-page executive summary. You do not need a paid dashboard tool.
+
+              ## Before you start
+              Allow 50 minutes. Use Python with pandas and matplotlib. Have your earlier statistics and experiment notes available. Use synthetic data in your practice directory. Do not upload a real export to an unapproved service.
+
+              ## Steps
+              1. Create a small monthly export with this CSV content:
+
+              ```csv
+              month,order_id,customer_id,revenue,status
+              2026-01-01,O1,C1,10,complete
+              2026-01-01,O2,C2,10,complete
+              2026-02-01,O3,C1,8,complete
+              2026-02-01,O4,C2,8,complete
+              2026-02-01,O5,C3,8,cancelled
+              ```
+
+              The CSV demonstrates computation mechanics only; its order count is not the complete January/February example in the concept lesson. Label this as a toy sample.
+
+              2. Load the file and audit status and key uniqueness:
+
+              ```python
+              import pandas as pd
+              import matplotlib.pyplot as plt
+              raw = pd.read_csv("monthly-orders.csv", dtype={"order_id": "string", "customer_id": "string"})
+              raw["month"] = pd.to_datetime(raw["month"], errors="coerce").dt.to_period("M")
+              df = raw.loc[raw["status"] == "complete"].copy()
+              assert df["order_id"].is_unique
+              print("Raw rows:", len(raw), "Complete rows:", len(df))
+              ```
+
+              Expected result: five raw rows and four complete rows. The assertion checks unique complete-order IDs. Period labels are January and February.
+
+              3. Calculate defined KPIs:
+
+              ```python
+              metrics = df.groupby("month", observed=False).agg(
+                  orders=("order_id", "count"),
+                  revenue=("revenue", "sum"),
+                  customers=("customer_id", "nunique")
+              ).reset_index()
+              metrics["orders_per_customer"] = metrics["orders"] / metrics["customers"]
+              print(metrics)
+              ```
+
+              Expected result: January has two orders, two customers and revenue 20; February has two orders, two customers and revenue 16. Both months have one order per customer. A zero-customer month would need an explicit undefined-KPI policy; this toy sample has no such month.
+
+              4. Plot a monthly revenue chart and export the metrics table:
+
+              ```python
+              ax = df.groupby("month", observed=False)["revenue"].sum().plot(kind="bar", color="#0072B2")
+              ax.set_xlabel("Month (complete orders)")
+              ax.set_ylabel("Revenue (currency units)")
+              ax.set_title("Monthly revenue in the toy sample")
+              plt.tight_layout()
+              plt.savefig("dashboard-revenue.png", dpi=150)
+              plt.close()
+              metrics.to_csv("metrics.csv", index=False)
+              ```
+
+              Expected result: a labeled chart and a reusable CSV. State that only two months are represented.
+
+              5. Draft a summary: question, two figures, cancellation count, refresh/date scope and one next step. Ask whether the business wants all orders or completed orders. Do not infer a growth trend from two incomplete months.
+
+              ## Expected result
+              A small local dashboard package contains a metric table, chart, data quality notes and a summary tied to a stakeholder question.
+
+              ## Stretch challenge
+              Use Looker Studio or Power BI if available, with synthetic data only. Add a filter and a table view. Document tool-specific aggregation, freshness and access settings.
+
+              ## Troubleshooting
+              - **Monthly order count too large:** Check duplicate keys and whether the join multiplied rows.
+              - **Empty months vanish:** Reindex to an explicit calendar and distinguish zero orders from missing data.
+              - **Customer count differs by month:** Deduplicate within the month; do not sum distinct customer counts across months.
+
+              ## Safety and ethics
+              Keep customer identifiers out of public views. Share aggregates and document any small-group risk before adding demographic filters.
+          - slug: dashboards-data-storytelling-assessment
+            kind: assessment
+            title: Deliver a stakeholder report
+            summary: Write a decision-oriented report backed by a dashboard, reusable metrics and honest data quality checks.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A department needs a monthly performance report for orders, revenue and distinct customers. Managers currently compare percentages from different denominators and cannot tell which figures include cancellations. They want to know whether performance needs investigation, not a guarantee that a proposed intervention will work.
+
+              Use a synthetic export or your lab package. Extend the toy data only when you label it as hypothetical. State the definition of a customer and the currency.
+
+              ## What to deliver
+              Submit a link to your report, dashboard or notebook repository.
+
+              1. A one-page executive summary with question, headline finding, uncertainty and requested action.
+              2. A metric dictionary covering grain, numerator, denominator, filters, units and refresh period.
+              3. A dashboard or notebook view with a monitoring KPI, a diagnostic chart and a supporting table.
+              4. A source and quality check log covering duplicates, missing values, cancellations and incomplete periods.
+              5. A stakeholder feedback note: what you would ask, what you would change and which recommendation needs stronger evidence.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Metric definitions | 25% | Metrics are precise and consistently comparable | Definitions are mostly complete | Denominators or periods conflict |
+              | Dashboard evidence | 25% | Views answer the stated decisions and show readable alternatives | Main views are useful with minor gaps | Decorative charts obscure the question |
+              | Data quality and access | 20% | Quality, freshness and privacy risks are handled | Basic checks are present | Risks are omitted |
+              | Narrative and recommendation | 20% | Summary links evidence to a proportionate next action | Main point is understandable | Hype or unsupported causality |
+              | Audience usability | 10% | Labels, filters and navigation suit the audience | Mostly usable | User must guess how to read it |
+
+              Weights total 100%. All criteria must be addressed.
+
+              ## Self-check before submitting
+              - Is the requested decision visible before supporting details?
+              - Do monthly figures use the same metric definitions?
+              - Are missing and canceled records accounted for?
+              - Is any filtered rate labeled with its denominator?
+              - Have you tested a text-only reading path and removed unnecessary personal detail?
+
+              ## Reflection
+              What would you remove from the dashboard to make the next decision easier? Describe a situation in which more charts would make the report less useful.
+        quiz:
+          title: Dashboards and data storytelling quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What is most important when defining orders per customer?
+              explanation_md: The metric needs a consistent period, order filters and distinct-customer denominator.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: Stated period, order rules and distinct customers
+                  correct: true
+                - label: The dashboard's background color
+                  correct: false
+                - label: A title with no denominator
+                  correct: false
+            - kind: true_false
+              prompt_md: A refreshing dashboard is necessarily a complete and trustworthy source of data.
+              explanation_md: Refresh does not repair source gaps, definition conflicts or pipeline errors. Check quality independently.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which features make an executive data story useful?
+              explanation_md: Clear definitions, evidence and an actionable recommendation let the audience use the analysis.
+              bloom: create
+              difficulty: medium
+              options:
+                - label: State the decision being supported
+                  correct: true
+                - label: Lead with the main finding
+                  correct: true
+                - label: Explain limitations and next steps
+                  correct: true
+                - label: Hide denominators to simplify the page
+                  correct: false
+            - kind: single_choice
+              prompt_md: Orders rise while revenue falls. What is the most defensible conclusion?
+              explanation_md: More orders with lower revenue require further investigation of prices, product mix or refunds before causal explanations are offered.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Investigate the change rather than assume a cause
+                  correct: true
+                - label: Customer retention must have improved
+                  correct: false
+                - label: Revenue cannot fall when order count rises
+                  correct: false
+            - kind: true_false
+              prompt_md: A customer count calculated separately each month should not be summed to estimate unique customers across the year.
+              explanation_md: A customer can appear in multiple months. Summing monthly distinct counts overcounts people active in several months.
+              bloom: analyze
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+    exam:
+      title: 'Intermediate level exam'
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Which chart is best for a numeric distribution?
+          explanation_md: A histogram displays frequencies within numeric bins and reveals distribution shape.
+          bloom: apply
+          difficulty: easy
+          options:
+            - label: Histogram
+              correct: true
+            - label: Line through unordered categories
+              correct: false
+            - label: Pie chart of unique IDs
+              correct: false
+        - kind: true_false
+          prompt_md: A KPI needs a clear denominator and measurement period.
+          explanation_md: Without a consistent denominator and period, users cannot interpret or compare the metric.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: What does a p-value estimate under the null model?
+          explanation_md: It measures the probability of a statistic at least as extreme as observed, under the stated null and assumptions.
+          bloom: understand
+          difficulty: medium
+          options:
+            - label: Probability of an equally or more extreme statistic
+              correct: true
+            - label: Probability that the null is true
+              correct: false
+            - label: Probability of a profitable launch
+              correct: false
+        - kind: single_choice
+          prompt_md: Which interval procedure answers uncertainty in a treatment-minus-control mean difference?
+          explanation_md: Welch-style intervals account for separate group variances and provide uncertainty around the mean difference.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Welch-style interval for the difference
+              correct: true
+            - label: Interval for control mean only
+              correct: false
+            - label: Interval for a chart's title font
+              correct: false
+        - kind: true_false
+          prompt_md: Aggregated rates may reverse when subgroup weights change.
+          explanation_md: Simpson's paradox shows that differing composition can make a combined comparison differ from subgroup comparisons.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Many customers in both A/B groups suggest what should happen before deciding?
+          explanation_md: Contamination may undermine independent assignment. Investigate how users entered groups and define the analysis population.
+          bloom: evaluate
+          difficulty: medium
+          options:
+            - label: Reconcile assignment and exposure data
+              correct: true
+            - label: Average both assignments for each customer
+              correct: false
+            - label: Ignore overlap if the headline p-value is small
+              correct: false
+        - kind: true_false
+          prompt_md: A significant p-value proves that an effect exceeds the team's practical benefit threshold.
+          explanation_md: Significance addresses compatibility with the null model, not whether the confidence interval exceeds a separate practical threshold.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: A dashboard's headline rate rises after a denominator changed. What is the best decision?
+          explanation_md: A metric definition change can produce an apparent trend. Reconcile the old and new populations before interpreting performance.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Reconcile definitions and denominators before declaring improvement
+              correct: true
+            - label: Publish the rise because the tool refreshed
+              correct: false
+            - label: Hide the prior periods to remove disagreement
+              correct: false
+  - level: expert
+    title: 'Expert: causal evidence and production analytics'
+    summary: Design credible impact studies, validate forecasts and deliver governed analytics with an end-to-end capstone.
+    outcomes:
+      - text: Evaluate causal identification assumptions and choose an appropriate study design.
+        bloom: evaluate
+      - text: Compare forecasting methods using chronological backtests and honest error metrics.
+        bloom: analyze
+      - text: Create a documented analytics pipeline and capstone report with tested metrics, privacy controls and recommendations.
+        bloom: create
+    modules:
+      - slug: causal-inference
+        title: Causal inference
+        summary: Estimate effects beyond association using potential outcomes, design assumptions and sensitivity analysis.
+        objectives:
+          - Distinguish potential outcomes, confounding and observed treatment effects.
+          - Compare regression adjustment, matching, difference-in-differences and instrumental variables.
+          - Design a causal study with assumptions, uncertainty and sensitivity checks.
+        estimated_minutes: 155
+        standards:
+          - name: ACM Computing Curricula 2023
+            url: https://csed.acm.org/
+          - name: CRISP-DM (Cross-Industry Standard Process for Data Mining)
+            url: https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining
+        lessons:
+          - slug: causal-inference-concept
+            kind: concept
+            title: Identify an effect, not just a pattern
+            summary: Learn why causal claims require potential outcomes, design assumptions and a credible comparison.
+            duration_min: 30
+            resources:
+              - label: Causal Inference for the Brave and True
+                url: https://matheusfacure.github.io/python-causality-handbook/
+                kind: link
+              - label: statsmodels documentation
+                url: https://statsmodels.org/stable/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Define potential outcomes and the average treatment effect.
+              - Explain confounding and assumptions needed for identification.
+              - Compare adjustment, matching, difference-in-differences and instrumental variables.
+
+              ## Why this matters
+              Prediction asks what outcome is likely under observed conditions. Causal inference asks what would change if treatment were assigned differently. A regression coefficient is not automatically causal. State the intervention, population, outcome and identifying comparison before choosing a method.
+
+              ## Core concepts
+              For each unit i, let Y_i(1) be its potential outcome with treatment and Y_i(0) without it. The observed outcome is T_i × Y_i(1) + (1 - T_i) × Y_i(0), where T_i is the treatment indicator. Only one potential outcome is observed for a unit. The average treatment effect, ATE, is the population average of Y_i(1) minus Y_i(0). The average effect among treated units is ATT.
+
+              Confounding means treated and untreated groups differ in ways that affect outcomes. A common cause of treatment and outcome is a confounder. A mediator lies on the treatment-to-outcome pathway; adjusting for it changes the question. A collider is caused by other variables, and conditioning on it can induce an association. A directed acyclic graph, or DAG, represents assumed relationships, not proof of their truth.
+
+              Identification needs stated assumptions. Conditional exchangeability means treatment groups would have comparable potential outcomes after adjustment for specified covariates. Positivity requires overlap in treatment and covariate support. Consistency links observed outcomes to the treatment actually received. No interference requires one unit's treatment not changing another unit's outcome. These assumptions can fail in observational settings, spillover experiments or time-dependent exposures.
+
+              Regression adjustment estimates associations conditional on covariates. Matching compares units with similar covariate patterns, often weighting by overlap. Both rely on having measured the right confounders and adequate overlap. Diagnostic balance helps but does not prove that unmeasured confounding is absent.
+
+              Difference-in-differences, or DiD, compares changes in treated and untreated groups. It requires a credible counterfactual trend: without treatment, treated and untreated trends must satisfy the stated parallel-trends assumption. A parallel pre-period trend supports that assumption, but does not guarantee it. Staggered adoption, anticipatory responses and changing group composition require careful handling; a simple two-way fixed-effects specification is not automatically valid.
+
+              Instrumental variables use a variable that affects treatment and outcome only through the assumed exclusion restriction. Relevance, independence, exclusion and, for a treatment-effect interpretation, additional conditions such as monotonicity support local complier effects, not every unit's effect. Do not use an instrument merely because it correlates with treatment.
+
+              ## Worked example
+              Two store groups have sales values of 3 and 5 before treatment. They become 6 and 13 afterward. The control change is +3. The treated observed change is +8. The DiD estimate is +8 minus +3 = +5, the treatment-group average effect under the parallel-trends assumption.
+
+              The baseline difference of 2 is not itself a causal effect. A control-group trend supports the assumed counterfactual only to the extent that it represents what the treated group would have experienced.
+
+              ## Common mistakes
+              Adjusting for outcomes caused by treatment, conditioning on colliders, treating matching as randomization and using a large regression as proof. Report uncertainty and run sensitivity analysis. An unmeasured-confounding sensitivity analysis explores how strong an omitted influence would need to be; it cannot eliminate all uncertainty.
+
+              ## Key terms
+              - **Potential outcome:** The outcome a unit would have under a specified treatment.
+              - **ATE:** Population-average treatment effect.
+              - **Confounder:** A common cause of treatment and outcome.
+              - **Positivity:** Overlap in treated and untreated covariate support.
+              - **Parallel trends:** Assumed equal untreated outcome trends across groups.
+
+              ## Check your understanding
+              1. Why are both potential outcomes never observed for the same unit at the same time?
+              2. Which assumptions would a DiD design require?
+              3. How does a mediator differ from a confounder?
+
+              ## Further reading
+              Read the [Python causal inference handbook](https://matheusfacure.github.io/python-causality-handbook/) and [statsmodels model documentation](https://statsmodels.org/stable/). Write the identifying assumptions before estimating an effect.
+          - slug: causal-inference-lab
+            kind: lab
+            title: Analyze a synthetic difference-in-differences panel
+            summary: Estimate a treatment effect on a balanced store panel and test sensitivity to a divergent counterfactual trend.
+            duration_min: 55
+            resources:
+              - label: statsmodels documentation
+                url: https://statsmodels.org/stable/
+                kind: link
+              - label: Causal Inference for the Brave and True
+                url: https://matheusfacure.github.io/python-causality-handbook/
+                kind: link
+            content_md: |
+              ## Goal
+              Run a DiD analysis on synthetic panel data. Reconcile mean changes with the interaction coefficient, report uncertainty with store-clustered errors and test sensitivity to a treatment-group trend divergence.
+
+              ## Before you start
+              Allow 55 minutes. Use Python with pandas, NumPy and statsmodels. Install missing packages with `python -m pip install pandas numpy statsmodels`. Use a practice directory. The data generator makes the untreated trends equal by construction; this is not an empirical finding.
+
+              ## Steps
+              1. Generate stores and periods, then create treatment and outcomes:
+
+              ```python
+              import numpy as np
+              import pandas as pd
+              import statsmodels.formula.api as smf
+              rng = np.random.default_rng(42)
+              df = pd.MultiIndex.from_product([range(40), range(1, 5)],
+                  names=["store", "period"]).to_frame(index=False)
+              df["treated"] = (df["store"] >= 20).astype(int)
+              df["post"] = (df["period"] >= 3).astype(int)
+              df["sales"] = (3 + 2 * df["period"] + 2 * df["treated"]
+                  + 5 * df["treated"] * df["post"] + rng.normal(0, 0.5, len(df)))
+              print(df.groupby(["treated", "post"])["sales"].mean())
+              ```
+
+              Expected result: 160 rows, four periods for each of 40 stores. Control means are approximately 3 and 6 before and after; treated means approximately 5 and 13. Noise changes exact means.
+
+              2. Reconcile changes and the DiD contrast:
+
+              ```python
+              means = df.groupby(["treated", "post"])["sales"].mean().unstack()
+              contrast = (means.loc[1, 1] - means.loc[1, 0]) - (means.loc[0, 1] - means.loc[0, 0])
+              print("DiD from mean changes:", contrast)
+              ```
+
+              Expected result: exactly 5, because the generated group/time means preserve the specified effect.
+
+              3. Estimate with time and group controls, including the interaction:
+
+              ```python
+              formula = "sales ~ treated * post + C(period)"
+              fit = smf.ols(formula, data=df).fit(cov_type="cluster", cov_kwds={"groups": df["store"]})
+              print(fit.params["treated:post"])
+              print(fit.conf_int().loc["treated:post"])
+              ```
+
+              Expected result: an interaction coefficient of 5. Its interval and standard error are computed from the synthetic data; do not copy a fixed interval from this lesson.
+
+              4. Treat stores as correlated repeated observations. The clustered result is not a substitute for checking treatment adoption, spillovers and a credible counterfactual trend. In this toy panel, treatment occurs at the same time for every treated store.
+
+              5. Add `0.25 * df["treated"] * df["period"] ** 2` to sales. Refit the same model. Expected result: the DiD estimate becomes 6, because the treated counterfactual trend is no longer parallel. This shows sensitivity to one trend violation, not a complete sensitivity analysis.
+
+              ## Expected result
+              A reproducible notebook reports the contrast, coefficient, uncertainty and the consequence of a violated parallel-trends assumption.
+
+              ## Stretch challenge
+              Use store fixed effects, then store- and period-clustered errors. Explain why a balanced two-period two-group design is easier to interpret than staggered adoption.
+
+              ## Troubleshooting
+              - **Missing interaction:** Check column names and use `*` for treatment, time and interaction, or write the interaction explicitly.
+              - **Singular matrix:** Remove redundant fixed effects or check whether every group has observations in every relevant period.
+              - **Tiny standard errors:** Cluster for within-store correlation, inspect cluster count and review whether the covariance assumptions fit the panel.
+
+              ## Safety and ethics
+              Use synthetic stores. Do not interpret this successful simulation as evidence that an actual promotion works.
+          - slug: causal-inference-assessment
+            kind: assessment
+            title: Design a causal impact study
+            summary: Deliver a study proposal that makes the intervention, identification assumptions and failure conditions explicit.
+            duration_min: 55
+            content_md: |
+              ## Task brief
+              A company is rolling out a store promotion. Larger, busier stores receive it first. Management asks for the effect on weekly sales and wants a defensible study, not a coefficient labeled causal by assumption. Some stores overlap in customers, and managers may change staffing in anticipation of the promotion.
+
+              Design a study using synthetic or authorized historical data. You may choose randomized rollout, DiD or another justified design. Do not claim that observational covariate adjustment alone guarantees identification.
+
+              ## What to deliver
+              Submit a link to a repository containing:
+
+              1. Intervention, outcome, estimand, target population and analysis period.
+              2. A treatment/counterfactual description and a proposed design with a DAG or assumption list.
+              3. An identification argument covering confounding, positivity, interference and data requirements. Include a pre-trend check where relevant.
+              4. An estimation and uncertainty plan, including clustering, practical effect threshold and sensitivity to violations.
+              5. A failure plan: which diagnostic or design problem would invalidate the proposed interpretation?
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Estimand and design | 25% | Intervention, population and counterfactual are precise | Main design is understandable | Outcome or comparison is ambiguous |
+              | Identification assumptions | 30% | Assumptions and failure conditions are explicit | Main assumptions are listed | Causal claim has no identifying argument |
+              | Data and diagnostics | 20% | Balance, trends and interference are addressed | Basic checks are planned | Data fit is assumed to prove causality |
+              | Uncertainty and sensitivity | 15% | Clustering and sensitivity are justified | Some uncertainty analysis is planned | Point estimate is the only evidence |
+              | Communication and ethics | 10% | Proposal is auditable and privacy-aware | Main points are clear | Risks or assumptions are hidden |
+
+              Weights total 100%. All criteria must be addressed.
+
+              ## Self-check before submitting
+              - Does your design estimate the stated estimand rather than a convenient association?
+              - Would your argument still work if treated stores had different underlying trends?
+              - Can a reviewer identify the counterfactual and its assumptions?
+              - Have you considered customer spillovers and staggered adoption?
+              - Did you specify a plausible violation that would change the recommendation?
+
+              ## Reflection
+              What evidence would make you reject the design's main assumption? Explain why a larger sample would not repair an invalid counterfactual.
+        quiz:
+          title: Causal inference quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does ATE mean?
+              explanation_md: The average treatment effect is the population-average difference between treated and untreated potential outcomes.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Average difference in potential outcomes
+                  correct: true
+                - label: Average difference in observed groups without assumptions
+                  correct: false
+                - label: Average revenue per customer
+                  correct: false
+            - kind: true_false
+              prompt_md: An instrumental variable guarantees a causal average treatment effect for every unit.
+              explanation_md: Instrumental-variable identification requires assumptions and can identify a local complier effect, not automatically an effect for everyone.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Select assumptions relevant to a DiD identification argument.
+              explanation_md: Parallel untreated trends and no interference support the counterfactual comparison. Randomization of all covariates is not required or guaranteed.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Parallel untreated trends
+                  correct: true
+                - label: No interference between treated and untreated units
+                  correct: true
+                - label: A credible untreated counterfactual
+                  correct: true
+                - label: Every observed trend automatically proves causation
+                  correct: false
+            - kind: single_choice
+              prompt_md: Conditioning on a variable caused by both treatment and outcome may do what?
+              explanation_md: Such a variable is a collider. Conditioning on it can induce associations unrelated to the causal effect.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Induce collider bias
+                  correct: true
+                - label: Always remove all confounding
+                  correct: false
+                - label: Turn matching into randomization
+                  correct: false
+            - kind: true_false
+              prompt_md: Sensitivity analysis removes uncertainty about all unmeasured confounders.
+              explanation_md: Sensitivity analysis explores the strength of omitted influences under specified models; it does not eliminate uncertainty or verify an assumption.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+
+      - slug: time-series-forecasting
+        title: Time series and forecasting
+        summary: Explore temporal structure, forecast with defensible baselines and evaluate performance through chronological backtesting.
+        objectives:
+          - Explain trend, seasonality, missing periods and leakage.
+          - Compare moving averages, smoothing, ARIMA concepts and baselines.
+          - Evaluate forecasts with appropriate metrics, uncertainty and backtests.
+        estimated_minutes: 155
+        standards:
+          - name: ACM Computing Curricula 2023
+            url: https://csed.acm.org/
+          - name: CRISP-DM (Cross-Industry Standard Process for Data Mining)
+            url: https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining
+        lessons:
+          - slug: time-series-forecasting-concept
+            kind: concept
+            title: Forecast forward without leaking the future
+            summary: Learn temporal baselines, smoothing and ARIMA reasoning, then choose models using past-only backtests.
+            duration_min: 30
+            resources:
+              - label: statsmodels documentation
+                url: https://statsmodels.org/stable/
+                kind: link
+              - label: matplotlib documentation
+                url: https://matplotlib.org/stable/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Identify trend, seasonality, irregular spacing and missing periods.
+              - Explain moving averages, exponential smoothing and ARIMA components.
+              - Select forecasts using chronological backtests and defined error metrics.
+
+              ## Why this matters
+              Random train/test splits can leak future observations into training. Forecasts must use only information available at the forecast origin. A useful evaluation asks how well the model predicts genuinely unseen future periods, not how closely it fits historical points. State the origin, horizon, cadence and business use.
+
+              ## Core concepts
+              A time series is ordered through time. Define the observation grain before aggregation. Several orders on one day must be summed to one daily value if that is the intended series. Build a calendar index so missing days are visible. Do not treat a missing day as zero demand without evidence. Irregular spacing changes the meaning of lags, differences and rolling windows.
+
+              Trend is a long-run movement; seasonality repeats at a known frequency, such as weekdays or weeks within a year. A seasonal period requires enough observations to learn it. Anomalies, promotions, holidays and changing measurement coverage can explain unusual values. Inspect those features before blaming a model.
+
+              A moving average smooths a series over a fixed window. A backward-looking window uses only earlier observations; its initial window may be incomplete. Exponential smoothing gives recent observations more weight. Simple exponential smoothing models a local level, Holt's method adds trend and seasonal extensions add a seasonal component. Parameters and initial states are estimated from training data.
+
+              ARIMA combines autoregressive terms, differencing and moving-average error terms. Autoregression uses past values. Integration represents differencing needed for a stable mean; it is not a statement that sales physically accumulate. Moving-average terms model past forecast errors, not a rolling average of sales. Order selection depends on the series, diagnostics and out-of-sample validation. Stationarity alone does not establish the best forecast.
+
+              ## Worked example
+              The last four actual weekly sales values are 100, 110, 120 and 130. A baseline predicts 100 for every week, with errors 0, 10, 20 and 30. Mean absolute error, MAE, is (0 + 10 + 20 + 30) / 4 = 15.
+
+              A different forecast predicts 90 each week. Errors are 10, 20, 30 and 40, giving MAE = 25. The baseline performs better on this synthetic holdout.
+
+              ## Common mistakes
+              Centering rolling windows uses future values; choosing settings on the final test set leaks information. Backtest at successive past origins, fitting only on data available then. Compare the same horizons; longer horizons are generally harder.
+
+              MAE is in outcome units. RMSE penalizes large errors more strongly. MAPE is mean absolute percentage error, usually multiplied by 100. It is undefined with zero actual values, can overweight small denominators and can be unstable near zero. Report how zeros are handled and which observations contribute. A weighted absolute percentage error uses the aggregate total in the denominator. Alternative scaled errors or quantile losses may fit the decision better.
+
+              Forecast intervals communicate uncertainty and can be wide or asymmetric. Their empirical coverage must be checked; a nominal interval is not a guarantee. Forecast uncertainty increases with horizon in many models, but observed interval width can vary. Show a baseline and uncertainty alongside forecasts.
+
+              ## Key terms
+              - **Forecast origin:** The time at which a forecast is made.
+              - **Seasonality:** A repeating temporal pattern with a specified period.
+              - **Backtest:** Training on past data and evaluating on the next unseen period or horizon.
+              - **MAE:** Mean absolute error in outcome units.
+              - **Leakage:** Use of information unavailable at the forecast origin.
+
+              ## Check your understanding
+              1. What baseline would you use for a series with weekly seasonality?
+              2. Why is MAPE unreliable when actual values approach zero?
+              3. Which historical origins would your backtest use?
+
+              ## Further reading
+              Review [statsmodels forecasting examples and API documentation](https://statsmodels.org/stable/) and [matplotlib time-series guidance](https://matplotlib.org/stable/). Record parameters, origins and metric definitions with every forecast.
+          - slug: time-series-forecasting-lab
+            kind: lab
+            title: Backtest a synthetic sales forecast
+            summary: Compare a seasonal baseline with an exponential-smoothing model using a final chronological holdout.
+            duration_min: 55
+            resources:
+              - label: statsmodels documentation
+                url: https://statsmodels.org/stable/
+                kind: link
+              - label: matplotlib documentation
+                url: https://matplotlib.org/stable/
+                kind: link
+            content_md: |
+              ## Goal
+              Build and evaluate a 12-week sales forecast on synthetic weekly data. Compare seasonal naive forecasting with additive exponential smoothing. Keep the final twelve weeks untouched until evaluation.
+
+              ## Before you start
+              Allow 55 minutes. Use Python with pandas, NumPy, statsmodels and matplotlib. Install missing packages with `python -m pip install pandas numpy statsmodels matplotlib`. Use a practice directory. All sales values are generated, not real company results.
+
+              ## Steps
+              1. Generate 104 weekly observations with trend, annual-like seasonality and noise:
+
+              ```python
+              import numpy as np
+              import pandas as pd
+              import matplotlib.pyplot as plt
+              from statsmodels.tsa.holtwinters import ExponentialSmoothing
+              rng = np.random.default_rng(42)
+              week = np.arange(1, 105)
+              df = pd.DataFrame({
+                  "week": pd.date_range("2025-01-06", periods=104, freq="W-MON"),
+                  "sales": 100 + 2 * week + 15 * np.sin(2 * np.pi * week / 52) + rng.normal(0, 5, 104)
+              }).set_index("week")
+              print(df.index.is_monotonic_increasing, len(df), df.isna().sum().to_dict())
+              ```
+
+              Expected result: True, 104 and no missing sales. The synthetic period is 52 weeks; calendar week numbering is not being claimed.
+
+              2. Split chronologically, not randomly:
+
+              ```python
+              horizon = 12
+              train, test = df.iloc[:-horizon].copy(), df.iloc[-horizon:].copy()
+              print(train.index.max(), test.index.min())
+              ```
+
+              Expected result: the last training week precedes the first test week. Never refit using future test outcomes.
+
+              3. Fit seasonal smoothing on training data only. The seasonal period is 52 weeks, so the twelve-week test does not contain a complete additional annual cycle:
+
+              ```python
+              fit = ExponentialSmoothing(train["sales"], trend="add", damped_trend=True,
+                  seasonal="add", seasonal_periods=52, initialization_method="estimated").fit()
+              forecast = fit.forecast(horizon)
+              baseline = pd.Series(train["sales"].iloc[-52:-52 + horizon].to_numpy(),
+                  index=test.index, name="seasonal_baseline")
+              print(forecast)
+              print(baseline)
+              ```
+
+              Expected result: twelve finite forecasts from each method. Values depend on the generated data and optimizer; no fixed result should be memorized.
+
+              4. Compute MAE and MAPE with the same dates. All synthetic actuals are positive, so the zero handling here is a documented convenience, not a general rule:
+
+              ```python
+              from numpy import mean, abs
+              for name, pred in [("smoothing", forecast), ("baseline", baseline)]:
+                  error = test["sales"] - pred
+                  print(name, {"MAE": mean(abs(error)),
+                      "MAPE_percent": 100 * mean(abs(error) / test["sales"].abs())})
+              comparison = pd.DataFrame({"actual": test["sales"], "smoothing": forecast,
+                  "baseline": baseline})
+              comparison.to_csv("forecast-holdout.csv")
+              ```
+
+              Expected result: a CSV and two metric rows. The baseline may be better; report the result rather than assuming the smoother must win.
+
+              5. Plot actuals and both forecasts with units and labeled axes. Document origin, horizon, season, leakage controls and the absence of an independent rolling-origin backtest.
+
+              ## Expected result
+              You have a chronological holdout, reproducible baselines, an explicit model and an honest comparison. A single holdout is not enough to claim that this model will generalize to every future series.
+
+              ## Stretch challenge
+              Backtest using rolling origins within the final 24 training weeks. Fit only on data before each origin, forecast the next twelve weeks and average errors across comparable origins. Explain how this differs from repeatedly tuning on the final holdout.
+
+              ## Troubleshooting
+              - **Optimizer or convergence warning:** Review data, initial states and model complexity. Do not silence warnings or assume a result is optimal.
+              - **Length mismatch:** Align predictions to test dates explicitly; do not reset the test index and silently lose time information.
+              - **MAPE divides by zero:** Use an appropriate alternative and disclose zero actuals. Never hide zeros or replace them with an arbitrary small value.
+
+              ## Safety and ethics
+              Forecasts are conditional scenarios. Do not claim a sales guarantee, use protected personal information or hide uncertainty in an executive report.
+          - slug: time-series-forecasting-assessment
+            kind: assessment
+            title: Deliver a forecasting project
+            summary: Produce a forecast study with temporal splits, baseline comparisons, calibrated uncertainty and operational limitations.
+            duration_min: 55
+            content_md: |
+              ## Task brief
+              An operations team wants a four-week sales forecast for planning. It has a weekly synthetic series and asks whether a complex model is worth maintaining. Orders can arrive late, the calendar has missing weeks and promotions can change demand.
+
+              Build a forecasting project that answers the question without leaking future data. You may use statsmodels or Prophet if available, but document the chosen method and its dependencies.
+
+              ## What to deliver
+              Submit a link to your notebook or repository containing:
+
+              1. Series definition, units, cadence, timezone, missing-week treatment and known events.
+              2. A final chronological holdout and a leakage audit.
+              3. A seasonal baseline, a selected forecasting method and a rolling-origin backtest where feasible.
+              4. MAE, a suitable percentage or scaled metric, and forecast intervals with an explanation of uncertainty.
+              5. A report covering planning use, rejected alternatives, update cadence, limitations and a decision threshold for acting on forecast error.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Temporal setup | 25% | Calendar, gaps and leakage controls are precise | Main setup is sound with minor gaps | Random splitting or leakage |
+              | Baselines and model | 20% | Simple baselines and alternatives are compared fairly | A baseline and model exist | No meaningful baseline |
+              | Backtesting and metrics | 25% | Origins, horizons and metric denominators are consistent | Main evaluation is sound | Test set drives tuning or metrics are ambiguous |
+              | Uncertainty and use | 20% | Intervals, coverage limits and planning implications are clear | Basic uncertainty is reported | Point forecast is presented as certainty |
+              | Reproducibility and communication | 10% | Code, events and limitations make results auditable | Mostly understandable | Key assumptions are missing |
+
+              Weights total 100%. All criteria must be addressed.
+
+              ## Self-check before submitting
+              - Can a forecast at each origin use only information available then?
+              - Are missing weeks distinct from zero sales?
+              - Do all methods forecast the same horizon on the same dates?
+              - Did you state how zero actual values affect the chosen metric?
+              - Have you reported a poor result and a failed backtest as well as favorable outcomes?
+
+              ## Reflection
+              Which business event would most likely invalidate the current model? Explain how you would detect it and how you would change the update and monitoring plan.
+        quiz:
+          title: Time series and forecasting quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which split suits forecasting unseen future observations?
+              explanation_md: A chronological holdout reserves later observations for testing, while training uses only earlier observations.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: Chronological holdout
+                  correct: true
+                - label: Random split of future weeks into training
+                  correct: false
+                - label: Test on the training data only
+                  correct: false
+            - kind: true_false
+              prompt_md: MAPE is safe to use without changes when actual values include zero.
+              explanation_md: MAPE divides by actual values and is undefined for zero actuals. Report the issue and choose an appropriate alternative.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Select good practices for forecast validation.
+              explanation_md: Past-only origins, baseline comparisons and fixed horizons make forecast evaluation honest and comparable.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Use past-only rolling origins
+                  correct: true
+                - label: Compare a seasonal baseline
+                  correct: true
+                - label: Keep forecast horizons consistent
+                  correct: true
+                - label: Choose parameters using the final test outcomes
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does ARIMA's I component represent?
+              explanation_md: Integration denotes differencing used to address a changing mean; it does not mean physical accumulation of sales.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: Differencing
+                  correct: true
+                - label: A centered rolling average
+                  correct: false
+                - label: Calendar-season labels
+                  correct: false
+            - kind: true_false
+              prompt_md: Using the next week's sales as a rolling feature for the current-week forecast leaks future information.
+              explanation_md: The next week's sales are not available at the current forecast origin, so using them invalidates the operational forecast.
+              bloom: analyze
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+
+      - slug: production-analytics-governance
+        title: Production analytics and governance
+        summary: Create tested SQL analytics models, shared metric definitions and privacy-aware workflows that support reliable reporting.
+        objectives:
+          - Design staged SQL models with clear grain, lineage and documentation.
+          - Define metric semantics, data quality tests and freshness checks.
+          - Apply access control, GDPR principles and analytics engineering collaboration practices.
+        estimated_minutes: 155
+        standards:
+          - name: DAMA-DMBOK (Data Management Body of Knowledge)
+            url: https://www.dama.org/cpages/body-of-knowledge
+          - name: GDPR principles
+            url: https://gdpr.eu/
+        lessons:
+          - slug: production-analytics-governance-concept
+            kind: concept
+            title: Make analytics reliable and governable
+            summary: Connect SQL models, metrics, tests and security into a workflow that other people can operate and audit.
+            duration_min: 30
+            resources:
+              - label: dbt documentation
+                url: https://docs.getdbt.com/
+                kind: link
+              - label: Official Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+              - label: GDPR principles reference
+                url: https://gdpr.eu/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Describe a layered SQL/dbt model structure with ownership and lineage.
+              - Define metrics, tests and freshness expectations.
+              - Apply least-privilege access, privacy and experiment-platform safeguards.
+
+              ## Why this matters
+              A notebook answer can be correct for one export and fail silently after a schema change. Production analytics needs repeatable transformations, tested outputs and clear responsibility. Start with a business metric contract, not a new table for every request. Agree on meaning before implementing the SQL.
+
+              ## Core concepts
+              SQL expresses relational transformations. Separate source data, cleaned staging models and reusable marts. dbt adds project structure, dependency references, documentation and tests around SQL transformations; it is not a data warehouse or a guarantee of correct business logic. Its `ref` mechanism records dependencies between models.
+
+              Define grain at every layer. Staging might preserve one cleaned order per ID; a mart may aggregate one region-day. State uniqueness, null handling and timezone. Use explicit joins and check cardinality. Joining a repeated fact key to another repeated fact key can multiply rows. Aggregate at the correct grain before comparing metrics. Validate key types and unmatched rows rather than relying on silent casts.
+
+              A semantic layer is a shared definition of metrics and dimensions. Document numerator, denominator, eligible population, time window, currency and refresh semantics. Revenue per active customer needs an agreed active-customer definition. Avoid incompatible lifetime and monthly measures. Version a definition change and communicate its effect on dashboards and historical comparisons.
+
+              Data quality tests should include unique keys, required fields, allowed statuses and valid relationships. Add expected row-count ranges and freshness checks appropriate to the business. A passing uniqueness test does not prove the source captured every order. A test of payment totals should reconcile with a trusted source when available.
+
+              Idempotency means rerunning with the same input produces the same intended result, not duplicate inserts. Incremental logic needs a unique key, watermark and late-arrival handling. Backfills require controlled environments. Orchestration manages dependencies; monitoring checks output freshness, errors and unexpected changes.
+
+              Experiment platforms need reliable assignment, exposure logs, versioned treatments and analysis datasets. Record eligibility, verify instrument coverage and document consent-status policies for historical analysis.
+
+              Security includes scoped service accounts, least-privilege access, encrypted transport, secret management, audit logs and limited production credentials. GDPR principles require lawful purpose, minimization, retention and security. Identify controller and processor roles with the privacy specialist. Pseudonymization does not ensure anonymity. Deletion and export processes cover derived models, backups and logs according to policy.
+
+              ## Worked example
+              A raw export has 120 order rows. Five are duplicate rows of an existing order; four other rows are canceled. An order-ID-level mart contains 115 distinct eligible orders. Its reporting contract defines completed-order revenue as paid amount minus allocated refunds, with currency stated. A separate dashboard shows cancellation counts rather than dropping them.
+
+              The reviewer can trace raw counts to staging, verify keys and reconcile the mart to the 115-row denominator. The metric contract explains that refunds are already subtracted. A second subtraction would be wrong. SQL tests and human approval check separate concerns.
+
+              ## Common mistakes
+              Calling a pseudonymous field harmless, sharing admin credentials and treating a passing test as complete business assurance. Avoid silent deduplication, undocumented dashboard formulas and unprotected experiment exposure data. An analytics engineer and domain owner should review definitions, dependencies and backfills together.
+
+              ## Key terms
+              - **Lineage:** Traceable dependencies from sources to outputs.
+              - **Semantic layer:** Shared business definitions for metrics and dimensions.
+              - **Idempotency:** Safe repeat execution without unintended duplicate effects.
+              - **Freshness:** Whether data is recent enough for its intended use.
+              - **Least privilege:** Only the access needed for a defined role.
+
+              ## Check your understanding
+              1. Why must a metric definition include its eligible population?
+              2. Which tests would detect a duplicated join?
+              3. What should happen when a privacy deletion request affects derived models?
+
+              ## Further reading
+              Consult [dbt documentation](https://docs.getdbt.com/), [Python documentation](https://docs.python.org/3/) and the [GDPR principles reference](https://gdpr.eu/).
+          - slug: production-analytics-governance-lab
+            kind: lab
+            title: Build a tested SQL metrics model
+            summary: Create a staging-to-mart workflow with explicit key checks, quality results and a metric contract.
+            duration_min: 55
+            resources:
+              - label: dbt documentation
+                url: https://docs.getdbt.com/
+                kind: link
+              - label: Official Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+            content_md: |
+              ## Goal
+              Build a runnable SQLite example of a source-to-staging-to-mart workflow. Apply explicit deduplication, validate keys and missing labels, and document a metric contract. This SQLite example is not dbt.
+
+              ## Before you start
+              Allow 55 minutes. Use Python with pandas and the standard-library sqlite3 module. Install pandas if needed. Use a local practice directory. All rows below are synthetic. In a real project, protect production credentials and use approved environments.
+
+              ## Steps
+              1. Load four raw order rows into SQLite:
+
+              ```python
+              import sqlite3
+              import pandas as pd
+              raw = pd.DataFrame([
+                  {"order_id": "O1", "region": "North", "status": "complete", "revenue": 10, "refund_amount": 0},
+                  {"order_id": "O1", "region": "North", "status": "complete", "revenue": 10, "refund_amount": 0},
+                  {"order_id": "O2", "region": None, "status": "complete", "revenue": 8, "refund_amount": 2},
+                  {"order_id": "O3", "region": "South", "status": "cancelled", "revenue": 99, "refund_amount": 0}
+              ])
+              con = sqlite3.connect("analytics-practice.db")
+              raw.to_sql("orders", con, if_exists="replace", index=False)
+              ```
+
+              Expected result: a raw table with four rows. The duplicate is intentionally unresolved at the source layer.
+
+              2. Create staging and a mart. Assume a trusted audit confirms O1 is an accidental repeated export; document that assumption and keep raw data:
+              
+              ```python
+              con.executescript("""
+              DROP TABLE IF EXISTS stg_orders;
+              CREATE TABLE stg_orders AS
+              SELECT DISTINCT order_id, region, status, revenue, refund_amount
+              FROM orders
+              WHERE order_id IS NOT NULL AND status = 'complete';
+              DROP TABLE IF EXISTS mart_region_metrics;
+              CREATE TABLE mart_region_metrics AS
+              SELECT region, COUNT(*) AS order_count,
+                     SUM(revenue - refund_amount) AS net_revenue
+              FROM stg_orders GROUP BY region;
+              """)
+              ```
+              
+              Expected staging rows: two unique complete orders. Expected mart: North has one order and net revenue 8; an unknown-region group has one order and net revenue 6.
+
+              3. Run quality checks without hiding failures:
+
+              ```python
+              stage = pd.read_sql("SELECT * FROM stg_orders", con)
+              raw_n = pd.read_sql("SELECT COUNT(*) AS n FROM orders", con)["n"][0]
+              checks = {
+                  "raw_rows": int(raw_n), "staging_rows": len(stage),
+                  "duplicate_order_ids": int(stage["order_id"].duplicated().sum()),
+                  "missing_regions": int(stage["region"].isna().sum()),
+                  "negative_net_revenue": int(((stage["revenue"] - stage["refund_amount"]) < 0).sum())
+              }
+              print(checks)
+              con.close()
+              ```
+
+              Expected result: raw_rows 4, staging_rows 2, duplicate_order_ids 0, missing_regions 1, negative_net_revenue 0. Unknown-region reporting remains a known issue, not a passing business-quality result.
+
+              4. Write a metric contract stating eligible population, order grain, period, currency units, net-revenue formula and refresh policy. Add a lineage note: orders → stg_orders → mart_region_metrics. Define owner, reviewer, retention and failure behavior.
+
+              5. Explain why SELECT DISTINCT needs the audit assumption. In a dbt project, translate these steps into SQL model files using ref dependencies and configure unique/not_null tests, accepted statuses and freshness checks. Keep credentials outside the project.
+
+              ## Expected result
+              You have repeatable SQL outputs, a visible quality report and a contract that distinguishes technical success from business readiness.
+
+              ## Stretch challenge
+              Add an incremental load with a unique key and a late-arrival policy. Test rerun safety and a schema change rather than only a clean initial load.
+
+              ## Troubleshooting
+              - **Wrong mart total:** Inspect source keys and row counts before aggregation. Silent DISTINCT can remove legitimate repeated facts.
+              - **Database locked:** Close the connection or use a separate analysis connection. Do not deploy a quick fix that deletes production data.
+              - **Tests pass but dashboard is stale:** Check freshness, orchestration status and output publication, not just SQL validity.
+
+              ## Safety and ethics
+              Use the synthetic file. No personal identifiers, real API keys or sensitive payment fields are needed. Pseudonymous data still requires protection.
+          - slug: production-analytics-governance-assessment
+            kind: assessment
+            title: Review a production analytics design
+            summary: Deliver a governance package that makes metric definitions, quality checks and access decisions reviewable.
+            duration_min: 55
+            content_md: |
+              ## Task brief
+              A team wants a daily revenue dashboard built from order and refund exports. Current notebooks use different order counts, some joins duplicate rows and a shared account can read all fields. Managers also want experiment results in the same dashboard without exposing customer identifiers.
+
+              Produce a design and review package using synthetic data. Do not build an external production service or invent compliance approval.
+
+              ## What to deliver
+              Submit a link to your repository containing:
+
+              1. A business metric contract covering grain, numerator, denominator, eligible population, time window and refresh expectations.
+              2. A source-to-staging-to-mart SQL or dbt design, with lineage, key rules and late-arrival handling.
+              3. A test plan for uniqueness, required fields, relationships, row counts, freshness and source reconciliation.
+              4. An access and GDPR principles review covering data roles, minimization, retention, deletion, derived models and experiment exposure logs.
+              5. A runbook covering failed tests, backfills, ownership, version changes and a stakeholder review checklist.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Metric semantics | 25% | Metrics and eligibility are unambiguous | Main definitions are clear | Incompatible denominators remain |
+              | SQL and lineage | 25% | Grain, dependencies and join safety are auditable | Model structure is sound | Fanout or silent cleaning is unaddressed |
+              | Tests and operations | 20% | Quality, freshness and failure behavior are covered | Basic checks and runbook exist | Passing tests are treated as complete assurance |
+              | Privacy and security | 20% | Access, retention and sensitive derived data are addressed | Basic safeguards are present | Unrestricted identifiers or credentials |
+              | Documentation and collaboration | 10% | Owners and reviewers can execute the workflow | Mostly understandable | Responsibility is unclear |
+
+              Weights total 100%. All criteria must be addressed.
+
+              ## Self-check before submitting
+              - Can you reconcile raw rows to reported eligible orders?
+              - Do metric definitions and dashboard filters agree?
+              - Are duplicate keys and missing dimensions visible?
+              - Is access limited to the task and reviewed through the organization's process?
+              - Have you documented a failed load, late arrival and deletion scenario?
+
+              ## Reflection
+              Which governance decision would you escalate rather than decide alone? Explain how you would resolve a conflict between business convenience and privacy or metric integrity.
+          - slug: end-to-end-analytics-capstone
+            kind: project
+            title: End-to-end analytics project
+            summary: Deliver a governed analytics project that connects a business question to tested data, analysis, forecasts and actionable recommendations.
+            duration_min: 150
+            resources:
+              - label: CRISP-DM process overview
+                url: https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining
+                kind: link
+              - label: dbt documentation for SQL models and tests
+                url: https://docs.getdbt.com/
+                kind: link
+              - label: GDPR principles reference
+                url: https://gdpr.eu/
+                kind: link
+            content_md: |
+              ## Capstone brief
+              A retailer wants a dependable monthly view of order performance and a simple weekly sales forecast for the next four weeks. Its current exports disagree on cancellations, missing product categories and order counts. The operations lead asks two questions: "What changed in net revenue per eligible order?" and "What should we plan for over the next four weeks?"
+
+              Build an end-to-end project that answers these questions within a clearly defined scope. Choose a synthetic dataset or an authorized practice dataset. Preserve reproducibility and protect personal information. You may extend your previous labs, but integrate them into one coherent workflow rather than presenting unrelated exercises.
+
+              The 150-minute lesson launches the capstone. Milestones below estimate independent work within the program's 110-hour study plan.
+
+              ## Context and users
+              The operations lead needs evidence for planning and investigation, not a claim that a forecast can guarantee sales. A reviewing analyst needs to reproduce counts, definitions and decisions. The responsible privacy owner needs to understand which data fields are necessary, where they travel and how deletion works.
+
+              Ask the operations lead what action would follow a higher or lower revenue result and what forecast error would trigger replanning. Record those answers. If only aggregated monthly data exists, do not pretend that customer-level or causal questions can be answered from it. Explain the limit and revise the scope with the stakeholder.
+
+              ## Requirements
+              **Business and metrics.** Define the analysis period, population, currency, row grain and eligible-order rules. Specify net revenue as paid amount minus allocated refunds, avoiding double subtraction. Define orders per customer and net revenue per eligible order separately. State active-customer meaning if you use it. Document timezones and incomplete periods where relevant.
+
+              **Pipeline.** Create a source-to-staging-to-mart design using SQL/dbt or a clearly equivalent SQL workflow. Show dependencies and ownership. Validate identifiers, duplicates, joins, missing dimensions and row counts. Apply explicit deduplication only after a documented reason. Document incremental loading or full refresh, watermark and late-arrival handling. Provide a repeatable run command and dependencies.
+
+              **Data quality and freshness.** Test unique eligible-order IDs, required values, accepted statuses, valid relationships and nonnegative calculated amounts under your stated policy. Include freshness and expected volume checks. Reconcile a metric with a trusted source total when available. Define which test failures stop publication and which require a warning plus review. A passing test is not proof of source completeness.
+
+              **Analysis and forecasting.** Explore distributions, missingness and subgroup composition. Show charts, denominators and readable labels. Use a seasonal baseline and one justified alternative for the four-week forecast. Reserve a final chronological holdout and document past-only origins. Report MAE and an appropriate percentage or scaled metric with zero handling. Use intervals and explain coverage limits. If your series is too short for reliable seasonal estimation, say so and choose a simpler baseline.
+
+              **Decision and limitations.** Recommend a proportionate action, an owner and a validation step. State what would change your recommendation. Do not label observational associations as causal. If causal analysis is in scope, include the estimand and identifying assumptions; otherwise defer it explicitly.
+
+              **Nonfunctional requirements.** Keep the run reproducible with versioned code and seeds. Make charts and reports accessible through labels and text alternatives; include a table for important dashboard metrics. Restrict sensitive fields and use least-privilege access. Keep secrets outside the project and document retention and deletion for source and derived outputs. Do not deploy to a public service without approval. Record refresh behavior and failure handling.
+
+              ## Milestones
+              1. **Define and agree the scope — about 2 hours.** Interview the stakeholder, write the question and metric contract, select synthetic data and create a success checklist.
+              2. **Acquire and audit — about 6 hours.** Establish lineage, build a data dictionary, inspect missing values and record exclusions and assumptions.
+              3. **Implement and test — about 8 hours.** Build staging and marts, add quality tests, run repeat executions and resolve reconciliation differences.
+              4. **Analyze and validate — about 8 hours.** Produce descriptive evidence, charts, chronological backtests, error metrics and uncertainty explanations.
+              5. **Communicate and package — about 6 hours.** Build the dashboard or notebook views, executive summary, recommendations, limitations and presentation.
+
+              ## Deliverables
+              Submit an accessible link to your project repository. Include a README with setup, run instructions and version information; a data dictionary and metric contract; SQL/dbt models and dependency notes; a test report with raw-to-mart reconciliation; an analysis notebook containing the final holdout and baseline comparison; a dashboard or narrative report; and a presentation script with limitations and recommendations.
+
+              Do not include real credentials or unnecessary personal data. State which deliverables use synthetic records and which assumptions came from the stakeholder.
+
+              ## Evaluation rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Question, metrics and grain | 15% | Definitions are precise and usable | Small ambiguity remains | Results answer conflicting questions |
+              | SQL, lineage and quality | 20% | Pipeline is repeatable, tested and reconciled | Main controls exist with minor gaps | Fanout, silent exclusions or untested outputs |
+              | Analysis and forecast validation | 20% | Temporal evaluation, baselines and uncertainty are sound | Core evaluation is credible | Leakage or unsupported claims |
+              | Recommendations and limitations | 15% | Action is evidence-linked and conditional | Reasonable next step is stated | Hype or no actionable conclusion |
+              | Accessibility, privacy and security | 10% | Outputs and data handling meet stated safeguards | Basic protections are present | Unrestricted data or inaccessible charts |
+              | Communication and reproducibility | 20% | Another analyst can run and understand the project | Mostly clear and runnable | Key steps or assumptions are missing |
+
+              Weights total 100%. All criteria must be addressed.
+
+              ## Presentation
+              Prepare an eight-minute presentation followed by up to four minutes of questions. Start with the stakeholder decision. Show the scope, counts, one key chart, the forecast baseline comparison and one recommendation. Include a rejected alternative, a material limitation and the conditions under which you would revise the answer. Explain any failed test or poor model result. Use no live secrets or customer-level details.
+
+              ## Tips for success
+              Keep the dataset small enough to inspect. Build the clean eligible-order grain before attempting every possible dashboard view. Save the final holdout before comparing methods. Timebox exploration and write down decisions as you make them. If a quality test fails, fix or disclose it instead of deleting the assertion. The strongest project makes its reasoning easy to audit, even when the results are modest.
+
+        quiz:
+          title: Production analytics and governance quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does dbt's ref mechanism help document?
+              explanation_md: ref identifies model dependencies and supports lineage-aware execution, but does not validate business meanings automatically.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Dependencies between models
+                  correct: true
+                - label: The legal basis for all customer processing
+                  correct: false
+                - label: A guarantee that joins cannot multiply rows
+                  correct: false
+            - kind: true_false
+              prompt_md: A passing uniqueness test proves all source events were collected.
+              explanation_md: Uniqueness checks a property of available rows. It cannot prove that missing source events were captured.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Select suitable safeguards for a production analytics workflow.
+              explanation_md: Least privilege, secret management and documented deletion policies protect sensitive data and support accountable operation.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Scope service accounts to required access
+                  correct: true
+                - label: Keep secrets outside source code
+                  correct: true
+                - label: Document retention and deletion for derived data
+                  correct: true
+                - label: Give every analyst an administrative credential
+                  correct: false
+            - kind: single_choice
+              prompt_md: Late-arriving source records cause a dashboard to miss recent activity. What needs review?
+              explanation_md: Freshness, watermark rules and late-arrival handling determine whether published outputs reflect recent complete data.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Freshness and incremental-load logic
+                  correct: true
+                - label: Only the dashboard's font
+                  correct: false
+                - label: A change of metric color
+                  correct: false
+            - kind: true_false
+              prompt_md: A pseudonymous customer identifier may still be personal data.
+              explanation_md: Combining a pseudonym with other information can reidentify a person, so pseudonymization does not automatically ensure anonymity.
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+    exam:
+      title: 'Expert level exam'
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: What is the ATE?
+          explanation_md: The ATE is the population-average difference between treated and untreated potential outcomes.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: Population-average difference in potential outcomes
+              correct: true
+            - label: Difference in observed means without assumptions
+              correct: false
+            - label: A forecast error metric
+              correct: false
+        - kind: true_false
+          prompt_md: Forecast backtesting should reserve future observations for evaluation.
+          explanation_md: Chronological holdouts test prediction of unseen future periods and prevent future outcomes entering training.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which metric is in the original units of sales?
+          explanation_md: Mean absolute error is in outcome units. It measures average absolute forecast error, not percentage error.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Mean absolute error
+              correct: true
+            - label: Mean absolute percentage error
+              correct: false
+            - label: An R-squared fit statistic
+              correct: false
+        - kind: single_choice
+          prompt_md: A dbt model ref references what primarily?
+          explanation_md: ref records a dependency on another model and supports dependency-aware execution and lineage.
+          bloom: understand
+          difficulty: medium
+          options:
+            - label: A dependent analytics model
+              correct: true
+            - label: The business owner's password
+              correct: false
+            - label: A customer's legal consent record
+              correct: false
+        - kind: true_false
+          prompt_md: A common cause of treatment and outcome is a confounder.
+          explanation_md: A shared cause can make treated and untreated groups differ and must be addressed by the identifying design.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: A semantic layer's main purpose is what?
+          explanation_md: A semantic layer shares metric definitions and dimensions so consumers do not implement conflicting business meanings.
+          bloom: evaluate
+          difficulty: medium
+          options:
+            - label: Share consistent business metric definitions
+              correct: true
+            - label: Automatically prove causal effects
+              correct: false
+            - label: Remove all access-control requirements
+              correct: false
+        - kind: true_false
+          prompt_md: Parallel pre-treatment trends alone guarantee that a DiD counterfactual is valid.
+          explanation_md: Pre-trend similarity is reassuring but does not guarantee equal untreated post-treatment trends or exclude interference.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: A passing uniqueness test but an unexplained reconciliation gap to source payments indicates what?
+          explanation_md: The model is internally consistent on available rows, but source completeness and business reconciliation remain unverified.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Investigate source completeness and reconciliation before publishing
+              correct: true
+            - label: Ignore the gap because uniqueness passed
+              correct: false
+            - label: Delete the source checks to simplify the runbook
+              correct: false

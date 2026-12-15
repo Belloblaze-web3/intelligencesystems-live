@@ -1,0 +1,2834 @@
+slug: cloud-devops
+title: Cloud & DevOps
+category: Cloud & Security
+accent: '#62e7ff'
+icon: CLD
+tagline: Automate, deploy and operate reliable cloud systems.
+summary: Build a practical foundation in cloud systems, container deployment, infrastructure automation and reliability. Progress from Linux and networking fundamentals to Kubernetes and production-style operations using safe local labs and optional cloud services.
+description_md: |
+  ## Who this is for
+  This program is for learners who can use a Linux terminal and write a small program or script. It prepares you to build, deploy and operate cloud-hosted applications without assuming previous cloud administration experience.
+
+  ## What you will learn
+  You will work with Linux permissions, DNS and HTTP, Git, continuous integration, Docker, Terraform, deployment configuration, monitoring and incident response. The expert level adds Kubernetes, service-level objectives, security controls, software supply chains and cost governance.
+
+  ## How it works
+  Each module has a concept lesson, a hands-on lab and a submitted assessment. Start with local tools and disposable resources. Use official documentation to check versions, quotas and current service terms. The 130-hour estimate includes reading, labs, revision, assessments and the capstone; recorded lesson durations cover only the core sessions.
+
+  ## Certificates and how to earn them
+  Level certificates require completion of all lessons and assessments in that level, passing each module quiz at 70% within three attempts, and passing the level exam at 70% within two attempts. The program certificate additionally requires an approved capstone. These are academy learning records, not external industry certifications or evidence of professional accreditation.
+
+  ## Draft review note
+  This is a draft awaiting expert review. Check commands and provider settings against current official documentation before using them in a real environment. No learner should incur cloud charges without reviewing the provider's pricing and spending controls.
+prerequisites:
+  - Basic Linux comfort
+  - Some programming or scripting experience
+standards:
+  - name: Bloom's revised taxonomy
+    url: https://www.bloomstaxonomy.net/
+    note: Outcomes and questions map to cognitive processes.
+  - name: 12-factor app
+    url: https://12factor.net/
+    note: Configuration, repeatability and observability guide application design.
+  - name: Google SRE principles
+    url: https://sre.google/books/
+    note: Reliability work uses measurable objectives and operational learning.
+  - name: NIST Cybersecurity Framework 2.0
+    url: https://www.nist.gov/cyberframework
+    note: Risk identification, protection, detection and recovery inform security reviews.
+  - name: OWASP ASVS
+    url: https://owasp.org/www-project-application-security-verification-standard/
+    note: Selected verification concepts inform secure application operation; no formal certification is claimed.
+  - name: Universal Design for Learning
+    url: https://udlguidelines.cast.org/
+    note: Multiple representations, accessible instructions and flexible practice support participation.
+estimated_hours: 130
+status: published
+badges: []
+levels:
+  - level: beginner
+    title: 'Beginner: cloud foundations'
+    summary: Learn the building blocks behind a cloud application and practise safe Linux, networking and continuous integration workflows.
+    outcomes:
+      - text: Explain cloud service models, Linux permissions and basic network communication.
+        bloom: understand
+      - text: Apply shell, Git and CI commands to a small project.
+        bloom: apply
+      - text: Diagnose a simulated DNS or HTTP failure using layered evidence.
+        bloom: analyze
+      - text: Create a basic CI pipeline with automated tests and safe configuration.
+        bloom: create
+    modules:
+      - slug: cloud-linux
+        title: Cloud concepts and Linux basics
+        summary: Understand cloud service models and build the terminal skills needed to inspect files, permissions and processes. Practise SSH configuration without connecting to an external service.
+        objectives:
+          - Compare IaaS, PaaS and SaaS.
+          - Explain regions, availability zones, virtualization and containers.
+          - Apply safe file permissions, process inspection and shell scripting.
+        estimated_minutes: 240
+        standards:
+          - name: Bloom's revised taxonomy
+            url: https://www.bloomstaxonomy.net/
+          - name: Universal Design for Learning
+            url: https://udlguidelines.cast.org/
+        lessons:
+          - slug: concept
+            kind: concept
+            title: Cloud concepts and the Linux operating model
+            summary: Connect cloud abstractions to concrete Linux files, permissions and processes.
+            duration_min: 25
+            resources:
+              - label: Linux manual pages
+                url: https://man7.org/linux/man-pages/
+                kind: link
+              - label: Docker documentation
+                url: https://docs.docker.com/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Compare infrastructure, platform and software service models.
+              - Explain Linux ownership and permission bits.
+              - Inspect a process and validate a small shell script safely.
+
+              ## Why this matters
+              Cloud tools still operate on finite machines, storage and networks. Knowing the underlying model helps you understand failures, choose the right level of management and avoid granting more access than a task needs.
+
+              ## Core concepts
+              **IaaS** supplies virtual machines, storage and networks. You manage the operating system and above. **PaaS** supplies a managed runtime for an application; the provider manages more infrastructure. **SaaS** supplies a finished application to users. The boundary of responsibility depends on the actual service, not just its marketing label.
+
+              A **region** is a geographic area. An **availability zone** is an isolated location within a region. Replicating across zones can improve resilience, but adds network latency and cost. Check the provider's actual service and storage options rather than assuming every region has identical features.
+
+              **Virtualization** gives a guest operating system a virtual machine boundary. A container packages an application and its user-space dependencies and shares the host kernel. Containers are not stronger isolation than virtual machines by default. Plan for resource limits and patching in either model.
+
+              Linux stores metadata alongside file contents. Ownership consists of a user and a group. Permission bits apply to the owner, group and other users. For a regular file, `r` means read, `w` means write and `x` means execute. A directory's execute bit controls traversal. `chmod 600 file` grants owner read/write only; `chmod 700 directory` grants owner read/write/traverse only.
+
+              A process has an identifier, command, owner and resource use. **SSH** encrypts an interactive connection to a remote shell, but it does not replace authorization. Bash scripts sequence commands; `set -euo pipefail` helps stop on many errors, although it is not a substitute for testing branches and quoting variables.
+
+              ## Worked example
+              In a disposable directory, this sequence creates a private file and checks it:
+
+              ```bash
+              install -d -m 700 /tmp/cloud-basics
+              printf '%s\n' 'learning notes' > /tmp/cloud-basics/notes.txt
+              chmod 600 /tmp/cloud-basics/notes.txt
+              stat -c '%a %n' /tmp/cloud-basics/notes.txt
+              ```
+
+              The expected permission output is `600`. On systems without GNU `stat`, use `ls -l` instead.
+
+              ## Common mistakes
+              - Using world-writable permissions to work around an ownership error.
+              - Assuming a cloud region or zone is automatically backed up.
+              - Treating an environment variable name as evidence that its value is secret.
+
+              ## Key terms
+              **Tenant** — the provider account boundary for resources and access.
+              **Availability zone** — an isolated location within a region.
+              **Process** — a running program with its own process identifier.
+              **Least privilege** — access limited to what a task requires.
+              **SSH** — an encrypted remote shell protocol.
+
+              ## Check your understanding
+              Why does a container need resource limits? What evidence distinguishes a file-permission problem from an application error?
+
+              ## Further reading
+              Use the [Linux manual pages](https://man7.org/linux/man-pages/) for `chmod`, `chown`, `ps` and `bash`. Compare cloud responsibilities using [Docker's documentation](https://docs.docker.com/); it describes containers, not every managed cloud model.
+          - slug: lab
+            kind: lab
+            title: Practise Linux files, permissions and SSH configuration
+            summary: Work only in a temporary directory and validate a configuration file without opening a listening SSH service.
+            duration_min: 60
+            resources:
+              - label: Linux manual pages
+                url: https://man7.org/linux/man-pages/
+                kind: link
+            content_md: |
+              ## Goal
+              Inspect file permissions, run and stop a harmless process, test a shell script, and parse an SSH client configuration that does not connect to a server.
+
+              ## Before you start
+              Use a Linux shell, a disposable VM or another local POSIX-compatible environment. You need Bash, GNU coreutils and OpenSSH for the final step. Allow 60 minutes. No cloud account, administrator password or open inbound port is required.
+
+              ## Steps
+              1. **Create your workspace.** Run these commands, replacing the example SSH username with your local account name:
+
+              ```bash
+              lab=$(mktemp -d /tmp/cloud-linux.XXXXXX)
+              cd "$lab"
+              umask 077
+              printf '%s\n' 'My environment notes' > notes.txt
+              stat -c '%a %U %G %n' notes.txt
+              ```
+
+              Expected: a directory owned by you and a notes file with mode `600`. Confirm that you are inside the printed temporary directory before continuing.
+
+              2. **Compare permissions.** Run:
+
+              ```bash
+              chmod 700 notes.txt
+              stat -c '%a %n' notes.txt
+              chmod 600 notes.txt
+              ls -l notes.txt
+              ```
+
+              Expected: `700`, then a file line whose permission text starts with `-rw-------`. A directory needs different execute semantics from a regular file; do not copy this mode onto directories without understanding traversal.
+
+              3. **Inspect and stop a process.** Run:
+
+              ```bash
+              bash -c 'sleep 30' &
+              pid=$!
+              ps -o pid,user,comm -p "$pid"
+              wait "$pid"
+              ```
+
+              Expected: one Bash process row, followed by your shell prompt after roughly 30 seconds. If you interrupt, run `kill "$pid"` only for the identifier you just created.
+
+              4. **Check a small script.** Create and validate it:
+
+              ```bash
+              printf '%s\n' '#!/usr/bin/env bash' 'set -euo pipefail' 'printf "Files: %s\n" "$(find . -maxdepth 1 -type f | wc -l)"' > count.sh
+              chmod 700 count.sh
+              bash -n count.sh
+              ./count.sh
+              ```
+
+              Expected: no syntax errors and a count of your files. The number depends on whether you added files. Read the script before running it.
+
+              5. **Validate SSH settings without connecting.** Create a client-only configuration and ask OpenSSH to expand it:
+
+              ```bash
+              printf '%s\n' 'Host demo' '  HostName localhost' '  User learner' '  Port 22' > ssh_config
+              chmod 600 ssh_config
+              ssh -G -F "$lab/ssh_config" demo
+              ```
+
+              Expected: expanded configuration lines including `hostname localhost`, `user learner` and `port 22`. Replace `learner` with your actual account if you want, but `-G` only prints settings; it makes no connection.
+
+              6. **Keep evidence and clean up.** Copy the permission results and key output lines into your notes, then run:
+
+              ```bash
+              cd "$HOME"
+              rm -r "$lab"
+              test ! -e "$lab" && printf '%s\n' 'Workspace removed'
+              ```
+
+              Expected: `Workspace removed`. Remove only the exact temporary path you created.
+
+              ## Expected result
+              You can explain each permission, identify your own process and distinguish client configuration parsing from a successful SSH login.
+
+              ## Stretch challenge
+              Make a script that rejects missing arguments and prints a usage message. Test both missing and valid input.
+
+              ## Troubleshooting
+              - `Operation not permitted`: work with your own files; do not change system ownership.
+              - `Permission denied`: inspect ownership, directory traversal and the script interpreter.
+              - `ssh: command not found`: install OpenSSH for your operating system, or omit only that step and record the limitation.
+
+              ## Safety and ethics
+              Never open SSH to the public internet just to complete this exercise. Do not paste private keys or password contents into logs, screenshots or shared assessments.
+          - slug: assessment
+            kind: assessment
+            title: Environment setup guide
+            summary: Produce a reproducible guide that explains your tools, safe configuration and recovery checks.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A new learner cannot reproduce your environment. You will write a concise setup guide for the Linux skills used in this module. The guide should work for a colleague using the same operating system family. Do not require an expensive cloud VM or administrator access.
+
+              ## What to deliver
+              1. A document stating your operating system, terminal and installed tool versions.
+              2. A numbered setup sequence with commands and expected observations.
+              3. A demonstration of a temporary file with mode `600` and a safely stopped process.
+              4. A short explanation of why an SSH configuration file is not a private key.
+              5. A recovery section for a missing tool and an interrupted lab.
+
+              Submit a link to your document or repository. Include only redacted terminal evidence; never include secrets, account tokens or private keys.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Reproducibility | 25% | Fresh-machine assumptions and expected results are clear | Most steps are reproducible | Missing tools or unclear ordering |
+              | Safety | 25% | Permissions and cleanup are justified and limited | Basic safety is present | Destructive or unsafe instructions |
+              | Technical accuracy | 20% | Explains permissions and SSH configuration correctly | Minor inaccuracies | Confuses concepts |
+              | Evidence | 15% | Concise output proves the checks | Some checks are shown | Unsupported claims |
+              | Recovery | 15% | Explains failures without bypassing safeguards | Basic recovery guidance | No recovery path |
+
+              ## Self-check before submitting
+              Can someone else follow every command? Are all temporary paths disposable? Did you remove generated files? Is sensitive data absent? Are expected results stated?
+
+              ## Reflection
+              Write a short paragraph about which assumption caused you the most confusion. Explain how you would verify that assumption next time instead of guessing.
+        quiz:
+          title: Cloud and Linux module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which service model normally leaves the operating system under the customer's management?
+              explanation_md: IaaS provides infrastructure that the customer administers; PaaS manages more of the runtime and SaaS supplies a finished application.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: IaaS
+                  correct: true
+                - label: PaaS
+                  correct: false
+                - label: SaaS
+                  correct: false
+            - kind: true_false
+              prompt_md: A container uses the host kernel and is not a virtual machine by default.
+              explanation_md: Containers share the host kernel; virtual machines normally run their own guest operating system.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which statements about Linux permission mode 600 are correct?
+              explanation_md: Mode 600 gives the owner read and write access and removes group and other permissions.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: The owner can read the file
+                  correct: true
+                - label: The owner can write the file
+                  correct: true
+                - label: Group members can read the file
+                  correct: false
+                - label: Other users can execute the file
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does ssh -G do with a client configuration?
+              explanation_md: The -G option prints expanded settings without starting a remote connection.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Prints configuration without connecting
+                  correct: true
+                - label: Opens a password prompt automatically
+                  correct: false
+                - label: Deletes the client configuration
+                  correct: false
+            - kind: single_choice
+              prompt_md: What should you do when a directory has the wrong owner for a disposable lab?
+              explanation_md: Inspect ownership and traversal permissions, then correct only your own disposable workspace.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Inspect ownership and fix your own lab directory
+                  correct: true
+                - label: Grant all users write access
+                  correct: false
+                - label: Change ownership of system directories
+                  correct: false
+      - slug: networking-dns
+        title: Networking and DNS essentials
+        summary: Follow a request from a hostname to a listening application. Use layered troubleshooting to separate DNS, transport and TLS failures.
+        objectives:
+          - Explain IP addressing, transport ports and HTTP responses.
+          - Interpret common DNS records and the role of load balancers and firewalls.
+          - Diagnose a controlled HTTP and DNS scenario.
+        estimated_minutes: 240
+        standards:
+          - name: Bloom's revised taxonomy
+            url: https://www.bloomstaxonomy.net/
+        lessons:
+          - slug: concept
+            kind: concept
+            title: From hostname to HTTP response
+            summary: Understand the network layers that matter when a cloud application cannot be reached.
+            duration_min: 25
+            resources:
+              - label: MDN web documentation
+                url: https://developer.mozilla.org/en-US/
+                kind: link
+              - label: Linux manual pages
+                url: https://man7.org/linux/man-pages/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Follow DNS resolution, transport and HTTP in order.
+              - Interpret A, AAAA, CNAME, MX and TXT records.
+              - Identify which component can cause a connection or TLS failure.
+
+              ## Why this matters
+              A hostname can resolve correctly while an application is down. A request can also reach the wrong listener or fail certificate validation. Diagnosing each layer prevents you from changing DNS when the real problem is an unhealthy process.
+
+              ## Core concepts
+              **IP addresses** identify network interfaces. IPv4 and IPv6 use different address formats. Private addresses are not directly reachable from the public internet without a suitable gateway. Documentation-only addresses such as `192.0.2.0/24` are useful in examples, but do not represent real reachable servers.
+
+              **TCP** provides a reliable byte stream and connection state. **UDP** provides datagrams without TCP's connection guarantees. HTTP/1.1 and HTTP/2 commonly use TCP; HTTP/3 uses QUIC over UDP. A **port** identifies a service on an endpoint. A firewall or security group permits or blocks traffic according to its rules. Binding a process to loopback keeps it accessible only through the local interface.
+
+              **DNS** maps names to records. An A record maps a hostname to an IPv4 address. AAAA maps it to IPv6. CNAME creates an alias. MX identifies mail exchangers. TXT carries text data for purposes such as domain verification or policy. DNS answers have TTL values; stale caches can outlive a configuration change.
+
+              **HTTP** describes requests and responses. A 2xx response generally means success, 3xx indicates a redirect or caching response, 4xx indicates a request or authorization problem, and 5xx indicates a server-side failure. Read the body and endpoint contract as well as the code.
+
+              **HTTPS** runs HTTP inside TLS. TLS provides encrypted transport and server authentication when the client validates the certificate chain. The certificate must match the hostname and be trusted. A TLS handshake failure is different from an HTTP 500. A **load balancer** distributes traffic to backends. A **CDN** caches content near users and may terminate TLS. Both require correct routing and health configuration.
+
+              ## Worked example
+              Imagine `api.example.test` has an A record pointing to `192.0.2.10`. A client connects to TCP port 443, completes a TLS handshake, then sends:
+
+              ```http
+              GET /health HTTP/1.1
+              Host: api.example.test
+              ```
+
+              A healthy application returns `HTTP/1.1 200 OK` with a small status document. If the address is unreachable, there may be no HTTP response. If the listener exists but lacks a valid certificate, TLS validation fails before HTTP parsing.
+
+              ## Common mistakes
+              - Treating an A-record change as immediate everywhere.
+              - Assuming an open firewall means the application is healthy.
+              - Disabling certificate validation to hide a hostname mismatch.
+
+              ## Key terms
+              **Resolver** — a component that looks up DNS records.
+              **TTL** — the DNS record cache lifetime.
+              **Listener** — a process bound to an address and port.
+              **TLS** — Transport Layer Security.
+              **Security group** — a provider-defined traffic rule set.
+
+              ## Check your understanding
+              Which layer would you inspect if DNS succeeds but curl cannot connect? What would you compare if an HTTP response has the wrong hostname certificate?
+
+              ## Further reading
+              Read [MDN's networking and HTTP guidance](https://developer.mozilla.org/en-US/) and the [curl](https://man7.org/linux/man-pages/) and [dig](https://man7.org/linux/man-pages/) manual entries. The manual index is a starting point; search for the exact command.
+          - slug: lab
+            kind: lab
+            title: Diagnose DNS, HTTP and TLS failures locally
+            summary: Use a loopback-only server and an in-memory DNS map to inspect request outcomes without external traffic.
+            duration_min: 60
+            resources:
+              - label: Python standard-library documentation
+                url: https://docs.python.org/3/
+                kind: link
+              - label: MDN web documentation
+                url: https://developer.mozilla.org/en-US/
+                kind: link
+            content_md: |
+              ## Goal
+              Distinguish a successful request, missing route, simulated TLS mismatch and connection failure using the same local application.
+
+              ## Before you start
+              Use Python 3 with standard-library `http.server`, `urllib` and `socket`. This is a controlled model, not a replacement for inspecting real DNS infrastructure. Allow 60 minutes. Only loopback port 8765 is used. Stop the server before closing the terminal.
+
+              ## Steps
+              1. **Create the diagnostic script.** In a disposable directory, save this file as `diagnose.py`:
+
+              ```python
+              from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+              from urllib.parse import urlsplit
+              from urllib.request import urlopen
+              from urllib.error import URLError
+              import threading
+
+              class Handler(BaseHTTPRequestHandler):
+                  def do_GET(self):
+                      healthy = urlsplit(self.path).path == "/health"
+                      body = b'{"status":"ok"}\n' if healthy else b'{"error":"not found"}\n'
+                      self.send_response(200 if healthy else 404)
+                      self.send_header("Content-Type", "application/json")
+                      self.end_headers()
+                      self.wfile.write(body)
+                  def log_message(self, *args):
+                      print("HTTP", self.command, self.path, args[1], flush=True)
+
+              records = {"api.example.test": "127.0.0.1"}
+              print("In-memory records:", records, flush=True)
+              server = ThreadingHTTPServer(("127.0.0.1", 8765), Handler)
+              thread = threading.Thread(target=server.serve_forever, daemon=True)
+              thread.start()
+              try:
+                  for url in ["http://api.example.test:8765/health",
+                              "http://api.example.test:8765/missing",
+                              "https://api.example.test/health",
+                              "http://127.0.0.1:8766/health"]:
+                      try:
+                          if urlsplit(url).scheme == "https":
+                              print("TLS mismatch:", url, "no valid test certificate", flush=True)
+                              continue
+                          with urlopen(url, timeout=3) as response:
+                              print(response.status, response.read().decode().strip(), flush=True)
+                      except URLError as error:
+                          print("FAIL:", url, str(error.reason), flush=True)
+              finally:
+                  server.shutdown()
+                  server.server_close()
+              ```
+
+              2. **Predict before running.** Write which URL should succeed, return 404, represent TLS failure or fail to connect. The TLS URL is skipped deliberately; no certificate is created.
+
+              3. **Run and inspect evidence.** Execute `python3 diagnose.py`. Expected: HTTP 200 for `/health`; HTTP 404 for `/missing`; a TLS mismatch message; and a connection failure for port 8766. The script finishes without leaving a listening server.
+
+              4. **Explain the boundary.** Your in-memory DNS map is printed but is not installed in the operating system. Hostnames resolving to loopback can reach this server. The HTTPS case is simulated rather than a real TLS handshake.
+
+              5. **Repeat one failure.** Change only the missing-route URL to `/health` and rerun. Expected: that case now returns 200. Keep the unrelated connection-failure case so you see two independent layers.
+
+              ## Expected result
+              You can name the failing layer and state what evidence supports it.
+
+              ## Stretch challenge
+              Add a fifth case with an invalid port and predict its failure before running it.
+
+              ## Troubleshooting
+              - `Address already in use`: stop an old lab process or choose another unused loopback port.
+              - A hang: check that loopback binding is permitted and your timeout is present.
+              - No JSON output: inspect the exception and which URL produced it.
+
+              ## Safety and ethics
+              Do not bind this example to all interfaces or scan third-party systems. Do not disable TLS verification in real applications.
+          - slug: assessment
+            kind: assessment
+            title: Network design for a simple application
+            summary: Design a clear request path and DNS contract for an application without deploying it.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              Design the network path for a small public web application with a private database. The app serves `app.example.test`, and a documentation alias points to it. No real cloud purchase is required; use a clear, labelled design.
+
+              ## What to deliver
+              1. A request-flow diagram showing the client, DNS resolver, TLS endpoint, load balancer or CDN if used, application and database.
+              2. A DNS table with record type, name, value or value pattern, and TTL rationale for the documented hostnames.
+              3. A traffic-policy table identifying what is publicly reachable and what is reachable only by the application.
+              4. A troubleshooting sequence that distinguishes DNS, TCP, TLS and HTTP failures.
+              5. Two trade-offs, such as cache staleness or extra network hops.
+
+              Submit a link to your design document or repository. Do not include credentials or request a publicly exposed database.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Request path | 25% | Components and direction of traffic are clear | Main flow is correct | Missing or contradictory hops |
+              | DNS contract | 25% | Types, names and TTL reasoning are coherent | Most records are correct | Invalid aliases or unclear values |
+              | Exposure controls | 20% | Database access is limited to the application | Some restrictions are present | Database is publicly exposed |
+              | Troubleshooting | 20% | Layers and evidence are separated | Basic sequence is present | Jumps to a guessed fix |
+              | Trade-offs | 10% | Explains meaningful consequences | Identifies a trade-off | No justified trade-off |
+
+              ## Self-check before submitting
+              Does DNS alone establish application health? Does HTTPS protect the database from the internet? Is the documentation alias an A record or the correct CNAME? Have you avoided disabling certificate checks?
+
+              ## Reflection
+              Choose one failure your diagram could hide. What log, metric or command would reveal it?
+        quiz:
+          title: Networking and DNS module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which record maps a hostname to an IPv4 address?
+              explanation_md: An A record contains IPv4 address data. AAAA records use IPv6 and CNAME records define aliases.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: A
+                  correct: true
+                - label: AAAA
+                  correct: false
+                - label: CNAME
+                  correct: false
+            - kind: true_false
+              prompt_md: Successful DNS resolution proves that the application listener is healthy.
+              explanation_md: DNS only provides records. A listener can be missing, unreachable or unhealthy even when the name resolves correctly.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which observations support a TLS problem rather than a missing-route problem?
+              explanation_md: Certificate validation failures and hostname mismatches occur in TLS before a valid HTTP response can be processed.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Certificate validation fails
+                  correct: true
+                - label: The presented certificate name does not match the hostname
+                  correct: true
+                - label: The route returns HTTP 404
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which response code usually indicates a missing application route?
+              explanation_md: A 404 commonly means the server did not find the requested resource. It can also come from an intermediary, so inspect the response body.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: '404'
+                  correct: true
+                - label: '200'
+                  correct: false
+                - label: '302'
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does a DNS TTL affect?
+              explanation_md: TTL controls how long a cached DNS answer can be reused before another lookup is needed.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: DNS answer cache lifetime
+                  correct: true
+                - label: TLS certificate key length
+                  correct: false
+                - label: Application database size
+                  correct: false
+      - slug: git-ci
+        title: Git and continuous integration basics
+        summary: Track changes, review a small feature and automate tests with GitHub Actions. Keep workflow permissions and secrets handling explicit.
+        objectives:
+          - Use commits, branches, pull requests and tags in a small project.
+          - Explain the difference between merge and rebase.
+          - Create a CI workflow that runs tests without production secrets.
+        estimated_minutes: 240
+        standards:
+          - name: Bloom's revised taxonomy
+            url: https://www.bloomstaxonomy.net/
+          - name: OWASP ASVS
+            url: https://owasp.org/www-project-application-security-verification-standard/
+            note: Configuration and access-control verification concepts guide CI design.
+        lessons:
+          - slug: concept
+            kind: concept
+            title: Git workflows and safe continuous integration
+            summary: Build a repeatable change path from a local branch to an automated test run.
+            duration_min: 25
+            resources:
+              - label: Git documentation
+                url: https://git-scm.com/doc
+                kind: link
+              - label: GitHub Actions documentation
+                url: https://docs.github.com/en/actions
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain commits, branches, pull requests and tags.
+              - Compare merge and rebase workflows.
+              - Design a small workflow with tests and limited permissions.
+
+              ## Why this matters
+              Deployments become risky when changes are untracked or tested by hand. A clear Git history and automated checks help you review what changed, reproduce results and know which revision was deployed.
+
+              ## Core concepts
+              Git records snapshots in commits. A commit includes content, parent references, an author and a message. Commit identifiers let you refer to a revision without relying on a branch name. A branch is a movable reference, not a separate copy of the whole repository. Local and remote repositories can temporarily differ until you fetch or push.
+
+              A normal workflow is to create a short-lived branch, make a focused change, run checks, open a pull request and review before merging. Fetch remote changes before assuming your branch is current. Inspect both history and content; a clean command exit does not prove a deployment is safe.
+
+              **Merge** combines histories and can create a merge commit. **Rebase** replays commits onto another base and creates new commit identifiers. Prefer merge for shared branches when preserving reviewable history matters. Rebase can tidy your own unpublished feature branch. Never rewrite a branch others depend on without coordination.
+
+              A **tag** names a revision, often for a release. A tag does not deploy anything by itself. A **pull request** is a collaboration and review mechanism; GitHub runs configured checks against its events. Protect important branches when your repository plan supports it.
+
+              **Continuous integration**, or CI, runs repeatable checks after changes. A GitHub Actions **workflow** responds to events, a **job** runs on a **runner**, and steps perform tasks. Use a maintained runner image, a small job graph and clear failure messages. Run tests and lint separately when their failure causes are different.
+
+              Workflow tokens and application credentials are different trust boundaries. Default to read-only repository content permissions. Grant additional permissions only when needed. Store real secrets in an approved secret store, never in YAML, and mask accidental output where supported. Pull requests from forks need additional care before receiving secrets; do not enable risky workflows just to simplify a demo.
+
+              ## Worked example
+              A change adds a `total` function. Its test covers an empty list and ordinary prices. CI executes `python3 -m unittest discover -s tests -v`. A failed assertion stops the test step, making the job fail. The workflow requests `contents: read` and uses no API keys. This is a check, not a deployment.
+
+              ## Common mistakes
+              - Committing a private key and then deleting it from the latest commit only.
+              - Rebasing a shared branch without warning collaborators.
+              - Giving a test workflow write access it never uses.
+
+              ## Key terms
+              **Commit** — a recorded repository snapshot.
+              **Branch** — a movable revision reference.
+              **Pull request** — a proposed change and review conversation.
+              **Runner** — the environment executing workflow jobs.
+              **CI** — automated integration and validation of changes.
+
+              ## Check your understanding
+              Why does rebasing change commit identifiers? What would make a test failure block a merge?
+
+              ## Further reading
+              Read [Git's official documentation](https://git-scm.com/doc) and [GitHub Actions documentation](https://docs.github.com/en/actions), especially event filters, job dependencies, permissions and secrets.
+          - slug: lab
+            kind: lab
+            title: Create a repository with an automated test workflow
+            summary: Build a small Python project, run tests locally and add a read-only GitHub Actions workflow.
+            duration_min: 60
+            resources:
+              - label: Git documentation
+                url: https://git-scm.com/doc
+                kind: link
+              - label: GitHub Actions documentation
+                url: https://docs.github.com/en/actions
+                kind: link
+            content_md: |
+              ## Goal
+              Create a small feature branch, verify it locally and configure a CI workflow that tests every push and pull request.
+
+              ## Before you start
+              Install Git and Python 3. A GitHub account is optional for the local checks. For remote execution, create your own repository and authenticate using its supported method. Allow 60 minutes. Use no credentials or paid resources in the code.
+
+              ## Steps
+              1. **Initialise the project.** In a disposable directory:
+
+              ```bash
+              git init cloud-ci
+              cd cloud-ci
+              git config user.name 'DevOps Learner'
+              git config user.email 'learner@example.test'
+              git checkout -b feature/calculator
+              mkdir -p calc tests .github/workflows
+              touch calc/__init__.py
+              ```
+
+              Expected: a local repository on `feature/calculator`. These configuration values are example identity values, not credentials.
+
+              2. **Add code and tests.** Save the function below as `calc/__init__.py`:
+
+              ```python
+              from decimal import Decimal
+
+              def total(prices):
+                  return sum((Decimal(str(price)) for price in prices), Decimal("0"))
+              ```
+
+              Save `tests/test_calc.py`:
+
+              ```python
+              import unittest
+              from decimal import Decimal
+              from calc import total
+
+              class CalculatorTests(unittest.TestCase):
+                  def test_empty(self):
+                      self.assertEqual(total([]), Decimal("0"))
+                  def test_known_prices(self):
+                      self.assertEqual(total([1.25, 2.50]), Decimal("3.75"))
+
+              if __name__ == "__main__":
+                  unittest.main()
+              ```
+
+              Expected: the tests exercise an empty input and a known total.
+
+              3. **Add CI and check locally.** Save `.github/workflows/ci.yml`:
+
+              ```yaml
+              name: Tests
+              on: [push, pull_request]
+              permissions:
+                contents: read
+              jobs:
+                test:
+                  runs-on: ubuntu-latest
+                  steps:
+                    - uses: actions/checkout@v4
+                    - run: python3 -m unittest discover -s tests -v
+              ```
+
+              Run `python3 -m unittest discover -s tests -v` and `git diff --check`. Expected: two passing tests and no whitespace errors. Pin action versions to reviewed immutable revisions when you adopt this in a maintained project.
+
+              4. **Review the change.** Run `git status`, add only the three intended files, then `git diff --cached` and `git commit -m 'Add tested calculator'`. Expected: no database files, secrets or temporary output are staged.
+
+              5. **Run remote CI if available.** Add your repository and push the branch, then open a pull request using the GitHub interface:
+
+              ```bash
+              git remote add origin <your-repository-url>
+              git push -u origin feature/calculator
+              ```
+
+              Expected: the Tests workflow starts. Inspect its log without displaying account tokens. A missing GitHub setup means the local test result is the completion evidence.
+
+              6. **Demonstrate a failure.** On a new branch, deliberately break one expected value. Run tests locally, read the assertion, then restore the correct code. Do not merge the broken change.
+
+              ## Expected result
+              You have a small commit history, passing tests and a CI workflow suitable for further review.
+
+              ## Stretch challenge
+              Add a case for an invalid input and decide whether validation belongs in the function or caller.
+
+              ## Troubleshooting
+              - `ModuleNotFoundError`: run commands from the repository root.
+              - No workflow run: check branch/event filters, repository settings and YAML syntax.
+              - Checkout authentication fails: use the platform's supported authentication flow; never paste a token into the assessment.
+
+              ## Safety and ethics
+              Keep real credentials out of the repository. Never expose a runner or execute untrusted code on your personal machine.
+          - slug: assessment
+            kind: assessment
+            title: CI pipeline for a small project
+            summary: Design and demonstrate a reviewable pipeline that tests a small application without unnecessary permissions.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A colleague wants to merge a small feature that formats a public status message. The project has unit tests and lint checks but no CI. Create a pipeline that catches regressions before merge and documents how to recover from a failure.
+
+              ## What to deliver
+              1. A repository link containing the sample application, tests and workflow.
+              2. A workflow diagram naming the triggering event, job, runner and required checks.
+              3. A short permissions table showing why each requested permission is needed.
+              4. Evidence of one passing run and one deliberately failed test, with sensitive data redacted.
+              5. A branch and release-note procedure explaining review, rollback and version tags.
+
+              The demo must use no production credentials. Local evidence is acceptable if remote execution is unavailable, but identify that limitation clearly.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Pipeline design | 25% | Events and jobs fit the review workflow | Main path works | Unclear or unrelated steps |
+              | Test evidence | 25% | Passing and failing cases are reproducible | Basic evidence exists | No meaningful checks |
+              | Permissions | 20% | Each permission is justified and minimal | Mostly minimal | Broad write access without need |
+              | Recovery | 20% | Rollback and failure handling are practical | Basic recovery exists | No recovery plan |
+              | Documentation | 10% | A colleague can run it without guessing | Minor gaps | Unclear instructions |
+
+              ## Self-check before submitting
+              Are tests independent of production data? Does the workflow contain real secrets? Can you identify the exact failing step? Does a tag actually trigger deployment, or have you confused tagging with a release action?
+
+              ## Reflection
+              Describe one check that a passing build still cannot establish. Explain why deployment verification must remain a separate decision.
+        quiz:
+          title: Git and CI module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What is a Git commit?
+              explanation_md: A commit records repository content and metadata, with a reference to its parents when present.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: A recorded repository snapshot
+                  correct: true
+                - label: A deployed application instance
+                  correct: false
+                - label: An encrypted secret store
+                  correct: false
+            - kind: true_false
+              prompt_md: Rebasing an unpublished feature branch creates new commit identifiers.
+              explanation_md: Rebasing replays changes onto a new base, so the replayed commits have different identifiers.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which practices reduce CI credential risk?
+              explanation_md: Minimal workflow permissions and external secret storage limit exposure and unnecessary access.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Request contents read access when sufficient
+                  correct: true
+                - label: Store real secrets in an approved secret store
+                  correct: true
+                - label: Commit production credentials to YAML
+                  correct: false
+                - label: Give every job broad write access
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does a GitHub Actions runner do?
+              explanation_md: The runner provides the environment that executes workflow jobs and steps.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Executes workflow jobs
+                  correct: true
+                - label: Stores DNS records automatically
+                  correct: false
+                - label: Guarantees production availability
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does creating a Git tag do by itself?
+              explanation_md: A tag labels a revision; it does not automatically deploy an application or prove release health.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: Labels a revision
+                  correct: true
+                - label: Runs a deployment automatically
+                  correct: false
+                - label: Creates a database backup
+                  correct: false
+    exam:
+      title: Beginner level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: true_false
+          prompt_md: A SaaS product normally leaves operating-system administration to the provider.
+          explanation_md: SaaS supplies an application; the provider manages the underlying infrastructure and runtime.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which DNS record stores an IPv6 address?
+          explanation_md: AAAA records store IPv6 address data, whereas A records store IPv4 data.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: AAAA
+              correct: true
+            - label: A
+              correct: false
+            - label: MX
+              correct: false
+        - kind: single_choice
+          prompt_md: Why are directory execute permissions important?
+          explanation_md: Directory execute permission controls traversal through the directory, including access to child entries.
+          bloom: understand
+          difficulty: medium
+          options:
+            - label: They permit directory traversal
+              correct: true
+            - label: They guarantee the directory is a backup
+              correct: false
+            - label: They make every child file executable
+              correct: false
+        - kind: true_false
+          prompt_md: A cloud region and an availability zone are the same thing.
+          explanation_md: A region is a geographic area, while an availability zone is an isolated location within a region.
+          bloom: understand
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: Which workflow permission is sufficient for a CI job that only reads repository contents?
+          explanation_md: Read-only contents access is sufficient unless the job needs another documented capability.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: contents read
+              correct: true
+            - label: contents write
+              correct: false
+            - label: unrestricted administration
+              correct: false
+        - kind: single_choice
+          prompt_md: DNS resolves and TCP connects, but certificate validation fails. What should you inspect next?
+          explanation_md: Inspect the certificate chain, trust configuration and presented hostname before treating the failure as an HTTP route problem.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: TLS certificate and hostname validation
+              correct: true
+            - label: Database table indexes first
+              correct: false
+            - label: DNS TTL only
+              correct: false
+        - kind: true_false
+          prompt_md: Deleting a private key from the latest commit removes it from every earlier Git commit.
+          explanation_md: Git history can still contain earlier copies. Revoke the exposed credential and follow a history-remediation procedure as well.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: A test run passes, but the target environment is unavailable. What is the best next step?
+          explanation_md: Validate deployment health separately using environment-specific checks and observable evidence.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Check deployment readiness and application health
+              correct: true
+            - label: Treat tests as proof of availability
+              correct: false
+  - level: intermediate
+    title: "Intermediate: build and operate"
+    summary: Containerise applications, define infrastructure with IaC and build an evidence-based operating plan. Use local integration tests before considering paid cloud resources.
+    outcomes:
+      - text: Explain container layers, deployment responsibilities and telemetry concepts.
+        bloom: understand
+      - text: Build a containerised app, review a Terraform plan and add health checks.
+        bloom: apply
+      - text: Analyze deployment, observability and secret-handling risks.
+        bloom: analyze
+      - text: Create a safe deployment and operating plan for a small service.
+        bloom: create
+    modules:
+      - slug: containers
+        title: Docker and containers
+        summary: Build reproducible images and run a local app-and-database stack. Review runtime identity, ports, storage and scan results.
+        objectives:
+          - Explain images, layers and multi-stage builds.
+          - Use Compose to connect an API and database.
+          - Review basic container security and persistence.
+        estimated_minutes: 240
+        standards:
+          - url: https://docs.docker.com/
+            name: Docker documentation
+          - name: OWASP ASVS
+            url: https://owasp.org/www-project-application-security-verification-standard/
+            note: Selected deployment verification concepts guide the security review.
+        lessons:
+          - slug: concept
+            kind: concept
+            title: Containers, images and reproducible builds
+            summary: Explain how image layers, container runtime configuration and Compose work together.
+            duration_min: 25
+            resources:
+              - label: Docker documentation
+                url: https://docs.docker.com/
+                kind: link
+              - label: Compose documentation
+                url: https://docs.docker.com/compose/
+                kind: link
+            content_md: |-
+              ## Learning objectives
+              - Distinguish an image, a container and a registry.
+              - Explain build cache and multi-stage build purposes.
+              - Identify basic container isolation and security controls.
+
+              ## Why this matters
+              A container makes the application's user-space dependencies explicit. Reproducible builds and clear runtime configuration reduce differences between your laptop, CI and a deployment environment. A container is not a security certificate or a backup.
+
+              ## Core concepts
+              An **image** is a packaged set of filesystem layers and configuration. A **container** is an isolated runtime instance created from an image. A **registry** stores images for retrieval. Image tags such as `local-demo:1` are references; an image digest identifies content more precisely. Reusing the same tag does not guarantee the same bytes.
+
+              Each Dockerfile instruction can create a layer. Changing an early instruction can invalidate later cache entries. Put stable dependency installation before frequently changing application files. A **multi-stage build** separates build tools from the final runtime. This can reduce image size and attack surface, although the base image and dependencies still require patching.
+
+              Use a pinned base image version and reviewed dependency lockfile in real projects. Update deliberately rather than assuming a floating tag is always safe. Copy only required artifacts. A non-root runtime user limits damage if the application is compromised, but does not prevent every host or kernel attack.
+
+              **Volumes** provide persistent container storage. A named volume is managed by Docker; a bind mount references a host path. Mount only required paths and avoid mounting the Docker socket into an application container unless explicitly designed for privileged tooling. **Networks** provide connectivity and service-name resolution. A database name resolving inside a Compose network is not automatically available from the host.
+
+              **Compose** describes related local services in YAML. It can build an app, start Postgres and configure dependencies. Compose is useful for local integration tests; it is not itself a production orchestration platform. Published container ports should normally be loopback-only in labs. Image scanners inspect known components and vulnerabilities, but do not prove the application is secure.
+
+              ## Worked example
+              This final runtime stage copies a prepared virtual environment and runs as a dedicated user:
+
+              ```dockerfile
+              FROM python:3.12-slim AS builder
+              RUN python -m venv /opt/venv
+              ENV PATH=/opt/venv/bin:$PATH
+              COPY requirements.txt .
+              RUN pip install --no-cache-dir -r requirements.txt
+              FROM python:3.12-slim
+              RUN useradd --uid 10001 --create-home appuser
+              WORKDIR /app
+              COPY --from=builder /opt/venv /opt/venv
+              ENV PATH=/opt/venv/bin:$PATH
+              COPY app.py .
+              USER appuser
+              CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app:app"]
+              ```
+
+              The builder contains pip; the final stage copies the environment rather than pip's build tooling.
+
+              ## Common mistakes
+              - Storing passwords in committed images.
+              - Mounting an entire host home directory into a container.
+              - Assuming a health check tests every dependency.
+
+              ## Key terms
+              **Layer** — a filesystem change recorded by a build.
+              **Digest** — a content-derived image identifier.
+              **Bind mount** — a mount from a host path.
+              **Compose** — a local multi-service definition.
+              **Scan** — analysis of image components for known issues.
+
+              ## Check your understanding
+              Why can dependency order improve cache reuse? What does non-root execution not guarantee?
+
+              ## Further reading
+              Read [Docker documentation](https://docs.docker.com/) and [Compose documentation](https://docs.docker.com/compose/) before changing builder images or runtime settings.
+          - slug: lab
+            kind: lab
+            title: Containerise an API with a multi-stage build and Postgres
+            summary: Build a non-root image and use Compose for local app-to-database integration.
+            duration_min: 60
+            resources:
+              - label: Docker documentation
+                url: https://docs.docker.com/
+                kind: link
+              - label: Compose documentation
+                url: https://docs.docker.com/compose/
+                kind: link
+            content_md: |-
+              ## Goal
+              Run an API and Postgres locally, inspect the database health endpoint and verify the API does not run as root.
+
+              ## Before you start
+              Install Docker Engine with Compose v2, Python tools are not needed on the host. Allow 60 minutes. Use a disposable directory. Image pulls require network access; local CPU and memory are used. This is not a hardened production deployment.
+
+              ## Steps
+              1. **Create the files.** Save requirements below as `requirements.txt`. Check current patched versions and replace these example pins before building.
+
+              ```text
+              Flask==3.0.3
+              gunicorn==22.0.0
+              psycopg[binary]==3.2.3
+              ```
+
+              Save `app.py`:
+
+              ```python
+              from flask import Flask, jsonify
+              from os import environ
+              import psycopg
+
+              app = Flask(__name__)
+
+              @app.get("/health")
+              def health():
+                  return jsonify(status="ok")
+
+              @app.get("/health/db")
+              def database_health():
+                  with psycopg.connect(environ["DATABASE_URL"], connect_timeout=3) as conn:
+                      with conn.cursor() as cur:
+                          cur.execute("SELECT 1")
+                          value = cur.fetchone()[0]
+                  return jsonify(database="ok", check=value)
+              ```
+
+              Expected: two routes; database credentials come from the environment.
+
+              2. **Add a multi-stage build.** Save `Dockerfile`:
+
+              ```dockerfile
+              FROM python:3.12-slim AS builder
+              WORKDIR /app
+              RUN python -m venv /opt/venv
+              ENV PATH=/opt/venv/bin:$PATH
+              COPY requirements.txt .
+              RUN pip install --no-cache-dir -r requirements.txt
+              FROM python:3.12-slim
+              RUN useradd --uid 10001 --create-home appuser
+              WORKDIR /app
+              COPY --from=builder /opt/venv /opt/venv
+              ENV PATH=/opt/venv/bin:$PATH
+              COPY app.py .
+              USER appuser
+              CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "1", "app:app"]
+              ```
+
+              Expected: pip is used in the builder, while the final image runs as the dedicated user.
+
+              3. **Define Compose services.** Save `compose.yaml`. The password below is a dummy value for this local-only example, not a real secret:
+
+              ```yaml
+              services:
+                db:
+                  image: postgres:16-alpine
+                  environment:
+                    POSTGRES_DB: lab
+                    POSTGRES_USER: lab
+                    POSTGRES_PASSWORD: local-demo-only-password
+                  healthcheck:
+                    test: ["CMD-SHELL", "pg_isready -U lab -d lab"]
+                    interval: 5s
+                    timeout: 3s
+                    retries: 5
+                app:
+                  build: .
+                  environment:
+                    DATABASE_URL: postgresql://lab:local-demo-only-password@db:5432/lab
+                  ports:
+                    - "127.0.0.1:8080:8000"
+                  depends_on:
+                    db:
+                      condition: service_healthy
+              ```
+
+              Expected: Postgres is not published to a host port; the API is bound only to loopback.
+
+              4. **Build and run.** Run `docker compose up --build -d` and `docker compose ps`. Expected: healthy services after image download and database startup. Inspect logs with `docker compose logs app` if readiness takes longer.
+
+              5. **Verify behaviour and identity.** Run `curl -fsS http://127.0.0.1:8080/health` and `curl -fsS http://127.0.0.1:8080/health/db`, then `docker compose exec app id`. Expected: success JSON and a non-root UID. The database endpoint returns the check value 1.
+
+              6. **Remove the lab.** Run `docker compose down --volumes`. Expected: services and anonymous container state are removed. Keep the source files for your review.
+
+              ## Expected result
+              You can explain the build stages, service-name connectivity and loopback port mapping.
+
+              ## Stretch challenge
+              Use a scanner configured for your environment to inspect the image. Record scanner version, finding severity and a patched-version plan without assuming a clean result.
+
+              ## Troubleshooting
+              - Port 8080 busy: change only the host side of the mapping to an unused loopback port.
+              - Database connection refused: inspect database logs and Compose readiness.
+              - User add failure: use a compatible base image and UID; do not fall back to root.
+
+              ## Safety and ethics
+              Do not commit production secrets or expose the database. Treat downloaded images and dependencies as code requiring review.
+          - slug: assessment
+            kind: assessment
+            title: Container best-practices review
+            summary: Review an app-and-database container setup and justify production risks.
+            duration_min: 60
+            resources:
+              - label: Docker documentation
+                url: https://docs.docker.com/
+                kind: link
+              - label: OWASP ASVS
+                url: https://owasp.org/www-project-application-security-verification-standard/
+                kind: link
+            content_md: |-
+              ## Task brief
+              A team supplies a Dockerfile and Compose file for a small API and Postgres. The app runs as root, uses a floating base-image tag, stores a password in the file and publishes the database on a host port. They want you to review it before a managed deployment. Do not deploy or copy production secrets.
+
+              ## What to deliver
+              1. A link to your review repository containing a safe example configuration.
+              2. A findings table listing the issue, evidence, risk and corrected instruction or configuration.
+              3. A recommended multi-stage build, non-root runtime and loopback-only local networking approach.
+              4. A dependency and image-scanning plan with severity policy, update ownership and a rollback procedure.
+              5. A short persistence and backup note explaining why Compose volume removal can destroy demo data.
+
+              Submit a link to your document or repository. Use placeholders and dummy local-only values; never publish real credentials.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Risk identification | 25% | Explains concrete impact and boundary | Finds main risks | Misses critical exposure |
+              | Build quality | 20% | Reproducible and minimal runtime justified | Basic improvements | Unsafe or unreproducible build |
+              | Security controls | 25% | Non-root, secrets, scan and update policies fit together | Some controls are present | Recommends unsafe shortcuts |
+              | Recovery | 20% | Covers data persistence, cleanup and rollback | Basic recovery exists | Risks data loss without warning |
+              | Communication | 10% | Clear, concise and actionable | Minor ambiguity | Unclear recommendations |
+
+              ## Self-check before submitting
+              Is a password ever logged? Is the database reachable from the public network? Can you rebuild the same reviewed revision? Does removing a volume delete state? Are scan findings and patched dependencies tracked separately?
+
+              ## Reflection
+              Which problem is a security concern, which is a reliability concern, and which is a maintainability concern? Explain one overlap.
+        quiz:
+          title: Docker and containers module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does a multi-stage build mainly help separate?
+              explanation_md: It separates build dependencies from the final runtime artifacts.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Build tools from runtime artifacts
+                  correct: true
+                - label: DNS from HTTP
+                  correct: false
+                - label: Backups from databases
+                  correct: false
+            - kind: true_false
+              prompt_md: Compose service names resolve only inside their configured container network by default.
+              explanation_md: Compose networks provide service-name connectivity for participating containers; a host process needs a separately reachable endpoint.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: true
+                - label: "False"
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which controls reduce container risk?
+              explanation_md: A dedicated non-root user, minimal final artifacts and externally managed secrets reduce common exposure.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Run as non-root
+                  correct: true
+                - label: Copy only required runtime artifacts
+                  correct: true
+                - label: Publish the database publicly
+                  correct: false
+                - label: Store production passwords in the image
+                  correct: false
+            - kind: single_choice
+              prompt_md: Why put stable dependency installation before frequently changing app files?
+              explanation_md: An unchanged earlier instruction can reuse its cache instead of invalidating dependency layers.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: It can preserve dependency cache reuse
+                  correct: true
+                - label: It makes secrets encrypted
+                  correct: false
+                - label: It guarantees no vulnerabilities
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does removing a named Compose volume normally do?
+              explanation_md: Removing the named volume removes its stored data; do not treat it as a safe backup operation.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: Deletes the stored volume data
+                  correct: true
+                - label: Backs data up automatically
+                  correct: false
+                - label: Publishes a database port
+                  correct: false
+      - slug: deploy-iac
+        title: Cloud deployment and IaC
+        summary: Deploy through reviewed configuration and safe secrets handling. Practise Terraform state and plan review without creating billable resources.
+        objectives:
+          - Explain deployment responsibilities and environment configuration.
+          - Read a Terraform plan and protect state.
+          - Design DNS, HTTPS and a release verification path.
+        estimated_minutes: 240
+        standards:
+          - url: https://developer.hashicorp.com/terraform/docs
+            name: Terraform documentation
+          - name: 12-factor app
+            url: https://12factor.net/
+            note: Configuration, disposability and release repeatability guide deployment design.
+        lessons:
+          - slug: concept
+            kind: concept
+            title: Deploy applications and describe infrastructure
+            summary: Understand managed deployment, configuration and Terraform state before changing real infrastructure.
+            duration_min: 25
+            resources:
+              - label: Terraform documentation
+                url: https://developer.hashicorp.com/terraform/docs
+                kind: link
+              - label: Render documentation
+                url: https://render.com/docs
+                kind: link
+              - label: AWS documentation
+                url: https://docs.aws.amazon.com/
+                kind: link
+            content_md: |-
+              ## Learning objectives
+              - Compare deploying to a PaaS with managing a cloud VM.
+              - Explain plan, apply and state in Terraform.
+              - Design safe configuration, DNS and HTTPS settings.
+
+              ## Why this matters
+              Deployment changes reachable systems. A repeatable manifest or Terraform plan makes those changes reviewable. Knowing who owns the runtime and who owns data recovery helps you choose a service and avoid hidden operational work.
+
+              ## Core concepts
+              A **PaaS** can provide application runtime, deployment logs and managed networking. A VM gives you more operating-system control and responsibility. Provider features vary. Check supported runtimes, persistent disk limits, database options, backups and billing before selecting one. A free web service is not necessarily a suitable production database.
+
+              A deployment needs application configuration separate from code. The [12-factor app](https://12factor.net/) recommends environment-based configuration, reproducible releases and treating processes as disposable. Validate required values at startup. Keep real secrets in the provider's secret store, not a public repository. Apply database migrations through an explicit, reviewed step; understand compatibility during rolling releases.
+
+              **Infrastructure as Code**, or IaC, describes resources in versioned files. **Terraform** providers map resource declarations to a target API. `terraform plan` proposes changes; `terraform apply` executes a reviewed plan. Terraform state maps declared objects to resource identities and can contain sensitive values. Protect it and enable remote locking for shared work.
+
+              A simple local state file is adequate for a disposable lab. Shared environments normally need remote state, encryption, access controls and locking. Never edit live resources silently and expect state to match. Variables make plans reusable; modules group related resources. Neither feature prevents destructive changes: read the plan for replacements and data loss.
+
+              DNS should point to the deployed HTTPS endpoint. Certificates must cover the hostname and be renewed. Managed hosting may provision certificates when domain settings are correct. Plan health checks, startup behavior and rollback before accepting traffic. Record cost-sensitive resources and a removal procedure.
+
+              ## Worked example
+              The following built-in Terraform resource records configuration without creating billable cloud services:
+
+              ```hcl
+              variable "service_name" { default = "demo-api" }
+              terraform_data "service_config" {
+                input = { name = var.service_name, database_private = true }
+              }
+              output "config" { value = terraform_data.service_config.output }
+              ```
+
+              `terraform plan` shows creation. A later apply records it in state. This example is configuration practice, not a web deployment.
+
+              ## Common mistakes
+              - Applying without reading replacements or cost implications.
+              - Committing a real Terraform state file containing secrets.
+              - Assuming a DNS change provisions a certificate.
+
+              ## Key terms
+              **Drift** — divergence between declared and observed resources.
+              **State** — Terraform's record of managed objects.
+              **Variable** — a configurable plan input.
+              **Module** — a reusable resource group.
+              **Migration** — a controlled database schema change.
+
+              ## Check your understanding
+              Why does state deserve protection even when the HCL contains no secrets? What must you review before replacing a database resource?
+
+              ## Further reading
+              Use [Terraform documentation](https://developer.hashicorp.com/terraform/docs) and [Render documentation](https://render.com/docs) to check provider-specific settings and pricing. [AWS documentation](https://docs.aws.amazon.com/) and [Google Cloud documentation](https://cloud.google.com/docs) are alternative official references.
+          - slug: lab
+            kind: lab
+            title: Make a reviewed Terraform plan without cloud charges
+            summary: Practise declarative configuration, state and a reviewed plan using only built-in local resources.
+            duration_min: 60
+            resources:
+              - label: Terraform documentation
+                url: https://developer.hashicorp.com/terraform/docs
+                kind: link
+            content_md: |-
+              ## Goal
+              Create, change and remove a harmless Terraform configuration without cloud accounts, providers or billable resources. This is an IaC exercise, not a deployment of an API or database.
+
+              ## Before you start
+              Install Terraform using the official installation instructions. Use a disposable directory and an installed version supported by the configuration. Allow 60 minutes. Terraform state and plan files stay local. Read installation and provider-version guidance first; check licensing and costs for the tools you use.
+
+              ## Steps
+              1. **Create `main.tf`.** Save this built-in configuration:
+
+              ```hcl
+              terraform {
+                required_version = ">= 1.6.0"
+              }
+              variable "service_name" {
+                type    = string
+                default = "demo-api"
+              }
+              terraform_data "service_config" {
+                input = {
+                  name             = var.service_name
+                  database_private = true
+                  https_required   = true
+                }
+              }
+              output "service_config" {
+                value = terraform_data.service_config.output
+              }
+              ```
+
+              Expected: no cloud provider or credentials appear. The resource records a declarative configuration, not real HTTPS infrastructure.
+
+              2. **Format and validate.** Run `terraform fmt` and `terraform validate`. Expected: formatting succeeds and the configuration is valid. Read any version error instead of changing required_version casually.
+
+              3. **Create a plan.** Run `terraform plan -out=tfplan`. Expected: one built-in resource planned for creation and the three configuration fields shown. No cloud API request is made.
+
+              4. **Apply the reviewed plan.** Run `terraform apply tfplan`. Expected: one resource added. Inspect `terraform show` and `terraform state list`; the latter prints the resource address. State contains the input, so protect it even in this simple case.
+
+              5. **Make and review a change.** Change only the variable default to `demo-api-v2`. Run `terraform plan`. Expected: an in-place update to the built-in resource, not a database replacement. Compare the two names before applying with the same plan command.
+
+              6. **Protect local files and clean up.** Add `.terraform*`, `terraform.tfstate*` and `tfplan` to your local `.gitignore`. Commit the HCL and generated lock file in a real project; do not commit local state or a saved plan containing sensitive values. Run `terraform destroy -auto-approve`. Expected: the local resource is removed. Delete only your disposable lab directory afterwards.
+
+              ## Expected result
+              You can explain which values belong in variables, configuration, state and outputs. You also know why plan output requires review.
+
+              ## Stretch challenge
+              Add an input variable for a future remote-state bucket. Keep it unset and do not create paid infrastructure. Describe encryption, access and locking requirements in the assessment instead.
+
+              ## Troubleshooting
+              - Terraform missing: follow the official installation steps for your operating system.
+              - Version rejected: install a supported version or adjust the requirement deliberately.
+              - Existing state in a new directory: stop and inspect the path; never copy production state into a lab.
+
+              ## Safety and ethics
+              Do not add cloud credentials or run apply against an unknown workspace. Production plans may reveal secrets, destructive replacements and spending implications.
+          - slug: assessment
+            kind: assessment
+            title: Infrastructure as Code deployment plan
+            summary: Design a small web-and-database stack with reviewable plans, safe state and cleanup.
+            duration_min: 60
+            resources:
+              - label: Terraform documentation
+                url: https://developer.hashicorp.com/terraform/docs
+                kind: link
+              - label: Render documentation
+                url: https://render.com/docs
+                kind: link
+            content_md: |-
+              ## Task brief
+              Design a low-cost deployment for a public API and private database. You may use a PaaS or cloud VM, but no paid deployment is required. Create a valid Terraform plan using local built-in resources or a free-tier blueprint, clearly separating that demonstration from the proposed cloud stack.
+
+              ## What to deliver
+              1. A link to your repository with versioned HCL or a provider blueprint and setup instructions.
+              2. An architecture diagram showing DNS, HTTPS endpoint, app, private database, secret store and backups.
+              3. A dry-run plan or validated blueprint and an explanation of its resource and cost boundaries.
+              4. A state-protection design covering encryption, access, locking and recovery if state is lost.
+              5. A promotion and rollback checklist, including migration compatibility and deletion protection where supported.
+
+              Do not run destructive changes or apply to an unfamiliar account. Redact account identifiers and secrets from evidence.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Architecture | 20% | Responsibilities and trust boundaries are clear | Main components are shown | Private data is exposed or missing |
+              | IaC quality | 25% | Inputs, outputs and review steps are coherent | Valid but partly manual | No reproducible configuration |
+              | State safety | 20% | Protects state and explains recovery | Basic safeguards | Secrets or public state are ignored |
+              | Cost control | 15% | Documents billing and removal risks | Basic estimate caveats | Unbounded resource claims |
+              | Release safety | 20% | Handles migrations, health and rollback | Basic deployment plan | Deploys without verification |
+
+              ## Self-check before submitting
+              Does apply match a reviewed plan? Would deleting the stack delete persistent data? Does local plan success prove cloud deployment success? Are credentials and billing accounts absent from evidence?
+
+              ## Reflection
+              What is the smallest change that would make this plan unsafe? Explain how the workflow should detect and block it.
+        quiz:
+          title: Cloud deployment and IaC module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does Terraform state primarily map?
+              explanation_md: State maps declared resources to actual resource identities and attributes, and may contain sensitive data.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Declared resources to real resource identities
+                  correct: true
+                - label: User passwords to DNS TTLs
+                  correct: false
+                - label: Images to container processes
+                  correct: false
+            - kind: true_false
+              prompt_md: A reviewed plan is still required when the configuration contains no real credentials.
+              explanation_md: Plan review can reveal destructive replacements, resource cost changes and other operational effects even without secrets.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: true
+                - label: "False"
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which controls are appropriate for shared Terraform state?
+              explanation_md: Encrypted storage, limited access and locking protect sensitive state and coordinate concurrent changes.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Encrypted remote state
+                  correct: true
+                - label: Restricted access
+                  correct: true
+                - label: Locking for shared work
+                  correct: true
+                - label: A public repository without review
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which action should happen before applying an infrastructure plan?
+              explanation_md: Inspect changes, replacements, dependencies, permissions and cost-sensitive resources before execution.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Review changes and replacement risks
+                  correct: true
+                - label: Skip review when validate passes
+                  correct: false
+                - label: Assume DNS creates a certificate
+                  correct: false
+            - kind: single_choice
+              prompt_md: What should you inspect when a database resource would be replaced?
+              explanation_md: Replacement can cause data loss, downtime or billing effects. Review the cause, migration and recovery options before applying.
+              bloom: analyze
+              difficulty: hard
+              options:
+                - label: Replacement cause and data recovery options
+                  correct: true
+                - label: Only the dashboard colour scheme
+                  correct: false
+                - label: Only the app test count
+                  correct: false
+      - slug: observability
+        title: Monitoring, logging and incident basics
+        summary: Add health endpoints, structured logs and a runbook before introducing a managed telemetry stack. Connect observations to an operational objective.
+        objectives:
+          - Distinguish metrics, logs and traces.
+          - Explain probe roles and SLI/SLO definitions.
+          - Write an actionable runbook and recovery plan.
+        estimated_minutes: 240
+        standards:
+          - url: https://prometheus.io/docs/
+            name: Prometheus documentation
+          - url: https://grafana.com/docs/
+            name: Grafana documentation
+          - name: Google SRE principles
+            url: https://sre.google/books/
+            note: Service objectives, monitoring and incident learning guide reliability practice.
+        lessons:
+          - slug: concept
+            kind: concept
+            title: Observe services and prepare incident response
+            summary: Connect health checks, metrics, logs, traces and runbooks to an operational objective.
+            duration_min: 25
+            resources:
+              - label: OpenTelemetry documentation
+                url: https://opentelemetry.io/docs/
+                kind: link
+              - label: Prometheus documentation
+                url: https://prometheus.io/docs/
+                kind: link
+              - label: Grafana documentation
+                url: https://grafana.com/docs/
+                kind: link
+            content_md: |-
+              ## Learning objectives
+              - Compare metrics, logs and traces.
+              - Explain health probes and a basic service-level objective.
+              - Design an actionable alert and incident runbook.
+
+              ## Why this matters
+              An application can respond with HTTP 200 while serving errors or using too much memory. Operating a service requires evidence about its behavior, not only a green build. You need a defined response when measurements deteriorate.
+
+              ## Core concepts
+              **Metrics** are numeric measurements such as request count, error rate and latency. Use bounded labels; do not label every user or request ID. **Logs** are event records. Structured JSON logs make fields filterable. **Traces** connect work across services with a trace identifier and spans. Logs and traces can contain sensitive data, so redact payloads and credentials.
+
+              **OpenTelemetry** provides vendor-neutral APIs, SDKs and tooling for telemetry. It is not a required replacement for every monitoring platform. **Prometheus** commonly scrapes application or exporter metrics and evaluates alert rules. **Grafana** can visualize data from configured sources; the source must be installed and reachable. Adding a dashboard does not add metrics collection.
+
+              A **liveness probe** detects a process that cannot recover through restart. A **readiness probe** determines whether a process should receive traffic. A **startup probe** allows a slow application to initialise without premature liveness failures. Avoid making liveness depend on every downstream service, which can restart a healthy application during a database outage.
+
+              A **service-level indicator**, or SLI, measures a service outcome. A **service-level objective**, or SLO, sets its target over a window. For example, a target of 99.9% successful requests is different from a target of 99.9% uptime. Define the denominator, excluded requests and measurement boundary explicitly. An **error budget** is the permitted shortfall implied by that SLO.
+
+              Alerts should identify a meaningful symptom and a response. An alert for every transient spike creates fatigue. Combine symptom alerts with targeted resource alerts where useful. A **runbook** explains how to validate the signal, contain impact, recover and escalate. On-call ownership, escalation routes and rollback authority should be explicit. A **postmortem** documents timeline, contributing conditions, detection gaps and corrective work. Review systems and decisions, not individuals.
+
+              ## Worked example
+              A structured log could be:
+
+              ```json
+              {"timestamp":"2026-01-01T10:00:00Z","service":"api","event":"request_complete","method":"GET","route":"/health","status":200,"duration_ms":12,"request_id":"demo-123"}
+              ```
+
+              The fields support aggregation without storing a user's payload. A dashboard can show request rate, error ratio and latency. The runbook says: inspect health and recent deployment, check database connectivity, then restore the last known good release if symptoms persist. Never restart blindly before collecting evidence.
+
+              ## Common mistakes
+              - Logging full authorization headers.
+              - Using p95 as a user maximum; it is a percentile, not a guarantee.
+              - Creating alerts without an owner or response.
+
+              ## Key terms
+              **Span** — a traced unit of work.
+              **SLI** — a measured service outcome.
+              **SLO** — an outcome target and window.
+              **Runbook** — an operational response procedure.
+              **Postmortem** — a learning record of an incident.
+
+              ## Check your understanding
+              Which probe should decide traffic admission? Why might a database outage be better handled by degradation than repeated restarts?
+
+              ## Further reading
+              Read [OpenTelemetry documentation](https://opentelemetry.io/docs/), [Prometheus documentation](https://prometheus.io/docs/) and [Grafana documentation](https://grafana.com/docs/).
+          - slug: lab
+            kind: lab
+            title: Add structured logs, health checks and a runbook
+            summary: Observe a loopback-only service and write a response procedure grounded in evidence.
+            duration_min: 60
+            resources:
+              - label: Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+              - label: OpenTelemetry documentation
+                url: https://opentelemetry.io/docs/
+                kind: link
+            content_md: |-
+              ## Goal
+              Inspect machine-readable request logs and health responses, then create a runbook that distinguishes an application failure from a dependency failure.
+
+              ## Before you start
+              Use Python 3 with standard-library HTTP tools and curl. Allow 60 minutes. The lab binds only to loopback port 8767. Do not use production data or paid monitoring services. The service below is a local observability model, not a full tracing installation.
+
+              ## Steps
+              1. **Create `observed_service.py`.** Save and read this script:
+
+              ```python
+              from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+              import json
+              import time
+              import uuid
+
+              class Handler(BaseHTTPRequestHandler):
+                  def do_GET(self):
+                      started = time.monotonic()
+                      healthy = self.path.split("?")[0] == "/health"
+                      body = {"status": "ok"} if healthy else {"error": "not found"}
+                      payload = json.dumps(body).encode() + b"
+              "
+                      self.send_response(200 if healthy else 404)
+                      self.send_header("Content-Type", "application/json")
+                      self.end_headers()
+                      self.wfile.write(payload)
+                      print(json.dumps({
+                          "timestamp": time.time(),
+                          "service": "observed-api",
+                          "event": "request_complete",
+                          "method": self.command,
+                          "route": self.path.split("?")[0],
+                          "status": 200 if healthy else 404,
+                          "duration_ms": round((time.monotonic() - started) * 1000, 2),
+                          "request_id": str(uuid.uuid4())
+                      }), flush=True)
+
+              if __name__ == "__main__":
+                  server = ThreadingHTTPServer(("127.0.0.1", 8767), Handler)
+                  print("Listening on http://127.0.0.1:8767", flush=True)
+                  try:
+                      server.serve_forever()
+                  except KeyboardInterrupt:
+                      pass
+                  finally:
+                      server.server_close()
+              ```
+
+              Expected: one JSON log per request, with a generated request identifier and no user payload.
+
+              2. **Start it.** Run `python3 -u observed_service.py`. Expected: a loopback listening message. Leave this terminal open; interrupt it only after the checks.
+
+              3. **Generate requests.** In another terminal run:
+
+              ```bash
+              curl -sS -o /tmp/observed-health.json -w '%{http_code}
+              ' http://127.0.0.1:8767/health
+              curl -sS -o /tmp/observed-missing.json -w '%{http_code}
+              ' http://127.0.0.1:8767/missing
+              ```
+
+              Expected: 200 then 404, and two structured log records. Check the response files contain only status objects. Delete those exact temporary files when finished.
+
+              4. **Measure and explain.** Inspect the server's logs. Calculate the simple error ratio as one 404 response divided by two responses: 0.5 for this sample. This small sample is not a production SLO measurement. Explain which requests count and why synthetic failures must not be silently removed.
+
+              5. **Write `RUNBOOK.md`.** Include the owning team placeholder, service URL, success signals, recent-deployment check, logs to inspect, safe recovery action, escalation contact and rollback decision. Use headings: Signal, Validate, Contain, Recover, Verify, Escalate. For this exercise, stop the process rather than restarting it blindly. Record a recovery verification request.
+
+              6. **Write the alert contract.** Define a symptom such as repeated 5xx responses, an observation window, owner and runbook link. Do not send the alert to an external service. Include the limitation that this demo has no persistent metrics or tracing backend.
+
+              ## Expected result
+              You have reproducible logs, response evidence and a runbook linking a signal to a safe action.
+
+              ## Stretch challenge
+              Add a dependency-health simulation and explain why an unavailable dependency should not always trigger liveness restarts.
+
+              ## Troubleshooting
+              - Address already in use: stop your old lab or choose an unused loopback port.
+              - No log: check PYTHONUNBUFFERED via -u and whether the request reached the process.
+              - curl connection refused: confirm the service is running before changing networking.
+
+              ## Safety and ethics
+              Never log credentials, cookies or request bodies. Protect telemetry access and retention. Do not claim a dashboard or clean error ratio proves availability.
+          - slug: assessment
+            kind: assessment
+            title: Observability plan for a service
+            summary: Connect measurable outcomes, telemetry, health checks and incident handling.
+            duration_min: 60
+            resources:
+              - label: Prometheus documentation
+                url: https://prometheus.io/docs/
+                kind: link
+              - label: Grafana documentation
+                url: https://grafana.com/docs/
+                kind: link
+              - label: OpenTelemetry documentation
+                url: https://opentelemetry.io/docs/
+                kind: link
+            content_md: |-
+              ## Task brief
+              A status API receives intermittent errors during a database failover. The team has an uptime graph but no request-level metrics, trace context or recovery procedure. Create an observability plan before they add monitoring infrastructure.
+
+              ## What to deliver
+              1. A link to your monitoring configuration repository or design document with safe sample health and log code.
+              2. An SLI definition, SLO window, success denominator and example error budget.
+              3. A dashboard and alert plan covering request rate, errors, latency, saturation and selected dependencies.
+              4. A metric, log and trace retention/privacy policy with redaction and access controls.
+              5. A runbook and short postmortem template connecting alerts to diagnosis, escalation, rollback and verification.
+
+              No production data or external paid monitoring service is required. Use local evidence or labelled mock telemetry; say which it is.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Measurement | 25% | SLI and denominator are precise | Basic objective exists | Confuses uptime and request success |
+              | Telemetry | 20% | Signals have clear sources and limits | Main signals are planned | Dashboard without collection |
+              | Health checks | 15% | Liveness, readiness and startup roles are separated | Some separation exists | Dependency outage restarts healthy app |
+              | Incident response | 25% | Alerts, owners, runbook and escalation align | Basic response exists | No actionable procedure |
+              | Privacy and retention | 15% | Redaction and lifecycle controls are practical | Some controls exist | Sensitive payloads are retained |
+
+              ## Self-check before submitting
+              Can you calculate the budget from the formula? Does a p95 latency target describe an average? Are alert labels bounded? Can an on-call learner follow the runbook without guesswork?
+
+              ## Reflection
+              Describe a failure that would look successful to an uptime check. What request-level evidence would reveal it?
+        quiz:
+          title: Monitoring, logging and incident basics module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which signal connects work across services through trace and span identifiers?
+              explanation_md: A trace groups spans representing related work across service boundaries.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Traces
+                  correct: true
+                - label: DNS TTLs
+                  correct: false
+                - label: Container image tags
+                  correct: false
+            - kind: true_false
+              prompt_md: Liveness should depend on every downstream service so one outage always restarts the application.
+              explanation_md: Liveness detects unrecoverable process failure; dependency outages can affect readiness without making every process restart desirable.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: false
+                - label: "False"
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which practices improve operational evidence?
+              explanation_md: Structured fields, bounded metric labels and redaction support useful, safer analysis.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Use structured log fields
+                  correct: true
+                - label: Bound metric label values
+                  correct: true
+                - label: Log authorization headers
+                  correct: false
+                - label: Use a unique user label for every request
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does a readiness probe decide?
+              explanation_md: Readiness controls whether a process is admitted to service; it does not necessarily require all optional dependencies.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: Whether the process should receive traffic
+                  correct: true
+                - label: Whether DNS records expire
+                  correct: false
+                - label: Whether the image is signed
+                  correct: false
+            - kind: single_choice
+              prompt_md: What makes an alert actionable?
+              explanation_md: It has a meaningful symptom, owner, investigation path and safe response linked to a runbook.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: A symptom, owner and runbook-linked response
+                  correct: true
+                - label: Every brief CPU spike with no owner
+                  correct: false
+                - label: A dashboard with no collection source
+                  correct: false
+    exam:
+      title: Intermediate level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: true_false
+          prompt_md: An image tag uniquely guarantees identical bytes on every retrieval.
+          explanation_md: Tags are mutable references. A content digest identifies the image content.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: "True"
+              correct: false
+            - label: "False"
+              correct: true
+        - kind: single_choice
+          prompt_md: What should runtime secrets normally come from?
+          explanation_md: An approved secret store or secret-injection mechanism keeps real secrets separate from source code and images.
+          bloom: apply
+          difficulty: easy
+          options:
+            - label: An approved secret store
+              correct: true
+            - label: A committed Dockerfile
+              correct: false
+            - label: A public log line
+              correct: false
+        - kind: single_choice
+          prompt_md: What does Terraform plan show before apply?
+          explanation_md: A plan proposes resource actions so you can review changes and side effects.
+          bloom: understand
+          difficulty: medium
+          options:
+            - label: Proposed resource changes
+              correct: true
+            - label: A guarantee of zero downtime
+              correct: false
+            - label: Proof that tests passed
+              correct: false
+        - kind: true_false
+          prompt_md: A readiness failure can remove a process from traffic without restarting it.
+          explanation_md: Readiness reflects traffic eligibility. A dependency outage may make a process unready while it remains healthy enough not to restart.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: "True"
+              correct: true
+            - label: "False"
+              correct: false
+        - kind: single_choice
+          prompt_md: Which statement about a 99.9% request-success SLO is correct?
+          explanation_md: It measures success ratio over a defined window, not a blanket uptime promise.
+          bloom: understand
+          difficulty: medium
+          options:
+            - label: It measures success ratio over a defined window
+              correct: true
+            - label: It permits every user to fail once
+              correct: false
+            - label: It measures the number of containers
+              correct: false
+        - kind: single_choice
+          prompt_md: A build passes, but the deployment uses the old image. What evidence is most useful next?
+          explanation_md: Compare the deployed artifact digest or release revision with the approved build artifact.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: Deployed artifact digest and release revision
+              correct: true
+            - label: Only the Git branch name
+              correct: false
+            - label: Only the local cache size
+              correct: false
+        - kind: single_choice
+          prompt_md: A Terraform plan replaces the database with no backups. What is the best response?
+          explanation_md: Block apply, investigate replacement and recovery options, and obtain an explicit risk decision.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Block the apply and review recovery options
+              correct: true
+            - label: Apply immediately because validate passed
+              correct: false
+            - label: Ignore the plan because state exists
+              correct: false
+        - kind: true_false
+          prompt_md: A clean container scan result proves the running application has no exploitable issues.
+          explanation_md: Scanners inspect known components and patterns. Configuration, logic, runtime and detection coverage can still contain risks.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: "True"
+              correct: false
+            - label: "False"
+              correct: true
+  - level: expert
+    title: "Expert: operate with reliability and trust"
+    summary: Operate Kubernetes workloads, set measurable reliability policies and secure artifact promotion. Complete a production-style local capstone without requiring paid cloud resources.
+    outcomes:
+      - text: Apply Kubernetes configuration, SLO policies and artifact inventory practices.
+        bloom: apply
+      - text: Analyze failure boundaries, budget consumption and supply-chain risk.
+        bloom: analyze
+      - text: Evaluate promotion, spending and operational trade-offs.
+        bloom: evaluate
+      - text: Create and demonstrate a reproducible, secure and recoverable service.
+        bloom: create
+    modules:
+      - slug: kubernetes
+        title: Kubernetes fundamentals
+        summary: Run a local API and database with explicit configuration, probes and capacity controls. Diagnose objects rather than guessing from a container exit code.
+        objectives:
+          - Explain the control plane and workload objects.
+          - Deploy a multi-service application to a local cluster.
+          - Design service exposure, configuration and capacity.
+        estimated_minutes: 240
+        standards:
+          - url: https://kubernetes.io/docs/concepts/
+            name: Kubernetes concepts
+          - url: https://kubernetes.io/docs/reference/
+            name: Kubernetes reference
+        lessons:
+          - slug: concept
+            kind: concept
+            title: Kubernetes objects and the reconciliation model
+            summary: Understand declarative workloads, networking, configuration and scheduling before operating a cluster.
+            duration_min: 25
+            resources:
+              - label: Kubernetes concepts
+                url: https://kubernetes.io/docs/concepts/
+                kind: link
+              - label: Kubernetes reference
+                url: https://kubernetes.io/docs/reference/
+                kind: link
+            content_md: |-
+              ## Learning objectives
+              - Explain control-plane responsibilities and reconciliation.
+              - Compare workloads, services and ingress controllers.
+              - Choose resource requests, limits and readiness checks.
+
+              ## Why this matters
+              Kubernetes manages desired state rather than issuing one-off container commands. Its flexibility also makes configuration mistakes easy to propagate. Learn the object contracts before adding autoscaling or a production ingress layer.
+
+              ## Core concepts
+              The **API server** accepts object declarations. **etcd** stores cluster state; **scheduler** selects nodes for pods. Controllers reconcile observed state toward desired state. Nodes run a kubelet and container runtime. kubectl talks to the API, not directly to those nodes. A local disposable cluster is not automatically highly available.
+
+              A **pod** is the scheduled unit and can contain multiple closely coupled containers. A **Deployment** manages replica sets and rolling updates for stateless pods. A **StatefulSet** provides ordered identity and stable storage semantics when a matching service and storage setup are configured. It is not a managed database with automatic backups.
+
+              A **Service** provides a stable virtual endpoint selecting pods by labels. ClusterIP is internal; NodePort and LoadBalancer have additional exposure implications. An **Ingress** describes HTTP routing, but an installed ingress controller must implement it. Installing one or exposing it publicly is not required for a local lab.
+
+              **ConfigMaps** hold nonsecret configuration. **Secrets** carry sensitive data through Kubernetes configuration; base64 encoding is not encryption. Use appropriate encryption-at-rest, RBAC and access controls. Namespaces group names and support permissions, but are not a default network-isolation boundary.
+
+              **Resource requests** inform scheduling. CPU limits can cause throttling; memory limits can cause termination when exceeded. Set requests from measured demand and limits with a clear headroom policy. The **Horizontal Pod Autoscaler** adjusts replicas using supported metrics; install and configure its metrics source first. It cannot repair an unavailable database.
+
+              **Helm** packages and templates manifests. It does not make unsafe configuration safe or guarantee continuous reconciliation. kind, minikube and k3s are local-cluster options with different components and defaults. Inspect events, logs, rollout status and endpoint readiness when diagnosing failures.
+
+              ## Worked example
+              A Deployment has two API replicas, requests of 100 millicores and 128 MiB, a readiness probe on /health and no public host port. A Service selects those replicas. During an update, rollout status helps distinguish desired readiness from a merely created pod. A failed readiness check removes an instance from endpoints rather than proving it should be restarted.
+
+              ## Common mistakes
+              - Running kubectl against an unintended cluster context.
+              - Copying privileged or cluster-admin access into application workloads.
+              - Assuming an HPA adds nodes when the cluster has no capacity.
+
+              ## Key terms
+              **Reconciliation** — controller-driven movement toward desired state.
+              **Selector** — the label-based match for a Service or workload.
+              **Readiness** — eligibility for traffic.
+              **Namespace** — a scoped grouping and access boundary.
+              **HPA** — Horizontal Pod Autoscaler.
+
+              ## Check your understanding
+              What does Ingress not provide without a controller? Why can a StatefulSet need storage and backup work?
+
+              ## Further reading
+              Read [Kubernetes concepts](https://kubernetes.io/docs/concepts/) and [reference documentation](https://kubernetes.io/docs/reference/). Check the installation instructions for your selected local cluster.
+          - slug: lab
+            kind: lab
+            title: Deploy a multi-container application to a local cluster
+            summary: Run an API and Postgres in kind without exposing either service to the public network.
+            duration_min: 60
+            resources:
+              - label: Kubernetes documentation
+                url: https://kubernetes.io/docs/
+                kind: link
+              - label: Kubernetes concepts
+                url: https://kubernetes.io/docs/concepts/
+                kind: link
+            content_md: |-
+              ## Goal
+              Deploy an API and Postgres as two containers in one local pod. Verify readiness and non-root execution without public exposure.
+
+              ## Before you start
+              Reuse the non-root API source and Dockerfile from the container module. Install Docker, kubectl and kind. Reserve two CPUs and four GiB and allow 60 minutes. Network pulls and local use are your responsibility; check any VM charges. No cloud account is needed.
+
+              ## Steps
+              1. **Create and verify the cluster.** Run:
+
+              ```bash
+              kind create cluster --name cloud-devops
+              kubectl config current-context
+              ```
+
+              Expected: `kind-cloud-devops`. Stop if the context is wrong; this disposable cluster is not highly available.
+
+              2. **Build, load and namespace.** From the API project run:
+
+              ```bash
+              docker build -t cloud-devops-api:local .
+              kind load docker-image cloud-devops-api:local --name cloud-devops
+              kubectl create namespace cloud-lab
+              ```
+
+              Expected: the image is available to kind. Reload after rebuilding; Docker images do not automatically enter the cluster.
+
+              3. **Create protected local credentials.** Create an ignored `.env` file with mode `600`. Set `POSTGRES_DB=lab`, `POSTGRES_USER=lab`, a dummy `POSTGRES_PASSWORD` and matching `DATABASE_URL` using host `127.0.0.1` and port `5432`. These are local demo values, not production secrets. Never commit or print the file. Run:
+
+              ```bash
+              kubectl -n cloud-lab create secret generic db-credentials --from-env-file=.env
+              ```
+
+              Expected: no secret values are displayed. Actual deployments need an approved secret store.
+
+              4. **Save app.yaml.** This Deployment contains the two containers in one pod:
+
+              ```yaml
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata: {name: api}
+              spec:
+                replicas: 1
+                selector: {matchLabels: {app: api}}
+                template:
+                  metadata: {labels: {app: api}}
+                  spec:
+                    containers:
+                      - name: api
+                        image: cloud-devops-api:local
+                        imagePullPolicy: IfNotPresent
+                        ports: [{containerPort: 8000}]
+                        envFrom: [{secretRef: {name: db-credentials}}]
+                        readinessProbe:
+                          httpGet: {path: /health, port: 8000}
+                          periodSeconds: 5
+                      - name: db
+                        image: postgres:16-alpine
+                        ports: [{containerPort: 5432}]
+                        envFrom: [{secretRef: {name: db-credentials}}]
+                        readinessProbe:
+                          exec:
+                            command: [pg_isready, -U, lab, -d, lab]
+                          periodSeconds: 5
+              ```
+
+              Expected: no Service or public port. Storage is ephemeral; removing the pod loses data. Do not retain important data here. This shared-pod pattern is a lab exercise, not a production database deployment.
+
+              5. **Deploy and inspect.** Run:
+
+              ```bash
+              kubectl apply -n cloud-lab -f app.yaml
+              kubectl -n cloud-lab rollout status deployment/api --timeout=120s
+              kubectl -n cloud-lab get pods
+              ```
+
+              Expected: the pod becomes ready. If not, inspect `kubectl -n cloud-lab describe pod/api` and `kubectl -n cloud-lab logs deployment/api --tail=30`. Never dump secret values.
+
+              6. **Verify through loopback.** In a second terminal run:
+
+              ```bash
+              kubectl -n cloud-lab port-forward deployment/api 8080:8000 --address 127.0.0.1
+              ```
+
+              From the first terminal request `curl -fsS http://127.0.0.1:8080/health`, `curl -fsS http://127.0.0.1:8080/health/db`, and `kubectl -n cloud-lab exec deployment/api -c api -- id`. Expected: healthy JSON and a non-root UID. Stop forwarding with Ctrl-C.
+
+              7. **Clean up.** Confirm the context, then run `kind delete cluster --name cloud-devops`. Expected: cluster and ephemeral state are removed. Delete only your own lab files and dummy secret file.
+
+              ## Expected result
+              You can explain pod readiness, container-to-container loopback connectivity and safe local verification.
+
+              ## Stretch challenge
+              Add measured API resource requests and limits. Keep one replica: database storage is tied to this pod and is not reliable persistence.
+
+              ## Troubleshooting
+              - `ImagePullBackOff`: check the image name and kind load before registry connectivity.
+              - `CrashLoopBackOff`: inspect events and logs; verify variables without displaying secrets.
+              - `Pending`: inspect requested resources and node allocatable capacity.
+
+              ## Safety and ethics
+              Never expose the demo publicly, use privileged containers or real credentials. Protect kubeconfig.
+
+          - slug: assessment
+            kind: assessment
+            title: Cluster architecture for a small service
+            summary: Design a safe local-cluster deployment and explain its capacity and failure boundaries.
+            duration_min: 60
+            resources:
+              - label: Kubernetes concepts
+                url: https://kubernetes.io/docs/concepts/
+                kind: link
+              - label: Kubernetes reference
+                url: https://kubernetes.io/docs/reference/
+                kind: link
+            content_md: |-
+              ## Task brief
+              Design a local Kubernetes cluster for an API, worker and database supporting a public-status dashboard. A worker sends noncritical notifications. The team has one development node and wants a path to a future managed cluster. No real production deployment is required.
+
+              ## What to deliver
+              1. A link to your architecture repository with labelled workload, Service, namespace and configuration diagrams.
+              2. A reviewed manifest set distinguishing Deployment, StatefulSet, ConfigMap, Secret references, probes and default ClusterIP exposure.
+              3. A resource table with measured or explicitly estimated requests, limits and capacity assumptions.
+              4. A failure matrix for node pressure, unavailable database, failed rollout and ingress-controller absence.
+              5. An HPA, storage and upgrade plan explaining what the local cluster does not yet provide.
+
+              Do not create privileged workloads, public ports or real secrets. Redact kubeconfig and account data.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Object design | 25% | Workloads and service contracts fit their roles | Main objects are coherent | Incorrect selectors or state model |
+              | Capacity | 20% | Requests, limits and bottlenecks are justified | Basic estimates exist | HPA assumed to add unlimited capacity |
+              | Configuration | 20% | Secrets, namespaces and exposure controls are clear | Some safeguards exist | Secrets or unsafe ports are exposed |
+              | Failure handling | 25% | Covers loss, readiness and recovery paths | Basic failure table exists | Restarts used for every problem |
+              | Upgrade and storage | 10% | Documents local limitations and future requirements | Some limitations are noted | Treats local cluster as production HA |
+
+              ## Self-check before submitting
+              Can the scheduler place the workloads? Is the database storage backed up? Does Ingress require an installed controller? What happens when the worker queue or database is unavailable?
+
+              ## Reflection
+              Which managed-cluster feature would you adopt first, and what operational obligation would it still leave with you?
+        quiz:
+          title: Kubernetes fundamentals module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What creates a Service endpoint for ready pods?
+              explanation_md: Service selectors match pods, and endpoint membership is driven by readiness; a Service alone does not guarantee backend health.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Readiness and matching selectors
+                  correct: true
+                - label: Any image tag
+                  correct: false
+                - label: A database backup
+                  correct: false
+            - kind: true_false
+              prompt_md: Kubernetes Secret data is encrypted merely because it is stored in a Secret object.
+              explanation_md: Base64 encoding is not encryption. Encryption-at-rest, RBAC and access controls must be configured appropriately.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: false
+                - label: "False"
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which controls belong in a safe local deployment?
+              explanation_md: Private ClusterIP services, a non-root API runtime and protected secret references reduce exposure.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Use default ClusterIP services
+                  correct: true
+                - label: Run the API as non-root
+                  correct: true
+                - label: Protect secret references
+                  correct: true
+                - label: Publish the database on a public port
+                  correct: false
+            - kind: single_choice
+              prompt_md: What must be installed before an Ingress resource can route HTTP?
+              explanation_md: Ingress is an API contract implemented by an ingress controller; the controller must be present and configured.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: An ingress controller
+                  correct: true
+                - label: A public database port
+                  correct: false
+                - label: A Git tag only
+                  correct: false
+            - kind: single_choice
+              prompt_md: The HPA cannot add pods because requested resources exceed node capacity. What should you inspect?
+              explanation_md: The scheduler needs allocatable capacity or another compatible placement change. Autoscaling cannot create missing nodes by itself.
+              bloom: analyze
+              difficulty: hard
+              options:
+                - label: Node allocatable capacity and pending reasons
+                  correct: true
+                - label: Only the application README
+                  correct: false
+                - label: Only the database TTL
+                  correct: false
+      - slug: reliability
+        title: SRE and reliability engineering
+        summary: Turn outcomes into objectives and add bounded resilience, incident command and change control. The lab produces a policy before any operational drill.
+        objectives:
+          - Define outcome-based SLIs, SLOs and error budgets.
+          - Bound retries, deadlines and idempotent operations.
+          - Create incident and change-management procedures.
+        estimated_minutes: 240
+        standards:
+          - url: https://sre.google/books/
+            name: Google SRE books
+          - name: Google SRE principles
+            url: https://sre.google/sre-book/table-of-contents/
+            note: Reliability objectives and incident learning guide operational decisions.
+        lessons:
+          - slug: concept
+            kind: concept
+            title: Reliability objectives and resilience engineering
+            summary: Use measurable objectives, bounded failure handling and explicit change controls.
+            duration_min: 25
+            resources:
+              - label: Google SRE books
+                url: https://sre.google/books/
+                kind: link
+              - label: Prometheus documentation
+                url: https://prometheus.io/docs/
+                kind: link
+            content_md: |-
+              ## Learning objectives
+              - Define SLIs, SLOs and error budgets precisely.
+              - Explain timeouts, retries, backoff, circuit breakers and idempotency.
+              - Plan safe resilience tests and incident command.
+
+              ## Why this matters
+              Adding replicas does not fix an overloaded database or a retry storm. Reliability engineering starts with the user-visible outcome and a measured budget. Resilience mechanisms must have limits, observable effects and recovery paths.
+
+              ## Core concepts
+              An **SLI** measures service behavior. An **SLO** is a target and measurement window. An **SLA** is a contractual commitment; it is not the same as an internal target. Measure successful requests divided by eligible requests, with explicit handling of invalid requests and missing samples. Pure process uptime can miss partial failures.
+
+              The **error budget** is the allowed failure fraction times the window. If an SLO permits 0.1% failure, a failure fraction of 0.3% consumes three times the budget rate, called a **burn rate** of three. Burn rate is observed error fraction divided by budget fraction. A short burst may not exhaust a long-window budget, while sustained failures can. Define fast and slow alerts around user impact.
+
+              **Capacity planning** uses expected load, measured resource use and headroom. Test a representative workload and identify the bottleneck. Scaling the API cannot fix database connection exhaustion. Plan for degraded capacity, node loss and recovery demand, not only average traffic.
+
+              Use **timeouts** with a deadline that fits the caller's remaining budget. **Retries** need bounded attempts, exponential backoff and jitter to avoid synchronized storms. Retry only safe operations or requests with server-supported idempotency. A **circuit breaker** limits calls to a failing dependency and probes recovery; it must avoid dropping urgent work invisibly.
+
+              **Idempotency** means repeated operations have the same intended effect. A checkout request can use a server-validated idempotency key stored transactionally with its result. The same key with different payloads must be rejected or handled by a documented contract. A client UUID alone does not implement the protection.
+
+              **Chaos testing** introduces a controlled failure to test a hypothesis. Start in an isolated environment, bound duration and blast radius, record expected observations and provide an abort path. Test recovery as well as failure. **Incident command** assigns one coordinator, operational responders and communications. Preserve evidence and use explicit escalation.
+
+              **Change management** links reviewed releases to health gates, canaries and rollback criteria. A freeze can protect a fragile service during an incident, but should have exceptions and a defined end. A **postmortem** records contributing conditions, timeline, detection and corrective actions. The error-budget policy should describe when to slow risky changes, who approves exceptions and what recovery takes priority. These are policies, not guarantees.
+
+              ## Worked example
+              For a 30-day window of 2,592,000 seconds, a 99.9% target permits 2,592 seconds of equivalent failure, or 43.2 minutes. If the service receives 100,000 requests and fails 150, its error fraction is 0.0015. Dividing by the 0.001 budget fraction gives burn rate 1.5. Partial errors consume budget without a complete outage.
+
+              ## Common mistakes
+              - Retrying indefinitely without deadlines.
+              - Calling an uptime percentage a request-success SLO.
+              - Running chaos experiments on shared systems without permission.
+
+              ## Key terms
+              **Error budget** — allowed shortfall over a window.
+              **Burn rate** — failure rate relative to the budget rate.
+              **Idempotency** — repeat-safe operation semantics.
+              **Backoff** — waiting between retry attempts.
+              **Incident commander** — the coordinator of response.
+
+              ## Check your understanding
+              What does burn rate 2 mean? Why is a circuit breaker not enough without a recovery probe and telemetry?
+
+              ## Further reading
+              Use [Google SRE books](https://sre.google/books/) and [Prometheus documentation](https://prometheus.io/docs/) when translating objectives into measurement and alerts.
+          - slug: lab
+            kind: lab
+            title: Define SLOs and an error-budget policy
+            summary: Calculate a service budget and translate it into reviewable release and incident rules.
+            duration_min: 60
+            resources:
+              - label: Google SRE books
+                url: https://sre.google/books/
+                kind: link
+            content_md: |-
+              ## Goal
+              Define request-success objectives for a small API, compute equivalent failure time and decide when risky releases should pause.
+
+              ## Before you start
+              Use Python 3, a calculator and a disposable service scenario. Allow 60 minutes. Do not change a real production system or introduce faults into shared infrastructure. This is a policy-design lab, not a load test.
+
+              ## Steps
+              1. **Write the measurement contract.** Create `slo.md`. Define an API read endpoint as successful when it returns a valid response within the agreed latency target and HTTP status contract. Exclude malformed client requests explicitly. Record the measurement source, window and sampling gaps. Expected: a success ratio with a denominator, not a vague uptime claim.
+
+              2. **Compute the budget.** Use a 30-day window and targets of 99.9% and 99.5%. Run:
+
+              ```python
+              window_seconds = 30 * 24 * 60 * 60
+              for target in [0.999, 0.995]:
+                  budget_seconds = window_seconds * (1 - target)
+                  print(target, budget_seconds, round(budget_seconds / 60, 2))
+              ```
+
+              Expected: 2,592 seconds or 43.2 minutes for 99.9%, and 12,960 seconds or 216 minutes for 99.5%. These are equivalent failure allowances, not promised outage windows. Partial errors consume the budget without total downtime.
+
+              3. **Measure burn.** Imagine 100,000 eligible requests and 150 failures in a selected observation interval. Calculate error_fraction = 150 / 100,000 and budget_fraction = 1 - 0.999. Run `print(error_fraction / budget_fraction)`. Expected: 1.5. Explain that this short interval is not the same as consuming the whole 30-day budget.
+
+              4. **Set response thresholds.** Choose a slow-burn threshold and an independent fast-burn condition. For each, record the interval, data source, owner, response and false-positive review. Proposed thresholds must have a rationale; do not copy a universal threshold as a guarantee. Expected: alerts identify user impact and an actionable runbook, not every isolated error.
+
+              5. **Write the policy.** Add an error-budget section: when to stop normal risky releases, when to allow reliability-only fixes, who can approve an exception, how long exceptions last and when normal changes resume. Include restoration of service and data integrity ahead of ordinary delivery targets. Expected: an operator can make a bounded decision during an incident.
+
+              6. **Add an incident drill.** Define a local database-unavailable simulation, expected API observations, a restoration step and acceptance checks. Do not execute it on a production cluster. Expected: a rollback/restore decision is linked to observed evidence.
+
+              7. **Review before submitting.** Have a colleague compare your definition and policy. Check window rollover, missing samples, alert ownership and the distinction between SLO, SLA and error budget. Expected: no hidden denominator or unlimited exception path.
+
+              ## Expected result
+              You have a concise measurement contract and an approved-style release policy. You can calculate budget consumption rather than rely on an uptime percentage.
+
+              ## Stretch challenge
+              Calculate a 99.95% budget and compare the trade-off with your 99.9% target. Explain what additional verification or recovery work the stricter target requires.
+
+              ## Troubleshooting
+              - Unexpected percentage: remember 99.9% means a 0.001 budget fraction, not 0.009.
+              - Budget looks huge: convert seconds to minutes and state the window.
+              - Missing evidence: choose a supported data source before finalizing the alert.
+
+              ## Safety and ethics
+              Do not inject faults without scope and permission. Do not hide failed requests to improve a reported number. Policies are not replacement for technical safeguards.
+          - slug: assessment
+            kind: assessment
+            title: Reliability design for a checkout API
+            summary: Turn user outcomes into SLOs, bounded resilience patterns and incident-ready decisions.
+            duration_min: 60
+            resources:
+              - label: Google SRE books
+                url: https://sre.google/books/
+                kind: link
+              - label: PostgreSQL documentation
+                url: https://www.postgresql.org/docs/
+                kind: link
+            content_md: |-
+              ## Task brief
+              A checkout API calls a payment dependency and stores orders in Postgres. Users sometimes submit a request twice, and a dependency outage can trigger a retry storm. Design reliability without changing a live payment system or using real customer data.
+
+              ## What to deliver
+              1. A link to your reliability-design repository with an architecture and request-state diagram.
+              2. SLI/SLO definitions, window, denominator and example error-budget calculations for read and checkout outcomes.
+              3. A timeout, retry, backoff, circuit-breaker and idempotency design with explicit bounds and observable effects.
+              4. A capacity and degraded-mode plan for database pressure and dependency failure.
+              5. An incident command, change-freeze/exception policy and isolated chaos-test plan with recovery checks.
+
+              Use synthetic requests and placeholders. No production credentials or real payments are needed.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Objectives | 20% | Outcome-based SLIs and budgets are coherent | Basic targets exist | Uptime substituted for success |
+              | Resilience | 25% | Bounds, deadlines and safe repeats fit the workflow | Main patterns exist | Unbounded retries or duplicate effects |
+              | Capacity | 20% | Measures bottleneck and degraded headroom | Basic plan exists | Assumes replicas fix every bottleneck |
+              | Incident response | 20% | Command, communications and escalation are clear | Basic response exists | No decision authority |
+              | Change and testing | 15% | Hypotheses, abort and recovery are explicit | Basic drill exists | Faults run without scope |
+
+              ## Self-check before submitting
+              Can an expired deadline prevent unnecessary work? Can two identical checkout requests create one order? Is the idempotency record transactionally consistent with the order? Does recovery remove the test fault and verify health?
+
+              ## Reflection
+              Explain a trade-off between avoiding duplicate effects and accepting temporary errors. Which user communication would make that trade-off clear?
+        quiz:
+          title: SRE and reliability engineering module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What is burn rate equal to?
+              explanation_md: Burn rate is observed error fraction divided by the SLO budget fraction.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Observed error fraction divided by budget fraction
+                  correct: true
+                - label: Number of deployed replicas
+                  correct: false
+                - label: DNS TTL in seconds
+                  correct: false
+            - kind: true_false
+              prompt_md: A 99.9% request-success SLO guarantees each individual request will succeed.
+              explanation_md: The SLO describes a measured ratio over a window, not an individual request guarantee.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: false
+                - label: "False"
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which practices make retries safer?
+              explanation_md: Bounded attempts, jittered backoff and deadlines prevent storms and wasted work.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Bound retry attempts
+                  correct: true
+                - label: Use backoff and jitter
+                  correct: true
+                - label: Respect a caller deadline
+                  correct: true
+                - label: Retry forever
+                  correct: false
+            - kind: single_choice
+              prompt_md: What must a checkout idempotency design do?
+              explanation_md: It must durably and transactionally coordinate the request key, result and order effects, rejecting conflicting reuse.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Coordinate the key and effects transactionally
+                  correct: true
+                - label: Trust an arbitrary client string without storage
+                  correct: false
+                - label: Retry without checking stored results
+                  correct: false
+            - kind: single_choice
+              prompt_md: When should normal risky releases pause under a budget policy?
+              explanation_md: Define explicit exhaustion and burn conditions, exceptions and approval authority, then prioritize restoration and data integrity.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: According to explicit exhaustion and burn rules
+                  correct: true
+                - label: Whenever one request is slow
+                  correct: false
+                - label: Only after customers leave
+                  correct: false
+      - slug: devsecops-cost
+        title: DevSecOps, supply chain and cost
+        summary: Connect least-privilege delivery, artifact evidence, policy gates and accountable spending. The final lesson integrates these controls in a capstone.
+        objectives:
+          - Explain SBOM, provenance, signature verification and secrets management.
+          - Design bounded promotion and policy-as-code gates.
+          - Evaluate cost ownership, lifecycle charges and cleanup.
+        estimated_minutes: 240
+        standards:
+          - url: https://www.nist.gov/cyberframework
+            name: NIST Cybersecurity Framework 2.0
+          - url: https://owasp.org/www-project-application-security-verification-standard/
+            name: OWASP ASVS
+          - url: https://docs.github.com/en/actions
+            name: GitHub Actions documentation
+        lessons:
+          - slug: concept
+            kind: concept
+            title: Secure the delivery chain and govern cost
+            summary: Combine least privilege, artifact trust, policy checks and accountable resource spending.
+            duration_min: 25
+            resources:
+              - label: NIST Cybersecurity Framework 2.0
+                url: https://www.nist.gov/cyberframework
+                kind: link
+              - label: OWASP ASVS
+                url: https://owasp.org/www-project-application-security-verification-standard/
+                kind: link
+              - label: GitHub Actions documentation
+                url: https://docs.github.com/en/actions
+                kind: link
+            content_md: |-
+              ## Learning objectives
+              - Design security checks across source, build, deploy and runtime.
+              - Explain SBOMs, artifact signing and least-privilege identities.
+              - Plan promotion, tagging, budgets and cost review.
+
+              ## Why this matters
+              A successful deployment can still use an unapproved image, expose secrets or spend beyond its budget. Security and cost controls belong in the delivery contract, not in a final checklist after release.
+
+              ## Core concepts
+              **DevSecOps** integrates security into the change lifecycle. Check dependencies, containers and deployment configuration. Run scanners in CI and on scheduled refreshes of vulnerability data. Set severity and exploitability policies with owners, exceptions and expiry. A scanner result is evidence about known components, not proof of safety.
+
+              An **SBOM**, software bill of materials, describes components and versions. A **signature** lets a verifier check an artifact's authenticity against a trusted identity. Provenance records how and where it was built. Signing does not mean an artifact has no vulnerabilities. Pin reviewed dependencies, action revisions and image digests; avoid rebuilding different bytes in each environment. A registry retention policy should keep approved and recoverable artifacts.
+
+              Cloud **IAM** grants identities permissions. Use separate build and deploy roles, short-lived workload identity or OIDC where supported, and resource/environment scopes. Avoid long-lived credentials in repository files. Separate production approval from a runner that can change every environment. Least privilege includes read and deployment rights, not just secret access.
+
+              A **secrets manager** such as Vault can provide centrally controlled access, auditing and supported dynamic credentials. It is not a reason to put secret values in build logs or container images. Plan rotation, startup refresh and failure behavior.
+
+              **Policy as code** expresses allowed resources, exposure, image origins and required controls as automated checks. Policies need maintained rule versions, tests and exception handling. Combine automated gates with human risk decisions. **Promotion** moves the same reviewed artifact through environments after checks. Rollback should reference the previous approved artifact and migration compatibility.
+
+              **Cost optimization** starts with resource tagging, budget alerts and an inventory of owners. Review utilization and service limits before right-sizing. Forecast expected spending and identify fixed charges as well as usage charges. Spot or preemptible capacity trades availability for price; reserved commitments trade flexibility for discounts. Provider terms change, so verify them before choosing. Stopping an app may leave disks, logs, caches or databases billable. Document deletion and retention separately.
+
+              ## Worked example
+              A release pipeline produces a digest, tests it, scans it, records an SBOM, signs it and requests production approval. Production verifies the signer, scans policy and deployment configuration before using that digest. Budget alerts route to an owner, while an actual-cost review distinguishes missing tags from legitimate resource use. Do not invent prices: calculate from the selected provider's rate card and units.
+
+              ## Common mistakes
+              - Treating a signature as a vulnerability rating.
+              - Giving production credentials to an untrusted test runner.
+              - Stopping compute while ignoring persistent storage charges.
+
+              ## Key terms
+              **SBOM** — a component inventory.
+              **Provenance** — build origin and process evidence.
+              **IAM** — identity and access management.
+              **Policy as code** — versioned automated constraints.
+              **Promotion** — movement of an approved artifact.
+
+              ## Check your understanding
+              Why should verification include both signer and policy? What must you inspect before claiming a stack can be removed without further charges?
+
+              ## Further reading
+              Use [NIST CSF 2.0](https://www.nist.gov/cyberframework), [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) and [GitHub Actions documentation](https://docs.github.com/en/actions) to design reviewable controls. Provider cost and identity details belong in [AWS documentation](https://docs.aws.amazon.com/) or [Google Cloud documentation](https://cloud.google.com/docs).
+          - slug: lab
+            kind: lab
+            title: Inventory artifacts and define a zero-spend cost contract
+            summary: Record reproducible artifact identity, document security evidence and create reviewable cost tags.
+            duration_min: 60
+            resources:
+              - label: OWASP ASVS
+                url: https://owasp.org/www-project-application-security-verification-standard/
+                kind: link
+              - label: Docker documentation
+                url: https://docs.docker.com/
+                kind: link
+            content_md: |-
+              ## Goal
+              Review a local artifact, prepare supply-chain evidence and define a zero-spend budget contract. Do not deploy cloud resources.
+
+              ## Before you start
+              Use the cloud-devops-api:local image and source files from the container lab, Docker and Python 3. Scanners and signing tools are optional. Allow 60 minutes. Use synthetic evidence; never include credentials or customer data.
+
+              ## Steps
+              1. **Inspect and create evidence.** In a disposable project copy run `mkdir supply-chain`. Review the Dockerfile, requirements, application and tests. Expected: a list of components, version pins and patch owners.
+
+              2. **Record artifact identity.** Run:
+
+              ```bash
+              docker image inspect --format '{{.Id}}' cloud-devops-api:local
+              docker image history cloud-devops-api:local
+              ```
+
+              Expected: an image ID and build layers. Never save secret build arguments. A local ID is not a registry digest or signature; verify a digest after registry push.
+
+              3. **Create a source-hash manifest.** Save and run `make_manifest.py` from the project root:
+
+              ```python
+              import hashlib
+              import json
+              from pathlib import Path
+
+              files = {}
+              for name in ["app.py", "requirements.txt", "Dockerfile"]:
+                  files[name] = hashlib.sha256(Path(name).read_bytes()).hexdigest()
+              manifest = {
+                  "artifact": "cloud-devops-api:local",
+                  "source_files": files,
+                  "review_owner": "learner-placeholder",
+                  "environment": "local-demo",
+                  "budget_limit": 0
+              }
+              Path("supply-chain/manifest.json").write_text(
+                  json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+              print("Source-hash manifest, not an SBOM")
+              ```
+
+              Expected: reproducible source hashes. This is not a component SBOM or proof of authenticity.
+
+              4. **Produce component evidence.** Use an installed SBOM tool for the image, preserving its version. Run an installed vulnerability scanner with JSON output and a severity policy. Expected: component and vulnerability evidence. If tools are unavailable, mark the step blocked; never invent results or claim the review passed. Inspect evidence for embedded secrets.
+
+              5. **Document trust gaps.** Record dependency pins, image digest, signer/provenance verification, scan freshness, patch ownership and exception expiry. Expected: unperformed controls are clearly labelled, including missing signing and registry verification.
+
+              6. **Define the budget contract.** Add project, environment, owner, cost-center and zero budget_limit tags. Create a planned-resource table with service, plan, expected usage, fixed/usage charge categories, budget owner and deletion/retention policy. Expected: all resources are local; no purchases or unbounded jobs are created. Identify persistent state separately from compute.
+
+              7. **Verify reproducibility.** Rerun the manifest script unchanged. Expected: identical hashes. Change one source line in a disposable copy and confirm its hash changes. Keep an approved evidence link for assessment; clean up only your own files.
+
+              ## Expected result
+              You can distinguish source hashes, image IDs, registry digests, SBOMs and signatures, and explain the budget boundary.
+
+              ## Stretch challenge
+              In CI, retain the approved digest and component evidence and require verification before promotion. Do not grant the runner broad production access.
+
+              ## Troubleshooting
+              - Missing registry digest: explain the local-only limitation; do not invent one.
+              - Changed hash: inspect source changes and line endings.
+              - Scanner unavailable: document the blocked control and installation plan.
+
+              ## Safety and ethics
+              Do not publish sensitive scans. Signing, policy gates and budgets are separate controls; none proves security or zero lifetime cost.
+
+          - slug: assessment
+            kind: assessment
+            title: Secure promotion and cost-governance plan
+            summary: Design a gated release chain with accountable environments, artifacts and spending.
+            duration_min: 60
+            resources:
+              - label: NIST Cybersecurity Framework 2.0
+                url: https://www.nist.gov/cyberframework
+                kind: link
+              - label: OWASP ASVS
+                url: https://owasp.org/www-project-application-security-verification-standard/
+                kind: link
+              - label: GitHub Actions documentation
+                url: https://docs.github.com/en/actions
+                kind: link
+            content_md: |-
+              ## Task brief
+              A team promotes a containerised API from test to production through CI/CD. It has one long-lived cloud credential and no artifact inventory or spending tags. Design a safer release chain without deploying paid infrastructure or granting broad access to a lab runner.
+
+              ## What to deliver
+              1. A link to your repository containing pipeline design, least-privilege permission tables and policy-as-code examples or documented checks.
+              2. A supply-chain plan covering lockfiles, image digests, scanning, SBOM, signature/provenance verification and patch exceptions.
+              3. A secrets and IAM design describing approved stores, short-lived identities, rotation and environment separation.
+              4. A promotion/rollback procedure using the same approved artifact with health gates and migration compatibility.
+              5. A cost inventory with ownership tags, budget alert logic, right-sizing review and deletion/retention rules.
+
+              Use local or mocked evidence and no real cloud secrets. Mark controls not demonstrated clearly.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Identity and secrets | 20% | Scopes, lifetime and separation are justified | Basic controls exist | Broad credentials or secret logs |
+              | Artifact trust | 20% | SBOM, signer, digest and policy checks align | Some evidence is planned | Signature confused with safety |
+              | Promotion | 20% | Immutable release, approval and rollback are coherent | Basic path exists | Different unreviewed builds per environment |
+              | Policy enforcement | 15% | Automated and human decisions have ownership | Basic gates exist | No exception or test process |
+              | Cost governance | 20% | Tags, usage and lifecycle costs are accounted for | Basic budget plan exists | Unbounded spend or retained charges ignored |
+              | Communication | 5% | A reviewer can follow evidence and risk | Minor gaps | Unclear control claims |
+
+              ## Self-check before submitting
+              Can the test runner change production without approval? Does production verify the actual approved signer and digest? Are scan exceptions time-bound? Would deleting the app also delete the database? Are real costs distinguished from placeholders?
+
+              ## Reflection
+              Which control would you adopt first because it reduces multiple risks? Explain its remaining blind spot.
+          - slug: capstone
+            kind: project
+            title: Deploy and operate a production-style service
+            summary: Build, secure, deploy and rehearse recovery of a small service entirely within a disposable local environment.
+            duration_min: 150
+            resources:
+              - label: 12-factor app
+                url: https://12factor.net/
+                kind: link
+              - label: Google SRE books
+                url: https://sre.google/books/
+                kind: link
+              - label: OWASP ASVS
+                url: https://owasp.org/www-project-application-security-verification-standard/
+                kind: link
+            content_md: |-
+              ## Capstone brief
+              Build a small delivery-status API with Postgres. Operators should publish status updates and authorised users should read them. Demonstrate the full lifecycle from architecture and infrastructure code to CI/CD, observable operation, security review and an incident simulation. Production-style means applying production discipline, not exposing this local exercise as a live public service.
+
+              ## Context and users
+              The service helps a small team report maintenance and service availability. Use synthetic data only: no customer identities, payment data or real incident secrets. An operator creates an update with service name, status, message and timestamp. A reader lists recent updates or fetches one by identifier. A local-only bearer token protects writes; a placeholder token is injected through a secret mechanism. If you add an HTML interface, make labels explicit, keyboard operation clear, focus visible and status understandable without colour alone. The rubric applies accessibility to any UI and to readable documentation.
+
+              ## Requirements
+              ### Functional
+              Provide health endpoints, validated status updates, deterministic list ordering and a recent-updates limit. Return consistent JSON errors. Use private database access and loopback-only API verification. Maintain test fixtures and startup checks. Document how an unavailable database affects responses.
+
+              ### Deployment and infrastructure
+              Use a containerised API and database. Version deployment configuration in the repository. Use Terraform with the Kubernetes provider against disposable kind, or provide validated render.yaml with Terraform configuration for supported nonpaid stack metadata. No paid cloud apply is required. Include namespace, workloads, Services, resource requests/limits, readiness and secret references. Make the reproducible setup and cleanup steps explicit.
+
+              ### Delivery
+              Add CI checks for tests, static checks and configuration validation. Produce a reviewed image, retain its digest and component evidence. Request minimal workflow permissions. Use approval or documented gates before promotion. Pin dependencies and action revisions appropriately; maintain patch and exception ownership.
+
+              ### Reliability and security
+              Define read and write SLIs/SLOs with a window and denominator. Provide a budget policy and a local dashboard or bounded telemetry view. Record logs without secrets. Document scan results and unresolved risks; implement or clearly label missing signing and policy controls. Use least privilege, a local-only boundary and no hardcoded real credentials. Verify that database failure affects readiness rather than forcing endless restarts.
+
+              ## Milestones
+              1. **Requirements and architecture — 60 minutes.** Define endpoints, user roles, trust boundaries and one architecture decision record. Choose measurable success criteria before implementation.
+              2. **Application and IaC — 120 minutes.** Build the API, tests, image and database deployment. Recreate a disposable environment from documented code and commands.
+              3. **CI/CD and artifact evidence — 60 minutes.** Run checks, retain the release digest and scan/SBOM evidence, and document a verification and rollback gate.
+              4. **Monitoring and runbook — 90 minutes.** Add health and structured logs, a dashboard view or mock panel plan, SLO definitions and a runbook. Record expected signals.
+              5. **Incident simulation and presentation — 90 minutes.** Perform an isolated database outage, capture response, restore service, verify checks and prepare a short demo. Complete project work beyond the 150-minute lesson needs additional scheduled time.
+
+              ## Deliverables
+              1. A repository link with application, tests, Dockerfile, deployment code and reproducible setup/cleanup instructions.
+              2. Architecture diagram and short decisions covering database choice, exposure, scaling and rollback.
+              3. CI configuration and release evidence showing the approved artifact identity, checks and security limitations.
+              4. SLI/SLO/budget policy, telemetry plan, dashboard evidence and a complete runbook.
+              5. An incident timeline, postmortem and presentation link showing simulated failure, recovery and remaining risks.
+
+              ## Evaluation rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Architecture and users | 15% | Requirements, decisions and trust boundaries align | Main design is coherent | Unclear contract or unsafe exposure |
+              | IaC and deployment | 20% | Reproducible build, configuration and cleanup | Works with minor manual gaps | Cannot recreate the environment |
+              | CI/CD and artifacts | 15% | Reviewed digest and bounded promotion evidence | Basic tests and gates exist | Unreviewed artifacts or excessive permissions |
+              | Reliability | 20% | Measured objectives, runbook and recovered drill | Basic SLO and recovery exist | No evidence or unsafe recovery |
+              | Security | 20% | Least privilege, secret handling and honest risk review | Main controls exist | Secret exposure or missing critical safeguards |
+              | Accessibility and documentation | 10% | Accessible UI/docs and clear decision records | Mostly readable and usable | Missing labels, inaccessible evidence or unclear steps |
+
+              ## Presentation
+              Prepare an eight-minute demonstration: architecture and users in two minutes; deploy and test the approved artifact in three minutes; show an isolated failure and verified recovery in two minutes; explain one trade-off and one remaining risk in one minute. Include a text-based evidence index and captions for recorded media. Do not show secret files, account tokens or private telemetry.
+
+              ## Tips for success
+              Work in small, reviewable increments. Record assumptions and actual evidence rather than claiming controls you have not performed. Timebox the build and prioritise safe recovery over unnecessary features. Keep real spend at zero, inspect resource lifecycle and clean up only the exact disposable environment you created. Use synthetic requests, verify the cluster context and maintain an abort path for the incident drill. Ask for expert review of the draft commands and service contracts before adapting them to real infrastructure.
+        quiz:
+          title: DevSecOps, supply chain and cost module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does an SBOM describe?
+              explanation_md: An SBOM inventories software components and their versions; it is not a signature or vulnerability-free guarantee.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Software components and versions
+                  correct: true
+                - label: Guaranteed zero vulnerabilities
+                  correct: false
+                - label: A cloud billing invoice
+                  correct: false
+            - kind: true_false
+              prompt_md: Signing an artifact proves it is free of vulnerabilities.
+              explanation_md: Signing supports authenticity verification. Vulnerability status is a separate finding about components and configuration.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: false
+                - label: "False"
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which practices strengthen promotion?
+              explanation_md: Digest-pinned approval, verification of trusted signer and policy checks keep the same reviewed artifact while limiting unauthorized release.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Pin the approved artifact digest
+                  correct: true
+                - label: Verify the trusted signer
+                  correct: true
+                - label: Check release policy
+                  correct: true
+                - label: Give every runner production administrator access
+                  correct: false
+            - kind: single_choice
+              prompt_md: What should you inspect before declaring a stack cleanup complete?
+              explanation_md: Review persistent disks, logs, caches, databases and retention policy as well as compute.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: All persistent and lifecycle-charge resources
+                  correct: true
+                - label: Only the web-process name
+                  correct: false
+                - label: Only the last deployment timestamp
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which is a sound reason to use short-lived deployment identity?
+              explanation_md: Short-lived scoped identities reduce standing credential exposure and limit the impact of a compromised runner.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Reduce standing credentials and limit blast radius
+                  correct: true
+                - label: Remove the need to review permissions
+                  correct: false
+                - label: Guarantee artifacts are signed automatically
+                  correct: false
+    exam:
+      title: Expert level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: true_false
+          prompt_md: A Kubernetes Deployment is a stateless workload controller, not a managed database backup service.
+          explanation_md: Deployment manages replicated pods. Database persistence and recovery need separate design and verification.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: "True"
+              correct: false
+            - label: "False"
+              correct: true
+        - kind: single_choice
+          prompt_md: What request-failure fraction does a 99.9% SLO permit at its limit?
+          explanation_md: The permitted error fraction is 0.001 over the defined measurement window.
+          bloom: apply
+          difficulty: easy
+          options:
+            - label: "0.001"
+              correct: true
+            - label: "0.01"
+              correct: false
+            - label: "0.999"
+              correct: false
+        - kind: single_choice
+          prompt_md: Why are resource requests important to scheduling?
+          explanation_md: Requests inform the scheduler about a pod's resource needs for placement.
+          bloom: understand
+          difficulty: medium
+          options:
+            - label: They inform schedulable resource needs
+              correct: true
+            - label: They create database backups
+              correct: false
+            - label: They prove every endpoint is healthy
+              correct: false
+        - kind: true_false
+          prompt_md: An SBOM and an artifact signature prove different properties and require separate verification.
+          explanation_md: An SBOM describes components; a signature supports authenticity. Neither proves absence of vulnerabilities.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: "True"
+              correct: true
+            - label: "False"
+              correct: false
+        - kind: single_choice
+          prompt_md: Which response is best when a retry storm increases dependency load?
+          explanation_md: Bound retries, add backoff with jitter, respect deadlines and consider a circuit breaker while restoring dependency health.
+          bloom: evaluate
+          difficulty: medium
+          options:
+            - label: Bound retries and reduce load safely
+              correct: true
+            - label: Increase attempts without limits
+              correct: false
+            - label: Restart the database without evidence
+              correct: false
+        - kind: single_choice
+          prompt_md: What does an HPA need when pending pods exceed node capacity?
+          explanation_md: Additional compatible capacity or placement changes are needed; an HPA cannot provision missing cluster capacity by itself.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: Allocatable capacity or another placement plan
+              correct: true
+            - label: Only more replicas declared
+              correct: false
+            - label: Only a new application tag
+              correct: false
+        - kind: single_choice
+          prompt_md: A gate verifies a trusted signer but accepts any component version. What risk remains?
+          explanation_md: Signed artifacts can still contain vulnerable or unapproved components. Promotion needs component evidence and policy as well as signer verification.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Unapproved or vulnerable components can pass
+              correct: true
+            - label: Signing automatically prevents every vulnerability
+              correct: false
+            - label: SLO calculations become unnecessary
+              correct: false
+        - kind: true_false
+          prompt_md: A local production-style demonstration is ready for real users once tests and port forwarding work.
+          explanation_md: A local exercise does not establish durable storage, ingress security, backups, capacity, telemetry access or production ownership. Complete those controls before real deployment.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: "True"
+              correct: false
+            - label: "False"
+              correct: true

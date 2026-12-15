@@ -1,0 +1,2835 @@
+# Data Engineering & SQL — draft learning program for expert review.
+slug: data-engineering-sql
+title: Data Engineering & SQL
+category: Data & AI
+accent: '#62e7ff'
+icon: DE
+tagline: Design reliable data pipelines and query them with confidence.
+summary: Learn to model data, write dependable SQL, and operate batch and streaming pipelines. Start with relational foundations, move into performance and orchestration, and finish by designing a governed platform with automated quality checks and a recovery runbook.
+description_md: |
+  ## Who this is for
+  This program is for aspiring data engineers, analysts moving into engineering, and developers who need to understand data systems beyond a single application database.
+
+  ## What you will learn
+  You will design constrained schemas, join and aggregate data correctly, tune PostgreSQL queries, build repeatable ELT jobs, model analytical data with dbt, and reason about Kafka-based streaming systems. You will also learn how to test data, investigate incidents, manage access, and control operating costs.
+
+  ## How it works
+  Each module combines a concept lesson, a hands-on lab, and a submitted assessment. The beginner and intermediate levels end with exams. The expert level ends with a production-style capstone that uses synthetic data and local services.
+
+  ## Certificates and assessment
+  Complete the required lessons and assessments, and meet the published passing threshold of 70% on quizzes and level exams. Level and program certificates recognise academy completion; they are not accredited qualifications or substitutes for external industry certifications.
+
+  ## Draft content pending expert review
+  This is published draft content awaiting expert review. Technology examples use PostgreSQL, Python, DuckDB, dbt, Airflow concepts, and Kafka. Commands and SQL are explained so you can inspect what runs rather than depend on a black box.
+prerequisites:
+  - Basic computer literacy
+  - Comfort using a terminal
+  - Some Python helpful for intermediate level
+standards:
+  - name: Bloom's revised taxonomy
+    url: https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/
+    note: Outcomes and questions use remember, understand, apply, analyze, evaluate, and create.
+  - name: DAMA-DMBOK (data management)
+    url: https://www.dama.org/cpages/body-of-knowledge
+    note: Used as a framework for data modeling, quality, integration, security, and governance.
+  - name: CRISP-DM (data mining methodology)
+    url: https://www.ibm.com/docs/en/spss-modeler/saas?topic=dm-crisp-help-overview
+    note: Business understanding, data preparation, evaluation, and deployment inform pipeline projects.
+  - name: 12-factor app
+    url: https://12factor.net/
+    note: Applied to explicit dependencies, environment configuration, reproducible runs, and observable logs.
+  - name: GDPR principles
+    url: https://gdpr.eu/
+    note: Data minimisation, purpose limitation, security, and deletion responsibilities inform platform design.
+  - name: ACM Computing Curricula 2023
+    url: https://csed.acm.org/
+    note: Curriculum mapping draws on data management, systems, security, and computing practice areas.
+estimated_hours: 130
+status: published
+badges: []
+levels:
+  - level: beginner
+    title: 'Beginner: relational foundations'
+    summary: Build a small relational database, answer reporting questions, and model an e-commerce domain. You learn why keys, types, and join rules affect the meaning of results.
+    outcomes:
+      - text: Identify keys, data types, and the difference between SQL schema and data statements.
+        bloom: understand
+      - text: Apply SELECT, joins, aggregation, and basic window functions to reporting questions.
+        bloom: apply
+      - text: Create a normalized schema with primary keys, foreign keys, and validation constraints.
+        bloom: create
+    modules:
+      - slug: relational-model-and-sql-basics
+        title: Relational model and SQL basics
+        summary: Learn how tables represent entities and how SELECT, data types, NULL, and DDL/DML express precise data operations.
+        objectives:
+          - Explain tables, rows, keys, and candidate keys.
+          - Filter, sort, and limit rows with typed PostgreSQL values.
+          - Create and change tables, insert records, and distinguish NULL from empty values.
+        estimated_minutes: 135
+        standards:
+          - name: Bloom's revised taxonomy
+            note: Understand data meaning, apply SQL syntax, and create a constrained table.
+          - name: ACM Computing Curricula 2023
+            note: Relational foundations connect to data modeling and query languages.
+        lessons:
+          - slug: relational-model-and-sql-basics-concept
+            kind: concept
+            title: Tables, keys, and the meaning of a row
+            summary: Understand relational structure, PostgreSQL types, NULL semantics, and the difference between schema and data operations.
+            duration_min: 25
+            resources:
+              - label: 'PostgreSQL SQL reference'
+                url: https://www.postgresql.org/docs/current/sql.html
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain the purpose of a table, primary key, and candidate key.
+              - Use SELECT with WHERE, ORDER BY, and LIMIT without confusing filtering with projection.
+              - Create a table and insert rows with PostgreSQL types and constraints.
+
+              ## Why this matters
+              A row should represent a clearly defined thing: a sale, a customer, or a product. If a column mixes several meanings, later queries become ambiguous. Start with the business question, then choose columns and rules that preserve its answer.
+
+              ## Core concepts
+              A relation is a set of tuples in relational theory. In PostgreSQL, a table stores rows and columns, and a SELECT result can contain duplicate rows unless you remove them. A row has values for defined columns; an empty table has no rows, but still has a schema.
+
+              A primary key uniquely identifies a row and cannot contain NULL. A candidate key is a set of columns whose values uniquely identify a row and contain no NULL. You may choose one candidate key as the primary key. An identity column supplies generated values, but uniqueness still requires a primary-key or unique constraint.
+
+              A type defines permitted values and operations. Choose numeric for money rather than binary floating point. A text type accepts strings; NOT NULL rejects missing values. A CHECK constraint can require a numeric amount to be non-negative. Constraints protect meaning even when a future application contains a bug.
+
+              WHERE filters rows. SELECT chooses the columns in the output. ORDER BY orders that output, and LIMIT restricts its row count. Without ORDER BY, row order is not promised. Use a stable tie-breaker such as the primary key when ordering equal values.
+
+              NULL means an unknown or inapplicable value. It is not zero and not an empty string. Comparisons with NULL generally produce unknown, which WHERE does not accept. Use IS NULL or IS NOT NULL. An aggregate such as AVG ignores NULL inputs. That is different from replacing NULL with zero before aggregation.
+
+              DDL changes schema: CREATE, ALTER, and DROP. DML changes data: INSERT, UPDATE, and DELETE. A schema change can invalidate an application query, so treat it as a coordinated change rather than a routine data edit.
+
+              ## Worked example
+              This example creates a small sales table and inserts two completed sales.
+
+              ```sql
+              CREATE TABLE sales (
+                sale_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                region text NOT NULL,
+                amount numeric(12, 2) NOT NULL CHECK (amount >= 0),
+                sold_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP
+              );
+              INSERT INTO sales (region, amount)
+              VALUES ('North', 10.00), ('South', 20.00);
+              SELECT region, amount FROM sales
+              WHERE amount >= 20
+              ORDER BY amount DESC, sale_id
+              LIMIT 1;
+              ```
+
+              The result has one row: South and 20.00. The limit is safe here because the table contains only two seed rows.
+
+              ## Common mistakes
+              - Treating a unique email as a primary key without deciding whether email is optional.
+              - Assuming a missing region is an empty string.
+              - Forgetting a tie-breaker when ordering values that may be equal.
+
+              ## Key terms
+              - **Schema:** The defined columns, types, and constraints of a table.
+              - **Candidate key:** A non-null unique identifier for a row.
+              - **Projection:** Selecting particular columns from a relation.
+              - **Predicate:** A condition that evaluates to true, false, or unknown.
+              - **DML:** Statements that change stored data.
+
+              ## Check your understanding
+              Why does WHERE amount <> 20 omit an unknown amount? Which constraint prevents a negative sale amount even if an application skips its own validation?
+
+              ## Further reading
+              Read the [PostgreSQL SQL reference](https://www.postgresql.org/docs/current/sql.html). Use the official documentation matching your installed server version.
+          - slug: relational-model-and-sql-basics-lab
+            kind: lab
+            title: Create and query a sales table
+            summary: Set up a local PostgreSQL instance, insert sample sales, and verify filtering, sorting, and aggregation.
+            duration_min: 60
+            resources:
+              - label: 'PostgreSQL tutorial'
+                url: https://www.postgresql.org/docs/current/tutorial.html
+                kind: link
+            content_md: |
+              ## Goal
+              Run PostgreSQL locally and answer a small sales question with SQL. Record the query and the observed output.
+
+              ## Before you start
+              Allow 60 minutes. Install Docker or use a hosted PostgreSQL service with an SQL console. The commands below create a disposable local development database. Docker must be running.
+
+              ## Steps
+              1. Start PostgreSQL. These credentials are local development examples, not secrets to reuse elsewhere.
+
+              ```bash
+              mkdir -p academy-sql-lab && cd academy-sql-lab
+              docker volume create academy-sql-data
+              docker run -d --name academy-postgres \
+                -e POSTGRES_USER=learner -e POSTGRES_PASSWORD=local-dev-only \
+                -e POSTGRES_DB=academy -p 127.0.0.1:5432:5432 \
+                -v academy-sql-data:/var/lib/postgresql/data postgres:17-alpine
+              docker exec academy-postgres pg_isready -U learner -d academy
+              ```
+
+              Expected: the readiness command prints accepting connections. If the container name exists, use your existing development database instead of creating another.
+
+              2. Create and seed the table. Save this as `setup.sql` and run `docker exec -i academy-postgres psql -U learner -d academy -v ON_ERROR_STOP=1 < setup.sql`.
+
+              ```sql
+              CREATE TABLE sales (
+                sale_id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                region text,
+                amount numeric(12, 2) NOT NULL CHECK (amount >= 0)
+              );
+              INSERT INTO sales (region, amount) VALUES
+                ('North', 10.00), ('South', 20.00), (NULL, 30.00);
+              ```
+
+              Expected: CREATE TABLE and INSERT 0 3. For a fresh lab, the table has three rows.
+
+              3. Save this as `report.sql` and execute it with the same command, replacing `setup.sql`.
+
+              ```sql
+              SELECT region, amount FROM sales
+              WHERE amount >= 20 ORDER BY amount DESC, sale_id;
+              SELECT region, COUNT(*) AS rows, AVG(amount) AS average
+              FROM sales GROUP BY region ORDER BY region NULLS LAST;
+              SELECT COUNT(region) AS known_regions FROM sales;
+              ```
+
+              Expected: the first query returns South and the unknown-region row. The grouped output contains North with average 10, South with average 20, and NULL with average 30. COUNT(region) returns 2, not 3.
+
+              4. Compare `COUNT(*)` with `COUNT(region)`, then write a short explanation. Save the outputs to `results.txt`. Use SELECT queries only for this exercise.
+
+              ## Expected result
+              You have a local sales table, three reproducible queries, and an explanation of why missing region values affect a column count but not a star count.
+
+              ## Stretch challenge
+              Add a completed boolean column, insert one cancelled sale, and report only completed sales. Explain whether cancelled sales should contribute to revenue.
+
+              ## Troubleshooting
+              - **Port 5432 is in use:** use a different host port and matching connection details, or reuse the existing server.
+              - **Password authentication failed:** check that you use the credentials created for this database.
+              - **Relation sales already exists:** use a fresh database or choose another table name; do not rerun CREATE blindly.
+
+              ## Safety and ethics
+              Keep the database bound to localhost. Do not store real customer details or put development passwords into submitted logs.
+          - slug: relational-model-and-sql-basics-assessment
+            kind: assessment
+            title: Sales query and data-meaning review
+            summary: Submit a small set of reporting queries and explain how missing values and constraints affect their interpretation.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A shop exports sales with sale_id, region, amount, status, and sold_at. Region can be NULL. Status is paid, cancelled, or unknown. Your manager wants a repeatable query that returns completed sales of at least 20 currency units, highest amount first.
+
+              ## What to deliver
+              1. A public project or repository link containing `queries.sql` with at least three queries.
+              2. A query for the requested paid-sales report, with a documented tie-breaker.
+              3. A short data dictionary explaining each type, nullability choice, and filtering rule.
+              4. A results file showing sample rows from your own table.
+              5. A note describing one constraint that would prevent an invalid value.
+
+              Use sample data you create yourself. The task is about accurate SQL and interpretation, not real customer data.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Query correctness | 35% | Filtering, ordering, and paid-status rules are correct and stable. | Main query works with a minor documentation gap. | Missing filter or incorrect comparison changes results. |
+              | Data meaning | 25% | Types, keys, and NULL choices are justified. | Most definitions are clear. | Types or missing-value rules are unexplained. |
+              | Reproducibility | 20% | Setup, queries, and sample outputs are included. | Another learner can reproduce most steps. | Queries depend on an unavailable table. |
+              | Explanation | 20% | Constraints and ambiguity are explained accurately. | Basic explanation is adequate. | Explanation contradicts the SQL. |
+
+              ## Self-check before submitting
+              Run every query on a clean sample database. Check that cancelled rows cannot enter the paid report. Confirm the ORDER BY has a deterministic tie-breaker. Keep credentials out of the repository.
+
+              ## Reflection
+              Which business definition was hardest to express as a predicate? Would you change the source data to make that definition clearer?
+        quiz:
+          title: Relational foundations quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which statement describes a primary key in PostgreSQL?
+              explanation_md: A primary key uniquely identifies rows and excludes NULL.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: 'It uniquely identifies rows and is non-null.'
+                  correct: true
+                - label: 'It allows one NULL value per row.'
+                  correct: false
+                - label: 'It is optional metadata with no constraint.'
+                  correct: false
+            - kind: true_false
+              prompt_md: WHERE filters rows, while SELECT determines which columns appear in the result.
+              explanation_md: Filtering and projection are separate operations, although one SQL statement can express both.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which statements are DDL?
+              explanation_md: CREATE TABLE, ALTER TABLE, and DROP TABLE change database schema. INSERT changes data, not the table definition.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'CREATE TABLE'
+                  correct: true
+                - label: 'ALTER TABLE'
+                  correct: true
+                - label: 'DROP TABLE'
+                  correct: true
+                - label: 'INSERT'
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does WHERE amount = 0 do to a row whose amount is NULL?
+              explanation_md: Comparing NULL to zero produces unknown, so WHERE excludes the row.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 'It treats the row as amount zero.'
+                  correct: false
+                - label: 'It excludes the row because the comparison is unknown.'
+                  correct: true
+                - label: 'It includes the row because NULL is smaller than zero.'
+                  correct: false
+            - kind: true_false
+              prompt_md: DELETE removes rows, whereas DROP TABLE removes the table and its defined structure.
+              explanation_md: DELETE is DML, while DROP TABLE is DDL and requires explicit care about dependencies.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+
+      - slug: joins-aggregation-and-window-basics
+        title: Joins, aggregation, and window basics
+        summary: Combine related tables and compute reporting metrics without losing rows or double-counting them.
+        objectives:
+          - Select INNER, LEFT, RIGHT, or FULL joins based on the rows that must survive.
+          - Group data and use COUNT, SUM, AVG, HAVING, and subqueries correctly.
+          - Explain how ROW_NUMBER, RANK, and aggregate windows differ from grouped output.
+        estimated_minutes: 135
+        standards:
+          - name: Bloom's revised taxonomy
+            note: Analyze join cardinality and apply grouping and window functions.
+          - name: DAMA-DMBOK (data management)
+            note: Integration must preserve source meaning and reporting grain.
+        lessons:
+          - slug: joins-aggregation-and-window-basics-concept
+            kind: concept
+            title: Preserve rows while computing meaningful metrics
+            summary: Understand join cardinality, grouped metrics, NULL behavior, and the difference between ranking and aggregate windows.
+            duration_min: 25
+            resources:
+              - label: 'PostgreSQL SELECT reference'
+                url: https://www.postgresql.org/docs/current/sql-select.html
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Choose a join type by identifying which unmatched rows matter.
+              - Compute metrics at the correct grain using GROUP BY and HAVING.
+              - Use ROW_NUMBER, RANK, and SUM OVER without accidentally collapsing detail rows.
+
+              ## Why this matters
+              A join can duplicate rows when one record matches many records. A revenue total can then look larger even though the SQL is syntactically valid. Before writing a query, identify its grain: what does one output row represent?
+
+              ## Core concepts
+              An INNER JOIN keeps matched pairs. A LEFT JOIN keeps all rows from the left input and fills unmatched right-side columns with NULL. A RIGHT JOIN is the mirror image. A FULL JOIN keeps matches and unmatched rows from either side. You can rewrite a right join as a left join by exchanging table order.
+
+              Joins need a correct predicate. `ON orders.customer_id = customer.customer_id` states the relationship. If that relationship is not one-to-one, the output grain changes. Joining orders to order_line produces one row per order line, not one row per order.
+
+              For a LEFT JOIN that must find paid orders, put the paid-status predicate in the ON clause. Moving it to WHERE removes unmatched customers because their status is NULL. This is a common reporting error, not a harmless stylistic choice.
+
+              GROUP BY collapses rows into groups. Every selected non-aggregate expression must be grouped or functionally dependent on a grouped primary key. PostgreSQL permits the latter, but explicit grouping is easier to review. Use HAVING to filter groups after aggregation, not to replace row filtering in WHERE.
+
+              COUNT(*) counts rows. COUNT(column) counts non-null values. SUM ignores NULL values and returns NULL when there are no non-null inputs. COALESCE(SUM(amount), 0) can express a zero total for a customer with no paid orders. That zero is an intentional business choice.
+
+              A window function computes across related rows without collapsing them. PARTITION BY defines groups, and ORDER BY defines the window order. ROW_NUMBER assigns a unique sequence within each partition. RANK gives tied rows the same rank and leaves gaps after a tie. SUM OVER adds a total alongside each detail row.
+
+              ## Worked example
+              Suppose customer contains three rows and orders contains three paid rows, two for customer 1 and one for customer 2. This query ranks paid order totals within each customer.
+
+              ```sql
+              SELECT o.order_id, o.customer_id, o.total_amount,
+                ROW_NUMBER() OVER (
+                  PARTITION BY o.customer_id
+                  ORDER BY o.total_amount DESC, o.order_id
+                ) AS amount_rank
+              FROM orders o WHERE o.status = 'paid';
+              ```
+
+              Customer 1 has ranks 1 and 2. Customer 2 has rank 1. The output still contains three detail rows. Replacing ROW_NUMBER with RANK would give equal ranks to tied amounts.
+
+              ## Common mistakes
+              - Counting order-line rows as orders without DISTINCT or a different grouping strategy.
+              - Filtering a LEFT JOIN in WHERE and converting it into an inner join unintentionally.
+              - Applying a window and then grouping again without noticing the output grain.
+
+              ## Key terms
+              - **Grain:** The meaning of one output row.
+              - **Cardinality:** The number of rows produced by a relationship or join.
+              - **Aggregate:** A value computed from a group of rows.
+              - **Partition:** A subset of rows used within a window.
+              - **Tie:** Equal values that may need an explicit ordering rule.
+
+              ## Check your understanding
+              Which query keeps customers with no orders? Why might COUNT(o.order_id) differ from COUNT(*)?
+
+              ## Further reading
+              Use the [PostgreSQL SELECT reference](https://www.postgresql.org/docs/current/sql-select.html) for join, grouping, and window clauses.
+          - slug: joins-aggregation-and-window-basics-lab
+            kind: lab
+            title: Join customers and orders to compute KPIs
+            summary: Create customers and orders, preserve customers without paid orders, and verify customer-level revenue and ranking.
+            duration_min: 60
+            resources:
+              - label: 'PostgreSQL SELECT reference'
+                url: https://www.postgresql.org/docs/current/sql-select.html
+                kind: link
+            content_md: |
+              ## Goal
+              Produce a customer-level paid-order report, including customers with no paid orders. Verify the count and revenue against known seed data.
+
+              ## Before you start
+              Allow 60 minutes. Use the PostgreSQL setup from the first lab, or your own development database. Run all commands as a learner role that can create these lab tables.
+
+              ## Steps
+              1. Save `joins-setup.sql` and execute it using `docker exec -i academy-postgres psql -U learner -d academy -v ON_ERROR_STOP=1 < joins-setup.sql`.
+
+              ```sql
+              CREATE TABLE customer (
+                customer_id integer PRIMARY KEY,
+                customer_name text NOT NULL
+              );
+              CREATE TABLE orders (
+                order_id integer PRIMARY KEY,
+                customer_id integer NOT NULL REFERENCES customer(customer_id),
+                status text NOT NULL CHECK (status IN ('paid', 'cancelled')),
+                total_amount numeric(12, 2) NOT NULL CHECK (total_amount >= 0),
+                order_date date NOT NULL
+              );
+              INSERT INTO customer VALUES (1, 'Ada'), (2, 'Ben'), (3, 'Cy');
+              INSERT INTO orders VALUES
+                (101, 1, 'paid', 10.00, DATE '2026-01-01'),
+                (102, 1, 'paid', 20.00, DATE '2026-01-02'),
+                (103, 2, 'cancelled', 30.00, DATE '2026-01-03');
+              ```
+
+              Expected: three customers and three orders. Only two orders are paid.
+
+              2. Save and run this `kpis.sql` file with the same psql command.
+
+              ```sql
+              WITH totals AS (
+                SELECT c.customer_id, c.customer_name,
+                  COUNT(o.order_id) AS paid_orders,
+                  COALESCE(SUM(o.total_amount), 0) AS revenue
+                FROM customer c
+                LEFT JOIN orders o ON o.customer_id = c.customer_id
+                  AND o.status = 'paid'
+                GROUP BY c.customer_id, c.customer_name
+              )
+              SELECT *, ROW_NUMBER() OVER (
+                ORDER BY revenue DESC, customer_id
+              ) AS revenue_rank FROM totals;
+              ```
+
+              Expected: Ada has two paid orders and revenue 30; Ben has revenue 0; Cy has revenue 0. Their ranks are 1, 2, and 3 using the tie-breaker.
+
+              3. Save the output and explain why Ben's cancelled order does not appear as paid revenue. Change the ON predicate to WHERE as a temporary experiment and describe the missing customer.
+
+              ## Expected result
+              Your report contains all three customers and one row per customer, with stable ranks and an explanation of the filtered left join.
+
+              ## Stretch challenge
+              Add a second paid order for Ben and use RANK. Explain which customers share a rank and whether gaps appear after a tie.
+
+              ## Troubleshooting
+              - **Column reference is ambiguous:** qualify columns with their table alias, such as `o.order_id`.
+              - **Missing GROUP BY expression:** group every non-aggregate selected column or rewrite the query with a CTE.
+              - **No rows for Cy:** check that the status condition is in ON and that customer is on the left side.
+
+              ## Safety and ethics
+              These names and amounts are synthetic. Do not add addresses, payment details, or real customer records to the lab.
+          - slug: joins-aggregation-and-window-basics-assessment
+            kind: assessment
+            title: Customer KPI reporting pack
+            summary: Submit SQL and evidence for customer revenue, paid-order counts, and a ranked report with documented grain.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A small shop needs a customer report for a weekly review. Include customers with no paid orders. Cancelled orders must not contribute to revenue. Amounts can be equal, so ranking must be deterministic.
+
+              ## What to deliver
+              1. A submitted link to a project or repository containing `report.sql`.
+              2. A paid-order-count query grouped by customer.
+              3. A revenue query that retains customers without paid orders.
+              4. A ranked query using a window function, with a written tie-breaker rule.
+              5. A short verification report comparing results with your seed data.
+
+              Document the output grain as one row per customer. Explain the difference between paid order count and line-item count.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Join semantics | 30% | All customers survive and unmatched rows are explained. | Main join works with a minor edge-case gap. | Cancelled or unmatched rows change the intended report. |
+              | Metric correctness | 30% | Counts, sums, and grain match the seed data. | Metrics mostly match. | Duplicate rows or NULL handling inflate results. |
+              | Window reasoning | 20% | Ranking and ties are explained and verified. | Rank query works but tie documentation is thin. | Rank is nondeterministic or misused. |
+              | Evidence | 20% | SQL, setup, and expected outputs are reproducible. | Most evidence is supplied. | Results cannot be checked. |
+
+              ## Self-check before submitting
+              Add a customer with no orders and rerun the report. Add a cancelled order and confirm the report does not change. Check each customer has exactly one report row. Do not commit connection secrets.
+
+              ## Reflection
+              What does the report grain protect against? Which business metric would you add to detect changes in customer behaviour?
+        quiz:
+          title: Joins and aggregation quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which join retains every left-table row even when there is no match?
+              explanation_md: A LEFT JOIN preserves left rows and uses NULL for unmatched right-side columns.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: 'INNER JOIN'
+                  correct: false
+                - label: 'LEFT JOIN'
+                  correct: true
+                - label: 'FULL JOIN only'
+                  correct: false
+            - kind: true_false
+              prompt_md: A one-to-many join can increase the number of rows in a result.
+              explanation_md: If one left row matches several right rows, each match produces an output row.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which statements about window functions are correct?
+              explanation_md: PARTITION BY scopes the window, while aggregate windows can keep detail rows. An INNER JOIN does not need to collapse every output row.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'PARTITION BY defines a subset of rows for the window.'
+                  correct: true
+                - label: 'An aggregate window can add totals without collapsing detail rows.'
+                  correct: true
+                - label: 'Every window query requires an INNER JOIN.'
+                  correct: false
+            - kind: single_choice
+              prompt_md: Does COUNT(order_id) count an order whose order_id is NULL?
+              explanation_md: COUNT on an expression ignores NULL inputs; COUNT(*) counts rows instead.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 'Yes, it counts every row.'
+                  correct: false
+                - label: 'No, it ignores that NULL identifier.'
+                  correct: true
+                - label: 'Yes, it replaces NULL with zero.'
+                  correct: false
+            - kind: true_false
+              prompt_md: ROW_NUMBER and RANK always produce identical values when two rows have equal ordering values.
+              explanation_md: RANK gives ties equal ranks; ROW_NUMBER assigns distinct sequence numbers.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+
+      - slug: data-modeling-and-normalization
+        title: Data modeling and normalization
+        summary: Translate business entities into constrained relational tables and choose suitable analytical models.
+        objectives:
+          - Explain first, second, and third normal form for a small domain.
+          - Identify primary, foreign, composite, and surrogate keys.
+          - Compare normalized models with star and snowflake schemas.
+        estimated_minutes: 135
+        standards:
+          - name: Bloom's revised taxonomy
+            note: Create a schema by applying modeling rules and evaluating constraints.
+          - name: DAMA-DMBOK (data management)
+            note: Entities, relationships, keys, and integrity rules define the model.
+        lessons:
+          - slug: data-modeling-and-normalization-concept
+            kind: concept
+            title: Model entities before choosing storage layout
+            summary: Learn normal forms, entity relationships, keys, and when analytical models deliberately denormalize.
+            duration_min: 25
+            resources:
+              - label: 'PostgreSQL constraints'
+                url: https://www.postgresql.org/docs/current/ddl-constraints.html
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Translate an e-commerce domain into entities, attributes, and relationships.
+              - Apply first, second, and third normal form to small tables.
+              - Explain fact tables, dimension tables, and the trade-off in star schemas.
+
+              ## Why this matters
+              A database model should represent business rules, not merely copy a spreadsheet. Keys, relationships, and constraints tell readers what can be true. Good models make duplicate or contradictory records harder to create.
+
+              ## Core concepts
+              Begin with entities and cardinality. A customer places many orders; an order contains many products. An order line connects one order to one product and stores quantity. Use a composite primary key on order_id and product_id when the same product may appear only once per order.
+
+              A surrogate key is a generated identifier with no business meaning. An identity primary key is one example. A natural key uses real-world identifying values. Natural keys can change, and a composite key may be necessary. Keep stable identifiers for relationships rather than embedding customer names in every order.
+
+              First normal form requires each attribute to hold an atomic value for the modeled purpose. Do not store a comma-separated product list in one cell. Repeating groups become related rows. Atomic does not mean every text string must be one character; it means the column must not represent multiple independently queried facts.
+
+              Second normal form requires a 1NF table where every non-key attribute depends on the whole candidate key. For an order line with a composite key, quantity depends on both the order and the product. A customer name depends only on the order's customer, so it belongs in customer.
+
+              Third normal form requires 2NF and no transitive dependency from a non-key attribute to another non-key attribute of a candidate key. Product category data should not be repeated on each order line if it is maintained in a separate product or category table. A changing category should not require edits to historical transaction records unless that is an explicit requirement.
+
+              Analytical warehouses often use a star schema. Fact tables contain measurable events and foreign keys, such as sales quantity and revenue. Dimension tables describe those events, such as product and date. A snowflake schema splits dimensions further into related tables. These layouts may repeat small amounts of data for simpler reporting, but consistency and clear definitions still matter.
+
+              ## Worked example
+              Suppose an order has customer_name, product names, and quantities. Split it into customer, product, order_header, and order_line. The header owns customer_id. Each line owns order_id, product_id, and quantity. The relationship is expressed with foreign keys instead of repeating names in every line.
+
+              ## Common mistakes
+              - Declaring a table normalized because it has many columns.
+              - Using a primary key without checking other candidate keys for dependencies.
+              - Treating dimension denormalization as permission to store contradictory facts.
+
+              ## Key terms
+              - **Entity:** A thing with a defined identity in the domain.
+              - **Foreign key:** A reference to a key in another table.
+              - **Fact:** A measurable event or observation.
+              - **Dimension:** Descriptive context for facts.
+              - **Normalization:** Organizing attributes to reduce redundant dependencies.
+
+              ## Check your understanding
+              Which table should own product category? Why might a reporting model repeat a product label while keeping product_id stable?
+
+              ## Further reading
+              Read the [PostgreSQL constraint documentation](https://www.postgresql.org/docs/current/ddl-constraints.html) before implementing your design.
+          - slug: data-modeling-and-normalization-lab
+            kind: lab
+            title: Implement a constrained e-commerce schema
+            summary: Build customers, products, orders, and order lines, then test foreign-key and quantity constraints with failing statements.
+            duration_min: 60
+            resources:
+              - label: 'PostgreSQL constraints'
+                url: https://www.postgresql.org/docs/current/ddl-constraints.html
+                kind: link
+            content_md: |
+              ## Goal
+              Implement an order-line schema whose keys and constraints reject invalid relationships. Prove the rules with expected errors, not only a successful insert.
+
+              ## Before you start
+              Allow 60 minutes. Use your local PostgreSQL development database. These table names are new in this program. You can use another database if these names already exist. On a fresh module database, the generated identifiers below start at 1.
+
+              ## Steps
+              1. Save `model.sql` and execute it with `docker exec -i academy-postgres psql -U learner -d academy -v ON_ERROR_STOP=1 < model.sql`.
+
+              ```sql
+              CREATE TABLE customer (
+                customer_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                email text NOT NULL UNIQUE
+              );
+              CREATE TABLE product (
+                product_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                name text NOT NULL,
+                price numeric(12, 2) NOT NULL CHECK (price >= 0)
+              );
+              CREATE TABLE order_header (
+                order_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+                customer_id bigint NOT NULL REFERENCES customer(customer_id)
+              );
+              CREATE TABLE order_line (
+                order_id bigint NOT NULL REFERENCES order_header(order_id),
+                product_id bigint NOT NULL REFERENCES product(product_id),
+                quantity integer NOT NULL CHECK (quantity > 0),
+                unit_price numeric(12, 2) NOT NULL CHECK (unit_price >= 0),
+                PRIMARY KEY (order_id, product_id)
+              );
+              ```
+
+              Expected: four tables exist with keys and constraints. The order-line composite key is order_id plus product_id.
+
+              2. Seed one customer, one product, one order, and two lines with the same command.
+
+              ```sql
+              INSERT INTO customer (email) VALUES ('demo@example.invalid');
+              INSERT INTO product (name, price) VALUES ('Notebook', 5.00);
+              INSERT INTO order_header (customer_id) VALUES (1);
+              INSERT INTO order_line (order_id, product_id, quantity, unit_price)
+              VALUES (1, 1, 2, 5.00);
+              SELECT * FROM order_line WHERE order_id = 1;
+              ```
+
+              Expected: one line has quantity 2. Copy actual generated IDs from INSERT output if they differ.
+
+              3. In psql, run a deliberately invalid insert inside a transaction.
+
+              ```sql
+              BEGIN;
+              INSERT INTO order_line (order_id, product_id, quantity, unit_price)
+              VALUES (999, 1, 1, 5.00);
+              ```
+
+              Expected: a foreign-key violation. Run ROLLBACK, then repeat with quantity zero and expect a check-constraint violation.
+
+              4. Draw the relationships and write each constraint's purpose. Save the successful results and both expected errors in `constraint-evidence.txt`.
+
+              ## Expected result
+              Your schema stores quantities once per order-product pair and rejects an unknown order and a non-positive quantity.
+
+              ## Stretch challenge
+              Allow the same product at different prices by adding a line identifier to the key. Explain how historical price preservation differs from replacing the product price.
+
+              ## Troubleshooting
+              - **Duplicate key value:** use a fresh database or new business identifiers; do not change the key without a reason.
+              - **Identity column cannot accept explicit values:** let PostgreSQL generate IDs, or use OVERRIDING SYSTEM VALUE deliberately.
+              - **Expected invalid insert succeeds:** check that you executed the full constraint definitions, not only CREATE TABLE.
+
+              ## Safety and ethics
+              Use synthetic email values. The unique constraint is a rule for this lab, not a complete validation of every possible email address.
+          - slug: data-modeling-and-normalization-assessment
+            kind: assessment
+            title: E-commerce domain model
+            summary: Submit an entity model, constrained SQL schema, and evidence that invalid records are rejected.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A shop sells products through orders. Customers can place multiple orders, and each order contains products with quantities and captured prices. The owner wants one canonical place for customer details and product names, plus a simple reporting view.
+
+              ## What to deliver
+              1. A public project or repository link containing your schema and model notes.
+              2. An entity-relationship description with keys and cardinalities.
+              3. PostgreSQL `schema.sql` with primary keys, foreign keys, nullability, and useful checks.
+              4. An explanation of how 1NF, 2NF, and 3NF apply to your design.
+              5. Evidence of a valid insert and two rejected invalid inserts.
+
+              Choose and document an order-line grain. Explain why captured price belongs to the line rather than being read only from the current product table.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Entity model | 30% | Entities, keys, and relationships match the domain. | Main relationships are clear. | Repeating groups or ambiguous identities remain. |
+              | Normalization | 25% | Dependencies and ownership of attributes are justified. | Forms are mostly explained. | Attributes depend on the wrong entity. |
+              | Constraints | 25% | Keys and checks reject invalid records. | Most required rules are enforced. | Constraints are absent or bypassed. |
+              | Evidence | 20% | Valid and invalid cases are reproducible. | Main cases are shown. | Results do not demonstrate the rules. |
+
+              ## Self-check before submitting
+              Confirm the same product cannot appear twice in one order unless the model explicitly allows separate lines. Check non-negative prices and positive quantities. Test missing required foreign keys. Include setup and sample data without credentials.
+
+              ## Reflection
+              Which design decision could change if orders later support returns? Which historical attribute must remain stable when a master record changes?
+        quiz:
+          title: Modeling and constraints quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does a primary key guarantee?
+              explanation_md: A PostgreSQL primary key requires uniqueness and non-null values.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: 'Uniqueness and no NULL values.'
+                  correct: true
+                - label: 'Uniqueness only, with NULL allowed.'
+                  correct: false
+                - label: 'That no foreign keys can reference it.'
+                  correct: false
+            - kind: true_false
+              prompt_md: Normalization aims to organize attributes and dependencies, not to reject every repeated business value.
+              explanation_md: Separate records can share a business value such as a price; normalization addresses redundant dependencies, not every repetition.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which statements about normalization are correct?
+              explanation_md: First normal form avoids repeating groups. Third normal form addresses transitive dependencies among non-key attributes. A stored derived total is not a universal requirement.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: '1NF addresses repeating groups within attributes.'
+                  correct: true
+                - label: '3NF addresses transitive non-key dependencies.'
+                  correct: true
+                - label: 'Every table must store a derived revenue total.'
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which key best identifies one line in an order that allows each product only once?
+              explanation_md: A composite key of order_id and product_id identifies the line within that business rule.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 'product_id alone'
+                  correct: false
+                - label: 'order_id plus product_id'
+                  correct: true
+                - label: 'unit_price alone'
+                  correct: false
+            - kind: true_false
+              prompt_md: A nullable unique email constraint in PostgreSQL, without NOT NULL, can allow multiple NULL email values.
+              explanation_md: PostgreSQL's ordinary unique constraints do not treat NULL values as equal in this way; multiple NULLs are allowed unless additional rules enforce otherwise.
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+    exam:
+      title: Beginner level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Which clause selects columns from a table result?
+          explanation_md: The SELECT list is projection; WHERE filters rows.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: 'SELECT'
+              correct: true
+            - label: 'WHERE'
+              correct: false
+            - label: 'HAVING'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which join keeps all customers and matches their paid orders when available?
+          explanation_md: LEFT JOIN preserves customer rows and the paid-status condition belongs in ON.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'INNER JOIN only'
+              correct: false
+            - label: 'LEFT JOIN with the status condition in ON'
+              correct: true
+            - label: 'FULL JOIN without a condition'
+              correct: false
+        - kind: true_false
+          prompt_md: A foreign key references a key in another table and helps enforce relationships.
+          explanation_md: A foreign key constrains the referencing column values to matching referenced key values.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Customer A has two orders and B has none. A LEFT JOIN keeps both customers and has two matched rows. What is COUNT(*)?
+          explanation_md: The two matched order rows each produce a row; customer B also produces one unmatched row. The count is three, not two customers.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: '2'
+              correct: false
+            - label: '3'
+              correct: true
+            - label: '1'
+              correct: false
+        - kind: single_choice
+          prompt_md: A group has no non-null amounts. What does SUM(amount) return?
+          explanation_md: SUM ignores NULL inputs and has no non-null input to add, so its result is NULL.
+          bloom: understand
+          difficulty: medium
+          options:
+            - label: 'NULL'
+              correct: true
+            - label: '0'
+              correct: false
+            - label: 'The number of rows in the group'
+              correct: false
+        - kind: true_false
+          prompt_md: A CHECK constraint on order-line quantity can reject a quantity of zero.
+          explanation_md: A CHECK predicate such as quantity > 0 rejects non-positive quantities.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Two products have equal totals. Which window gives distinct sequence numbers with an explicit order_id tie-breaker?
+          explanation_md: ROW_NUMBER assigns distinct numbers within a window even when other ordering values tie.
+          bloom: analyze
+          difficulty: hard
+          options:
+            - label: 'ROW_NUMBER with total and order_id in its window order'
+              correct: true
+            - label: 'COUNT(*) without grouping or windowing'
+              correct: false
+            - label: 'RANK with total only'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which design best preserves an order line's captured price while centralizing current product details?
+          explanation_md: Store product description and current price in product; store the historical captured unit price on the order line.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'Keep only current product price and overwrite all old line prices.'
+              correct: false
+            - label: 'Store unit_price on each line and link to the product master.'
+              correct: true
+            - label: 'Copy the product name into a comma-separated field on the order header.'
+              correct: false
+
+  - level: intermediate
+    title: 'Intermediate: reliable queries and pipelines'
+    summary: Tune PostgreSQL queries, build repeatable batch jobs, and design analytical storage. You connect query plans, execution control, and data layout to observable results.
+    outcomes:
+      - text: Apply CTEs, transactions, upserts, and indexes to practical data tasks.
+        bloom: apply
+      - text: Analyze execution plans and design repeatable, incremental pipeline behaviour.
+        bloom: analyze
+      - text: Create SQL-based warehouse models with documented partitioning, access, and cost decisions.
+        bloom: create
+    modules:
+      - slug: advanced-sql
+        title: Advanced SQL and query performance
+        summary: Use advanced query features, understand transaction boundaries, and measure index effects with PostgreSQL execution plans.
+        objectives:
+          - Apply CTEs, recursive queries, windows, upserts, and transaction control safely.
+          - Explain PostgreSQL isolation behavior and retry a serialization failure.
+          - Analyze EXPLAIN ANALYZE output and test an index without inventing benchmark results.
+        estimated_minutes: 135
+        standards:
+          - name: Bloom's revised taxonomy
+            note: Analyze plans and apply query and transaction controls.
+          - name: ACM Computing Curricula 2023
+            note: Relational query optimization connects to data management and systems practice.
+        lessons:
+          - slug: advanced-sql-concept
+            kind: concept
+            title: Advanced query tools and transaction boundaries
+            summary: Learn CTEs, window frames, LATERAL joins, PostgreSQL upserts, isolation, and evidence-based indexing.
+            duration_min: 25
+            resources:
+              - label: 'PostgreSQL documentation'
+                url: https://www.postgresql.org/docs/current/
+                kind: link
+              - label: 'SQL performance with Use The Index, Luke'
+                url: https://use-the-index-luke.com/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Express multi-step and recursive logic with CTEs and window frames.
+              - Use transactions, upserts, and isolation levels with a recovery plan.
+              - Interpret EXPLAIN ANALYZE and test whether an index helps your workload.
+
+              ## Why this matters
+              Advanced syntax is useful only when the query remains understandable and its effects can be checked. A fast-looking statement can still read inconsistent data or lose an update. Measure actual execution and state your isolation requirements before changing indexes.
+
+              ## Core concepts
+              A common table expression, or CTE, names a query for a statement. Use it to separate staging, aggregation, and filtering. Materialization is not guaranteed. Inspect plans rather than assuming a CTE precomputes its result.
+
+              A recursive CTE has an anchor query and a recursive term joined with UNION ALL. It must reach a termination condition. PostgreSQL can loop when the recursive term keeps producing rows. Add a depth limit or cycle detection for data whose relationships are not guaranteed acyclic.
+
+              Window ORDER BY controls window computation. A frame such as ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW defines which rows contribute to each result. Add a unique tie-breaker when peer values can produce ambiguous ordering. Ranking and running totals are different operations.
+
+              LATERAL lets a subquery reference a preceding FROM item. It supports per-customer recent rows. An ordinary subquery's LIMIT limits the entire subquery result, not each customer's subset.
+
+              PostgreSQL ON CONFLICT supports upsert behavior against a unique or exclusion constraint. INSERT with DO UPDATE updates an existing row; DO NOTHING skips a conflict. EXCLUDED refers to the proposed input row. An upsert must know its business key, and a multi-row input containing duplicate keys can itself fail if the same key appears twice.
+
+              Start a transaction with BEGIN and finish with COMMIT or ROLLBACK. PostgreSQL's default isolation is Read Committed. Repeatable Read uses a stable snapshot for the transaction. Serializable detects conflicts that could violate serializable behavior and may abort a transaction with SQLSTATE 40001. Retry the whole transaction with bounded backoff when this occurs.
+
+              EXPLAIN estimates costs and rows. EXPLAIN ANALYZE executes the query and adds actual timing and row counts. Reading a query can still be expensive, so add ANALYZE only when execution is acceptable. Compare plans, rows, loops, and buffers on the same dataset and query. Planner cost is not elapsed milliseconds.
+
+              A B-tree index can support equality, ranges, and ordering. Put leading equality columns before range columns in a composite index when that matches the query. Indexes consume storage and add write maintenance. A small table may scan faster; confirm with the plan instead of adding indexes by habit.
+
+              ## Worked example
+              This recursive query generates three dates. The WHERE clause in the recursive term is the termination condition.
+
+              ```sql
+              WITH RECURSIVE days(day) AS (
+                SELECT DATE '2026-01-01'
+                UNION ALL
+                SELECT day + 1 FROM days
+                WHERE day < DATE '2026-01-03'
+              )
+              SELECT day FROM days ORDER BY day;
+              ```
+
+              For an existing table with primary key sale_id, the following statement updates one row.
+
+              ```sql
+              INSERT INTO sales (sale_id, region, amount)
+              VALUES (1, 'North', 30.00)
+              ON CONFLICT (sale_id) DO UPDATE
+              SET region = EXCLUDED.region, amount = EXCLUDED.amount;
+              ```
+
+              ## Common mistakes
+              - Treating estimated rows as measured rows.
+              - Assuming a transaction retry can resume halfway through its work.
+              - Using an index without checking whether the query actually needs it.
+
+              ## Key terms
+              - **CTE:** A named query scoped to a statement.
+              - **Upsert:** An insert that handles a uniqueness conflict.
+              - **Isolation:** Rules controlling concurrent transaction visibility.
+              - **Selectivity:** How much a predicate narrows the input.
+              - **Plan node:** A step in the executor's chosen strategy.
+
+              ## Check your understanding
+              Why must the serialization-retry path rerun all transaction work? What evidence would convince you that an index improved this specific query?
+
+              ## Further reading
+              Use [PostgreSQL documentation](https://www.postgresql.org/docs/current/) for version-specific behavior and [Use The Index, Luke](https://use-the-index-luke.com/) for indexing concepts.
+          - slug: advanced-sql-lab
+            kind: lab
+            title: Measure a query before and after indexing
+            summary: Create a synthetic event table, inspect a PostgreSQL plan, add a matching index, and record changes without claiming a general benchmark.
+            duration_min: 60
+            resources:
+              - label: 'PostgreSQL EXPLAIN reference'
+                url: https://www.postgresql.org/docs/current/sql-explain.html
+                kind: link
+            content_md: |
+              ## Goal
+              Compare execution plans for the same query on the same dataset. Learn to report observed results honestly, including when PostgreSQL keeps a sequential scan.
+
+              ## Before you start
+              Allow 60 minutes. Use local PostgreSQL and psql. Review EXPLAIN ANALYZE: it executes the statement, so avoid running it on expensive production workloads without permission.
+
+              ## Steps
+              1. Save `tuning.sql` and execute with `docker exec -i academy-postgres psql -U learner -d academy -v ON_ERROR_STOP=1 < tuning.sql`.
+
+              ```sql
+              CREATE TABLE query_lab (
+                event_id bigint PRIMARY KEY,
+                customer_id integer NOT NULL,
+                amount numeric(12, 2) NOT NULL CHECK (amount >= 0),
+                occurred_at timestamptz NOT NULL
+              );
+              INSERT INTO query_lab
+              SELECT g, g % 50, 10.00,
+                DATE '2026-01-01' + ((g % 10) * INTERVAL '1 day')
+              FROM generate_series(1, 500) AS g;
+              ```
+
+              Expected: 500 synthetic rows with customer IDs 0 through 49. This dataset demonstrates plan inspection; it does not predict production timings.
+
+              2. Save `probe.sql` and run it with the same psql command.
+
+              ```sql
+              EXPLAIN (ANALYZE, BUFFERS)
+              SELECT event_id, amount, occurred_at FROM query_lab
+              WHERE customer_id = 42
+              ORDER BY occurred_at DESC, event_id DESC LIMIT 20;
+              ```
+
+              Expected: the same 10 matching rows for customer 42. Save the full plan to `before.txt`. Note scan strategy, estimated versus actual rows, buffers, and observed execution time.
+
+              3. Add an index and refresh planner statistics.
+
+              ```sql
+              CREATE INDEX query_lab_customer_time
+              ON query_lab (customer_id, occurred_at DESC, event_id DESC);
+              ANALYZE query_lab;
+              ```
+
+              Expected: the index is created. Repeat the exact EXPLAIN statement and save its output to `after.txt`.
+
+              4. Compare the plans. Run each version several times only if appropriate, and record that timing varies with cache state and workload. Do not select the fastest result and hide the others. Explain why a sequential scan on this small table is a legitimate outcome.
+
+              5. Test atomicity. Run BEGIN, change the amount for event_id 1, inspect it, then ROLLBACK. Inspect it again. Also test an ON CONFLICT update using the primary key, but commit only your own lab data.
+
+              ## Expected result
+              You have two reproducible plans, verified row counts, an index definition, and an explanation of observed versus estimated behavior.
+
+              ## Stretch challenge
+              Replace DESC in the index with ASC and compare plans. Explain whether an index can be scanned backwards for this query.
+
+              ## Troubleshooting
+              - **Permission denied:** use a role that can create indexes in the lab schema.
+              - **Database connection lost:** EXPLAIN ANALYZE still ran; reconnect and check lab data before repeating it.
+              - **Index exists already:** reuse the named index or choose a new lab index name.
+
+              ## Safety and ethics
+              Use synthetic data. Do not tune production queries with unapproved execution, destructive UPDATE statements, or hidden timing claims.
+          - slug: advanced-sql-assessment
+            kind: assessment
+            title: Query performance and consistency report
+            summary: Submit an advanced SQL solution with measured plans, transaction reasoning, and an honest tuning recommendation.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              An analyst needs the latest twenty events for each customer, a correct retry-safe upsert, and evidence for whether a proposed composite index helps. An existing job occasionally receives a serialization error.
+
+              ## What to deliver
+              1. A public project or repository link containing SQL and plan evidence.
+              2. A latest-events query using a window or LATERAL pattern with deterministic ordering.
+              3. An ON CONFLICT statement and the required unique constraint or index.
+              4. Before-and-after EXPLAIN ANALYZE outputs on the same dataset, including query text and row counts.
+              5. A short transaction-retry and index recommendation explaining isolation and any limitations.
+
+              Do not invent speedup percentages. If an index is not selected, recommend further evidence or a different index based on the plan.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Query correctness | 30% | Per-customer limits and ordering are deterministic. | Main result is correct. | Global limits or ambiguous ties break the task. |
+              | Consistency | 25% | Upsert key and full transaction retry are explained. | Main controls are present. | Partial retries or unsafe conflict handling are proposed. |
+              | Performance evidence | 30% | Comparable plans, buffers, and actual results are included. | A plan comparison is shown. | Unsupported performance claims or unmatched queries. |
+              | Recommendation | 15% | Advice follows observed evidence and acknowledges small-data effects. | Advice is reasonable. | It ignores scans, writes, or missing evidence. |
+
+              ## Self-check before submitting
+              Confirm every customer has no more than twenty rows. Test duplicate input keys and a conflict path. Compare plans on the same data. Check that retry logic restarts the complete transaction and bounds attempts. Keep connection details out of the link.
+
+              ## Reflection
+              Which query requirement mattered more than raw speed? What evidence would justify removing an index later?
+        quiz:
+          title: Advanced SQL quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What must a recursive CTE provide to terminate safely?
+              explanation_md: Its recursive term needs a termination condition and a guard against runaway output.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: 'A termination condition.'
+                  correct: true
+                - label: 'A random index name.'
+                  correct: false
+                - label: 'An unlimited recursive branch.'
+                  correct: false
+            - kind: true_false
+              prompt_md: EXPLAIN ANALYZE executes the statement being explained.
+              explanation_md: It collects actual execution information, unlike EXPLAIN without ANALYZE.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which are real costs or limits of adding an index?
+              explanation_md: Indexes add storage and write maintenance. An index may remain unused when the planner finds another strategy cheaper.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'Additional storage.'
+                  correct: true
+                - label: 'Write maintenance overhead.'
+                  correct: true
+                - label: 'Guaranteed use for every query.'
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does PostgreSQL ON CONFLICT (sale_id) DO UPDATE require for sale_id?
+              explanation_md: ON CONFLICT needs an appropriate unique or exclusion constraint or inference index for the specified key.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 'A matching unique or exclusion constraint or index.'
+                  correct: true
+                - label: 'Only a CHECK constraint.'
+                  correct: false
+                - label: 'No key constraint at all.'
+                  correct: false
+            - kind: true_false
+              prompt_md: A serialization failure means the whole transaction can be retried from its beginning.
+              explanation_md: Serializable may abort conflicting work; bounded retry must rerun the transaction as a complete unit.
+              bloom: apply
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+
+      - slug: etl-elt-and-orchestration
+        title: ETL, ELT, and orchestration
+        summary: Build batch jobs that can rerun safely and document scheduling, incremental loads, monitoring, and data contracts.
+        objectives:
+          - Compare batch and streaming loads and explain idempotency.
+          - Apply a staging-and-merge pattern for incremental delivery.
+          - Describe an Airflow-style DAG with retries, monitoring, and quality gates.
+        estimated_minutes: 135
+        standards:
+          - name: CRISP-DM (data mining methodology)
+            note: Pipeline requirements and evaluation link to business understanding and deployment.
+          - name: 12-factor app
+            note: Dependencies, configuration, build/run separation, and logs inform job operations.
+          - name: DAMA-DMBOK (data management)
+            note: Data integration and metadata management guide ingestion and contracts.
+        lessons:
+          - slug: etl-elt-and-orchestration-concept
+            kind: concept
+            title: Repeatable loads and controlled execution
+            summary: Understand batch versus streaming, idempotent delivery, incremental state, DAG dependencies, and production failure handling.
+            duration_min: 25
+            resources:
+              - label: 'Apache Airflow documentation'
+                url: https://airflow.apache.org/docs/
+                kind: link
+              - label: 'Python documentation'
+                url: https://docs.python.org/3/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Choose an ingestion pattern from freshness, volume, and recovery requirements.
+              - Explain key-based idempotency and the limits of a timestamp watermark.
+              - Outline DAG dependencies, retries, monitoring, and data contracts.
+
+              ## Why this matters
+              A pipeline that works once is not yet a pipeline that can operate. You need to know what happens when it receives the same input twice, runs late, or fails halfway through. Define those cases before adding a scheduler.
+
+              ## Core concepts
+              ETL extracts, transforms, then loads. ELT loads into a destination where transformations run, often with warehouse compute. The choice depends on processing location and access, not on whether one approach is always superior. Batch processing handles bounded runs; streaming handles ongoing events. Many platforms use both.
+
+              Idempotency means repeating an operation with the same logical input leaves the same intended final state. A retry after an unknown network outcome may safely repeat the operation. Use a stable event or business key and a transactional staging-and-upsert step. Randomly generated destination keys can accidentally turn a retry into a new record.
+
+              Incremental loading moves changed records instead of rescanning everything. A timestamp cursor is simple but can miss late or same-timestamp changes. Include a safe overlap and deduplicate by key. Track deletions separately when required. A watermark represents processed progress; it does not prove that no older event will arrive later.
+
+              Change data capture, or CDC, records source changes for downstream consumers. PostgreSQL logical decoding can supply changes through publications and replication slots. Connector snapshots, schema changes, slot retention, and connector failure need explicit handling. Do not assume a database trigger is a complete CDC implementation or that every source supports the same pattern.
+
+              An Airflow DAG describes a directed acyclic graph of tasks. Edges express dependencies; cycles are not valid execution graphs. Scheduling, catchup, concurrency limits, and retries belong in operational design. Choose an execution interval that covers the intended data window, including timezone and daylight-saving decisions.
+
+              Monitor freshness, row counts, runtime, and failures. Separate extraction failure from a successful empty load. Store run IDs and destination counts. Alert an owner with a useful link and context. Retrying a deterministic error indefinitely can hide the problem; limit retries and require a decision for non-transient failures.
+
+              A data contract defines what producers and consumers expect: schema, semantics, key rules, timestamps, quality thresholds, and change ownership. Version and communicate breaking changes. A scheduled job that silently accepts renamed or null-filled fields undermines the contract.
+
+              ## Worked example
+              This YAML is a documentation outline, not an executable Airflow DAG. It shows dependencies and policies to implement in your chosen scheduler.
+
+              ```yaml
+              dag_id: sales_elt
+              schedule: '0 2 * * *'
+              catchup: false
+              max_active_runs: 1
+              tasks:
+                extract:
+                  upstream: []
+                  retries: 2
+                load:
+                  upstream: [extract]
+                quality:
+                  upstream: [load]
+                publish:
+                  upstream: [quality]
+              ```
+
+              Publish runs only after quality succeeds. A failed gate should block the serving update, not silently publish suspect data.
+
+              ## Common mistakes
+              - Appending rows on every retry without deduplication.
+              - Treating a maximum timestamp as proof that all older events arrived.
+              - Using a scheduler as a substitute for quality checks and alerting.
+
+              ## Key terms
+              - **DAG:** A dependency graph with no cycles.
+              - **Idempotency:** Repeat-safe final-state behavior.
+              - **Watermark:** A progress marker for processed data.
+              - **CDC:** Capture of source data changes.
+              - **Contract:** Explicit producer-consumer expectations.
+
+              ## Check your understanding
+              How would you demonstrate that a job can run twice safely? Which failure should stop publication even if the job process itself succeeded?
+
+              ## Further reading
+              Use [Apache Airflow documentation](https://airflow.apache.org/docs/) for scheduler behavior and [Python documentation](https://docs.python.org/3/) for error handling and standard-library tools.
+          - slug: etl-elt-and-orchestration-lab
+            kind: lab
+            title: Build a repeat-safe batch ELT job
+            summary: Use pandas and DuckDB to load synthetic orders twice, verify stable totals, and document a quality-gated DAG.
+            duration_min: 60
+            resources:
+              - label: 'DuckDB documentation'
+                url: https://duckdb.org/docs/
+                kind: link
+              - label: 'pandas documentation'
+                url: https://pandas.pydata.org/docs/
+                kind: link
+              - label: 'Apache Airflow documentation'
+                url: https://airflow.apache.org/docs/
+                kind: link
+            content_md: |
+              ## Goal
+              Load a small CSV into an analytics table with a delete-and-insert staging transaction. Demonstrate that rerunning the same batch does not duplicate results.
+
+              ## Before you start
+              Allow 60 minutes. Use Python 3.10 or newer, internet access for packages, and a project directory. This local batch example is not a CDC system.
+
+              ## Steps
+              1. Create an isolated environment.
+
+              ```bash
+              mkdir -p academy-elt && cd academy-elt
+              python3 -m venv .venv
+              source .venv/bin/activate
+              pip install duckdb pandas pyarrow
+              ```
+
+              Expected: package installation succeeds. Activate the environment again when opening a new terminal.
+
+              2. Save `elt.py` and run it with `python elt.py`.
+
+              ```python
+              from pathlib import Path
+              import duckdb
+              import pandas as pd
+
+              Path('data').mkdir(exist_ok=True)
+              rows = [
+                  (1, 'North', 10.0, 'paid'),
+                  (2, 'South', 20.0, 'paid'),
+                  (3, 'North', 99.0, 'cancelled'),
+              ]
+              pd.DataFrame(rows, columns=['order_id', 'region', 'amount', 'status']).to_csv(
+                  'data/orders.csv', index=False)
+              con = duckdb.connect('elt.duckdb')
+              con.execute('''CREATE TABLE IF NOT EXISTS fact_sales (
+                order_id BIGINT PRIMARY KEY, region VARCHAR NOT NULL, amount DOUBLE NOT NULL)''')
+
+              def load():
+                  con.execute('BEGIN')
+                  try:
+                      con.execute('''DELETE FROM fact_sales WHERE order_id IN (
+                        SELECT order_id FROM read_csv_auto('data/orders.csv'))''')
+                      con.execute('''INSERT INTO fact_sales
+                        SELECT order_id, region, amount FROM read_csv_auto('data/orders.csv')
+                        WHERE status = 'paid' ''')
+                      con.execute('COMMIT')
+                  except Exception:
+                      con.execute('ROLLBACK')
+                      raise
+
+              if __name__ == '__main__':
+                  load()
+                  print(con.execute('''SELECT region, SUM(amount) AS revenue
+                    FROM fact_sales GROUP BY region ORDER BY region''').fetchall())
+              ```
+
+              Expected: North revenue is 10.0 and South is 20.0. The cancelled order is excluded.
+
+              3. Run `python elt.py` twice more. Check row count and region totals. Expected: the result remains stable, without duplicates.
+
+              4. Save `dag.yaml` with the outline from the concept lesson. Add an explicit count check between load and publish. Write `runbook.md` explaining a malformed CSV, an unavailable database, and a failed check. Do not claim you deployed Airflow if you only documented the outline.
+
+              ## Expected result
+              The CSV has one row per logical order, the destination has two paid rows, and repeat runs leave identical metrics.
+
+              ## Stretch challenge
+              Load revised amount 15 for order_id 1 and rerun. Explain why the delete-and-insert transaction also removes keys that disappeared from this complete batch.
+
+              ## Troubleshooting
+              - **Cannot parse CSV:** inspect column names and values, then correct the source or loader.
+              - **Database is locked:** close another writer process; avoid deleting the database as a first fix.
+              - **Duplicate key error:** inspect repeated source keys before making the destination key the business key.
+
+              ## Safety and ethics
+              Use synthetic records. Keep credentials and private exports outside the repository. A full-batch replacement does not implement safe incremental CDC.
+          - slug: etl-elt-and-orchestration-assessment
+            kind: assessment
+            title: Nightly pipeline design document
+            summary: Design a retry-safe orders pipeline with incremental state, quality gates, scheduling, monitoring, and incident ownership.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              An orders source delivers paid, cancelled, and refunded records throughout the day. A nightly job feeds reporting. Events can arrive late, and the same event can be redelivered after a failure. The reporting team needs clear freshness expectations.
+
+              ## What to deliver
+              1. A submitted public project or repository link containing your design document and SQL.
+              2. A source-to-serving design with key definitions and a batch-versus-streaming decision.
+              3. A DAG outline showing dependencies, scheduling assumptions, retry limits, and a quality gate.
+              4. An idempotency demonstration or test plan using duplicated and corrected events.
+              5. A runbook covering late data, missing records, failed checks, and ownership.
+
+              Include a data contract for required columns, types, and timestamp semantics. Separate event time from ingestion time. State how cancellations affect revenue and how unknown outcome retries are reconciled.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Data and contract | 25% | Keys, semantics, and windows are explicit. | Main definitions are clear. | Schema and business meaning are ambiguous. |
+              | Repeat safety | 30% | Duplicate delivery and unknown outcomes are tested or well specified. | Main retry path is safe. | Retries duplicate or lose data. |
+              | Orchestration | 20% | Dependencies, timing, retries, and quality gate are coherent. | Basic DAG is documented. | Scheduling is disconnected from data windows. |
+              | Operations | 25% | Alerts, reconciliation, and recovery have owners and steps. | Runbook covers common failures. | Recovery depends on guesswork. |
+
+              ## Self-check before submitting
+              Run the same logical event twice. Send a correction with the same key and a newer version. Explain why counts and revenue change or remain stable. Confirm the runbook stops publication on failed quality checks and does not claim an untested uptime guarantee.
+
+              ## Reflection
+              When would streaming improve the product? Which consistency cost would a batch-only design avoid or accept?
+        quiz:
+          title: Pipeline orchestration quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What is the main goal of an idempotent load?
+              explanation_md: Repeating the same logical operation should leave the intended final state unchanged.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'Leave a stable intended final state on repetition.'
+                  correct: true
+                - label: 'Append duplicate rows on every run.'
+                  correct: false
+                - label: 'Avoid storing business keys.'
+                  correct: false
+            - kind: true_false
+              prompt_md: A DAG may contain a dependency cycle if the scheduler has enough retries.
+              explanation_md: A DAG is acyclic by definition; retries do not make a cycle into a valid graph.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which should a useful pipeline run record include?
+              explanation_md: A run ID, destination row counts, and useful error context support repeatability and investigation.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 'Run identifier.'
+                  correct: true
+                - label: 'Destination counts and error context.'
+                  correct: true
+                - label: 'Only a generic success message.'
+                  correct: false
+            - kind: single_choice
+              prompt_md: A max timestamp is seen at time T. What can you conclude about older events?
+              explanation_md: Older events may still arrive late; a watermark is not proof that all earlier events were delivered.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'Every older event has definitely arrived.'
+                  correct: false
+                - label: 'Late older events remain possible and need handling.'
+                  correct: true
+                - label: 'The source clock cannot change.'
+                  correct: false
+            - kind: true_false
+              prompt_md: CDC is a design requirement to inspect source change availability and schema-change handling.
+              explanation_md: CDC integration depends on source capabilities and connector behavior, including snapshots and schema evolution.
+              bloom: analyze
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+
+      - slug: warehouses-lakes-and-cloud-storage
+        title: Warehouses, lakes, and cloud storage
+        summary: Choose analytical storage and build dbt-style models with clear file layout, partitioning, access, and cost assumptions.
+        objectives:
+          - Compare row stores, columnar files, warehouses, and lakehouse designs.
+          - Design partitioning and SQL models for analytical questions.
+          - Document cloud security, IAM, and cost drivers without unsupported comparisons.
+        estimated_minutes: 135
+        standards:
+          - name: DAMA-DMBOK (data management)
+            note: Storage architecture, metadata, integration, and security inform analytical design.
+          - name: GDPR principles
+            note: Minimize personal data and limit access and retention in analytical storage.
+        lessons:
+          - slug: warehouses-lakes-and-cloud-storage-concept
+            kind: concept
+            title: Choose analytical storage from workload requirements
+            summary: Understand columnar storage, Parquet, partition pruning, lakehouse designs, cloud warehouses, and SQL-based analytical modeling.
+            duration_min: 25
+            resources:
+              - label: 'dbt documentation'
+                url: https://docs.getdbt.com/
+                kind: link
+              - label: 'DuckDB documentation'
+                url: https://duckdb.org/docs/
+                kind: link
+              - label: 'AWS Redshift documentation'
+                url: https://docs.aws.amazon.com/redshift/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain columnar files and partition pruning for analytical scans.
+              - Compare warehouse and lakehouse responsibilities.
+              - Create layered SQL models with explicit tests, access, and cost decisions.
+
+              ## Why this matters
+              Analytical systems often scan a few columns across many rows. Storage layout affects what work can be skipped. Cloud design also has to explain who may read data, where copies exist, and which operations generate charges.
+
+              ## Core concepts
+              A row store usually keeps a row's values together. Columnar storage keeps values for a column together, which can reduce unnecessary reads for analytical projections. Compression and metadata make Parquet useful for file-based analytics. Columnar storage is not automatically the best choice for every transactional workload.
+
+              Parquet stores a schema and data in column chunks. Row-group metadata helps a reader skip irrelevant data. Predicate pushdown and projection are separate ideas: a reader may skip row groups for a predicate and decode only requested columns. Encoding, compression, and row-group size influence the actual work.
+
+              Partitioning groups objects by a key such as event date. A predicate on that partition key may let the planner exclude unrelated files. Too many tiny files can add planning and metadata overhead. Partition on a low-cardinality, commonly filtered dimension, not on every identifier. Partition pruning is not the same as indexing every value.
+
+              A data warehouse commonly provides managed storage, SQL query execution, and governance features. A lake stores files in object storage and adds catalog and processing services. A lakehouse combines file-based storage with table-format features such as transactions and schema management, often through Delta Lake, Iceberg, or Hudi. The capabilities and operational responsibilities depend on the chosen implementation.
+
+              Redshift is a cloud warehouse: distribution and sort keys affect how tables are arranged. BigQuery uses storage and query execution services, with partitioning, clustering, and SQL tables. Snowflake separates storage and compute through warehouses that serve queries and workloads. These are architectural concepts to compare, not interchangeable settings. Consult each provider's documentation before configuring them.
+
+              IAM controls access through identities and policies. Grant least privilege to each workload, separate human and service access, and avoid shared credentials. Encryption, backup policy, secret handling, and private network access need explicit decisions. Store personal data only where the purpose requires it and apply a documented retention rule.
+
+              dbt-style models organise transformations into SQL files. Staging normalizes source columns; intermediate models combine logic; marts expose reporting entities. Use references so dependencies are explicit. Tests check assumptions such as unique keys and non-null fields. Incremental models need a correct filter and unique key; a materialization setting does not itself make a load safe.
+
+              Cloud cost includes storage, compute, and data movement, plus provider-specific charges. Query scans and unused warehouse capacity can matter. Measure bytes read and workload usage rather than guessing a fixed monthly bill.
+
+              ## Worked example
+              This is a dbt SQL model after Jinja rendering; it depends on an upstream clean_sales model.
+
+              ```sql
+              select region,
+                count(*) as sales_count,
+                sum(amount) as revenue
+              from {{ ref('clean_sales') }}
+              group by region
+              ```
+
+              Declare a dbt test on clean_sales.sale_id as unique and not_null. Keep the metric definition beside the model so consumers know how revenue is calculated.
+
+              ## Common mistakes
+              - Partitioning by a high-cardinality identifier without measuring overhead.
+              - Assuming lakehouse storage supplies every governance control automatically.
+              - Treating on-demand scanning and reserved capacity as identical cost models.
+
+              ## Key terms
+              - **Columnar file:** A file organised by column chunks.
+              - **Partition pruning:** Exclusion of irrelevant partitions.
+              - **Lakehouse:** File storage with managed table-format capabilities.
+              - **Model:** A versioned SQL transformation.
+              - **IAM:** Identity and access management.
+
+              ## Check your understanding
+              Why is event date a candidate partition key? What security question must you answer before copying a source table into a lake?
+
+              ## Further reading
+              Use [dbt documentation](https://docs.getdbt.com/), [DuckDB documentation](https://duckdb.org/docs/), and [AWS Redshift documentation](https://docs.aws.amazon.com/redshift/) for implementation details.
+          - slug: warehouses-lakes-and-cloud-storage-lab
+            kind: lab
+            title: Load Parquet and run SQL warehouse models
+            summary: Create partitioned Parquet files, query them in DuckDB, and execute clean_sales and sales_by_region model files.
+            duration_min: 60
+            resources:
+              - label: 'DuckDB Parquet documentation'
+                url: https://duckdb.org/docs/stable/data/parquet/overview
+                kind: link
+              - label: 'dbt documentation'
+                url: https://docs.getdbt.com/
+                kind: link
+            content_md: |
+              ## Goal
+              Inspect a small lake-style dataset and execute two dependent SQL model files. Record file layout, metric checks, and partition-filter behavior.
+
+              ## Before you start
+              Allow 60 minutes. Use the Python environment from the ELT lab or create `academy-warehouse` with DuckDB, pandas, and pyarrow installed. These models are dbt-style SQL files, not a complete dbt project.
+
+              ## Steps
+              1. Set up directories and synthetic Parquet files.
+
+              ```bash
+              mkdir -p academy-warehouse/data academy-warehouse/models
+              cd academy-warehouse
+              python3 - <<'PY'
+              import pandas as pd
+              rows = [
+                (1, 'North', 10.0, '2026-01-01'),
+                (2, 'South', 20.0, '2026-01-02'),
+                (3, 'North', 30.0, '2026-01-03'),
+                (4, 'South', 40.0, '2026-01-04'),
+              ]
+              df = pd.DataFrame(rows, columns=['sale_id', 'region', 'amount', 'event_date'])
+              df.to_parquet('data/events', partition_cols=['event_date'], index=False)
+              print('wrote 4 synthetic rows')
+              PY
+              ```
+
+              Expected: four rows under date-based partition directories. Four tiny files are useful for inspection, not a recommended production layout.
+
+              2. Save `models/clean_sales.sql`.
+
+              ```sql
+              CREATE OR REPLACE VIEW clean_sales AS
+              SELECT sale_id, region, amount, event_date::DATE AS event_date
+              FROM read_parquet('data/events/**/*.parquet', hive_partitioning = true)
+              WHERE amount >= 0;
+              ```
+
+              3. Save `models/sales_by_region.sql`.
+
+              ```sql
+              CREATE OR REPLACE VIEW sales_by_region AS
+              SELECT region, COUNT(*) AS sales_count, SUM(amount) AS revenue
+              FROM clean_sales GROUP BY region;
+              ```
+
+              4. Save and run `model_run.py` from the project root.
+
+              ```python
+              from pathlib import Path
+              import duckdb
+
+              con = duckdb.connect('warehouse.duckdb')
+              for path in ['models/clean_sales.sql', 'models/sales_by_region.sql']:
+                  con.execute(Path(path).read_text())
+              print(con.execute('''SELECT * FROM sales_by_region ORDER BY region''').fetchall())
+              plan = con.execute('''EXPLAIN ANALYZE SELECT SUM(amount) FROM clean_sales
+                WHERE event_date = DATE '2026-01-02' ''').fetchall()
+              Path('plan.txt').write_text(plan[0][1])
+              print('total rows:', con.execute('SELECT COUNT(*) FROM clean_sales').fetchone()[0])
+              ```
+
+              Run `python model_run.py`. Expected: North has two rows and revenue 40.0; South has two rows and revenue 60.0. Total rows is four.
+
+              5. Inspect plan.txt and write a dependency and partition-pruning note. Explain that EXPLAIN ANALYZE executes the read query, while a model file may use a view.
+
+              ## Safety and ethics
+              Use synthetic data. Review access, encryption, and retention before uploading real records.
+
+              ## Expected result
+              You can rerun both models, reproduce the metrics, and show which SQL model depends on the other.
+
+              ## Stretch challenge
+              Rewrite a model as a table using CREATE TABLE AS SELECT, then compare refresh behavior with a view. Document the need for an explicit refresh step.
+
+              ## Troubleshooting
+              - **read_parquet cannot find files:** run Python from the directory containing data and models.
+              - **Duplicate column name:** remove an original event_date column if adding the same name from a partition; inspect the Parquet schema.
+              - **View already exists:** use CREATE OR REPLACE or DROP only the model view you own.
+
+              ## Safety and ethics
+              Upload only synthetic or explicitly approved datasets. This exercise does not configure cloud IAM, encryption, or retention controls.
+          - slug: warehouses-lakes-and-cloud-storage-assessment
+            kind: assessment
+            title: Analytical warehouse design
+            summary: Submit a storage and dbt model plan with partition tests, security decisions, and an evidence-based cost estimate.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A retailer receives daily orders and product changes. Analysts need daily revenue by region. The data contains minimal customer identifiers and no payment details. Choose a local lakehouse-style demonstration or a cloud warehouse design, then justify storage and access decisions.
+
+              ## What to deliver
+              1. A public project or repository link containing models, notes, and query evidence.
+              2. A storage design naming files or tables, partitioning, and schema handling.
+              3. SQL staging and reporting models with explicit dependencies and proposed tests.
+              4. An IAM and data protection plan covering encryption, service access, secrets, and retention.
+              5. A cost worksheet separating compute, storage, and transfer assumptions; label unknown prices instead of inventing them.
+
+              Demonstrate that an event_date filter can exclude partitions. Explain how the model handles duplicate keys and late arrivals. A materialization choice alone is not an answer to those problems.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Storage and pruning | 25% | Layout matches access and shows partition evidence. | Main layout is reasonable. | High-cardinality or tiny-file choices are unexplained. |
+              | Model correctness | 30% | Dependencies, grain, tests, and refresh behavior are coherent. | Models work with a basic test plan. | Dependencies or incremental behavior are unsafe. |
+              | Security | 25% | Least privilege, encryption, secrets, and retention are specified. | Key protections are addressed. | Broad credentials or undefined ownership remain. |
+              | Cost reasoning | 20% | Drivers and assumptions are explicit and measurable. | Basic cost drivers are listed. | Unsupported fixed savings claims are used. |
+
+              ## Self-check before submitting
+              Verify region totals against source rows. Add a duplicate sale_id and decide whether the test fails or a deduplication rule handles it. Add a late event and describe the refresh window. Check secrets are absent and the model plan does not claim real cloud deployment.
+
+              ## Reflection
+              Which trade-off did you accept between query flexibility and governance? What usage evidence would lead you to change the storage layout?
+        quiz:
+          title: Warehouses and storage quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What can event-date partitioning help an analytical query skip?
+              explanation_md: A compatible partition predicate can exclude irrelevant date partitions from the scan.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: 'Irrelevant date partitions.'
+                  correct: true
+                - label: 'All access-control checks.'
+                  correct: false
+                - label: 'The need for schema definitions.'
+                  correct: false
+            - kind: true_false
+              prompt_md: Parquet is a columnar file format useful for analytical reads.
+              explanation_md: Parquet groups column values and includes metadata that supports efficient analytical access.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which are relevant cloud data cost drivers?
+              explanation_md: Compute, storage, and data transfer can each contribute charges. Choosing a format does not guarantee zero cost.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 'Compute usage.'
+                  correct: true
+                - label: 'Storage and data movement.'
+                  correct: true
+                - label: 'A universal zero-cost format guarantee.'
+                  correct: false
+            - kind: single_choice
+              prompt_md: What should an incremental model define to avoid duplicate processing?
+              explanation_md: Incremental state needs a safe changed-data filter and a uniqueness strategy for the intended key.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'A correct change window and unique key strategy.'
+                  correct: true
+                - label: 'A table name only.'
+                  correct: false
+                - label: 'An assumption that every input key is unique.'
+                  correct: false
+            - kind: true_false
+              prompt_md: A lakehouse table format supplies features that still require correct configuration and operational ownership.
+              explanation_md: Transactions, schema management, access, and maintenance depend on the implementation and how it is operated.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+    exam:
+      title: Intermediate level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: What is a safe first response to an unbounded recursive query?
+          explanation_md: Add a termination condition and investigate the data or cycle before increasing limits.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: 'Add a termination condition and inspect the recursion.'
+              correct: true
+            - label: 'Disable all constraints permanently.'
+              correct: false
+            - label: 'Remove the anchor query.'
+              correct: false
+        - kind: single_choice
+          prompt_md: What does an idempotent load preserve when the same logical batch runs again?
+          explanation_md: It preserves the intended final state rather than accumulating duplicate records.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'The intended final state.'
+              correct: true
+            - label: 'A new random key for every existing row.'
+              correct: false
+            - label: 'At least one duplicate for every input.'
+              correct: false
+        - kind: true_false
+          prompt_md: Partitioning by event date can help prune scans when the query filters that partition key.
+          explanation_md: A compatible partition predicate can allow the planner to exclude irrelevant partitions.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: A window ORDER BY only total_amount has ties. What preserves a deterministic row sequence?
+          explanation_md: A unique tie-breaker in the window ORDER BY resolves equal total values consistently.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: 'Add a unique row identifier to the ordering.'
+              correct: true
+            - label: 'Remove LIMIT without changing order.'
+              correct: false
+            - label: 'Assume ties cannot occur.'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which monitoring pair best distinguishes an empty load from a failed extraction?
+          explanation_md: Run status and source/destination counts together provide evidence about success and completeness.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: 'Run status plus source and destination counts.'
+              correct: true
+            - label: 'The database name alone.'
+              correct: false
+            - label: 'A hard-coded success message.'
+              correct: false
+        - kind: true_false
+          prompt_md: An incremental timestamp cursor alone guarantees no late events will be missed.
+          explanation_md: Late arrivals and same-timestamp changes require an overlap or other reconciliation strategy.
+          bloom: evaluate
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: false
+            - label: 'False'
+              correct: true
+        - kind: single_choice
+          prompt_md: A proposed index increases write overhead but is unused by the measured query. What should you do?
+          explanation_md: Evaluate the workload and remove or revise an index that does not justify its maintenance and storage costs.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'Review the workload and consider removing or revising it.'
+              correct: true
+            - label: 'Claim a speedup without plan evidence.'
+              correct: false
+            - label: 'Add indexes to every column as compensation.'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which design best supports safe incremental analytics for corrected events?
+          explanation_md: A stable key, version or correction rule, change window, and tested upsert preserve intended state under replay.
+          bloom: create
+          difficulty: hard
+          options:
+            - label: 'Stable key plus tested change window and upsert, with uniqueness checks.'
+              correct: true
+            - label: 'Append every replay and sort only in the dashboard.'
+              correct: false
+            - label: 'Use a random destination key for every event.'
+              correct: false
+
+  - level: expert
+    title: 'Expert: streaming, quality, and platform design'
+    summary: Build event-driven data flows, enforce automated quality gates, and design security, recovery, and governance for a complete platform. You evaluate delivery and cost trade-offs rather than assuming one tool solves every problem.
+    outcomes:
+      - text: Analyze Kafka partitions, consumer offsets, delivery guarantees, and stateful processing behavior.
+        bloom: analyze
+      - text: Evaluate data contracts, quality checks, lineage, and incident recovery against business needs.
+        bloom: evaluate
+      - text: Create a production-style local platform with ingestion, transformations, checks, documentation, and a runbook.
+        bloom: create
+    modules:
+      - slug: streaming-and-real-time
+        title: Streaming and real-time data
+        summary: Understand Kafka ordering and delivery semantics, design event-time processing, and operate a local producer-consumer flow.
+        objectives:
+          - Explain topics, partitions, offsets, consumer groups, and replication.
+          - Distinguish producer idempotence from end-to-end exactly-once effects.
+          - Apply event-time windows, schema contracts, checkpoints, and backpressure to a design.
+        estimated_minutes: 140
+        standards:
+          - name: Bloom's revised taxonomy
+            note: Analyze delivery semantics and evaluate streaming architecture trade-offs.
+          - name: DAMA-DMBOK (data management)
+            note: Streaming integration and metadata require explicit schema and ownership decisions.
+        lessons:
+          - slug: streaming-and-real-time-concept
+            kind: concept
+            title: Event streams, offsets, and delivery semantics
+            summary: Learn Kafka ordering, consumer progress, exactly-once scope, schema evolution, event time, and backpressure.
+            duration_min: 30
+            resources:
+              - label: 'Apache Kafka documentation'
+                url: https://kafka.apache.org/documentation/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain partitioning, consumer-group assignment, and committed offsets.
+              - Distinguish producer idempotence from transactional or idempotent end-to-end processing.
+              - Design event-time windows with schema, checkpoint, and backpressure policies.
+
+              ## Why this matters
+              Real-time delivery does not mean every consumer sees an event immediately. Networks, processing delays, and retries affect progress. You need a clear definition of ordering, duplication, and loss for each boundary in the system.
+
+              ## Core concepts
+              A Kafka topic is divided into partitions. Each partition is an ordered log; Kafka does not promise a global order across partitions. The default key-based partitioner sends equal keys to the same partition, but the number of partitions and partitioning configuration affect placement. Changing those settings can change placement.
+
+              Consumers in a consumer group divide partition assignments among themselves. A partition is assigned to one group member at a time, while other groups may read independently. An offset identifies a position in a partition. Committing an offset records progress; it is not an application acknowledgement that is automatically durable in your database.
+
+              With at-least-once consumption, process an event and then commit after the intended destination work succeeds. A crash between work and commit can cause replay. Committing before processing gives at-most-once behavior for that failure path and may lose work. Design for replay rather than assuming polling is exactly-once.
+
+              A producer's enable.idempotence prevents certain duplicate writes during its own retry sequence. Durable acknowledgement also depends on replication and acks settings. This is not a guarantee for the combined read-process-write system. End-to-end exactly-once needs atomic transactional outputs or an idempotent sink with suitable state handling.
+
+              Transactions can make a set of output writes atomic within supported systems. External database writes, messages, and files do not magically share one transaction because a Kafka producer uses transactions. A keyed upsert can make a database sink idempotent, but the key and correction rule still need a test.
+
+              Kafka messages are bytes. A schema registry associates schemas with identifiers and supports compatibility policies, such as backward or forward compatibility. It does not enforce every business rule. Version payloads deliberately and define how consumers handle unknown fields or incompatible types.
+
+              Event time is when the business event occurred; processing time is when you handle it. A watermark estimates progress for an event-time window and declares a lateness policy. Older events can still arrive. Choose allowed lateness and a rule for late updates, drops, or reconciliation instead of assuming timestamps arrive in order.
+
+              Flink and Spark Structured Streaming provide stateful stream processing concepts, including checkpoints and watermarks. Stateful operators need state storage and restart behavior. Backpressure protects a slow downstream service: pause consumption, reduce batch sizes, and inspect poll duration. A consumer paused longer than max.poll.interval.ms can lose its assignment.
+
+              ## Worked example
+              This producer enables idempotence and sends a corrected version of one order.
+
+              ```python
+              import json
+              from confluent_kafka import Producer
+              producer = Producer({
+                  'bootstrap.servers': 'localhost:9092',
+                  'enable.idempotence': True
+              })
+              producer.produce(
+                  'orders', key=b'order-1',
+                  value=json.dumps({
+                      'order_id': 'order-1', 'version': 2, 'amount': 25
+                  }).encode('utf-8'))
+              producer.flush()
+              ```
+
+              Capture delivery errors through a callback in a real job. Enabling idempotence alone does not make the downstream database update exactly-once.
+
+              ## Common mistakes
+              - Assuming a topic has one total order regardless of partition count.
+              - Treating broker retention as an unlimited backup.
+              - Choosing a large consumer batch without measuring processing time.
+
+              ## Key terms
+              - **Offset:** A position in a partition.
+              - **Consumer group:** A set of consumers sharing partition assignments.
+              - **Watermark:** A progress estimate for event-time processing.
+              - **Checkpoint:** Durable state used for recovery.
+              - **Backpressure:** Slowing input to match downstream capacity.
+
+              ## Check your understanding
+              Where can a duplicate occur between consumption and commit? Which schema and lateness rules must producers and consumers agree on?
+
+              ## Further reading
+              Use [Apache Kafka documentation](https://kafka.apache.org/documentation/) for partition, consumer, producer, and transaction behavior in your selected version.
+          - slug: streaming-and-real-time-lab
+            kind: lab
+            title: Produce and consume order events with Kafka
+            summary: Start a local Kafka broker, send corrected events with a stable key, and verify consumer offsets and duplicate processing behavior.
+            duration_min: 60
+            resources:
+              - label: 'Kafka Docker quickstart'
+                url: https://kafka.apache.org/quickstart
+                kind: link
+              - label: 'Apache Kafka documentation'
+                url: https://kafka.apache.org/documentation/
+                kind: link
+            content_md: |
+              ## Goal
+              Send two versions of one order, process them with a consumer group, then restart and observe offset-based progress. Record where duplicates would arise.
+
+              ## Before you start
+              Allow 60 minutes. Install Docker, start it, and use Python 3.10 or newer. The single broker below uses replication factor one and plaintext local connections; it is not a production configuration.
+
+              ## Steps
+              1. Start the official Kafka image from the quickstart.
+
+              ```bash
+              mkdir -p academy-stream && cd academy-stream
+              docker pull apache/kafka:4.4.0
+              docker run -d --name academy-kafka \
+                -p 127.0.0.1:9092:9092 apache/kafka:4.4.0
+              python3 -m venv .venv
+              source .venv/bin/activate
+              pip install confluent-kafka
+              ```
+
+              Expected: the broker starts. The image may take several minutes to download. Check container logs if port 9092 does not accept connections.
+
+              2. Save `create_topic.py` and run it.
+
+              ```python
+              from confluent_kafka.admin import AdminClient, NewTopic
+              admin = AdminClient({'bootstrap.servers': 'localhost:9092'})
+              futures = admin.create_topics([
+                  NewTopic('orders', num_partitions=2, replication_factor=1)
+              ])
+              for name, future in futures.items():
+                  print(name, future.result())
+              ```
+
+              Expected: orders is created. If it already exists, reuse your existing topic.
+
+              3. Save `produce.py`. Run it, then change version to 3 and amount to 30 and run again.
+
+              ```python
+              from confluent_kafka import Producer
+              producer = Producer({'bootstrap.servers': 'localhost:9092'})
+              def delivered(error, message):
+                  if error:
+                      raise RuntimeError(str(error))
+                  print('partition:', message.partition())
+              for version, amount in [(1, 10), (2, 25)]:
+                  producer.produce('orders', key=b'order-1',
+                      value=f'order-1|{version}|{amount}'.encode(), callback=delivered)
+                  producer.poll(0)
+              producer.flush()
+              ```
+
+              Expected: the two versions use the same partition for the same key. The actual partition number is not fixed.
+
+              4. Save `consume.py` and run `python consume.py 2`.
+
+              ```python
+              import sys, time
+              from confluent_kafka import Consumer
+              consumer = Consumer({
+                  'bootstrap.servers': 'localhost:9092', 'group.id': 'academy-lab',
+                  'auto.offset.reset': 'earliest', 'enable.auto.commit': False
+              })
+              consumer.subscribe(['orders'])
+              latest, seen = {}, 0
+              deadline = time.monotonic() + 15
+              while seen < int(sys.argv[1]) and time.monotonic() < deadline:
+                  message = consumer.poll(0.5)
+                  if message is None:
+                      continue
+                  if message.error():
+                      print(message.error())
+                      continue
+                  order, version, amount = message.value().decode().split('|')
+                  latest[order] = max(latest.get(order, 0), int(version)), float(amount)
+                  seen += 1
+              print('seen:', seen, 'latest:', latest)
+              consumer.commit(asynchronous=False)
+              consumer.close()
+              ```
+
+              Expected: seen is two and the latest value is version 2, amount 25. The consumer commits only after its intended processing step.
+
+              5. Run `python consume.py 1`. Expected: the same group receives only the new version 3, amount 30, not the committed history. Explain how a crash before commit could replay that event and require a keyed sink to avoid duplicate final rows.
+
+              ## Expected result
+              You have demonstrated key ordering and group progress, and identified the replay window between processing and offset commit.
+
+              ## Stretch challenge
+              Read with a fresh group ID and all three messages. Add an artificial processing delay, simulate a restart before commit, and design an idempotent database write.
+
+              ## Troubleshooting
+              - **Connection refused:** wait for startup, inspect Docker logs, and confirm localhost port 9092 is available.
+              - **Container name exists:** reuse that broker or choose another name and port consistently.
+              - **Consumer times out:** check topic name, group progress, and production delivery before deleting state.
+
+              ## Safety and ethics
+              Use synthetic data, localhost binding, and temporary credentials. Do not expose this plaintext broker publicly or reuse its settings in production.
+          - slug: streaming-and-real-time-assessment
+            kind: assessment
+            title: Order-refund streaming architecture
+            summary: Submit a partition and event-time design with delivery guarantees, schema evolution, and operational recovery evidence.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A service emits order-created, payment, and refund events. Events may arrive late or be replayed after failure. Consumers update a reporting table and publish a regional revenue dashboard. Choose a keying strategy and explain exactly-once boundaries, including an external database.
+
+              ## What to deliver
+              1. A public project or repository link containing your architecture notes and diagram source.
+              2. A topic and key design with partition ordering, consumer groups, and retention assumptions.
+              3. A delivery table showing at-least-once, at-most-once, and transactional or idempotent sink behavior.
+              4. An event-time window, watermark, allowed-lateness, and schema-compatibility policy.
+              5. A failure and backpressure plan with replay limits, monitoring signals, and duplicate-handling tests.
+
+              Explain why per-key order does not give global order. Define how a refund changes revenue and how a repeated event version is handled. Do not claim Kafka alone supplies an atomic transaction across all external systems.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Ordering and keys | 25% | Key, partition, and correction rules preserve intended order. | Main design is coherent. | Global ordering or key changes are ignored. |
+              | Delivery semantics | 30% | End-to-end guarantees match every sink and transaction boundary. | Basic replay handling is safe. | Broker settings are confused with database atomicity. |
+              | Time and schema | 20% | Late events and incompatible changes have explicit policies. | Main contracts are documented. | No late-data or schema plan exists. |
+              | Operations | 25% | Backpressure, alerts, replay, and tests are practical. | Common failures are covered. | Recovery is unbounded or unsafe. |
+
+              ## Self-check before submitting
+              Replay one event and one correction. Show expected final revenue under each path. Check duplicates cannot create two final order rows. Confirm the late-event policy and retention window are compatible. Keep local broker credentials out of the submission.
+
+              ## Reflection
+              Which guarantee can you provide without distributed transactions? What evidence would show that the processing rate keeps up with the incoming rate?
+        quiz:
+          title: Streaming architecture quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What ordering does Kafka guarantee within one partition?
+              explanation_md: Records are ordered in each partition; a topic with multiple partitions has no global order guarantee.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: 'Log order within that partition.'
+                  correct: true
+                - label: 'Global order across every topic.'
+                  correct: false
+                - label: 'Order based only on consumer wall-clock time.'
+                  correct: false
+            - kind: true_false
+              prompt_md: Producer idempotence alone guarantees atomic updates across Kafka and an external database.
+              explanation_md: Producer idempotence addresses producer retry duplicates, not the whole multi-system transaction.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which decisions affect replay and ordering?
+              explanation_md: Partition keying, commit timing, and replication affect placement, progress, and durable delivery. A consumer group name alone supplies no transaction guarantee.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'Partition key and assignment.'
+                  correct: true
+                - label: 'When offsets are committed relative to processing.'
+                  correct: true
+                - label: 'Replication and durable acknowledgement settings.'
+                  correct: true
+                - label: 'Assuming the group name creates exactly-once output.'
+                  correct: false
+            - kind: single_choice
+              prompt_md: Consumer lag rises and processing is slower than production. Which response addresses backpressure?
+              explanation_md: Pause or bound intake and measure processing so the consumer is not overwhelmed; inspect poll duration and rebalance limits.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 'Increase intake without bounds and ignore lag.'
+                  correct: false
+                - label: 'Bound or pause intake and investigate slow processing.'
+                  correct: true
+                - label: 'Delete the reporting destination.'
+                  correct: false
+            - kind: true_false
+              prompt_md: A watermark can close an event-time window even when an older event may still arrive.
+              explanation_md: Watermarks are progress estimates; an explicit allowed-lateness and reconciliation policy is still needed.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+
+      - slug: data-quality-observability-and-lineage
+        title: Data quality, observability, and lineage
+        summary: Define testable data expectations, trace dependencies, and make quality failures visible before they affect serving consumers.
+        objectives:
+          - Distinguish freshness, completeness, uniqueness, validity, and reconciliation.
+          - Build automated checks with documented thresholds and failure behavior.
+          - Describe metadata, lineage, incident ownership, and replay-safe recovery.
+        estimated_minutes: 140
+        standards:
+          - name: DAMA-DMBOK (data management)
+            note: Data quality, metadata, lineage, and operational responsibility inform the checks and runbooks.
+          - name: Bloom's revised taxonomy
+            note: Analyze failures and evaluate whether automated gates protect consumers.
+        lessons:
+          - slug: data-quality-observability-and-lineage-concept
+            kind: concept
+            title: Make data expectations explicit and testable
+            summary: Understand quality dimensions, check design, contracts, lineage, freshness, reconciliation, and incident management.
+            duration_min: 30
+            resources:
+              - label: 'dbt documentation'
+                url: https://docs.getdbt.com/
+                kind: link
+              - label: 'DuckDB documentation'
+                url: https://duckdb.org/docs/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Distinguish data quality dimensions and their failure modes.
+              - Design checks with measurable thresholds, owners, and safe failure behavior.
+              - Explain lineage and reconciliation for an incident and replay.
+
+              ## Why this matters
+              A job can finish successfully while producing unusable data. Missing records, contradictory corrections, and an empty input can all pass basic technical execution. Quality checks connect a successful process to evidence that its output meets a contract.
+
+              ## Core concepts
+              Freshness measures how old data is relative to an agreed requirement. Completeness checks whether expected records or required fields exist. Uniqueness checks identifier collisions. Validity checks allowed types, ranges, and relationships. Accuracy concerns whether values represent the real-world facts; a check can detect contradictions, but an internally consistent dataset can still be wrong.
+
+              Use the business grain. One row per order means duplicate order_id is a failure unless the contract explicitly allows versions. One row per order-version means uniqueness belongs on the pair. Similarly, zero missing customer_id values can pass on an empty table. Pair field checks with a meaningful expected-count or completeness check.
+
+              Critical key checks may require zero failures. Other checks may allow measured tolerances during source changes. Document sample, window, and consequences instead of borrowing arbitrary percentages. An absent measurement is not a pass.
+
+              Great Expectations-style checks express expectations and collect results. A similar pattern is simple SQL or pandas assertions. The important design is a named check, checked count, failed count, threshold, run ID, timestamp, and actionable status. Fail the critical gate before promotion, preserve results, and quarantine or route bad records for review.
+
+              A data contract covers names, types, nullability, keys, units, timestamp meaning, accepted values, and compatibility. The producer owns conformance and the consumer owns an agreed fallback or rejection policy. Version breaking changes. An automated schema check cannot resolve every semantic change, such as switching currency units while retaining a numeric type.
+
+              Metadata records ownership, sensitivity, retention, and definitions. Lineage connects sources, transformations, and consumers. Record dataset and column dependencies with job versions and contracts. Review manual diagrams; generated lineage reflects its code and instrumentation.
+
+              Define freshness from source event time or ingestion time as agreed, then measure lag. A recent clock time does not prove a completed extraction. Record source counts, destination counts, check outcomes, runtime, and watermark.
+
+              An incident needs severity, an owner, consumer impact, and a recovery decision. Quarantine questionable output. Compare control totals and key sets during reconciliation; totals alone can hide compensating errors. Replay from a known source or raw snapshot using an idempotent destination, then rerun checks. Stop replays that repeatedly fail the same non-transient rule.
+
+              ## Worked example
+              This PostgreSQL table stores outcomes. An empty stage can pass a null-key check unless completeness is also tested.
+
+              ```sql
+              CREATE TABLE quality_results (
+                run_id text NOT NULL,
+                check_name text NOT NULL,
+                failed_rows bigint NOT NULL CHECK (failed_rows >= 0),
+                checked_rows bigint NOT NULL CHECK (checked_rows >= 0),
+                PRIMARY KEY (run_id, check_name)
+              );
+              INSERT INTO quality_results
+                (run_id, check_name, failed_rows, checked_rows)
+              SELECT 'run-1', 'missing_customer', COUNT(*), COUNT(*)
+              FROM stage_orders WHERE customer_id IS NULL;
+              ```
+
+              Expect zero failed rows for this critical check, but also verify the run processed the expected number of records.
+
+              ## Common mistakes
+              - Treating a successful job as proof that the output is correct.
+              - Monitoring averages instead of reconciling keys.
+              - Using an unconditional retry for an incompatible schema change.
+
+              ## Key terms
+              - **Freshness:** Age of available data against a requirement.
+              - **Reconciliation:** Comparing control evidence across boundaries.
+              - **Lineage:** Dependencies among data assets and processes.
+              - **Quarantine:** Isolation of questionable output.
+              - **Run manifest:** Recorded inputs, code, configuration, and outputs.
+
+              ## Check your understanding
+              Which check could detect a missing partition that field tests miss? What should happen before a failed critical gate reaches a serving dashboard?
+
+              ## Further reading
+              Read [dbt documentation](https://docs.getdbt.com/) for model tests and lineage concepts, and [DuckDB documentation](https://duckdb.org/docs/) for local SQL checks.
+          - slug: data-quality-observability-and-lineage-lab
+            kind: lab
+            title: Add automated checks to an orders pipeline
+            summary: Run a DataFrame quality gate, capture failed checks, and release a publication artifact only after the data passes.
+            duration_min: 60
+            resources:
+              - label: 'pandas documentation'
+                url: https://pandas.pydata.org/docs/
+                kind: link
+              - label: 'DuckDB documentation'
+                url: https://duckdb.org/docs/
+                kind: link
+            content_md: |
+              ## Goal
+              Prevent suspect records from reaching a reporting artifact. Capture every check result, then correct the source and observe the gate pass.
+
+              ## Before you start
+              Allow 60 minutes. Create `academy-quality` and install pandas and DuckDB in a Python virtual environment using the commands from earlier labs. The example reads a CSV and writes only local results.
+
+              ## Steps
+              1. Save `quality_lab.py`.
+
+              ```python
+              from pathlib import Path
+              from datetime import datetime, timezone
+              import pandas as pd
+
+              df = pd.read_csv('data/orders.csv')
+              run_id = datetime.now(timezone.utc).isoformat()
+              specs = [
+                  ('row_count', 5, len(df), lambda n, t: n == t),
+                  ('missing_region', 0, df['region'].isna().sum(), lambda n, t: n <= t),
+                  ('missing_amount', 0, df['amount'].isna().sum(), lambda n, t: n <= t),
+                  ('duplicate_key_rows', 0, df['order_id'].duplicated(keep=False).sum(),
+                   lambda n, t: n <= t),
+              ]
+              results = []
+              for name, threshold, observed, test in specs:
+                  results.append({'run_id': run_id, 'check_name': name,
+                      'threshold': threshold, 'observed': int(observed),
+                      'passed': bool(test(int(observed), threshold))})
+              report = pd.DataFrame(results)
+              report.to_csv('quality_results.csv', index=False)
+              print(report.to_string(index=False))
+              paid = df.loc[df['status'].eq('paid') & df['amount'].notna()]
+              print('investigation revenue:', paid['amount'].sum())
+              if not report['passed'].all():
+                  raise SystemExit('Quality gate failed; no publication artifact written')
+              Path('publish.txt').write_text(paid.groupby('region')['amount'].sum().to_string())
+              ```
+
+              2. Create the intentionally faulty source.
+
+              ```bash
+              mkdir -p academy-quality/data
+              cd academy-quality
+              python - <<'PY'
+              from pathlib import Path
+              Path('data/orders.csv').write_text(
+                'order_id,region,amount,status\n'
+                '1,North,10,paid\n2,South,20,paid\n'
+                '3,North,30,cancelled\n4,,40,paid\n2,South,25,paid\n')
+              PY
+              python quality_lab.py
+              ```
+
+              Expected: the gate exits with an error. row_count and missing_amount pass. missing_region has one failure; duplicate_key_rows has two rows, not one duplicate group. Investigation revenue is 95, not a published metric. publish.txt must not exist.
+
+              3. Correct region for order 4 to West and remove the older order 2 row, retaining amount 25. Add order 5, East, amount 5, paid. Rerun the same script.
+
+              ```bash
+              python - <<'PY'
+              from pathlib import Path
+              Path('data/orders.csv').write_text(
+                'order_id,region,amount,status\n'
+                '1,North,10,paid\n2,South,25,paid\n'
+                '3,North,30,cancelled\n4,West,40,paid\n'
+                '5,East,5,paid\n')
+              PY
+              python quality_lab.py
+              ```
+
+              Expected: all four checks pass, publication revenue is 80, and publish.txt is created. Cancelled amount 30 is excluded.
+
+              4. Save the failed and passed results separately. Write `lineage.md` mapping CSV, checks, publication, and owner. Define a freshness check using the maximum source event timestamp and an agreed window; do not substitute the script's current clock.
+
+              ## Expected result
+              The pipeline blocks two failed checks before correcting source data and publishes only after passing all checks.
+
+              ## Stretch challenge
+              Add an order-version field and reconcile logical keys and totals. Test a duplicate identical event and a conflicting correction. Decide which is safe to deduplicate and which needs quarantine.
+
+              ## Troubleshooting
+              - **KeyError column:** inspect CSV headers and confirm exact names.
+              - **publish.txt exists after a failed rerun:** remove only your own stale artifact after recording the failure; a real pipeline must version artifacts.
+              - **Unexpected gate pass:** print checked counts, not only failure counts; validate that rows were actually read.
+
+              ## Safety and ethics
+              Use synthetic records. Check outputs can contain sensitive values; restrict access and redact personal details from alerts.
+          - slug: data-quality-observability-and-lineage-assessment
+            kind: assessment
+            title: Data quality framework
+            summary: Submit a checks catalog, contract and lineage map, and incident plan with safe promotion and reconciliation rules.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              Analysts depend on a daily revenue mart. A source can send an empty file, a renamed region field, duplicate orders, and corrected amounts. The platform team wants checks that distinguish an empty input from a legitimately zero-revenue day.
+
+              ## What to deliver
+              1. A public project or repository link containing your framework and automated checks.
+              2. A checks catalog with dimension, grain, threshold, owner, window, and failure action.
+              3. A data contract and lineage map covering source, staging, mart, and serving view.
+              4. A runbook for stale data, duplicate keys, schema changes, and failed checks.
+              5. Evidence or a test plan for replay, reconciliation, and safe consumer promotion.
+
+              Include freshness from the agreed timestamp, expected row-count checks, and a definition of zero-revenue validity. Explain how you compare key sets as well as totals. Define when to quarantine, block publication, or page an owner. State which thresholds are policies and which would need observed data.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Check design | 30% | Dimensions, grain, thresholds, and missing-data cases are testable. | Main checks are useful. | Empty data can pass every check. |
+              | Contracts and lineage | 20% | Owners and dependencies are explicit and versioned. | Basic metadata is supplied. | Consumers cannot tell what changed. |
+              | Incident recovery | 30% | Quarantine, reconciliation, and bounded replay protect consumers. | Common failures have safe steps. | Recovery overwrites trusted output without checks. |
+              | Evidence | 20% | Tests show failure, correction, and promotion behavior. | Main scenarios are demonstrated. | Results are asserted without evidence. |
+
+              ## Self-check before submitting
+              Run with a header-only CSV, a missing region column, and a legitimate zero revenue day. Confirm the first two fail and the third passes only with valid evidence. Reconcile a duplicate correction by key. Verify a failed gate cannot publish to the serving location. Keep logs free of personal data and credentials.
+
+              ## Reflection
+              Which quality rule is hardest to automate? What would you ask the producer owner to clarify before declaring the issue resolved?
+        quiz:
+          title: Data quality and lineage quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: A nightly table is empty because extraction did not run. Which check directly detects that problem?
+              explanation_md: An expected-count or completeness check detects missing data that null-field checks may miss.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'Expected record count for the agreed window.'
+                  correct: true
+                - label: 'A check that the job name exists.'
+                  correct: false
+                - label: 'A test that one known zero value is absent.'
+                  correct: false
+            - kind: true_false
+              prompt_md: Zero missing-key failures proves that all expected records arrived.
+              explanation_md: A null-key check can pass on empty input; completeness needs a separate count or evidence check.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which checks belong in a useful data-quality catalog?
+              explanation_md: Completeness, uniqueness, freshness, and schema validity test distinct risks. A sum-only test is not a substitute for all other checks.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: 'Expected record counts.'
+                  correct: true
+                - label: 'Uniqueness at the agreed grain.'
+                  correct: true
+                - label: 'Freshness using an agreed timestamp.'
+                  correct: true
+                - label: 'Replacing every check with a single total.'
+                  correct: false
+            - kind: single_choice
+              prompt_md: A revenue mart changes unexpectedly. What helps trace its upstream dataset?
+              explanation_md: Lineage records the source and transformation dependencies leading to the mart.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 'Dataset lineage and transformation metadata.'
+                  correct: true
+                - label: 'The SQL file''s modification timestamp alone.'
+                  correct: false
+                - label: 'The number of consumers currently online.'
+                  correct: false
+            - kind: true_false
+              prompt_md: Equal source and destination totals alone can hide two compensating record errors.
+              explanation_md: Two wrong values can sum to the expected total; key-level reconciliation adds evidence.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+
+      - slug: platform-architecture-security-and-cost
+        title: Platform architecture, security & cost
+        summary: Design an owned, governed platform with batch and streaming boundaries, least-privilege access, recoverable state, and measured costs. The capstone integrates ingestion, transformations, quality gates, serving, documentation, and recovery.
+        objectives:
+          - Compare reference architecture components and their operational responsibilities.
+          - Apply encryption, access control, secrets, privacy, and retention decisions.
+          - Evaluate recovery objectives and cost drivers with explicit evidence.
+        estimated_minutes: 290
+        standards:
+          - name: 12-factor app
+            note: Configuration, dependencies, run logs, and reproducible processes inform platform operations.
+          - name: GDPR principles
+            note: Minimisation, security, purpose, retention, and deletion affect storage and recovery design.
+          - name: DAMA-DMBOK (data management)
+            note: Ownership, security, metadata, and data lifecycle support governance.
+        lessons:
+          - slug: platform-architecture-security-and-cost-concept
+            kind: concept
+            title: Operate a governed platform, not only a pipeline
+            summary: Understand architecture boundaries, access controls, privacy obligations, recovery objectives, ownership, and cost decisions.
+            duration_min: 30
+            resources:
+              - label: '12-factor app'
+                url: https://12factor.net/
+                kind: link
+              - label: 'GDPR principles'
+                url: https://gdpr.eu/
+                kind: link
+              - label: 'AWS security documentation'
+                url: https://docs.aws.amazon.com/security/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Map batch, streaming, storage, transformation, quality, and serving responsibilities.
+              - Evaluate least privilege, encryption, secrets, privacy, and retention controls.
+              - Define recovery objectives and cost measurements without unsupported guarantees.
+
+              ## Why this matters
+              A data platform is an operating responsibility as well as a technical stack. People need access, failures need an owner, and data needs a lifecycle. A good architecture makes these responsibilities visible and testable.
+
+              ## Core concepts
+              Start with the business question and users. A reference architecture ingests batch or streamed data, preserves raw evidence when appropriate, transforms it into validated models, and serves approved outputs. Layer names are conventions, not proof of correctness. Separate responsibilities so a failed model does not erase its source.
+
+              Batch and streaming paths may coexist. They need shared definitions and reconciliation when feeding the same report. Event streams decouple timing but introduce duplicate, ordering, and replay concerns. Select based on freshness, cost, and recovery.
+
+              Encryption protects data in transit and at rest when configured correctly. Use encrypted transport, disk encryption, and controlled keys. Encryption does not authorize access; authentication and authorization do. Scope service-role permissions.
+
+              Use managed secrets or an approved store, inject runtime configuration, and keep credentials out of code and logs. Avoid shared administrators. Audit access and data changes. Retention rules name kept data, purpose, location, and deletion owner. Protect backups and their lifecycle.
+
+              GDPR principles include lawfulness, purpose limitation, minimisation, accuracy, storage limitation, integrity, confidentiality, and accountability. Identify whether fields are personal data in your context. Do not copy unnecessary identifiers into analytics. Data subject requests need a documented process that finds derived copies and caches and reconciles deletion obligations with legal retention exceptions. Obtain legal guidance for jurisdiction-specific rules.
+
+              Define recovery point objective, or RPO, as the maximum acceptable data loss. Define recovery time objective, or RTO, as the target restoration time. Test restores and document what is recoverable: table data, configuration, catalog metadata, permissions, and code. Kafka retention is not a complete backup. A restore must also validate row counts, checksums or key sets, and downstream consistency.
+
+              Ownership should name a business data owner and an operational steward. Maintain a dictionary, sensitivity labels, access reviews, and incident ownership. Make costs attributable to a workload. Measure bytes scanned, compute time, storage growth, and transfer. Partition pruning and file compaction can reduce waste, but evaluate the workload before adding complexity.
+
+              Preserve quality gates, retention duties, and required backups. Separate storage lifecycle from operational retention. Document quotas, alerts, and budget exceptions. 12-factor makes configuration and logs explicit; CRISP-DM guides evaluation against business needs.
+
+              ## Worked example
+              This assumes an analyst_readonly role exists. It grants column-level reads of approved reporting fields rather than every column in orders.
+
+              ```sql
+              REVOKE ALL ON TABLE orders FROM analyst_readonly;
+              GRANT SELECT (order_id, order_date, region, total_amount)
+                ON TABLE orders TO analyst_readonly;
+              ```
+
+              A direct table read of customer_id is no longer covered by these grants. Audit views, functions, ownership, and role membership too; a column grant is one part of an access policy.
+
+              ## Common mistakes
+              - Treating encryption as a replacement for authorization.
+              - Counting replica storage as an untouched backup.
+              - Cutting costs by disabling the gate that protects serving data.
+
+              ## Key terms
+              - **RPO:** Maximum acceptable lost data.
+              - **RTO:** Target time to restore service.
+              - **Least privilege:** Only the access required for a task.
+              - **Steward:** A role responsible for operating and improving data.
+              - **Retention:** Rules for keeping and removing data.
+
+              ## Check your understanding
+              What evidence proves a backup can support recovery? Which costs should you measure before changing a partition or warehouse layout?
+
+              ## Further reading
+              Use [12-factor app](https://12factor.net/), [GDPR principles](https://gdpr.eu/), and [AWS security documentation](https://docs.aws.amazon.com/security/) for platform controls.
+          - slug: platform-architecture-security-and-cost-lab
+            kind: lab
+            title: Harden access and test a local restore
+            summary: Create a non-login reporting role, demonstrate column restrictions, inventory data ownership, and restore one table from a backup.
+            duration_min: 60
+            resources:
+              - label: 'PostgreSQL access privileges'
+                url: https://www.postgresql.org/docs/current/ddl-priv.html
+                kind: link
+              - label: 'PostgreSQL backup and restore'
+                url: https://www.postgresql.org/docs/current/backup.html
+                kind: link
+            content_md: |
+              ## Goal
+              Test least-privilege reads and a small table restore. Distinguish this local evidence from a full production disaster-recovery exercise.
+
+              ## Before you start
+              Allow 60 minutes. Use the local PostgreSQL container and an administrator account that can create roles and tables. This exercise uses only synthetic platform_orders data. Choose a different database name if academy_restore_lab already exists.
+
+              ## Steps
+              1. Save `platform.sql` and run `docker exec -i academy-postgres psql -U learner -d academy -v ON_ERROR_STOP=1 < platform.sql`.
+
+              ```sql
+              CREATE TABLE IF NOT EXISTS platform_orders (
+                order_id integer PRIMARY KEY,
+                customer_id integer NOT NULL,
+                region text NOT NULL,
+                amount numeric(12, 2) NOT NULL CHECK (amount >= 0)
+              );
+              INSERT INTO platform_orders VALUES
+                (1, 42, 'North', 10.00),
+                (2, 42, 'South', 20.00)
+              ON CONFLICT (order_id) DO NOTHING;
+              CREATE ROLE academy_metrics_reader_lab NOLOGIN;
+              GRANT USAGE ON SCHEMA public TO academy_metrics_reader_lab;
+              REVOKE ALL ON platform_orders FROM academy_metrics_reader_lab;
+              GRANT SELECT (order_id, region, amount)
+                ON platform_orders TO academy_metrics_reader_lab;
+              ```
+
+              Expected: two rows exist and the role has no login capability. If the role already exists, reuse its existing grants rather than creating it twice.
+
+              2. Run the next SQL block. The first SELECT should succeed; the second should fail with permission denied.
+
+              ```sql
+              SET ROLE academy_metrics_reader_lab;
+              SELECT region, SUM(amount) AS amount
+                FROM platform_orders GROUP BY region ORDER BY region;
+              SELECT customer_id FROM platform_orders LIMIT 1;
+              RESET ROLE;
+              ```
+
+              Expected: North total 10 and South total 20. Direct reads of customer_id are denied. Save both outcomes in `security-review.md`.
+
+              3. Save `inventory.json` and validate it with `python3 -m json.tool inventory.json`.
+
+              ```json
+              {
+                "dataset": "platform_orders",
+                "owner": "local-lab-owner",
+                "classification": "synthetic-development-data",
+                "retention": "delete disposable lab data after review",
+                "serving_role": "academy_metrics_reader_lab"
+              }
+              ```
+
+              Expected: valid JSON with a named owner, classification, retention, and serving role. It does not establish a legal retention policy.
+
+              4. Back up one table and restore it into a separate database. Stop before the SELECT if your chosen database name already exists.
+
+              ```bash
+              docker exec academy-postgres pg_dump -U learner -d academy \
+                -t platform_orders > platform_orders.sql
+              docker exec academy-postgres createdb -U learner academy_restore_lab
+              docker exec -i academy-postgres psql -U learner -d academy_restore_lab \
+                -v ON_ERROR_STOP=1 < platform_orders.sql
+              docker exec academy-postgres psql -U learner -d academy_restore_lab \
+                -c 'SELECT COUNT(*) FROM platform_orders;'
+              ```
+
+              Expected: COUNT is two. Record elapsed recovery time and record loss assumptions; this single-table local restore does not prove platform-level RPO or RTO.
+
+              5. Review `security-review.md` and write a recovery plan for code, raw data, transformed tables, catalog metadata, roles, and consumer consistency. State which protections remain unverified locally, including managed encryption, credential storage, and public network exposure.
+
+              ## Expected result
+              You have a restricted reporting role, an owner inventory, and observed restoration of the two table rows.
+
+              ## Stretch challenge
+              Revoke one column grant and show the reporting query failing. Build an access review checklist for human and service identities.
+
+              ## Troubleshooting
+              - **Role already exists:** reuse the role or select a fresh lab name; do not delete roles without reviewing dependencies.
+              - **Permission denied while dumping:** use a backup-capable account and review privileges.
+              - **Restore target exists:** choose another database name; never overwrite an unrelated database.
+
+              ## Safety and ethics
+              Do not expose the development database publicly or store real personal data. Keep backup files and secrets out of submitted repositories.
+          - slug: platform-architecture-security-and-cost-assessment
+            kind: assessment
+            title: Governed platform architecture
+            summary: Submit a batch-and-streaming platform blueprint with access, privacy, recovery, cost, and ownership evidence.
+            duration_min: 50
+            content_md: |
+              ## Task brief
+              A retailer needs daily finance reports and near-real-time inventory updates. The team has limited operating capacity and handles minimal personal data. Design a platform that can ingest, transform, test, serve, and recover data without granting broad access to every service.
+
+              ## What to deliver
+              1. A public project or repository link containing the architecture, policies, and evidence.
+              2. A reference diagram source with batch and streaming boundaries, storage, transformations, checks, serving, and dependencies.
+              3. A security and privacy plan covering identities, secrets, encryption, personal data, retention, and deletion responsibilities.
+              4. A recovery plan with RPO, RTO, restore scope, validation, and a test schedule.
+              5. A cost and ownership worksheet identifying measured drivers, budgets, owners, and accepted trade-offs.
+
+              Choose local demonstration or cloud deployment as a design, and label what was actually tested. Explain how batch and streaming outputs reconcile. Include an accessibility note for documentation and diagrams, such as readable headings and a text alternative. Do not claim GDPR compliance or disaster readiness from untested controls.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Architecture | 25% | Responsibilities and batch-stream reconciliation are coherent. | Main components are identified. | Paths conflict or have no ownership. |
+              | Security and privacy | 30% | Least privilege, secrets, encryption, and lifecycle decisions are concrete. | Main protections are addressed. | Broad access or undefined personal-data handling remains. |
+              | Recovery | 25% | Restore scope and validation map to explicit objectives. | Basic backup and recovery plan exists. | Backups are untested and objectives are undefined. |
+              | Cost and operations | 20% | Drivers and decisions are measurable and attributable. | Basic cost controls are listed. | Savings claims lack evidence or undermine safeguards. |
+
+              ## Self-check before submitting
+              Trace each source to a served metric. Check that a streaming replay and a batch rebuild cannot silently disagree. Verify secrets are absent, roles are scoped, and personal identifiers are justified. State whether recovery was demonstrated only for one table. Include the next restore-test date and an accountable owner.
+
+              ## Reflection
+              Which operating capability is most expensive to sustain? What would you remove first if scope must shrink while preserving reliable reporting?
+          - slug: build-a-production-style-data-platform-capstone
+            kind: project
+            title: Build a production-style data platform
+            summary: Create a reproducible commerce platform with batch and streaming ingestion, dbt marts, automated checks, governed serving, and recovery documentation.
+            duration_min: 150
+            resources:
+              - label: 'dbt documentation'
+                url: https://docs.getdbt.com/
+                kind: link
+              - label: 'Apache Kafka documentation'
+                url: https://kafka.apache.org/documentation/
+                kind: link
+              - label: 'PostgreSQL documentation'
+                url: https://www.postgresql.org/docs/current/
+                kind: link
+            content_md: |
+              ## Capstone brief
+              Build a local, production-style data platform for a fictional commerce shop. The platform must ingest historical synthetic orders and live synthetic order events, preserve raw evidence, transform data with dbt, run automated quality checks, and publish an approved reporting output.
+
+              Use local PostgreSQL and a Kafka broker. You may use the official single-broker Kafka setup from the streaming lab. This capstone evaluates the engineering and operating design of a reproducible system; it does not require a paid cloud deployment. State clearly that local success is not proof of production readiness.
+
+              ## Context and users
+              The reporting analyst needs daily revenue by region and a customer summary. The operations user needs run logs, a failed-check investigation path, and safe replay. The security owner needs least-privilege access and an inventory of data and derived copies. The business owner needs stable metric definitions and documented refresh expectations.
+
+              Use only synthetic orders and synthetic identifiers. Do not include payment numbers, addresses, phone numbers, or real customer data. A customer summary should not expose unnecessary personal fields.
+
+              ## Requirements
+              ### Functional requirements
+              - Ingest deterministic CSV orders and synthetic JSON events from a Kafka topic. Preserve raw inputs and reject malformed records with actionable evidence.
+              - Use a documented order_id, version, event_time, region, amount, and status contract. Define how corrections, duplicate delivery, and incompatible same-version payloads are handled.
+              - Implement dbt staging and intermediate models and a paid-revenue mart. Preserve order grain until a later model explicitly changes it. Exclude cancelled orders from paid revenue.
+              - Publish only after required checks succeed. Make the serving output accessible through a read-only role or approved view. Keep a known-good serving version for rollback.
+              - Demonstrate a correction that updates the appropriate business window. Rebuild from stored raw evidence and reconcile accepted records and revenue.
+
+              ### Non-functional requirements
+              - Re-running the same logical input must not duplicate final rows. A failed run must not expose a partially promoted serving output.
+              - Record run IDs, source counts, destination counts, failures, timestamps, and model versions. Limit retries and name an owner for non-transient failures.
+              - Test uniqueness, required fields, expected completeness, numeric validity, and freshness against agreed thresholds. Define what happens when a required measurement is absent.
+              - Document a local restore procedure, recovery assumptions, and the next test needed for platform-level RPO and RTO. Do not claim an untested backup guarantee.
+              - Use localhost service bindings, placeholders for secrets, scoped access, and dependency/configuration documentation. Do not publish raw development credentials.
+              - Provide accessible plain-text documentation with descriptive headings, readable tables, a text alternative to the architecture diagram, and clear failure messages.
+
+              ## Milestones
+              1. **Define the contract and architecture, 15 minutes.** Write the grain, version rule, metric definitions, acceptance scenarios, and a diagram of the smallest complete flow.
+              2. **Build ingestion, 40 minutes.** Create synthetic fixtures, batch loading, Kafka production and consumption, raw evidence, audit records, and rejected-input handling.
+              3. **Build dbt and quality gates, 35 minutes.** Implement the staging and reporting models, tests, correction logic, quarantine behavior, and serving publication.
+              4. **Operate and verify, 45 minutes.** Run replay, late-correction, cancellation, malformed-input, empty-input, and blocked-promotion tests. Write the runbook and execute a bounded restore check.
+              5. **Package and present, 15 minutes.** Produce the review memo, dependency instructions, evidence links, and a short demonstration. If time runs out, reduce optional features rather than skipping safeguards.
+
+              ## Deliverables
+              A submitted public project or repository link must contain setup instructions, dependency versions, source fixtures, ingestion code, SQL and dbt models, tests, a serving definition, and a DAG outline or implemented scheduler configuration.
+
+              Include a raw-input replay procedure, quality results, an architecture diagram source, a lineage or dependency map, an access and retention inventory, and a runbook. Add observed test results and a short review memo separating demonstrated controls from untested production assumptions. Identify the known-good serving version and its rollback steps.
+
+              ## Evaluation rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | --- | --- | --- | --- |
+              | Business and model design | 20% | Grain, corrections, and metrics are explicit and consistent across batch and stream. | Main definitions are clear. | Models disagree on key or revenue meaning. |
+              | Reliability and delivery | 25% | Replay, failures, atomic promotion, and rollback are tested. | Common failures are safely handled. | Duplicates, partial publication, or unsafe retries remain. |
+              | Data quality | 15% | Checks cover missing data, uniqueness, freshness, and output reconciliation. | Main quality risks are tested. | Empty or malformed data can pass the gate. |
+              | Security and governance | 20% | Access, secrets, ownership, inventory, and retention decisions are scoped and documented. | Key controls are present. | Broad access or undefined responsibility remains. |
+              | Recovery and operations | 10% | Restore scope, validation, replay, and objective gaps are actionable. | Basic runbook is usable. | Recovery cannot be reproduced. |
+              | Communication | 10% | Setup, diagram, evidence, and limitations are clear to a new operator. | Main explanation is understandable. | Claims exceed evidence or documentation is missing. |
+
+              ## Presentation
+              Demonstrate one accepted correction from raw input to serving output. Show a malformed input and an unresolved duplicate conflict being blocked. Explain how counts and revenue reconcile, then show the rollback path. Describe the restore you performed and the platform-level recovery tests still needed.
+
+              Use five minutes for the demonstration and a short question period. Prepare a text description of the architecture for accessibility. A reviewer should be able to follow the project without watching live services first.
+
+              ## Tips for success
+              Build the smallest end-to-end path before adding extra tools. Reuse your lab patterns instead of restarting from scratch. Seed inputs deterministically and keep fixtures versioned. Test failure paths before polishing the dashboard. Document assumptions next to the code, and keep operational evidence distinct from promises.
+
+              If time is short, omit a hosted deployment, custom UI, or elaborate scheduler UI. Keep contracts, ingestion, repeatable models, quality gates, access, and recovery. A smaller system with observed safeguards is more useful than a larger system whose results cannot be trusted.
+        quiz:
+          title: Platform governance quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does recovery point objective mean?
+              explanation_md: RPO states the maximum acceptable amount of data loss.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: 'Maximum acceptable lost data.'
+                  correct: true
+                - label: 'Maximum user count per query.'
+                  correct: false
+                - label: 'The number of replicas without restore tests.'
+                  correct: false
+            - kind: true_false
+              prompt_md: Encrypting a database automatically authorizes every user to read it.
+              explanation_md: Encryption and authorization are separate controls; access policies decide who may query or decrypt.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: 'True'
+                  correct: false
+                - label: 'False'
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which controls belong in a platform security plan?
+              explanation_md: Least privilege, encrypted transport, and managed secrets protect different boundaries. Publicly readable raw storage is not a secure default.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: 'Least-privilege service roles.'
+                  correct: true
+                - label: 'Encrypted transport.'
+                  correct: true
+                - label: 'Managed secrets and runtime configuration.'
+                  correct: true
+                - label: 'Public raw-data buckets for every consumer.'
+                  correct: false
+            - kind: single_choice
+              prompt_md: Idle compute is repeatedly billed without useful work. What should you evaluate first?
+              explanation_md: Inspect workload usage and lifecycle policies, then scale or stop unused compute with safeguards and measured effects.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: 'Usage evidence and safe compute lifecycle controls.'
+                  correct: true
+                - label: 'Disable all backup retention.'
+                  correct: false
+                - label: 'Increase capacity without measuring demand.'
+                  correct: false
+            - kind: true_false
+              prompt_md: Deletion requests require mapping derived copies and documenting applicable retention exceptions.
+              explanation_md: Data may exist in multiple derived stores; a deletion process needs scope, evidence, and legal-exception handling.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+
+    exam:
+      title: Expert level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: What identifies a consumer's position in one Kafka partition?
+          explanation_md: A consumer offset records a position in a specific partition.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: 'A partition offset.'
+              correct: true
+            - label: 'The schema registry version alone.'
+              correct: false
+            - label: 'A database primary key shared by every topic.'
+              correct: false
+        - kind: true_false
+          prompt_md: An empty source table can pass a null-key check without proving completeness.
+          explanation_md: There are no null-key rows on empty input, so expected-count or completeness evidence is also needed.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: What does RPO describe?
+          explanation_md: RPO is the maximum acceptable data loss for recovery.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: 'The maximum acceptable data loss.'
+              correct: true
+            - label: 'The number of consumer groups.'
+              correct: false
+            - label: 'The largest SQL statement allowed.'
+              correct: false
+        - kind: single_choice
+          prompt_md: A database sink must tolerate repeated delivery after an offset commit is lost. Which pattern is suitable?
+          explanation_md: A stable-key idempotent upsert with tested correction semantics can keep intended final rows stable under replay.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: 'A stable-key idempotent upsert with tested correction rules.'
+              correct: true
+            - label: 'A fresh random destination key on every replay.'
+              correct: false
+            - label: 'An assumption that Kafka idempotence writes the database transaction.'
+              correct: false
+        - kind: true_false
+          prompt_md: A watermark cannot eliminate the need for a policy about older late-arriving events.
+          explanation_md: A watermark is a progress estimate; allowed lateness, correction, or drop rules remain necessary.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: 'True'
+              correct: true
+            - label: 'False'
+              correct: false
+        - kind: single_choice
+          prompt_md: Which control most directly limits which table columns a reporting role can read?
+          explanation_md: Authorization grants and revocations define allowed privileges; encryption and a broker group name do not replace them.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: 'Scoped SQL grants for the reporting role.'
+              correct: true
+            - label: 'A generic shared administrator password.'
+              correct: false
+            - label: 'A consumer-group name without database privileges.'
+              correct: false
+        - kind: single_choice
+          prompt_md: A late refund arrives after its revenue window was published. What preserves trust?
+          explanation_md: Apply the agreed lateness and correction rule, reconcile affected keys and totals, and revalidate before promotion.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'Apply the correction policy, reconcile, revalidate, and republish safely.'
+              correct: true
+            - label: 'Ignore every older event without consulting the contract.'
+              correct: false
+            - label: 'Overwrite the window without checking downstream consistency.'
+              correct: false
+        - kind: single_choice
+          prompt_md: Idle compute is costly and a proposed layout change could reduce scans. Which decision process is most defensible?
+          explanation_md: Measure workload usage and cost drivers, evaluate layout effects and recovery implications, then change controls with evidence.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: 'Measure usage, test layout effects, and preserve required safeguards and recovery.'
+              correct: true
+            - label: 'Delete backups first because storage is always the only cost.'
+              correct: false
+            - label: 'Assume every partitioning change reduces cost without evidence.'
+              correct: false

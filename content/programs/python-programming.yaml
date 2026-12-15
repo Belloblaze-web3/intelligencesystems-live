@@ -1,0 +1,2848 @@
+slug: python-programming
+title: Python Programming
+category: Software Engineering
+accent: "#62e7ff"
+icon: PY
+tagline: From first script to production-grade Python.
+summary: Start with small command-line programs, then build tested packages and explore concurrency, performance, and production engineering. This three-level program connects practical Python work with design choices, evidence, and a portfolio-ready final project.
+description_md: |
+  ## Who this is for
+  You want a practical path from your first Python script to maintainable software. The beginner level assumes only basic computer literacy; later levels build on the skills you practise earlier.
+
+  ## What you will learn
+  You will work with values, control flow, functions, collections, files, classes, tests, debugging, packaging, command-line interfaces, type hints, concurrency, profiling, and production deployment concerns. Each level includes a project you can discuss in an interview or code review.
+
+  ## How it works
+  Each module combines a concept lesson, a hands-on lab, and a project assessment. A five-question module quiz checks understanding, and an eight-question level exam checks wider recall and application. The expert level ends with a supervised-style capstone brief and an evaluation rubric.
+
+  ## Practice and support
+  Use Python 3, an editor, and a terminal on a computer you control. Work on your own files and use synthetic data. Repeat examples, predict results, and change one thing at a time. The 120-hour estimate includes taught lessons, assessments, and independent practice; your pace may differ.
+
+  ## Certificates and how to earn them
+  Complete the lessons and module quizzes at 70% or higher, pass the level exam at 70% or higher within two attempts, and earn approval for the level assessments. After completing the program, including the capstone deliverables, you can qualify for the academy's own program certificate. These are training records, not external industry certifications.
+
+  ## Draft content
+  This is draft content pending expert review. You can begin practising now, but examples and requirements may change after review. Follow the security and privacy guidance in each lab.
+prerequisites:
+  - Basic computer literacy
+  - Willingness to practise every day
+standards:
+  - name: Bloom's revised taxonomy
+    url: https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/
+    note: Objectives and questions use cognitive-process levels.
+  - name: ACM Computing Curricula 2023
+    url: https://csed.acm.org/
+    note: Curriculum mapping for the Software Development track; this is not accreditation.
+  - name: PEP 8 style guide
+    url: https://peps.python.org/pep-0008/
+    note: Readability, naming, layout, and documentation conventions.
+  - name: 12-factor app
+    url: https://12factor.net/
+    note: Methodology for service configuration, dependencies, logs, and deployment.
+  - name: Universal Design for Learning
+    url: https://udlguidelines.cast.org/
+    note: Multiple ways to engage, understand, and demonstrate learning.
+estimated_hours: 120
+status: published
+badges: []
+levels:
+  - level: beginner
+    title: "Beginner: build small working programs"
+    summary: Learn to read, write, and debug Python programs that use values, decisions, functions, collections, and files. Build three small tools with written examples and clear inputs.
+    outcomes:
+      - text: Explain the roles of Python expressions, variables, functions, and collections.
+        bloom: understand
+      - text: Apply loops, validation, and file handling to a small command-line task.
+        bloom: apply
+      - text: Create a working inventory manager that saves and reloads JSON data.
+        bloom: create
+    modules:
+      - slug: fundamentals-and-tooling
+        title: Python fundamentals and tooling
+        summary: Set up a development environment and learn how Python represents and transforms values. Build a first CLI program before tackling a temperature converter and tip calculator.
+        objectives:
+          - Install Python 3 and distinguish the interpreter from your source file.
+          - Use strings, numbers, booleans, variables, input, output, and f-strings.
+          - Validate simple input and produce predictable formatted output.
+        estimated_minutes: 180
+        standards:
+          - name: PEP 8 style guide
+            url: https://peps.python.org/pep-0008/
+            note: Use readable names, indentation, and spacing from the first script.
+        lessons:
+          - slug: python-tooling
+            kind: concept
+            title: Python values, variables, and tooling
+            summary: Learn how to run a Python file, inspect values, and build a small input-and-output program.
+            duration_min: 35
+            resources:
+              - label: Official Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Run Python 3 from a terminal and distinguish a REPL session from a saved file.
+              - Explain common value types and convert input text into a number.
+              - Use f-strings to display a calculation without hiding invalid input.
+
+              ## Why this matters
+              A script is a sequence of instructions stored in a file. The REPL is an interactive session for exploring expressions. Learning both lets you test one small idea before adding it to a program. Your first goal is predictability: the same input should produce the same output.
+
+              ## Core concepts
+              Install Python 3 from your operating system's package manager or the official Python download page. Confirm the command that works on your machine: usually `python3` on Linux or macOS and `py` on Windows. Python 2 is not a substitute. Use the documentation for your installed version when checking behaviour.
+
+              Run a saved file with `python3 hello.py`. In a REPL, each expression is evaluated immediately. Quit with `exit()`. Save permanent work in a file, because REPL values disappear when the session ends.
+
+              Variables name values. Assignment such as `age = 12` stores a reference to an object. A string contains text, an integer contains a whole number, and a float can represent a fractional number. A boolean is `True` or `False`. Use `type(value)` to inspect a value's type. Names are case-sensitive and should describe purpose rather than a temporary implementation detail.
+
+              `input()` returns a string, even when you type digits. Convert it with `int()` or `float()` before arithmetic. A conversion can fail. A beginner program can catch that error, explain what to enter, and stop instead of crashing. Do not treat money as a float for serious financial accounting; this course uses small display calculations and later introduces exact decimal handling where needed.
+
+              An f-string inserts expressions into text: `f"Total: {total:.2f}"`. The format specifier `.2f` displays two digits after the decimal point. It does not make the underlying value exact. Use four spaces for indentation. Follow PEP 8 naming and spacing conventions. Clear names and short lines are part of the work, not decoration.
+
+              ## Worked example
+              ```python
+              price = 12.50
+              quantity = 3
+              total = price * quantity
+              print(f"Order total: {total:.2f}")
+              ```
+
+              The output is `Order total: 37.50`. Python evaluates the multiplication before passing the resulting string to `print`. The `f` prefix enables the braces to contain an expression and formatting instruction.
+
+              For conversion, use a separate input line:
+              ```python
+              raw = input("Temperature in Celsius: ")
+              celsius = float(raw)
+              fahrenheit = celsius * 9 / 5 + 32
+              print(f"{fahrenheit:.1f} degrees Fahrenheit")
+              ```
+
+              Enter `0` and expect `32.0 degrees Fahrenheit`. Python 3 division `/` returns a float. The formula handles zero and negative temperatures without special cases. Input conversion is a separate step so a later validation example can handle bad text.
+
+              ## Common mistakes
+              Forget parentheses on `print("hello")`, or use `input` without storing or using its result. Comparing user input to a number without conversion gives an unexpected type mismatch. A formatting instruction such as `.2f` needs a numeric value. Missing quotes around text creates a name error. Run small examples before adding more logic.
+
+              ## Key terms
+              - **Interpreter:** A program that executes Python code.
+              - **REPL:** Read-evaluate-print loop, an interactive evaluation session.
+              - **Expression:** Code that produces a value.
+              - **Assignment:** Binding a name to a value.
+              - **Type conversion:** Producing a value of another type from an existing value.
+
+              ## Check your understanding
+              1. Why is `input()` unsuitable for arithmetic without conversion?
+              2. What happens if you calculate a total and never call `print()`?
+
+              ## Further reading
+              Use the [Python tutorial](https://docs.python.org/3/tutorial/) and the [PEP 8 style guide](https://peps.python.org/pep-0008/) to check syntax and formatting as you practise.
+          - slug: first-cli-program
+            kind: lab
+            title: Build your first command-line program
+            summary: Create a small order calculator that reads text, converts one number, and prints a formatted total.
+            duration_min: 60
+            resources:
+              - label: Python setup and usage
+                url: https://docs.python.org/3/using/
+                kind: link
+            content_md: |
+              ## Goal
+              Build `order.py`, a program that asks for a price and quantity, displays a total, and rejects non-numeric input. You will keep the calculation separate from the terminal interaction so you can test it later.
+
+              ## Before you start
+              You need Python 3, a terminal, and an editor. Allow 60 minutes: 10 minutes for setup, 25 for implementation, 15 for testing, and 10 for reflection. Work in an empty project folder. Do not paste account passwords or real customer data into the example.
+
+              ## Steps
+              1. Open a terminal in your project folder and confirm the interpreter.
+                 ```bash
+                 python3 --version
+                 ```
+                 Expect a Python 3 version. If `python3` is unavailable, use your installed Windows launcher, such as `py --version`, and substitute it consistently.
+
+              2. Create `order.py` and add a pure calculation first.
+                 ```python
+                 import math
+
+                 def total(price, quantity):
+                     if not math.isfinite(price) or price < 0 or quantity < 1:
+                         raise ValueError("Use a non-negative price and positive quantity")
+                     return price * quantity
+                 ```
+                 Run a quick REPL import from the project folder:
+                 ```python
+                 from order import total
+                 assert total(12.5, 3) == 37.5
+                 print("Calculation works")
+                 ```
+                 Expect `Calculation works`. An `AssertionError` means the calculation or input values are wrong.
+
+              3. Add the command-line entry point below the function.
+                 ```python
+                 def main():
+                     try:
+                         price = float(input("Unit price: "))
+                         quantity = int(input("Quantity: "))
+                         result = total(price, quantity)
+                     except ValueError as exc:
+                         print(f"Invalid input: {exc}")
+                         return
+                     print(f"Total: {result:.2f}")
+
+                 if __name__ == "__main__":
+                     main()
+                 ```
+                 Save the file. The guard prevents `main()` from running automatically when the module is imported.
+
+              4. Run it with `python3 order.py`. Enter `12.5` and `3`. Expect `Total: 37.50`.
+
+              5. Test `0` and `1`; expect `Total: 0.00`. Test `12.5` and `0`; expect an invalid-input message and no traceback. Test `abc` and `3`; expect an invalid-input message.
+
+              6. Explain the line `except ValueError as exc`. It handles conversion and your deliberate validation error. Later you will add more precise handling when the program has more failure modes.
+
+              ## Expected result
+              Your saved program accepts valid numeric values, rejects the tested invalid values, and prints two decimal places. The function can be imported without starting the interactive input sequence.
+
+              ## Stretch challenge
+              Add a `discount_percent` parameter. Validate that it is between zero and 100, then apply the discount after calculating the subtotal. Keep the calculation independent of `input()` and test 25% on a total of 100.
+
+              ## Troubleshooting
+              - **`SyntaxError`:** Check parentheses, quotes, and indentation. A missing quote often affects the next line too.
+              - **`EOFError`:** The program was run without interactive input. Run it in a terminal and provide both values.
+              - **`ModuleNotFoundError`:** Start Python in the folder containing `order.py`, or move there before importing.
+              - **Unexpected formatting:** Print the value before formatting to distinguish a calculation error from a display problem.
+          - slug: temperature-and-tips
+            kind: assessment
+            title: Temperature converter and tip calculator
+            summary: Create a small CLI project that converts temperatures and calculates a bill split with validated inputs.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A friend wants two tiny tools for everyday use: one converts Celsius to Fahrenheit and Fahrenheit to Celsius; another calculates a tip and divides a bill among diners. Build them as separate functions inside one Python file. You choose a simple terminal interface, but the calculations must work when the terminal is not involved.
+
+              ## What to deliver
+              1. `temperature.py`, with reusable conversion functions and a short docstring explaining the direction of each formula.
+              2. `tips.py`, with functions for the subtotal-plus-tip amount and the amount per person. Include rounding at the display boundary, not as a substitute for the original calculation.
+              3. A short `README.md` listing the commands, three sample inputs, and the expected outputs. Include both freezing and boiling points of water in Celsius and Fahrenheit.
+              4. A submitted URL to your project or repository. A local path alone is not a submission.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Correct conversions | 25% | Both directions work for zero, negative, and positive values. | Common values work but an edge case is missing. | A formula is reversed or inconsistently applied. |
+              | Tip calculation | 25% | Subtotal, tip, and sharing are correct and distinct. | One calculation works with minor display issues. | Tip is calculated on the wrong base or sharing is missing. |
+              | Input handling | 20% | Invalid text and invalid quantities produce clear messages. | Most tested invalid inputs are handled. | Raw exceptions are the only feedback. |
+              | Readability and documentation | 20% | Clear functions, readable names, and reproducible examples. | Code works but examples or explanations are incomplete. | Hard-to-follow logic or missing instructions. |
+              | Verification | 10% | Expected results are recorded and the import test is included. | Some results are recorded without an import test. | No evidence of checking the output. |
+
+              ## Self-check before submitting
+              Convert Celsius with `C * 9 / 5 + 32` and Fahrenheit with `(F - 32) * 5 / 9`. Check freezing, boiling, and a negative temperature. Test a zero tip, zero bill, and positive bill. Reject invalid bills or sharing counts and explain your choices. Format money with two decimal places and a labelled unit. Handle invalid text and inspect the submitted link in a fresh browser.
+
+              ## Reflection
+              Which calculation was easiest to test without terminal input? Explain how reusable functions and reproducible examples help a reviewer verify your next improvement.
+        quiz:
+          title: Python fundamentals check
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does `input()` return when the user types `42`?
+              explanation_md: The function returns the entered text as a string. Convert it with `int()` before doing integer arithmetic.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: The string '42'
+                  correct: true
+                - label: The integer 42
+                  correct: false
+                - label: A float automatically
+                  correct: false
+            - kind: true_false
+              prompt_md: The format specifier `.2f` changes a stored float into an exact monetary value.
+              explanation_md: It controls display precision. Binary floating-point values may still have rounding error, so financial accounting needs an appropriate decimal representation.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: false
+                - label: "False"
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which statements correctly describe the beginner tooling?
+              explanation_md: The REPL evaluates expressions immediately and loses unsaved session state. A saved Python file can be rerun with an interpreter, and the import guard prevents accidental CLI startup.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: The REPL evaluates expressions immediately.
+                  correct: true
+                - label: Unsaved REPL variables disappear when the session ends.
+                  correct: true
+                - label: A Python source file is executed without an interpreter.
+                  correct: false
+                - label: An import guard can prevent automatic CLI startup.
+                  correct: true
+            - kind: single_choice
+              prompt_md: What is the result of `0 * 9 / 5 + 32` in Python 3?
+              explanation_md: Multiplication by zero gives zero, and division produces a float. The final result is `32.0`.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: "0"
+                  correct: false
+                - label: "32"
+                  correct: true
+                - label: 32 as an integer
+                  correct: false
+            - kind: single_choice
+              prompt_md: A user enters `abc` for a price. Which conversion is appropriate for a price calculation and why?
+              explanation_md: A price may contain decimals, so `float()` is a reasonable beginner choice for text conversion. It can still raise `ValueError`, which the program should handle.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: float(raw), after handling possible ValueError
+                  correct: true
+                - label: int(raw), which always accepts decimals
+                  correct: false
+                - label: print(raw), because printing converts it to a number
+                  correct: false
+      - slug: control-flow-and-functions
+        title: Control flow and functions
+        summary: Make programs choose, repeat, and return results without repeating every instruction. Use functions and budgets to organize small interactive tools.
+        objectives:
+          - Choose conditions and loops that match a task's repetition rules.
+          - Use parameters, return values, local scope, and docstrings.
+          - Validate command input and test helper functions separately.
+        estimated_minutes: 180
+        standards:
+          - name: Bloom's revised taxonomy
+            url: https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/
+            note: Move from explaining control flow to applying it in a budget tool.
+        lessons:
+          - slug: decisions-loops-functions
+            kind: concept
+            title: Decisions, loops, and reusable functions
+            summary: Use conditions, bounded loops, command loops, and functions to make a program easier to test.
+            duration_min: 35
+            resources:
+              - label: "Python tutorial: control flow and functions"
+                url: https://docs.python.org/3/tutorial/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Select `if`, `for`, and `while` for different control-flow needs.
+              - Explain parameters, arguments, return values, and local scope.
+              - Write a short docstring and identify cases that need validation.
+
+              ## Why this matters
+              A useful program makes decisions and repeats work. It also separates calculations from user prompts. A reusable function gives each calculation a name and a boundary. You can test that boundary before adding a terminal menu. This makes a small project easier to extend without guessing which line changes the answer.
+
+              ## Core concepts
+              Use `if`, `elif`, and `else` when a choice depends on conditions. Conditions produce booleans. Use `==` for equality and `is` only when identity is the intended comparison, such as testing `value is None`. Numeric comparisons support `<=`, `>=`, and their strict counterparts. Indentation defines the block controlled by each condition.
+
+              A `for` loop visits items in an iterable. A `while` loop repeats while its condition remains true. Use `range(start, stop)` for integers from start up to, but not including, stop. Use `break` to leave a loop and `continue` to skip to its next iteration. A budget menu needs an explicit way to quit so the loop cannot run forever.
+
+              Functions turn inputs into outputs. Parameters are the names inside the definition; arguments are the values supplied by a caller. Prefer returning a result over modifying unrelated global variables. A function without an explicit return statement returns `None`. A docstring is a string literal immediately after the definition that explains purpose and assumptions. PEP 8 also asks you to make names and layout readable.
+
+              Python resolves names using local, enclosing, global, and built-in scopes. Assignments inside a function normally create local names. Reading a global is possible, but updating shared state through `global` makes testing harder. Pass needed values as parameters and return new results. Avoid mutable default arguments such as `items=[]`; they are evaluated once, not once per call.
+
+              ## Worked example
+              ```python
+              def budget_status(spent, limit):
+                  """Return a short status for spending against a limit."""
+                  if limit <= 0:
+                      raise ValueError("Limit must be positive")
+                  if spent > limit:
+                      return "over budget"
+                  if spent == limit:
+                      return "at limit"
+                  return "within budget"
+              ```
+
+              Calling `budget_status(20, 100)` returns `"within budget"`. The function validates its own contract instead of assuming the caller supplied a sensible limit. It does not print, read input, or change a global total.
+
+              A menu loop can call a parsing function and then the calculation. For example:
+              ```python
+              def parse_amount(text):
+                  """Return a non-negative amount from decimal text."""
+                  value = float(text)
+                  if value < 0:
+                      raise ValueError("Amount cannot be negative")
+                  return value
+              ```
+
+              The caller decides whether to ask again after `ValueError`. This split keeps retry policy out of arithmetic and makes the amount parser testable.
+
+              ## Common mistakes
+              Writing `if amount = 10` instead of `==` causes a syntax error. Testing a string against a number without conversion misses the intended type contract. A loop with a condition that never changes can hang. Returning nothing and expecting a total from the caller is another common mistake. Test zero, negative values, and the exact budget limit.
+
+              ## Key terms
+              - **Condition:** An expression used to choose an action.
+              - **Iteration:** One pass through a repeated body.
+              - **Parameter:** A named input in a function definition.
+              - **Argument:** A value passed to a function call.
+              - **Scope:** The region where a name can be resolved.
+              - **Docstring:** A documentation string attached to a definition.
+
+              ## Check your understanding
+              1. Why is a tested parser easier to reuse than repeated `input()` calls?
+              2. How does `range(1, 5)` differ from a sequence containing 5?
+
+              ## Further reading
+              Read the [official tutorial on control flow](https://docs.python.org/3/tutorial/controlflow.html) and review [PEP 8](https://peps.python.org/pep-0008/) for function layout and docstring conventions.
+          - slug: guessing-game
+            kind: lab
+            title: Build a number-guessing game
+            summary: Build a bounded loop with explicit guesses, comparison feedback, and a clear exit condition.
+            duration_min: 60
+            resources:
+              - label: Python standard-library documentation
+                url: https://docs.python.org/3/library/
+                kind: link
+            content_md: |
+              ## Goal
+              Build a game that chooses a secret integer from 1 to 100 and gives `low`, `high`, or `correct` feedback. Use a separate function for feedback so you can test it without running the game.
+
+              ## Before you start
+              Use Python 3, an editor, and a terminal. Set aside 60 minutes. The example uses the standard library only. Keep the range small enough to try manually. Do not build an endless loop with no cancellation route.
+
+              ## Steps
+              1. Create `guess_game.py` and import the random module.
+                 ```python
+                 import random
+
+                 def check_guess(guess, secret):
+                     """Compare a guess with the secret integer."""
+                     if guess < secret:
+                         return "low"
+                     if guess > secret:
+                         return "high"
+                     return "correct"
+                 ```
+                 Test the three branches with `check_guess(3, 5)`, `check_guess(7, 5)`, and `check_guess(5, 5)`. Expect `low`, `high`, and `correct`.
+
+              2. Add a loop with a fixed guess budget.
+                 ```python
+                 def play(secret, turns=7):
+                     for attempt in range(1, turns + 1):
+                         raw = input(f"Guess {attempt}/{turns} (q to quit): ")
+                         if raw.strip().lower() == "q":
+                             print("Game ended")
+                             return
+                         try:
+                             guess = int(raw)
+                         except ValueError:
+                             print("Enter an integer from 1 to 100")
+                             continue
+                         if not 1 <= guess <= 100:
+                             print("Guess must be in range")
+                             continue
+                         result = check_guess(guess, secret)
+                         print(result)
+                         if result == "correct":
+                             return
+                     print(f"The secret was {secret}")
+
+                 if __name__ == "__main__":
+                     play(random.randint(1, 100))
+                 ```
+                 Save the file. The valid-attempt counter advances even after invalid text, because `range` supplies fixed iterations. State this rule in your README.
+
+              3. Run `python3 guess_game.py`. Guess the boundaries 1 and 100 before choosing a middle value. Expect correct low/high feedback. Use a strategy such as midpoint guessing to reduce the remaining interval.
+
+              4. Enter `abc`, then `0`, then a valid integer. Expect two error messages and one feedback message. Enter `q` during another run; expect the game to end without a traceback.
+
+              5. Count how many valid turns you used. Notice that invalid entries also consume the loop's turns. If you prefer a valid-guess budget, change the loop policy deliberately and document the difference.
+
+              ## Expected result
+              The game gives meaningful feedback, rejects out-of-range guesses, exits cleanly, and stops after the configured number of iterations. Your feedback function can be tested without `input()` or randomness.
+
+              ## Stretch challenge
+              Replace the random secret with a deterministic sequence in tests. Add a history list and print guesses after the game ends. Decide whether repeated guesses should count as a turn, then explain the rule in the README.
+
+              ## Troubleshooting
+              - **Every answer is high:** Inspect the argument order: `check_guess(guess, secret)`, not the reverse.
+              - **The loop never stops:** Confirm the loop has a finite `range`, or a break path and a reachable exit condition.
+              - **Ctrl+C ends the program:** This is an interrupt, not a normal game result. Discuss it in your README if you want an explicit keyboard-interrupt handler.
+              - **Randomness makes manual testing tedious:** Call `play(42)` in the REPL with a known secret, then quit and run the normal entry point.
+          - slug: budget-tracker-cli
+            kind: assessment
+            title: Build a budget tracker CLI
+            summary: Create a budget tracker with commands for adding spending, checking status, and exiting cleanly.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A small community group wants to track spending against a monthly budget without connecting to the internet. Build a command-line tracker that stores the budget and running total only in memory for this level. Accept positive expenses, reject invalid entries, and show whether spending is within, at, or over the limit.
+
+              ## What to deliver
+              1. A Python file with a `budget_status(spent, limit)` function and an amount parser that does not prompt for input.
+              2. A terminal menu with add-expense, show-status, and quit actions. Each action should return to the menu unless the user quits.
+              3. A `README.md` containing the startup command, menu choices, three test transcripts, and the rule for invalid text or negative amounts.
+              4. A submitted URL to the project or repository. The reviewer must be able to read the code and the test examples.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Budget logic | 30% | Zero, equality, and over-limit cases are all correct. | Basic accumulation works with a missing boundary case. | Totals or comparisons are incorrect. |
+              | Input and exit handling | 25% | Invalid entries are rejected and quitting works predictably. | Most commands work; one bad-input path is unclear. | Invalid input crashes or a menu loops incorrectly. |
+              | Function design | 20% | Calculation, parsing, and prompts are separated. | Functions exist but one mixes unrelated responsibilities. | Everything is written as one long script. |
+              | Documentation and examples | 15% | Instructions and transcripts let a reviewer reproduce results. | Instructions are present but one result is omitted. | Reviewer must guess how to run or test it. |
+              | Reflection | 10% | Identifies a real trade-off and a concrete next improvement. | Gives a basic description of the project. | Gives no meaningful reflection. |
+
+              ## Self-check before submitting
+              With a budget of 100, check spending of 0, 100, and 110. Expect `within budget`, `at limit`, and `over budget`. Test bad text, a negative amount, and quitting in separate runs. Rejected input must not change the total. Check each function's purpose and run from a fresh terminal using the README. Submit an accessible URL with synthetic examples only.
+
+              ## Reflection
+              Which decision belonged in the parser, and which belonged in the menu loop? Why does returning a status make testing easier than printing a message inside every calculation? Explain one change you would make before adding saved files. Use two short paragraphs, not a restatement of the code.
+        quiz:
+          title: Control flow and function check
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which values does `range(1, 5)` produce?
+              explanation_md: The stop value is excluded. The produced integers are 1, 2, 3, and 4.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: 1, 2, 3, 4
+                  correct: true
+                - label: 1, 2, 3, 4, 5
+                  correct: false
+                - label: 0, 1, 2, 3, 4
+                  correct: false
+            - kind: true_false
+              prompt_md: A mutable list used as a default argument is evaluated once when the function is defined.
+              explanation_md: That default object can be reused between calls. Use `None` and create a new list inside the function when a fresh default is needed.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: true
+                - label: "False"
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which practices help a menu program stay testable?
+              explanation_md: Pure helpers accept values and return results, while the menu handles interaction. Finite exit conditions and validation prevent surprising repetition or raw exceptions.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Keep parsing separate from input prompts.
+                  correct: true
+                - label: Return a status rather than hiding all results in globals.
+                  correct: true
+                - label: Provide a clear quit action.
+                  correct: true
+                - label: Rely on an untested global total for every calculation.
+                  correct: false
+            - kind: single_choice
+              prompt_md: A function has no return statement and no raised exception. What does a caller receive?
+              explanation_md: Python functions without an explicit return value produce `None`. That value is not a numeric zero or a success flag.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: None
+                  correct: true
+                - label: 0 automatically
+                  correct: false
+                - label: The function's source text
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which is the best response when a caller might pass a negative budget limit?
+              explanation_md: A function can reject an invalid input contract with a deliberate exception. The caller can then ask for another value or stop with a clear explanation.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: Validate the limit and raise ValueError when invalid.
+                  correct: true
+                - label: Silently replace every negative limit with zero.
+                  correct: false
+                - label: Ignore the sign because printing hides it.
+                  correct: false
+      - slug: data-structures-and-files
+        title: Data structures and files
+        summary: Choose collections for the shape of your data and persist small records as JSON. Parse expense rows before building a saved inventory.
+        objectives:
+          - Select lists, tuples, dictionaries, and sets for their intended roles.
+          - Use comprehensions and sorting to transform records without changing them accidentally.
+          - Read text and CSV, validate records, and save JSON with explicit encoding.
+        estimated_minutes: 180
+        standards:
+          - name: PEP 8 style guide
+            url: https://peps.python.org/pep-0008/
+            note: Keep collection transformations readable and comments meaningful.
+        lessons:
+          - slug: collections-and-file-formats
+            kind: concept
+            title: Collections, transformations, and persistent data
+            summary: Learn collection choices, comprehensions, sorting, and the difference between text, CSV, and JSON.
+            duration_min: 35
+            resources:
+              - label: Python standard-library documentation
+                url: https://docs.python.org/3/library/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Choose an appropriate collection and explain its ordering and lookup rules.
+              - Use a comprehension to transform a collection without losing clarity.
+              - Save and load a small JSON record using explicit encoding and error handling.
+
+              ## Why this matters
+              Programs usually work with more than one value. A list of expenses, a dictionary representing an inventory item, and a set of categories have different purposes. A file lets that data survive when the program stops. Learning the shape of data helps you choose operations that are clear and avoid accidental changes.
+
+              ## Core concepts
+              Lists preserve order and allow changes. Use one for an ordered collection of expenses. A tuple is immutable, so a fixed pair such as a name and quantity is a reasonable choice. A dictionary maps keys to values; lookups by an existing key are expected to be efficient. A set stores unique elements and supports membership tests and mathematical operations. It does not promise meaningful ordered output.
+
+              A comprehension creates a collection from an iterable. `[row["amount"] for row in rows]` is readable when the transformation is simple. A condition filters rows, not their output automatically. Dictionaries and sets also support comprehensions. Use a named loop when the expression needs branches or side effects. Follow PEP 8 and avoid dense nesting.
+
+              Sorting with `sorted(rows, key=lambda row: row["amount"])` returns a new list. The `key` function receives each item and returns its comparison value. Sorting mutates nothing in the original list. The same data with equal sort keys keeps their relative order. Sorting strings differs from sorting numbers; convert the value first when numeric order is intended. Sort a copy before returning results so callers keep control of their data.
+
+              Text files contain characters. CSV is a text format with rows and columns; use the `csv` module instead of splitting on commas, because quoted fields can contain commas. Open a file with a context manager so it closes reliably. Supply `encoding="utf-8"` and `newline=""` for CSV operations. JSON is a text serialization format with objects, arrays, strings, numbers, booleans, and null. It does not preserve Python tuples, sets, or arbitrary Python objects.
+
+              ## Worked example
+              ```python
+              import json
+              from pathlib import Path
+
+              rows = [
+                  {"name": "paper", "quantity": 4},
+                  {"name": "pens", "quantity": 2},
+              ]
+              path = Path("inventory.json")
+              path.write_text(
+                  json.dumps(rows, indent=2) + "\n",
+                  encoding="utf-8",
+              )
+              loaded = json.loads(path.read_text(encoding="utf-8"))
+              print(sorted(loaded, key=lambda item: item["quantity"]))
+              ```
+
+              This produces a deterministic file with a trailing newline. The loaded value is a new Python object, not an automatic reference to `rows`. A JSON file must contain valid JSON; a Python dictionary printed with `print()` is not necessarily valid JSON.
+
+              For CSV parsing, `csv.DictReader` supplies dictionaries keyed by the header. Missing headers, empty fields, and malformed rows need explicit handling. Confirm the file exists, check its expected columns, convert amounts, and decide what to do with invalid rows. Report rejected rows rather than silently changing their meaning.
+
+              ## Common mistakes
+              Expecting sets to preserve insertion order, or accessing a missing dictionary key with square brackets instead of `.get()` when absence is allowed. Modifying a list while iterating over it can skip elements. Reopening a file with `"w"` truncates its previous contents; use `"a"` for append or `"x"` when creating must fail if the file already exists. Do not treat JSON as a database for many users.
+
+              ## Key terms
+              - **Iterable:** An object you can iterate over.
+              - **Comprehension:** A compact collection-creation expression.
+              - **Serialization:** Converting an object to a stored representation.
+              - **Context manager:** An object used with `with` for setup and cleanup.
+              - **CSV:** Comma-separated values, a tabular text format.
+
+              ## Check your understanding
+              1. Why should the sort key convert a numeric amount from text before sorting?
+              2. What information is lost when a Python tuple is saved as JSON?
+
+              ## Further reading
+              Consult the [Python data structures tutorial](https://docs.python.org/3/tutorial/datastructures.html) and [standard-library file-format documentation](https://docs.python.org/3/library/).
+          - slug: expenses-csv
+            kind: lab
+            title: Parse an expense CSV
+            summary: Read a small CSV file, convert amounts, report invalid rows, and calculate category totals.
+            duration_min: 60
+            resources:
+              - label: Python standard-library documentation
+                url: https://docs.python.org/3/library/
+                kind: link
+            content_md: |
+              ## Goal
+              Build a parser that reads `expenses.csv`, validates category and amount fields, and prints totals by category. It should skip malformed data with a clear report instead of guessing or crashing on one bad row.
+
+              ## Before you start
+              Use Python 3 and your project folder. Allow 60 minutes. You will create a synthetic CSV and a parser; no external package is required. Keep personal financial information out of the example.
+
+              ## Steps
+              1. Create `expenses.csv` with the following header and rows.
+                 ```csv
+                 category,amount,note
+                 travel,12.50,train
+                 food,8.25,lunch
+                 travel,bad,unknown
+                 supplies,6.00,pens
+                 ,4.00,missing category
+                 ```
+                 Open it in a plain-text editor to confirm the commas and header. This file has five data rows, two of which should be rejected.
+
+              2. Create `parse_expenses.py` with a parsing function.
+                 ```python
+                 import csv
+                 import math
+                 from collections import defaultdict
+                 from pathlib import Path
+
+                 def load_expenses(path):
+                     totals = defaultdict(float)
+                     rejected = []
+                     with Path(path).open(encoding="utf-8", newline="") as handle:
+                         reader = csv.DictReader(handle)
+                         if not reader.fieldnames or not {"category", "amount"} <= set(reader.fieldnames):
+                             raise ValueError("CSV needs category and amount columns")
+                         for number, row in enumerate(reader, start=2):
+                             try:
+                                 category = (row.get("category") or "").strip()
+                                 amount = float(row.get("amount") or "")
+                                 if not category or not math.isfinite(amount) or amount < 0:
+                                     raise ValueError("invalid category or amount")
+                             except ValueError:
+                                 rejected.append(number)
+                                 continue
+                             totals[category] += amount
+                     return dict(totals), rejected
+                 ```
+                 Save the file. This is a teaching example for non-negative amounts, not a financial ledger implementation.
+
+              3. Add a command-line section.
+                 ```python
+                 if __name__ == "__main__":
+                     totals, rejected = load_expenses("expenses.csv")
+                     for category in sorted(totals):
+                         print(f"{category}: {totals[category]:.2f}")
+                     print(f"Rejected rows: {rejected}")
+                 ```
+                 Run `python3 parse_expenses.py`. Expect food at 8.25, supplies at 6.00, travel at 12.50, and rejected rows 4 and 6. Row numbers include the header, so they match editor line numbers.
+
+              4. Move a comma into a quoted note, such as `"train, return"`. Expect the row to remain one CSV record. The `csv` reader handles quoting; a plain string split would not.
+
+              5. Rename the amount header in a copy and rerun. Expect a clear `ValueError` about missing columns. Restore the original header. Test a missing file and decide whether the CLI should explain that condition rather than exposing a raw traceback.
+
+              ## Expected result
+              The valid rows produce a deterministic category report, invalid rows are identified by line number, and a missing required header is rejected explicitly.
+
+              ## Stretch challenge
+              Use `decimal.Decimal` for exact amounts and quantize only at the output boundary. Catch `InvalidOperation` for bad decimal input. Explain why replacing float arithmetic is not just a change of display format.
+
+              ## Troubleshooting
+              - **An empty dictionary:** Check the file path, header spelling, and whether your current directory contains the CSV.
+              - **A quoted note splits incorrectly:** Do not use `.split(",")`; use `csv.DictReader`.
+              - **A comma appears as a decimal separator:** Your sample uses a dot. Adapt the parser explicitly if the input format uses another convention.
+              - **An unexpected newline appears:** Use `newline=""` when opening a file for CSV reading and writing, as recommended by the standard library.
+          - slug: inventory-manager
+            kind: assessment
+            title: Inventory manager with JSON persistence
+            summary: Create an inventory manager that validates items, changes quantities, and saves or loads JSON data.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A workshop keeps a small inventory of named supplies. Create a terminal tool that lets a user add an item, change its quantity, view items sorted by name, and save the inventory. Loading an existing file must validate the JSON structure before using its data. Use only synthetic inventory records.
+
+              ## What to deliver
+              1. A Python project with separate functions for loading, validating, saving, and producing sorted display data.
+              2. A JSON data file or a documented way to create one. Use UTF-8 and a trailing newline. Store one record per named item, with a non-negative integer quantity.
+              3. A README with setup commands, a normal transcript, a malformed-JSON example, and a summary of rejected records.
+              4. A submitted URL to the project or repository, accessible to the reviewer without your local files.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Persistence | 30% | Save/load round trip preserves valid quantities and handles a missing file. | Basic round trip works with a minor path issue. | Data is overwritten, lost, or not reloaded correctly. |
+              | Validation | 25% | Bad JSON, wrong record types, and negative quantities are rejected clearly. | Some malformed data is caught. | Invalid data is trusted or the program crashes. |
+              | Collection choices | 20% | Dictionaries and sorted output match their intended roles. | Structures work but display order is inconsistent. | Data is difficult to retrieve or update correctly. |
+              | Usability and documentation | 15% | Commands and errors are understandable to a new user. | Instructions cover the main flow. | Reviewer must guess how the tool works. |
+              | Reflection and evidence | 10% | Explains persistence limits and includes reproducible checks. | Gives examples without a meaningful limitation. | No evidence of verification. |
+
+              ## Self-check before submitting
+              Test missing-file initialization and a save/reload round trip. Add paper with quantity 4, save, quit, and reload; expect 4. Zero must remain valid, while negative, decimal, and non-numeric quantities must be rejected. Test malformed JSON and check the saved path and encoding. Use temporary files and submit an accessible project URL.
+
+              ## Reflection
+              Why does a non-negative quantity of zero differ from a missing item? Which validation belongs before file loading and which belongs after parsing? Explain what would change if two users edited the same inventory file at once. Use two short paragraphs and propose one concrete safeguard for the next version.
+        quiz:
+          title: Collections and persistence check
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which collection is most appropriate for unique categories with no required display order?
+              explanation_md: A set is designed for unique membership and set operations. Convert it to a sorted list only when you need stable display order.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: set
+                  correct: true
+                - label: list with deliberate duplicates
+                  correct: false
+                - label: a single string containing everything
+                  correct: false
+            - kind: true_false
+              prompt_md: Opening a file with mode `w` truncates it if the file already exists.
+              explanation_md: Write mode replaces existing contents when opening succeeds. Use append mode for adding data, or create mode when an existing file must cause an error.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: true
+                - label: "False"
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which choices help preserve data reliably in this beginner project?
+              explanation_md: Explicit encoding, context managers, and validation reduce surprises. JSON does not preserve Python sets or tuples, so those representations need deliberate conversion.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Use UTF-8 explicitly.
+                  correct: true
+                - label: Close files with a context manager.
+                  correct: true
+                - label: Validate loaded record types.
+                  correct: true
+                - label: Expect json.loads to preserve Python sets automatically.
+                  correct: false
+            - kind: single_choice
+              prompt_md: 'What does `sorted(rows, key=lambda row: row["quantity"])` do?'
+              explanation_md: It returns a new sorted list using each row's quantity as the comparison value. It does not sort `rows` in place.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Returns a new sorted list and leaves rows unchanged.
+                  correct: true
+                - label: Changes the dictionary keys to sorted integers.
+                  correct: false
+                - label: Saves the rows to disk automatically.
+                  correct: false
+            - kind: single_choice
+              prompt_md: A CSV amount column contains quoted commas in a note field. What is the safest beginner approach?
+              explanation_md: A CSV-aware reader understands quoted fields and escapes. Splitting on commas mistakes note punctuation for column boundaries.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Parse with the standard-library csv module.
+                  correct: true
+                - label: Split every row on every comma.
+                  correct: false
+                - label: Delete all note fields and assume no other quotes exist.
+                  correct: false
+    exam:
+      title: Beginner level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Which expression evaluates a value in an f-string?
+          explanation_md: Text inside braces in an f-string is evaluated. The `f` prefix enables expression substitution and format specifiers.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: "{value}"
+              correct: true
+            - label: (value) alone
+              correct: false
+            - label: "[value] alone"
+              correct: false
+        - kind: true_false
+          prompt_md: A dictionary with string keys and a set both require a stable display order for correct membership tests.
+          explanation_md: Membership tests do not require stable display order. Use an explicit sort when a stable presentation order is needed.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: "True"
+              correct: false
+            - label: "False"
+              correct: true
+        - kind: single_choice
+          prompt_md: What does `range(0, 3)` produce?
+          explanation_md: It produces 0, 1, and 2. The stop value is excluded.
+          bloom: apply
+          difficulty: easy
+          options:
+            - label: 0, 1, 2
+              correct: true
+            - label: 0, 1, 2, 3
+              correct: false
+            - label: 1, 2, 3
+              correct: false
+        - kind: single_choice
+          prompt_md: A function needs a fresh empty list each time it is called. Which default is appropriate?
+          explanation_md: Using `None` and creating a list inside the function gives each call a fresh object. A literal list default is evaluated only once.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: items=None, then create a list when items is None
+              correct: true
+            - label: items=[]
+              correct: false
+            - label: items={} because an empty dictionary is always a fresh list
+              correct: false
+        - kind: true_false
+          prompt_md: A function can return a calculation without printing it.
+          explanation_md: A return value belongs to the caller. Printing and returning are separate operations, so a reusable calculation can stay quiet.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: "True"
+              correct: true
+            - label: "False"
+              correct: false
+        - kind: single_choice
+          prompt_md: Which CSV file-open combination is appropriate for reading with the standard-library CSV reader?
+          explanation_md: UTF-8 makes the intended encoding explicit, and `newline=""` lets the CSV parser handle line endings. A context manager ensures closure.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: with open(path, encoding='utf-8', newline='') as handle
+              correct: true
+            - label: with open(path, mode='w') as handle
+              correct: false
+            - label: open(path, encoding='ascii', newline='\n') only
+              correct: false
+        - kind: single_choice
+          prompt_md: Which design most clearly separates calculation from terminal interaction?
+          explanation_md: A function accepting values and returning a result can be tested without prompts. The CLI wrapper handles input and presentation.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: A pure calculation called by a small input-handling wrapper
+              correct: true
+            - label: A function that asks for input and changes a global on every calculation
+              correct: false
+            - label: A print statement that contains the whole calculation and no return value
+              correct: false
+        - kind: true_false
+          prompt_md: Valid JSON must be parsed as a JSON document; a dictionary printed with Python's default representation is not automatically valid JSON.
+          explanation_md: Python text representations and JSON syntax are not identical. Use `json.dumps()` to serialize supported data explicitly.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: "True"
+              correct: true
+            - label: "False"
+              correct: false
+  - level: intermediate
+    title: "Intermediate: organize, test, and distribute Python"
+    summary: Refactor working programs into classes and modules, then add automated tests, logging, type hints, and a distributable CLI. The focus shifts from making something run once to making it maintainable.
+    outcomes:
+      - text: Analyze responsibilities and choose classes, composition, and module boundaries.
+        bloom: analyze
+      - text: Apply pytest, fixtures, logging, and debugging tools to isolate defects.
+        bloom: apply
+      - text: Create a typed, tested command-line package with a reproducible environment.
+        bloom: create
+    modules:
+      - slug: objects-and-modules
+        title: Object-oriented Python and modules
+        summary: Model domain concepts with classes and dataclasses, then organize related code into importable modules. Refactor a script while preserving its tested behaviour.
+        objectives:
+          - Define classes with constructors, properties, and useful representations.
+          - Choose inheritance or composition and keep methods focused on their objects.
+          - Use modules, packages, and imports without running side effects on import.
+        estimated_minutes: 180
+        standards:
+          - name: PEP 8 style guide
+            url: https://peps.python.org/pep-0008/
+            note: Apply naming, inheritance design, and import conventions.
+        lessons:
+          - slug: classes-dataclasses-modules
+            kind: concept
+            title: Model responsibilities with classes and modules
+            summary: Learn constructors, dataclasses, properties, composition, dunder methods, and module boundaries.
+            duration_min: 35
+            resources:
+              - label: Official Python tutorial
+                url: https://docs.python.org/3/tutorial/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Define a class and explain how its instances hold state.
+              - Use a dataclass, a property, and a useful representation.
+              - Choose composition over inheritance when responsibilities are independent.
+
+              ## Why this matters
+              Your beginner tools may work but repeat the same record handling in several places. Classes let you name a domain concept and keep its invariants nearby. Modules let you separate those concepts from file access and terminal input. The aim is not more syntax. The aim is a small set of boundaries that another developer can change safely.
+
+              ## Core concepts
+              A class defines attributes and methods for instances. A constructor such as `__init__` prepares an instance; `self` refers to that instance. Methods can read or change its state. A plain class is useful when construction needs several steps. A dataclass generates common initializer and representation methods from declared fields. Use `field(default_factory=list)` for a new mutable list per instance, not a shared literal default.
+
+              A property exposes an attribute-like access path while running a getter or setter. Use it to enforce a simple invariant without making every caller remember a separate validation function. Keep the invariant within the class, but keep external I/O outside it. A domain object should not open database connections merely because it was constructed.
+
+              Inheritance expresses an is-a relationship and reuses behaviour. Composition expresses a has-a relationship by delegating to another object. A library with a storage component is composition. A library subclass with genuinely compatible substitution behaviour may be inheritance. Prefer composition when the behaviour changes independently or inheritance would create fragile base-class coupling.
+
+              Special methods customize language integration. `__repr__` should produce a developer-facing representation. `__eq__` defines equality semantics, not identity. `__len__` defines what `len(obj)` means. Define equality deliberately; equality and hashing need compatible contracts when objects are dictionary keys. Do not override a special method just to look clever.
+
+              A module is a `.py` file. A package is an importable directory, normally with `__init__.py` for regular packages. Use absolute imports such as `from library.models import Book` when clear. Namespace packages are possible without that file, but a regular package is easier to reason about in this course. Importing executes module-level code, so put CLI startup behind a guard. Avoid circular imports by moving shared interfaces to a dependency-free module.
+
+              ## Worked example
+              ```python
+              from dataclasses import dataclass
+
+              @dataclass(frozen=True)
+              class Book:
+                  title: str
+                  author: str
+                  copies: int = 1
+
+                  def __post_init__(self):
+                      if self.copies < 0:
+                          raise ValueError("Copies cannot be negative")
+              ```
+
+              Creating `Book("Dune", "Frank Herbert", -1)` raises `ValueError`. Creating a valid book gives a readable representation. `frozen=True` prevents assignment through the generated dataclass machinery; it is not a guarantee of deep immutability for nested mutable fields. A property can expose a derived value, but do not confuse display formatting with a change to stored data.
+
+              ## Common mistakes
+              Sharing mutable class attributes between instances, treating `is` as `==`, and writing classes with no coherent responsibility. A dataclass does not replace validation. A package name can shadow a standard-library module, so choose a distinctive project name. Keep import-time work small and predictable.
+
+              ## Key terms
+              - **Instance:** An object created from a class.
+              - **Encapsulation:** Keeping related state and behaviour together.
+              - **Composition:** An object using another object to provide behaviour.
+              - **Dunder method:** A special method with double underscores.
+              - **Module:** A Python source file imported as code.
+              - **Package:** A directory organized as an importable collection of modules.
+
+              ## Check your understanding
+              1. Why might a book record delegate storage to another object?
+              2. Which validation should happen before creating an invalid instance?
+
+              ## Further reading
+              Read the [Python classes tutorial](https://docs.python.org/3/tutorial/classes.html) and [PEP 8 guidance on inheritance design](https://peps.python.org/pep-0008/).
+          - slug: book-class-model
+            kind: lab
+            title: Build a small book and library model
+            summary: Create a Book dataclass and Library class that check out and return copies without repeating inventory logic.
+            duration_min: 60
+            resources:
+              - label: Official Python dataclass documentation
+                url: https://docs.python.org/3/library/dataclasses.html
+                kind: link
+            content_md: |
+              ## Goal
+              Create two related classes: a book record and a small library. Checkouts should reject unavailable copies, and returns should reject unknown or already returned books. Keep the state in memory for this lab.
+
+              ## Before you start
+              You need Python 3, an editor, and a terminal. Set aside 60 minutes. This lab assumes you can write functions and test simple outputs. No third-party package is required. Use synthetic titles.
+
+              ## Steps
+              1. Create `library.py` and define a validated book.
+                 ```python
+                 from dataclasses import dataclass
+
+                 @dataclass(frozen=True)
+                 class Book:
+                     isbn: str
+                     title: str
+                     copies: int
+
+                     def __post_init__(self):
+                         if not self.isbn or not self.title:
+                             raise ValueError("ISBN and title are required")
+                         if self.copies < 0:
+                             raise ValueError("Copies cannot be negative")
+                 ```
+                 In the REPL, import `Book` and print a valid instance. Expect a readable representation containing all three fields. Try negative copies and expect `ValueError`.
+
+              2. Add a library that composes book records.
+                 ```python
+                 class Library:
+                     def __init__(self, books):
+                         self._available = {
+                             book.isbn: book.copies for book in books
+                         }
+                         self._titles = {
+                             book.isbn: book.title for book in books
+                         }
+
+                     def checkout(self, isbn):
+                         if self._available.get(isbn, 0) <= 0:
+                             raise ValueError("No copy available")
+                         self._available[isbn] -= 1
+
+                     def return_copy(self, isbn):
+                         if isbn not in self._available:
+                             raise ValueError("Unknown book")
+                         self._available[isbn] += 1
+
+                     def available(self, isbn):
+                         return self._available.get(isbn, 0)
+                 ```
+                 Save the file. Composition means the library uses records; it does not need to inherit from `Book`.
+
+              3. Test the main flow in the REPL from the project folder.
+                 ```python
+                 from library import Book, Library
+                 library = Library([Book("demo-1", "A Small Book", 1)])
+                 assert library.available("demo-1") == 1
+                 library.checkout("demo-1")
+                 assert library.available("demo-1") == 0
+                 library.return_copy("demo-1")
+                 assert library.available("demo-1") == 1
+                 print("Checkout flow works")
+                 ```
+                 Expect `Checkout flow works`. Each failed assertion identifies a violated expectation.
+
+              4. Test two failures. Checkout the only copy, then call checkout again; expect `ValueError`. Call `return_copy("missing")`; expect `ValueError`. Also test `available("missing")`, which returns zero without raising.
+
+              5. Inspect the data model. A record contains metadata, while the library tracks mutable copy counts. If you copy the same ISBN twice, the current constructor keeps the last record because it uses dictionary keys. For the stretch challenge, detect duplicates instead of silently replacing data.
+
+              ## Expected result
+              Valid records are checked, a library tracks copy counts, and invalid checkout or return operations fail deliberately. The record remains separate from mutable library state.
+
+              ## Stretch challenge
+              Reject duplicate ISBNs at construction. Add a read-only `isbn` property or an explicit unavailable-book response. Decide which contract belongs to `Library` and which belongs to `Book`, then explain the choice.
+
+              ## Troubleshooting
+              - **Shared inventory across instances:** A mutable default belongs to the class unless you initialize instance state in the constructor.
+              - **A frozen record rejects an update:** Do not mutate it. Create a replacement record or keep operational state in the library.
+              - **A missing ISBN returns zero:** Check whether you intentionally used `.get()`; unknown books and exhausted copies need different error messages.
+              - **Import finds another file:** Run from the project folder and inspect `library.__file__` in the REPL.
+          - slug: refactor-into-classes
+            kind: assessment
+            title: Refactor a project into classes
+            summary: Refactor the inventory manager into domain records, a repository, and a small CLI without regressing persistence.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              Your beginner inventory manager has grown. Refactor it into an `InventoryItem` record, an `InventoryRepository` that loads and saves records, and a CLI wrapper. Keep the existing JSON format where practical. The goal is clearer responsibilities, not an arbitrary number of classes.
+
+              ## What to deliver
+              1. A class model with documented invariants and at least one dataclass used appropriately.
+              2. Separate modules for records, persistence, and CLI handling. Keep file I/O out of the record.
+              3. A before/after explanation covering one improvement and one trade-off.
+              4. A README with migration notes, normal and malformed-data examples, and a submitted URL to the repository.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Responsibilities | 30% | Records, storage, and interaction are clearly separated. | Modules exist but one boundary remains blurred. | One class still controls every operation. |
+              | Behaviour preservation | 30% | Save/load, invalid records, and quantity updates retain expected behaviour. | Main flow works with a minor regression. | Persistence or validation no longer works. |
+              | Object design | 20% | Composition and validation fit the domain without unnecessary inheritance. | Classes are reasonable but one abstraction is forced. | Inherited state or shared defaults cause defects. |
+              | Documentation and reflection | 20% | Migration notes and trade-offs are concrete and reproducible. | Basic instructions and reflection are present. | Reviewer cannot understand or run the refactor. |
+
+              ## Self-check before submitting
+              Preserve valid existing JSON records. Reject negative quantities and malformed record types before updating repository state. Check that a zero quantity remains valid and a missing file has a documented response. Save, reload, and compare sorted records, including names with non-ASCII characters. Run the CLI from a fresh terminal and test invalid input and quit behaviour. Confirm that importing the record module does not start the CLI. Submit an accessible URL to your work and identify the commit or revision you want reviewed.
+
+              ## Reflection
+              Which class has the strongest reason to exist, and which part remains a function because a class would add little? Explain the boundary between a domain record and a repository. Describe one behaviour you would test before changing the storage format again.
+        quiz:
+          title: Object-oriented design check
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which problem does a dataclass mainly address?
+              explanation_md: A dataclass generates common methods from declared fields, reducing boilerplate. It does not automatically prove domain invariants.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Generating common record methods from fields
+                  correct: true
+                - label: Enforcing every possible validation rule automatically
+                  correct: false
+                - label: Making every nested attribute deeply immutable
+                  correct: false
+            - kind: true_false
+              prompt_md: Composition means an object can use another object to provide part of its behaviour.
+              explanation_md: Composition delegates to a collaborator. Inheritance instead creates an is-a relationship between types.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: "True"
+                  correct: true
+                - label: "False"
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Which statements describe useful module and class practices?
+              explanation_md: Module imports execute code, so CLI startup belongs behind a guard. Absolute imports and focused responsibilities make dependencies easier to follow. Shared mutable defaults can leak state between instances.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: Keep unrelated file I/O out of a domain record.
+                  correct: true
+                - label: Guard CLI startup during import.
+                  correct: true
+                - label: Use a new mutable default for each instance when needed.
+                  correct: true
+                - label: Share a mutable class-level list for independent inventories.
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does overriding `__repr__` change?
+              explanation_md: It changes the developer-facing representation returned by `repr()`. It does not change equality or validate constructor inputs.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: The developer-facing representation of the object
+                  correct: true
+                - label: The object's identity comparison automatically
+                  correct: false
+                - label: The ability to import the module without an interpreter
+                  correct: false
+            - kind: single_choice
+              prompt_md: A record's constructor opens a network connection. Which improvement best supports reuse?
+              explanation_md: Constructing a domain record should not trigger unrelated external I/O. Move connection management into a collaborator that needs it and inject that collaborator deliberately.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Move connection handling to a separate collaborator.
+                  correct: true
+                - label: Hide the connection behind a prettier __repr__.
+                  correct: false
+                - label: Make every caller a subclass of the record.
+                  correct: false
+      - slug: errors-testing-debugging
+        title: Errors, testing, and debugging
+        summary: Make failures explicit and prove behaviour with automated tests. Add logging and use a debugger when a test alone cannot reveal the cause.
+        objectives:
+          - Handle expected failures at the layer that can respond to them.
+          - Write pytest tests for normal paths, edge cases, and exceptions.
+          - Use fixtures, coverage evidence, logging, and pdb to investigate defects.
+        estimated_minutes: 180
+        standards:
+          - name: PEP 8 style guide
+            url: https://peps.python.org/pep-0008/
+            note: Keep exception handling narrow and readable.
+        lessons:
+          - slug: exceptions-tests-debugging
+            kind: concept
+            title: Make failure modes visible and testable
+            summary: Learn exceptions, context managers, logging, pytest, coverage, and focused debugging.
+            duration_min: 35
+            resources:
+              - label: Python errors and exceptions tutorial
+                url: https://docs.python.org/3/tutorial/errors.html
+                kind: link
+              - label: pytest documentation
+                url: https://docs.pytest.org/en/stable/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Distinguish recoverable validation errors from programmer defects.
+              - Handle exceptions narrowly and add useful log context.
+              - Write a small pytest suite with an expected failure and a fixture.
+
+              ## Why this matters
+              An exception is a message about a failed operation. It becomes useful when the handling layer knows what to do next. A parser can reject a value; a CLI can ask for a replacement; a service can return an error response. Automated tests make those contracts repeatable. Logging and debugging help you investigate failures without inserting prints everywhere.
+
+              ## Core concepts
+              Use `try` for an operation that may fail, `except` for a chosen exception type, and `finally` for cleanup that must run whether success or failure occurs. An `else` block runs only when the try block completes without an exception. Catch the narrowest expected type and keep the try block small. A bare `except:` can swallow interruptions and defects, leaving the program in an unknown state.
+
+              Create custom exceptions when callers need a domain-specific failure contract. A custom class can subclass `ValueError` and carry safe structured details. Preserve the original cause with `raise NewError(...) from exc` when replacing an exception. Do not log secrets or raw customer data in an error message. `with` and context managers are often better than a manual try/finally for resource cleanup.
+
+              Use `logging.getLogger(__name__)` instead of module-level `print()` for diagnostic events. A library configures no global handlers; the application chooses formatting and destinations. Include a message and relevant non-sensitive fields. The default logger level can suppress messages unless the application configures handlers and levels. Avoid configuring logging again every time a module imports.
+
+              `unittest` is in the standard library. pytest is a third-party framework that runs unittest tests and provides readable assertions, fixtures, and parameterization. A test names a behaviour and arranges data, performs an action, then checks a result. Use `pytest.raises(ValueError)` for an expected failure. A fixture supplies reusable test dependencies; `tmp_path` provides an isolated temporary directory. Use monkeypatching only at a boundary you control.
+
+              Coverage measures executed code, not correctness. Line coverage and branch coverage answer different questions. A fully covered function can still be wrong. `breakpoint()` enters pdb; commands such as `n`, `s`, `l`, and `p expression` help inspect the next line, step into code, list source, and inspect values. `continue` resumes. Keep breakpoints out of production code. An `assert` is for internal assumptions and tests; do not use it for validating untrusted input because optimization can remove assertions.
+
+              ## Worked example
+              ```python
+              import logging
+
+              logger = logging.getLogger(__name__)
+
+              class EmptyText(ValueError):
+                  """Raised when a word-count operation needs non-empty text."""
+
+              def word_count(text):
+                  if not text.strip():
+                      raise EmptyText("Text must not be empty")
+                  logger.info("Counting text", extra={"characters": len(text)})
+                  return len(text.split())
+              ```
+
+              `word_count("hello Python")` returns 2. Empty or whitespace-only text raises `EmptyText`. The logger records character count, not the original text. A test can check the return value and the exception separately.
+
+              ## Common mistakes
+              Catching every exception and returning zero hides defects. Logging the same exception at every layer duplicates messages. A test that changes working-directory state can affect later tests. Mocking the function you are trying to test proves little. Treat red tests as evidence to investigate, not an instruction to weaken expectations.
+
+              ## Key terms
+              - **Exception:** A signal that an operation could not complete normally.
+              - **Fixture:** Reusable setup or dependency data for tests.
+              - **Coverage:** A measurement of which code a test run executed.
+              - **Parameterization:** Running the same test with different input cases.
+              - **Breakpoint:** A location where a debugger pauses execution.
+
+              ## Check your understanding
+              1. Which layer should decide how to recover from a validation error?
+              2. Why can a function have 100% line coverage and still be incorrect?
+
+              ## Further reading
+              Read the [Python logging how-to](https://docs.python.org/3/howto/logging.html), [pytest documentation](https://docs.pytest.org/en/stable/), and [pdb documentation](https://docs.python.org/3/library/pdb.html).
+          - slug: pytest-module-suite
+            kind: lab
+            title: Write a pytest suite for a module
+            summary: Test discount calculations with normal cases, parameterization, fixtures, expected failures, and captured output.
+            duration_min: 60
+            resources:
+              - label: pytest documentation
+                url: https://docs.pytest.org/en/stable/
+                kind: link
+            content_md: |
+              ## Goal
+              Create a small discount module and a pytest suite. Cover normal calculations, invalid inputs, and a CLI helper without calling a real network or terminal.
+
+              ## Before you start
+              Use Python 3 and your project folder. Allow 60 minutes. Create an isolated environment and install pytest. The lab uses floating-point inputs for a simple example, not a ledger for real money.
+
+              ## Steps
+              1. Create the environment and install the test tool.
+                 ```bash
+                 python3 -m venv .venv
+                 . .venv/bin/activate
+                 python -m pip install pytest
+                 ```
+                 On Windows, activate with `.venv\Scripts\activate` in PowerShell instead of the shell command. Expect pytest to be available through the environment's Python.
+
+              2. Save `discount.py`.
+                 ```python
+                 def apply_discount(amount, percent):
+                     if amount < 0 or not 0 <= percent <= 100:
+                         raise ValueError("Invalid discount inputs")
+                     return amount * (1 - percent / 100)
+
+                 def format_total(amount):
+                     return f"{amount:.2f}"
+                 ```
+                 Import and call `apply_discount(100, 25)` in the REPL. Expect 75.0. Test 100% and an invalid percentage before writing the suite.
+
+              3. Save `test_discount.py` with a parameterized normal-path test and a fixture.
+                 ```python
+                 import pytest
+                 from discount import apply_discount, format_total
+
+                 @pytest.fixture
+                 def examples():
+                     return [(100.0, 0, 100.0), (100.0, 25, 75.0), (80.0, 100, 0.0)]
+
+                 def test_discounts(examples):
+                     for amount, percent, expected in examples:
+                         assert apply_discount(amount, percent) == pytest.approx(expected)
+
+                 def test_invalid_discount():
+                     with pytest.raises(ValueError):
+                         apply_discount(100, 101)
+                 ```
+                 Run `pytest -q`. Expect two passed tests and no traceback. `pytest.approx` is useful for floating-point comparisons with a tolerance.
+
+              4. Add a CLI-output test using pytest's built-in `capsys` fixture.
+                 ```python
+                 def test_format_total(capsys):
+                     print(format_total(12.5))
+                     assert capsys.readouterr().out == "12.50\n"
+                 ```
+                 Run `pytest -q` again. Expect three passed tests. This tests the helper's output after it is printed; the function itself still returns text.
+
+              5. Generate a line-coverage report with the coverage plugin.
+                 ```bash
+                 python -m pip install pytest-cov coverage
+                 pytest --cov=discount --cov-report=term-missing
+                 ```
+                 Expect a coverage summary. Missing lines point to untested branches. Add a zero-amount case or an invalid amount case, then rerun. A 100% line total is not proof that every defect is absent.
+
+              ## Expected result
+              Your suite tests normal calculations, invalid inputs, and a captured-output path. Tests run without manual interaction, and the coverage report names unexecuted lines.
+
+              ## Stretch challenge
+              Add `pytest.mark.parametrize` for invalid amounts and percentages. Use branch coverage and explain one branch the line report did not distinguish. Do not weaken an expected result to make the suite green.
+
+              ## Troubleshooting
+              - **pytest cannot import the module:** Run it from the project folder, or configure the correct import path explicitly.
+              - **A float comparison fails:** Use `pytest.approx` with an appropriate tolerance for this exercise.
+              - **A fixture is not found:** Check its name, scope, and location in a recognized test context.
+              - **The wrong Python is used:** Inspect `python -c "import sys; print(sys.executable)"` and install tools with that interpreter.
+          - slug: harden-with-tests
+            kind: assessment
+            title: Harden a program with tests and logging
+            summary: Add a repeatable pytest suite and structured diagnostic logging to the budget tracker or inventory project.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              Select your budget tracker or inventory manager. A reviewer found that malformed input sometimes leaves partial state. Harden it with automated tests, explicit error handling, and diagnostic logs. Preserve valid behaviour and document the failure contracts.
+
+              ## What to deliver
+              1. A pytest suite covering successful operations, boundary values, malformed input, and state preservation after failure.
+              2. A short error-handling design note explaining which layer raises, catches, or translates each exception.
+              3. Logging with a configurable destination and level, plus one captured test or sample log. Exclude secrets and personal data.
+              4. A README with test commands, coverage output, known limits, and a submitted URL to the repository.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Behaviour coverage | 35% | Important paths and boundary cases are tested. | Main paths are tested with an edge case missing. | Tests mostly repeat trivial cases. |
+              | Failure handling | 25% | State remains consistent and exceptions have clear contracts. | Basic invalid input is handled. | Failures are swallowed or leave partial state. |
+              | Logging | 20% | Useful fields, levels, and safe messages are configured deliberately. | Logging exists but configuration is unclear. | Sensitive data or unstructured noise obscures events. |
+              | Evidence and documentation | 20% | Tests, coverage, and limits are reproducible. | Some evidence is present without a clear run command. | Reviewer cannot reproduce the checks. |
+
+              ## Self-check before submitting
+              Run the suite from a clean environment and confirm that no interactive prompt blocks it. Use `tmp_path` for file tests and verify that malformed JSON leaves the original file intact. Test repeated calls to a parser to detect accidental shared state. Inspect captured logs for safe fields and expected levels. Coverage below 100% can be acceptable when remaining lines are explained, but the documented behaviours must be tested. Submit an accessible URL to the work and name the revision reviewed.
+
+              ## Reflection
+              Which test would catch a regression that coverage alone would miss? Explain why a library should not configure a global logging destination. Describe one boundary where you would use the debugger instead of another test.
+        quiz:
+          title: Errors and testing check
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which statement about a pytest fixture is correct?
+              explanation_md: A fixture supplies setup or data requested by tests. Its scope controls reuse and setup/cleanup frequency.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: A test can request reusable setup or data from a fixture.
+                  correct: true
+                - label: A fixture automatically proves every result is correct.
+                  correct: false
+                - label: A fixture must always create a real network connection.
+                  correct: false
+            - kind: true_false
+              prompt_md: Complete line coverage proves a function has no defects.
+              explanation_md: Coverage reports executed code, not the correctness of every input or assertion. It can miss wrong expectations, wrong algorithms, and untested data shapes.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: false
+                - label: "False"
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which tools or features help test a module without manual terminal interaction?
+              explanation_md: pytest discovers tests, fixtures provide data, and pytest.raises checks exception contracts. A manual input prompt is not a substitute for repeatable setup.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: pytest.raises for an expected exception.
+                  correct: true
+                - label: Fixtures for reusable data.
+                  correct: true
+                - label: Parameterized cases for multiple inputs.
+                  correct: true
+                - label: A hidden prompt requiring a human on every run.
+                  correct: false
+            - kind: single_choice
+              prompt_md: When does the `else` block of a try statement run?
+              explanation_md: It runs only if the try block completes without an exception. It is not cleanup code; the finally block serves that role.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: Only when the try block completes without an exception.
+                  correct: true
+                - label: Every time an exception is caught.
+                  correct: false
+                - label: Instead of running any finally block.
+                  correct: false
+            - kind: single_choice
+              prompt_md: A library function uses `assert user_count > 0` to validate untrusted input. What is the main problem?
+              explanation_md: Assertions can be removed in optimized execution and are intended for internal assumptions. Validate untrusted input explicitly and raise an appropriate error.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Assertions are not a reliable runtime input-validation contract.
+                  correct: true
+                - label: Every Python comparison is disallowed outside pytest.
+                  correct: false
+                - label: A positive integer cannot be checked in Python.
+                  correct: false
+      - slug: packages-environments-cli
+        title: Packages, environments, and CLI tools
+        summary: Package a working CLI, manage dependencies reproducibly, and document the interface. Add type hints and quality checks before sharing it.
+        objectives:
+          - Create an isolated environment and a pyproject-based package.
+          - Use argparse, environment configuration, and typing hints deliberately.
+          - Run quality checks and explain when a package is ready for distribution.
+        estimated_minutes: 180
+        standards:
+          - name: PEP 8 style guide
+            url: https://peps.python.org/pep-0008/
+            note: Apply readable layout, naming, and import conventions.
+          - name: Universal Design for Learning
+            url: https://udlguidelines.cast.org/
+            note: Provide clear instructions, examples, and multiple routes to practise.
+        lessons:
+          - slug: packages-and-cli-design
+            kind: concept
+            title: Package, type, and configure a CLI
+            summary: Learn environments, pyproject metadata, argparse, typing, quality tools, and reproducible dependency choices.
+            duration_min: 35
+            resources:
+              - label: Python Packaging User Guide
+                url: https://packaging.python.org/en/latest/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Explain interpreter, environment, dependency, and installed-command boundaries.
+              - Create package metadata with a clear Python version requirement.
+              - Separate CLI arguments, environment configuration, calculations, and quality checks.
+
+              ## Why this matters
+              A script works in your terminal because it uses the right interpreter and installed packages. Someone else may have another Python version or an older dependency. Packaging makes those requirements explicit. A CLI should explain its inputs, validate them, and fail with a useful exit status. These choices are part of delivering software, not an afterthought.
+
+              ## Core concepts
+              A virtual environment isolates installed packages for one project. Create it with `python3 -m venv .venv`, activate it, then install with `python -m pip`. Activation changes shell environment and command lookup; running `.venv/bin/python -m pip` is another explicit route. A virtual environment is not a security boundary and does not encrypt files. Keep its directory out of your source repository.
+
+              `pyproject.toml` declares build-system requirements and project metadata. Modern setuptools supports a `[project]` table for name, version, description, dependencies, and the required Python version. A console entry point such as `[project.scripts] mytool = "mypkg.cli:main"` exposes a command. Use a `src/` layout to reduce accidental imports from the working directory. Build artifacts and publishing are separate from local installation.
+
+              Dependencies belong in project metadata when the package needs them. Use compatible constraints for a library where appropriate. An application deployment should use a reproducible resolution, often with exact versions and hashes in a lock file. `pip freeze` lists the current environment, but it is not a complete cross-platform lock strategy by itself. Review changes rather than freezing an environment you do not understand. Never publish credentials in metadata or source.
+
+              `argparse` handles parsing and generated help. It parses arguments, not business rules: a value can be syntactically valid but semantically unacceptable. Return a clear result or raise a domain exception. Configure logging and environment variables at the application boundary. Provide safe defaults where appropriate, but require missing secrets explicitly. Do not print secrets in help or logs.
+
+              Type hints communicate an intended contract. Run a static checker such as mypy rather than assuming the interpreter enforces annotations. Start with public functions and data structures. PEP 8 covers readability; a linter such as Ruff or flake8 checks selected style problems. These tools do not replace tests. Before publishing to PyPI, build and inspect distributions, verify metadata and licensing, test installation from the artifact, and follow PyPI's account and upload instructions. Choose a public name you control.
+
+              ## Worked example
+              ```python
+              import argparse
+
+              def word_count(text: str) -> int:
+                  if not text.strip():
+                      raise ValueError("Text must not be empty")
+                  return len(text.split())
+
+              def main(argv=None) -> int:
+                  parser = argparse.ArgumentParser()
+                  parser.add_argument("--text", required=True)
+                  args = parser.parse_args(argv)
+                  try:
+                      count = word_count(args.text)
+                  except ValueError as exc:
+                      parser.exit(2, f"error: {exc}\n")
+                  print(count)
+                  return 0
+              ```
+
+              Running the function with `main(["--text", "hello Python"])` prints 2. Invalid or missing arguments produce an argparse error and a non-zero exit. Tests can pass explicit argument lists instead of replacing terminal state.
+
+              ## Common mistakes
+              Installing globally because a project environment is missing, trusting a type hint as validation, or mixing a public library name with a package that shadows another dependency. Omitting the Python version requirement creates avoidable install surprises. Pin versions only after checking compatibility. Do not confuse an editable install with a tested distribution.
+
+              ## Key terms
+              - **Environment:** The interpreter and installed-package context used to run code.
+              - **Entry point:** A declared mapping from command name to Python callable.
+              - **Lock file:** A reproducible dependency resolution record.
+              - **Type hint:** A declared type contract for tools and readers.
+              - **Lint:** Automated checks for selected code-quality issues.
+
+              ## Check your understanding
+              1. Why should CLI parsing and semantic validation be separate?
+              2. What evidence would you collect before sharing a built package?
+
+              ## Further reading
+              Read the [Python Guide on virtual environments](https://docs.python-guide.org/dev/virtualenvs/), [packaging guide](https://packaging.python.org/en/latest/), and [typing documentation](https://docs.python.org/3/library/typing.html).
+          - slug: package-cli-tool
+            kind: lab
+            title: Package a word-count CLI
+            summary: Create a src-layout package, install a console command, and run its tests from a fresh environment.
+            duration_min: 60
+            resources:
+              - label: Python Packaging User Guide
+                url: https://packaging.python.org/en/latest/
+                kind: link
+            content_md: |
+              ## Goal
+              Package `pywordcount`, a command that counts whitespace-separated words in one supplied text argument. Install it in an isolated environment and prove it works from outside the source directory.
+
+              ## Before you start
+              Use Python 3.11 or newer, an editor, and a terminal. Allow 60 minutes. Keep the package name distinctive. This lab builds an editable development install, not a public PyPI release.
+
+              ## Steps
+              1. Create the project files below.
+                 ```text
+                 wordcount-project/
+                   pyproject.toml
+                   src/clipkg/__init__.py
+                   src/clipkg/cli.py
+                   tests/test_cli.py
+                 ```
+                 Put a small docstring in `__init__.py`. Keep all application code under `src/clipkg`.
+
+              2. Add package metadata and a console entry point.
+                 ```toml
+                 [build-system]
+                 requires = ["setuptools>=68"]
+                 build-backend = "setuptools.build_meta"
+
+                 [project]
+                 name = "pywordcount"
+                 version = "0.1.0"
+                 description = "A small word-count CLI"
+                 requires-python = ">=3.11"
+                 dependencies = []
+
+                 [project.scripts]
+                 pywordcount = "clipkg.cli:main"
+
+                 [tool.setuptools.packages.find]
+                 where = ["src"]
+                 ```
+
+              3. Save `src/clipkg/cli.py`.
+                 ```python
+                 import argparse
+
+                 def word_count(text: str) -> int:
+                     """Count words separated by whitespace."""
+                     if not text.strip():
+                         raise ValueError("Text must not be empty")
+                     return len(text.split())
+
+                 def main(argv=None) -> int:
+                     parser = argparse.ArgumentParser()
+                     parser.add_argument("--text", required=True)
+                     args = parser.parse_args(argv)
+                     try:
+                         count = word_count(args.text)
+                     except ValueError as exc:
+                         parser.exit(2, f"error: {exc}\n")
+                     print(count)
+                     return 0
+                 ```
+                 Save the file. The parser handles arguments; `word_count` handles the semantic rule.
+
+              4. Create an isolated environment and install the package.
+                 ```bash
+                 python3 -m venv .venv
+                 . .venv/bin/activate
+                 python -m pip install -e .
+                 pywordcount --text "Hello Python"
+                 ```
+                 On Windows, use `.venv\Scripts\activate` in PowerShell. Expect `2`. The editable install connects the environment command to your source code.
+
+              5. Leave the project folder and run the command from another directory.
+                 ```bash
+                 pywordcount --help
+                 pywordcount --text "one two three"
+                 ```
+                 Expect generated help and then `3`. An activation shell must remain active; otherwise use the environment's explicit command path.
+
+              6. Add and run a pytest suite.
+                 ```python
+                 import pytest
+                 from clipkg.cli import main, word_count
+
+                 def test_count():
+                     assert word_count("hello Python") == 2
+
+                 def test_empty():
+                     with pytest.raises(ValueError):
+                         word_count("   ")
+
+                 def test_cli(capsys):
+                     assert main(["--text", "hello Python"]) == 0
+                     assert capsys.readouterr().out == "2\n"
+                 ```
+                 Run `python -m pip install pytest` and `pytest -q`. Expect three passed tests.
+
+              ## Expected result
+              A fresh environment can run the installed command, the argument parser produces help, and the test suite checks a successful count, empty input, and captured output.
+
+              ## Stretch challenge
+              Add `--version` using importlib.metadata to read the installed distribution version. Test a text containing repeated spaces and a multi-line argument. Explain what changes when you build a wheel instead of installing editable source.
+
+              ## Troubleshooting
+              - **Command not found:** Check the active environment and console-script installation. Use the environment's bin or Scripts path when needed.
+              - **Setuptools is missing:** Install a compatible setuptools into the environment or check the build requirement.
+              - **Package not importable:** Confirm the src layout and `[tool.setuptools.packages.find]` setting.
+              - **Windows path differs:** Use the Scripts directory and PowerShell activation syntax rather than copying Linux paths.
+          - slug: distributable-cli-project
+            kind: assessment
+            title: Deliver a distributable CLI project
+            summary: Package a small log-summary tool with tests, a README, type hints, and dependency instructions.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A team receives synthetic text logs and wants a local CLI that reports counts by level. Build or adapt your word-count package into a `logsummary` tool. Read a path from an argument, count lines beginning `INFO`, `WARN`, or `ERROR`, and provide help. Do not connect to a live logging service.
+
+              ## What to deliver
+              1. A src-layout package with `pyproject.toml`, an installed console command, and a clear Python version requirement.
+              2. Reusable parsing functions and pytest cases for a normal file, empty file, missing file, and unknown-level line.
+              3. Type hints on public interfaces, a quality-tool run, and a reviewed dependency resolution or explicit explanation of why there are no runtime dependencies.
+              4. A README with setup, usage, test commands, supported input, limits, and an accessible URL to the repository.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Package installation | 30% | A clean environment installs and runs the documented command. | Local install works with a small documentation gap. | Package metadata or entry point is missing. |
+              | CLI behaviour | 30% | Counts, help, errors, and exit statuses are predictable. | Main count works but an error path is unclear. | Invalid files or arguments cause unexpected failures. |
+              | Quality and tests | 20% | Tests and checks cover public contracts with clear evidence. | Basic checks and tests are present. | No repeatable verification. |
+              | Documentation and portability | 20% | Fresh setup works and platform-specific steps are explained. | Instructions cover one platform well. | Reviewer must guess dependencies or commands. |
+
+              ## Self-check before submitting
+              Test an empty file, a file with repeated whitespace, a UTF-8 note, and an unrecognized prefix. Define the policy for unknown lines and document it. Check missing-file errors without exposing an unrelated traceback. Run `pyproject`-based installation in a clean environment and inspect the command outside the project folder. Run pytest and the selected quality check. Verify that no environment directory, cache, credential, or real user log is committed. Submit the repository URL and identify the revision.
+
+              ## Reflection
+              What evidence distinguishes an editable development install from a portable distribution? Explain why a library dependency constraint and an application deployment lock serve different purposes. Describe one portability issue you resolved.
+        quiz:
+          title: Packaging and CLI check
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What is the main purpose of a project virtual environment?
+              explanation_md: It isolates the project's installed packages and interpreter context. It does not encrypt code or replace application authorization.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Isolate installed packages for the project
+                  correct: true
+                - label: Prevent all bugs through type checking
+                  correct: false
+                - label: Replace source-control history
+                  correct: false
+            - kind: true_false
+              prompt_md: Type hints make Python reject every invalid argument at runtime automatically.
+              explanation_md: Annotations communicate contracts to readers and tools. Python does not automatically enforce all hinted types, so runtime validation remains necessary.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: false
+                - label: "False"
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which are useful parts of a distributable CLI package?
+              explanation_md: Metadata, an entry point, tests, and documented dependencies help another user install and verify the package. A hidden local working directory cannot replace distribution instructions.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Project metadata in pyproject.toml.
+                  correct: true
+                - label: A declared console entry point.
+                  correct: true
+                - label: Reproducible dependency information.
+                  correct: true
+                - label: A promise that global packages will always be compatible.
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does argparse primarily do in the word-count example?
+              explanation_md: argparse parses command-line syntax and generates help. It does not understand whether the application's text meets a business rule.
+              bloom: understand
+              difficulty: easy
+              options:
+                - label: Parse arguments and provide help.
+                  correct: true
+                - label: Prove all business rules are correct.
+                  correct: false
+                - label: Enforce type annotations inside functions.
+                  correct: false
+            - kind: single_choice
+              prompt_md: Why might an application use an exact dependency lock file rather than only broad constraints?
+              explanation_md: A lock records a reproducible resolution for deployment. Broad constraints in package metadata can still allow different compatible versions across environments.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: To reproduce the same resolved dependency set
+                  correct: true
+                - label: To make tests unnecessary
+                  correct: false
+                - label: To make a virtual environment unnecessary
+                  correct: false
+    exam:
+      title: Intermediate level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: What is a good reason to use composition?
+          explanation_md: Composition lets one object delegate to a collaborator with a separate responsibility. It avoids forcing unrelated behaviours into an inheritance hierarchy.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: An object has a collaborator with a separate responsibility.
+              correct: true
+            - label: Every object must inherit from every other object.
+              correct: false
+            - label: A readable repr automatically provides persistence.
+              correct: false
+        - kind: true_false
+          prompt_md: A module's top-level code runs when the module is imported.
+          explanation_md: Import executes module-level statements once per loaded module in the normal import process. Use an import guard for CLI startup.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: "True"
+              correct: true
+            - label: "False"
+              correct: false
+        - kind: single_choice
+          prompt_md: Which exception handler is generally preferable for a text-to-integer parser?
+          explanation_md: Catch `ValueError` for invalid conversion and handle it at the parser boundary. Broad handlers can hide unrelated defects.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: except ValueError with a clear invalid-input response
+              correct: true
+            - label: a bare except that ignores every failure
+              correct: false
+            - label: an exception handler that returns zero without explanation
+              correct: false
+        - kind: true_false
+          prompt_md: A test fixture can provide isolated temporary storage for a file-handling test.
+          explanation_md: pytest's `tmp_path` fixture creates a per-test temporary directory. It helps avoid tests depending on a shared working file.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: "True"
+              correct: true
+            - label: "False"
+              correct: false
+        - kind: single_choice
+          prompt_md: What should an importable library avoid doing at import time?
+          explanation_md: A library should not start its CLI or configure global application state as an import side effect. Keep startup and diagnostic destination choices at the application boundary.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: Starting the CLI and replacing the application's global logging handlers
+              correct: true
+            - label: Defining functions and validated record classes
+              correct: false
+            - label: Importing another module it depends on
+              correct: false
+        - kind: true_false
+          prompt_md: A src-layout package can expose a console command through a declared project entry point.
+          explanation_md: Project scripts map a command name to a callable such as a CLI main function. The callable must be importable in the installed environment.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: "True"
+              correct: true
+            - label: "False"
+              correct: false
+        - kind: single_choice
+          prompt_md: A function passes all current tests but a reviewer questions an unexecuted error branch. Which response is strongest?
+          explanation_md: Add a case that deliberately exercises the branch and checks the failure contract. A coverage increase is useful only when it tests meaningful behaviour.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Add a targeted test and inspect the expected failure behaviour.
+              correct: true
+            - label: Remove the branch so coverage looks higher.
+              correct: false
+            - label: Declare it correct because the interpreter has type annotations.
+              correct: false
+        - kind: true_false
+          prompt_md: An editable installation and a tested built distribution are the same artifact.
+          explanation_md: An editable install uses source in place and can differ from what a built distribution installs. Build, inspect, and test the actual distribution before release.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: "True"
+              correct: false
+            - label: "False"
+              correct: true
+  - level: expert
+    title: "Expert: engineer Python for real operating conditions"
+    summary: Choose concurrency models, measure performance with evidence, and prepare Python software for production. Finish with a small, reviewable service or tool rather than an unnecessarily large application.
+    outcomes:
+      - text: Analyze I/O, CPU, failure, and resource constraints to choose concurrency and data strategies.
+        bloom: analyze
+      - text: Evaluate profiling, memory, security, and deployment evidence.
+        bloom: evaluate
+      - text: Create and ship a tested Python service or tool with documentation and a security review.
+        bloom: create
+    modules:
+      - slug: concurrency
+        title: Concurrency and asynchronous I/O
+        summary: Compare threads, processes, and asyncio against workload constraints. Practise bounded concurrency and identify the failure modes of shared state.
+        objectives:
+          - Explain the execution model and trade-offs of threads, processes, and asyncio.
+          - Use timeouts, bounded queues, and deliberate cancellation.
+          - Identify race conditions, deadlocks, and blocking work on an event loop.
+        estimated_minutes: 180
+        standards:
+          - name: ACM Computing Curricula 2023
+            url: https://csed.acm.org/
+            note: Apply operating-systems and concurrent-programming concepts to Python.
+          - name: Bloom's revised taxonomy
+            url: https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/
+            note: Compare implementation choices and evaluate their trade-offs.
+        lessons:
+          - slug: concurrency-models
+            kind: concept
+            title: Choose the right concurrency model
+            summary: Learn threads, the GIL, processes, asyncio, synchronization, and the limits of each execution model.
+            duration_min: 35
+            resources:
+              - label: Python concurrency and threading documentation
+                url: https://docs.python.org/3/library/concurrency.html
+                kind: link
+              - label: Python asyncio documentation
+                url: https://docs.python.org/3/library/asyncio.html
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Distinguish concurrency from parallelism and I/O work from CPU work.
+              - Explain how the CPython GIL affects common thread-based workloads.
+              - Choose timeouts, bounded concurrency, and synchronization mechanisms for a task.
+
+              ## Why this matters
+              Waiting for a network and spending time calculating need different choices. Start with workload, failure behaviour, and resource budget. Compare models against evidence rather than choosing threads by habit.
+
+              ## Core concepts
+              Concurrency means overlapping progress. Parallelism means simultaneous execution, often on different CPU cores. Async work can be concurrent on one event-loop thread; threads can be concurrent without improving CPU-bound throughput.
+
+              CPython uses the global interpreter lock, or GIL, to coordinate Python bytecode execution in a single interpreter. A blocked I/O operation can release the GIL, so threads are commonly useful for blocking I/O. CPU-bound Python bytecode generally cannot run in parallel inside one CPython interpreter because of the GIL. Other Python implementations have different execution models. Do not assume every Python version, extension, or interpreter follows the same rule.
+
+              `threading` is convenient for blocking I/O and shared memory. `concurrent.futures.ThreadPoolExecutor` manages a pool and future results. `multiprocessing` uses separate interpreter processes, often for CPU-bound work. Processes do not share normal Python objects; arguments and results are serialized. Startup and communication have costs, so use this option when the workload justifies them. Test whether parallelism actually helps.
+
+              `asyncio` uses cooperative scheduling. An `async def` function produces a coroutine that must be awaited or scheduled. Use `asyncio.create_task` to schedule a coroutine, and `asyncio.gather` to await several awaitable results together. `asyncio.run` manages an event loop for a top-level entry point. A coroutine alone does nothing until it is awaited or scheduled. A blocking call such as an ordinary sleep or synchronous HTTP operation blocks the event-loop thread and can starve other tasks.
+
+              Synchronization coordinates shared state. Locks protect a critical section, but nested acquisitions in inconsistent order can produce deadlocks. Queues separate producers and consumers. Use `queue.Queue` for threads and `asyncio.Queue` for coroutines. Apply bounded queues and concurrency limits so a fast producer cannot exhaust memory. Timeouts should be explicit. A semaphore limits concurrent work; it does not create CPU capacity.
+
+              Cancellation and errors need a policy. Save completed results, distinguish failures from timeouts, and avoid abandoning background work without tracking it. `asyncio.TaskGroup` provides structured task grouping when available in your chosen Python version. Thread futures and process pools need their own completion and failure handling. Measure wall time, failures, memory, and shutdown behaviour rather than assuming concurrency is faster.
+
+              ## Worked example
+              ```python
+              import asyncio
+
+              async def work():
+                  await asyncio.sleep(0.01)
+                  return 42
+
+              async def main():
+                  results = await asyncio.gather(work(), work())
+                  print(results)
+
+              asyncio.run(main())
+              ```
+
+              The result is `[42, 42]`. Both coroutines can wait during the sleep, but `sleep` must be awaited. Replacing it with `time.sleep` blocks the loop. For a large batch, add a semaphore and explicit limits instead of launching unbounded work.
+
+              ## Common mistakes
+              Threads do not always speed up CPU work. Unprotected shared state, unchecked future errors, and blocking calls in async handlers cause problems. An unlimited queue can hide backpressure. Use deterministic tests and recorded timing, not occasional laptop success.
+
+              ## Key terms
+              - **Concurrency:** Overlapping progress, not necessarily simultaneous execution.
+              - **GIL:** CPython's global interpreter lock mechanism.
+              - **Coroutine:** A cooperative async function result that can be awaited.
+              - **Race condition:** A result that depends on uncontrolled access ordering.
+              - **Deadlock:** A cycle of waiting in which no participant can proceed.
+              - **Backpressure:** Limits that prevent producers from overwhelming consumers.
+
+              ## Check your understanding
+              1. Why might a thread pool help a blocking HTTP task but not a tight numeric loop?
+              2. What must happen before an asyncio coroutine produces its result?
+
+              ## Further reading
+              Read the [Python concurrency overview](https://docs.python.org/3/library/concurrency.html), [asyncio documentation](https://docs.python.org/3/library/asyncio.html), and [CPython GIL explanation](https://docs.python.org/3/glossary.html#term-global-interpreter-lock).
+          - slug: concurrent-web-fetcher
+            kind: lab
+            title: Build a bounded concurrent web fetcher
+            summary: Fetch two example pages using thread and asyncio implementations, then compare results, time, and error handling.
+            duration_min: 60
+            resources:
+              - label: Python urllib documentation
+                url: https://docs.python.org/3/library/urllib.request.html
+                kind: link
+              - label: Python asyncio documentation
+                url: https://docs.python.org/3/library/asyncio.html
+                kind: link
+            content_md: |
+              ## Goal
+              Fetch `https://example.com/` and `https://example.org/` with both a bounded thread pool and asyncio. Compare outcomes without assuming a speedup. Each run should be short, observable, and respectful of the remote servers.
+
+              ## Before you start
+              Use Python 3, internet access, an editor, and a terminal. Allow 60 minutes. Install aiohttp in a project environment. Without network access, replace the transport with a local server or deterministic fake. Avoid large URL lists and unlimited repeats.
+
+              ## Steps
+              1. Save `fetch_compare.py` with an explicit HTTP request function and timeout.
+                 ```python
+                 from concurrent.futures import ThreadPoolExecutor
+                 from urllib.error import URLError
+                 from urllib.request import Request, urlopen
+
+                 URLS = ["https://example.com/", "https://example.org/"]
+
+                 def fetch(url):
+                     request = Request(url, headers={"User-Agent": "AcademyLab/1.0"})
+                     try:
+                         with urlopen(request, timeout=10) as response:
+                             body = response.read(65536)
+                             return {"url": url, "status": response.status,
+                                     "bytes_read": len(body)}
+                     except (URLError, TimeoutError) as exc:
+                         return {"url": url, "error": str(exc)}
+                 ```
+                 Return data instead of printing inside the worker. A captured response is closed by the context manager.
+
+              2. Add the thread implementation.
+                 ```python
+                 def fetch_threads(urls):
+                     with ThreadPoolExecutor(max_workers=2) as pool:
+                         return list(pool.map(fetch, urls))
+                 ```
+                 The pool has an explicit worker limit. Calling `list()` consumes the iterator and waits for submitted work.
+
+              3. Add the async implementation below the synchronous function.
+                 ```python
+                 import asyncio
+                 import aiohttp
+
+                 async def fetch_async(url, session, gate):
+                     async with gate:
+                         try:
+                             async with session.get(url) as response:
+                                 body = await response.read()
+                                 return {"url": url, "status": response.status,
+                                         "bytes_read": len(body)}
+                         except (aiohttp.ClientError, TimeoutError) as exc:
+                             return {"url": url, "error": str(exc)}
+
+                 async def gather_async(urls):
+                     timeout = aiohttp.ClientTimeout(total=10)
+                     gate = asyncio.Semaphore(2)
+                     async with aiohttp.ClientSession(timeout=timeout) as session:
+                         jobs = [fetch_async(url, session, gate) for url in urls]
+                         return await asyncio.gather(*jobs)
+                 ```
+
+              4. Add a guarded entry point that records elapsed time.
+                 ```python
+                 if __name__ == "__main__":
+                     import time
+                     start = time.perf_counter()
+                     print(fetch_threads(URLS))
+                     print(f"threads_seconds={time.perf_counter() - start:.3f}")
+                     start = time.perf_counter()
+                     print(asyncio.run(gather_async(URLS)))
+                     print(f"async_seconds={time.perf_counter() - start:.3f}")
+                 ```
+                 Install and run `python -m pip install aiohttp`, then `python fetch_compare.py`. Expect two records per implementation, either a successful status or an error. A successful HTTP response normally has status 200; byte counts can change.
+
+              5. Compare the evidence. Record Python version, environment, output, and elapsed time. Two URLs are too small to establish a general performance rule. Explain what the timing includes, including session setup and pool startup.
+
+              6. Change one test to a deliberately invalid hostname. Expect an error record, not a crashed batch. Do not probe unfamiliar services or use credentials. Keep the two URLs above unless you replace them with an equally controlled test.
+
+              ## Expected result
+              Both implementations return per-URL results with a two-job limit. Errors are separate; timing remains a limited observation.
+
+              ## Stretch challenge
+              Repeat a few times and record median elapsed time. Test cancellation with a local fake request and a longer timeout. Verify completion tracking and session closure.
+
+              ## Troubleshooting
+              - **DNS or connection failure:** Record the error and test connectivity; do not retry indefinitely.
+              - **TimeoutError still occurs:** Check the HTTP client's timeout and your overall cancellation policy.
+              - **Tasks finish sequentially:** Inspect accidental awaits inside the job-creation loop and check worker limits.
+              - **Slow shutdown:** Ensure tasks are awaited and clients use context managers.
+
+              ## Safety and ethics
+              Fetch only examples or services you are authorized to use. Respect robots guidance, rate limits, and local rules. Do not bypass authentication. Report failed tasks safely without logging response bodies or credentials.
+          - slug: concurrency-decision-and-implementation
+            kind: assessment
+            title: Concurrency decision matrix and implementation
+            summary: Choose a concurrency strategy for synthetic I/O and CPU jobs, implement it, and defend the trade-offs with evidence.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A tool must aggregate a set of synthetic event files and retrieve a small authorized list of reference pages. Model three tasks: many small CPU calculations, a batch of blocking HTTP requests, and one async-friendly I/O operation. Choose a concurrency approach for each and implement two in a small, bounded prototype.
+
+              ## What to deliver
+              1. A decision matrix covering workload, chosen model, timeout or cancellation policy, memory or worker limits, and fallback.
+              2. Runnable thread-based and asyncio-based prototypes, or one prototype plus a clearly explained CPU comparison design.
+              3. Deterministic tests for successful completion, one failed job, a slow-job timeout, and bounded concurrency. Use controlled fakes for repeatability.
+              4. A brief evidence note with environment, input size, elapsed-time method, and failures. Explain why a short benchmark does not prove universal performance.
+              5. A submitted URL to the repository, with commands and a revision identifier.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Workload reasoning | 25% | Distinguishes I/O, CPU, blocking, and cooperative work accurately. | Most models match their workloads. | One model is applied without justification. |
+              | Correctness and failure handling | 25% | Completion, errors, timeouts, and shutdown are deliberate. | Main paths work with a minor failure gap. | Errors or pending work are uncontrolled. |
+              | Resource bounds and safety | 20% | Limits, request scope, and data handling are explicit. | Basic limits exist. | Unbounded tasks or unsafe data exposure. |
+              | Evidence | 15% | Reproducible measurements and uncertainty are recorded. | Some timing or test evidence is present. | Performance claims have no evidence. |
+              | Design explanation | 15% | Trade-offs, fallback, and limits are clearly defended. | Explanation is accurate but incomplete. | Reviewer cannot understand the choice. |
+
+              ## Self-check before submitting
+              Check that one bad job does not lose all successful results. Confirm the worker limit, timeout, and final shutdown state. Run tests without real network access, then run the authorized example batch separately. Inspect logs for response bodies, tokens, and personal data. Explain the GIL claim for your chosen CPython workload rather than generalizing to every interpreter. Submit a link to your work.
+
+              ## Reflection
+              Which constraint mattered most: latency, throughput, CPU time, or memory? Describe a workload where your current design would be the wrong choice, and explain the replacement you would test.
+        quiz:
+          title: Concurrency decision check
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which task is commonly a good fit for asyncio?
+              explanation_md: Cooperative I/O tasks can await network operations and allow other tasks to progress. A tight CPU-bound loop without await points does not give the loop chances to run other tasks.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: A batch of non-blocking HTTP requests with explicit timeouts
+                  correct: true
+                - label: A long numeric loop with no await points
+                  correct: false
+                - label: A task requiring every worker to hold all locks simultaneously
+                  correct: false
+            - kind: true_false
+              prompt_md: A coroutine created by calling an async function executes to completion immediately by itself.
+              explanation_md: The call produces a coroutine object. It needs to be awaited or scheduled on an event loop to execute.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: "True"
+                  correct: false
+                - label: "False"
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which practices reduce uncontrolled concurrency?
+              explanation_md: Bounded workers, finite queues, and explicit timeouts limit resource pressure. Launching unlimited tasks without completion tracking risks overload and abandoned work.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Bound the worker or task count.
+                  correct: true
+                - label: Apply explicit timeouts.
+                  correct: true
+                - label: Use finite queues for backpressure.
+                  correct: true
+                - label: Launch unlimited work and ignore shutdown.
+                  correct: false
+            - kind: single_choice
+              prompt_md: Why can a blocking call inside an async handler stall unrelated tasks?
+              explanation_md: A synchronous blocking call prevents the event-loop thread from reaching its next scheduling point. Move blocking work to an appropriate thread or process boundary.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: It blocks the event-loop thread until the call returns.
+                  correct: true
+                - label: Async functions are always executed in separate CPU cores.
+                  correct: false
+                - label: Every HTTP request automatically starts a new event loop.
+                  correct: false
+            - kind: single_choice
+              prompt_md: A process pool sends jobs larger than expected and memory rises while results wait. Which investigation is most direct?
+              explanation_md: Measure queue depth, serialized payload size, worker memory, and result-consumption rate. A larger process count can worsen pressure if producers outrun consumers.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Inspect payload sizes, queue depth, and consumer throughput before changing pool size.
+                  correct: true
+                - label: Remove all timeouts so workers cannot exit.
+                  correct: false
+                - label: Assume the GIL guarantees bounded memory.
+                  correct: false
+      - slug: performance-and-data
+        title: Performance, profiling, and data handling
+        summary: Find the real bottleneck before changing code. Compare algorithms, generators, caching, and vectorized NumPy operations with evidence and correctness checks.
+        objectives:
+          - Use timeit, cProfile, and memory measurements to support optimization decisions.
+          - Explain iterator consumption, cache invalidation, and bounded memory.
+          - Evaluate vectorization against readability, numerical behaviour, and deployment needs.
+        estimated_minutes: 180
+        standards:
+          - name: Bloom's revised taxonomy
+            url: https://www.celt.iastate.edu/teaching/revised-blooms-taxonomy/
+            note: Evaluate optimization evidence rather than applying recipes blindly.
+          - name: Universal Design for Learning
+            url: https://udlguidelines.cast.org/
+            note: Use visual timing results, written explanations, and runnable comparisons.
+        lessons:
+          - slug: profile-generators-cache
+            kind: concept
+            title: Profile first, then change the data path
+            summary: Learn profiling, memory measurement, generators, caching, and NumPy or pandas vectorization trade-offs.
+            duration_min: 35
+            resources:
+              - label: Python profiling documentation
+                url: https://docs.python.org/3/library/profile.html
+                kind: link
+              - label: NumPy documentation
+                url: https://numpy.org/doc/stable/
+                kind: link
+              - label: pandas documentation
+                url: https://pandas.pydata.org/docs/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Measure a baseline and identify a bottleneck with profiling evidence.
+              - Choose a generator or bounded cache based on consumption and memory needs.
+              - Evaluate a vectorized data path without assuming it is always faster.
+
+              ## Why this matters
+              Python overhead often appears in the way data is shaped, copied, or accessed rather than in one mysterious line. An optimization can make a small example faster while increasing memory or changing results. Measure before and after, preserve correctness, and record the conditions. Your goal is a supported decision, not a benchmark competition.
+
+              ## Core concepts
+              `timeit` runs small code snippets repeatedly to estimate execution time. It cannot cover a whole network deployment by itself. Compare like-for-like workloads, warm-up where relevant, repeat the measurement, and report variation. A median is more informative than one unusually fast run, but a short benchmark still cannot establish production capacity. Measure the baseline first, including data creation and parsing when those steps matter.
+
+              `cProfile` records function calls and time. Use `python -m cProfile -s cumulative script.py` for a quick view, or `cProfile.run(...)` to write a `.prof` file and inspect it with `pstats`. Cumulative time includes callees; tottime excludes time spent in subcalls. Both are useful. Profiling adds overhead and samples function behaviour rather than explaining every OS-level delay. Pair it with wall-clock measurements and process memory when necessary.
+
+              `tracemalloc` measures allocations that Python tracks. It helps compare peak memory between alternative code paths. It is not a complete process RSS report and may not show every native-extension allocation. Capture a baseline, take snapshots, and compare live or peak allocations. A list stores many Python objects and references; a generator can produce values lazily. A generator is one-pass: after consumption it is exhausted. It is an iterator, not a reusable iterable by itself.
+
+              `functools.lru_cache` stores results for repeated calls with hashable arguments. Bound the cache size and understand invalidation. A cached result can become stale when its source changes. Returning mutable objects from a cache allows callers to alter the cached value. Do not use caching to hide an unexpectedly expensive algorithm without understanding why it is expensive.
+
+              NumPy arrays store homogeneous numeric data compactly and support vectorized operations. pandas adds labelled tabular structures and convenient aggregation. A vectorized operation moves much of the loop into compiled code, but conversion, missing values, dtype, and temporary allocations still matter. Operations may create copies. Use the right numeric dtype and confirm results against a trusted implementation. A Python list comprehension may be clearer and fast enough for a small task. Choose the simplest design that meets measured requirements.
+
+              ## Worked example
+              ```python
+              import timeit
+
+              values = list(range(1000))
+              elapsed = timeit.repeat(lambda: sum(values), repeat=5, number=100)
+              print(min(elapsed), elapsed)
+              ```
+
+              The result reports time for 100 summations, not one summation. Divide by the chosen `number` if reporting per-call time. Compare alternatives with the same values and number of operations. For a large input, inspect whether materializing a list is necessary. For a cache, test both a repeated key and a changed source value to expose invalidation behaviour.
+
+              ## Common mistakes
+              Optimizing without a baseline or confusing I/O with CPU cost hides the bottleneck. Accumulation order can change floating-point results. Use a tolerance or exact arithmetic, and retain correctness and memory evidence.
+
+              ## Key terms
+              - **Profiler:** A tool that records execution statistics.
+              - **Iterator:** An object whose next values can be consumed sequentially.
+              - **Generator:** A function or expression that produces an iterator lazily.
+              - **Cache hit:** A repeated lookup served from stored state.
+              - **Vectorization:** Expressing operations over array-like values rather than Python loops.
+              - **Dtype:** A NumPy array's element type and storage representation.
+
+              ## Check your understanding
+              1. Why might a generator save memory but increase call overhead?
+              2. Which evidence would you require before replacing readable Python code with NumPy?
+
+              ## Further reading
+              Read [timeit](https://docs.python.org/3/library/timeit.html), [profile and cProfile](https://docs.python.org/3/library/profile.html), [tracemalloc](https://docs.python.org/3/library/tracemalloc.html), and [NumPy documentation](https://numpy.org/doc/stable/).
+          - slug: optimize-with-profiling
+            kind: lab
+            title: Optimize a slow data script with profiling evidence
+            summary: Measure a synthetic numeric aggregation, inspect the profile, compare NumPy, and record correctness and memory evidence.
+            duration_min: 60
+            resources:
+              - label: Python profile documentation
+                url: https://docs.python.org/3/library/profile.html
+                kind: link
+              - label: NumPy documentation
+                url: https://numpy.org/doc/stable/
+                kind: link
+            content_md: |
+              ## Goal
+              Benchmark synthetic Python aggregation against NumPy. Keep inputs and operations equal, record the environment, and compare results with a tolerance.
+
+              ## Before you start
+              Use Python 3, a terminal, an editor, and NumPy in a project environment. Allow 60 minutes. This benchmarks memory data, not file I/O. Record hardware and interpreter versions.
+
+              ## Steps
+              1. Save `profile_data.py` with deterministic input and a baseline.
+                 ```python
+                 import timeit
+                 import numpy as np
+
+                 def make_values(n=100_000):
+                     return [float(i % 1000) for i in range(n)]
+
+                 def slow_total(values, repeat=50):
+                     total = 0.0
+                     for _ in range(repeat):
+                         for value in values:
+                             total += value
+                     return total
+
+                 def vector_total(values, repeat=50):
+                     array = np.asarray(values, dtype=np.float64)
+                     total = 0.0
+                     for _ in range(repeat):
+                         total += float(array.sum())
+                     return total
+                 ```
+                 Both functions repeat the calculation the same number of times. The NumPy conversion happens once; mention that setup choice when explaining the result.
+
+              2. Inspect the profile with a smaller run.
+                 ```bash
+                 python -m cProfile -s cumulative profile_data.py
+                 ```
+                 Before adding the entry point in step 5, this reports imports and definitions only. After step 3, inspect the recorded calls and identify `slow_total` and the built-in sum work. Profiling overhead changes timings, so do not use its output as the main speed score.
+
+              3. Add a timed entry point.
+                 ```python
+                 if __name__ == "__main__":
+                     import platform
+                     values = make_values()
+                     baseline = slow_total(values, repeat=2)
+                     fast = vector_total(values, repeat=2)
+                     assert abs(baseline - fast) <= 1e-6 * max(1, abs(baseline))
+                     print(platform.python_version(), np.__version__)
+                     for name, func in [("python", slow_total), ("numpy", vector_total)]:
+                         samples = timeit.repeat(
+                             lambda: func(values, repeat=5),
+                             repeat=3, number=1,
+                         )
+                         print(name, samples)
+                     print("same_result", abs(baseline - fast) <= 1e-6 * max(1, abs(baseline)))
+                 ```
+                 Run `python profile_data.py`. Expect two sample lists and a result that passes the tolerance check. Times depend on the machine; do not copy a target speedup from another learner.
+
+              4. Use the median sample from each list for your comparison. Report both the baseline and the optimized timing, the number of inner repetitions, and any variability. Explain the effect of converting the list before the timed loop. A fair comparison needs a stated workload, not just a fast final line.
+
+              5. Install NumPy with `python -m pip install numpy` and rerun. Then change the baseline to `math.fsum(values)` inside the same repetition loop. Compare its result and timing. A more accurate summation function changes arithmetic behaviour, so test that difference explicitly.
+
+              6. Write a short evidence file containing the script revision, environment, samples, correctness check, and conclusion. State whether the input representation was already needed by the application. Avoid claiming a universal Python-versus-NumPy result from this one workload.
+
+              ## Expected result
+              You have baseline and NumPy timings, a correctness check, and an explicit optimization scope. The benchmark does not hide repeated work or change the number of operations.
+
+              ## Stretch challenge
+              Compare list and NumPy representations with tracemalloc. Test a generator input and explain conversion costs. Add a bounded tuple-input cache and document invalidation risks.
+
+              ## Troubleshooting
+              - **A huge timing variation:** Record it and run a few isolated repeats; avoid reporting one lucky sample.
+              - **Different totals:** Inspect floating-point summation order and compare with a defined tolerance.
+              - **No speedup:** Keep the evidence and test another bottleneck rather than adding complexity.
+              - **Memory does not drop as expected:** Check references, caches, and temporary arrays; do not assume garbage collection has run.
+          - slug: performance-report
+            kind: assessment
+            title: Performance report and data-path optimization
+            summary: Optimize a synthetic sensor-data aggregator and deliver profiling evidence, memory analysis, and a defensible recommendation.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              A team processes synthetic numeric sensor readings and wants to know whether a slow aggregation needs a better algorithm, a different data representation, or fewer repeated calculations. Build a small benchmark project and produce a performance report. Optimize only after recording a baseline.
+
+              ## What to deliver
+              1. A runnable script and a reproducible input generator, with no reliance on private data.
+              2. A baseline profile, two candidate improvements, and equal-work timing comparisons. Include machine and interpreter context.
+              3. Correctness checks, a peak-allocation comparison, and one cache-invalidation or iterator-consumption test where relevant.
+              4. A short report recommending one change, naming a rejected alternative and explaining why the evidence does not justify it.
+              5. A submitted URL to the repository, with commands, test results, and raw timing samples.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Benchmark method | 25% | Baseline, equal work, repeated measurements, and setup are explicit. | Basic before/after timings exist. | Comparisons hide setup or measure different work. |
+              | Correctness and memory | 25% | Results and peak allocations are checked and interpreted. | One comparison lacks detail. | Results are assumed correct. |
+              | Profiling evidence | 20% | Profile identifies a bottleneck and connects to the chosen change. | Profile exists but is weakly connected. | Tool names appear without interpretation. |
+              | Recommendation and limits | 20% | Recommends a proportionate change with a rejected alternative. | Recommendation is reasonable but limits are vague. | Makes universal claims from a tiny sample. |
+              | Documentation | 10% | Another learner can reproduce the experiment. | Main commands are present. | Evidence is missing or inconsistent. |
+
+              ## Self-check before submitting
+              Confirm that both implementations aggregate the same values the same number of times. Use a stated tolerance and inspect whether a different summation order matters. Keep warm-up and input construction out of a timing only if that policy is clearly documented and appropriate. Inspect cProfile output for callee time as well as cumulative time. Record the cost of NumPy conversion if the app receives ordinary Python lists. Check that no synthetic input file is mistaken for a real data source. Link the work and identify the revision.
+
+              ## Reflection
+              What would change if the workload became streamed input too large for memory? Explain when a readable Python loop or generator would be preferable to vectorized code. Name one measurement that would change your recommendation.
+        quiz:
+          title: Performance evidence check
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What is the best first step before optimizing a slow function?
+              explanation_md: Establish a baseline and measure the relevant bottleneck. Without evidence, you risk optimizing code that does not dominate the workload.
+              bloom: apply
+              difficulty: easy
+              options:
+                - label: Measure a reproducible baseline and profile the workload
+                  correct: true
+                - label: Add caches to every function immediately
+                  correct: false
+                - label: Replace Python with another language without checking constraints
+                  correct: false
+            - kind: true_false
+              prompt_md: A generator is normally reusable for a second full pass after it has been exhausted.
+              explanation_md: A generator is an iterator and is exhausted after consumption. Create a new generator or use a reusable iterable when another pass is needed.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: "True"
+                  correct: false
+                - label: "False"
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which factors must accompany a fair performance comparison?
+              explanation_md: Equal work, a recorded baseline, and machine context make measurements interpretable. One fast run with hidden setup is not a reliable comparison.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Equal inputs and repeated operations.
+                  correct: true
+                - label: Explicit timing and setup boundaries.
+                  correct: true
+                - label: Machine and interpreter context.
+                  correct: true
+                - label: An assumed speedup copied from another machine.
+                  correct: false
+            - kind: single_choice
+              prompt_md: Which statement about `lru_cache` is correct?
+              explanation_md: Cached results can become stale when their source changes. Bounded size and hashable arguments are separate considerations.
+              bloom: analyze
+              difficulty: medium
+              options:
+                - label: It can return stale results unless source changes are invalidated.
+                  correct: true
+                - label: It guarantees that the result always reflects a changed database.
+                  correct: false
+                - label: It measures native process memory automatically.
+                  correct: false
+            - kind: single_choice
+              prompt_md: A profile shows a function has high cumulative time but little tottime. What should you inspect next?
+              explanation_md: Cumulative time includes callees, while tottime excludes them. Inspect the called functions to find where time is spent rather than rewriting only the wrapper.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Inspect the functions it calls and their contribution.
+                  correct: true
+                - label: Conclude the function itself contains the only bottleneck.
+                  correct: false
+                - label: Remove its return statement to improve accuracy.
+                  correct: false
+      - slug: production-engineering
+        title: Production engineering and shipping
+        summary: Apply typing rigor, secure configuration, observability, and CI to a small deliverable. The capstone turns these practices into a documented, reviewable release.
+        objectives:
+          - Enforce public type contracts and validate untrusted data at runtime.
+          - Separate configuration and secrets, apply safe dependency and serialization policies, and avoid sensitive logs.
+          - Build a CI-backed release with 12-factor deployment choices, review evidence, and clear operating limits.
+        estimated_minutes: 180
+        standards:
+          - name: ACM Computing Curricula 2023
+            url: https://csed.acm.org/
+            note: Apply software-engineering process and production-quality concerns.
+          - name: 12-factor app
+            url: https://12factor.net/
+            note: Configure through the environment and treat logs as event streams.
+          - name: Universal Design for Learning
+            url: https://udlguidelines.cast.org/
+            note: Make interfaces, errors, and review evidence accessible in multiple forms.
+        lessons:
+          - slug: typing-security-observability
+            kind: concept
+            title: Production contracts, security, and observability
+            summary: Learn Protocol, TypedDict, strict checking, secrets, input validation, structured logs, CI, and code review.
+            duration_min: 35
+            resources:
+              - label: Python typing documentation
+                url: https://docs.python.org/3/library/typing.html
+                kind: link
+              - label: Python logging how-to
+                url: https://docs.python.org/3/howto/logging.html
+                kind: link
+              - label: Twelve-Factor App
+                url: https://12factor.net/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              - Use structural protocols and typed dictionaries without confusing hints with runtime validation.
+              - Identify safe configuration, input, serialization, dependency, and logging boundaries.
+              - Explain CI gates, observability, and 12-factor choices for a small release.
+
+              ## Why this matters
+              A tested script can fail after deployment because its environment differs, a dependency is vulnerable, or input exhausts memory. Make boundaries explicit, give the operator failure evidence, and prefer clear contracts and reproducible releases over an unoperable platform.
+
+              ## Core concepts
+              Type hints support readers and static analysis. Run a checker such as mypy in strict mode on public code. `Protocol` describes structural compatibility: a class satisfies the interface by having the required method signatures, without explicit inheritance. `TypedDict` describes a dictionary with named fields and value types. Use `Required` and `NotRequired` when the schema needs optional fields. These are static contracts; ordinary dictionaries and functions still need runtime validation of untrusted data.
+
+              Configuration belongs at the application boundary. Read environment variables, validate them once, and fail clearly when a required value is missing. Keep example files free of real secrets. Environment variables can still leak through process inspection or logs, so environment configuration is not a secrecy guarantee. Use an appropriate secret store with access controls when the operating environment requires one. Rotate exposed credentials and invalidate them; removing a line from the latest commit does not erase its history.
+
+              Validate input size, types, fields, and ranges before expensive work. Parameterize SQL queries. JSON parsing does not execute Python code, but huge or deeply nested documents can consume resources. Never deserialize untrusted data with pickle or executable configuration. Pin and scan dependencies; record findings and decisions. A clean scan is not a guarantee.
+
+              Structured logs use consistent fields: correlation identifier, operation, duration, and safe outcome. Exclude payloads, tokens, and personal data. Configure handlers and destinations at startup. Metrics and traces help aggregate and correlate events; a CLI may need only timing summaries. Document operations with the release.
+
+              CI runs tests, lint, types, and artifact checks in a reproducible environment. Declare Python and dependency versions. Install the package before checks and use least-privilege tokens. A green pipeline is not permission to ignore design risk.
+
+              The 12-factor methodology separates configuration from code, declares dependencies, and treats logs as event streams. It emphasizes similar environments, portability, disposability, and administrative processes. Apply startup validation, graceful shutdown, and reproducible deployment. A CLI is not a service, so adapt factors without unnecessary infrastructure.
+
+              Adapter translates interfaces; strategy selects interchangeable algorithms. Introduce patterns when they reduce coupling, not for their own sake. Review correctness, failure behaviour, security, and maintainability. Require a regression test and a note explaining deliberate trade-offs.
+
+              ## Worked example
+              ```python
+              from typing import Protocol, TypedDict
+
+              class Summary(TypedDict):
+                  count: int
+
+              class Sink(Protocol):
+                  def emit(self, event: Summary) -> None: ...
+
+              def run(lines: list[str], sink: Sink) -> None:
+                  if len(lines) > 10000:
+                      raise ValueError("Input limit exceeded")
+                  sink.emit({"count": sum(1 for line in lines if line.strip())})
+              ```
+
+              A test can supply a collecting sink without a real service. The type checker verifies the interface, while `run` explicitly checks a size limit. Neither feature validates every possible line.
+
+              ## Common mistakes
+              Treating Any as progress, embedding secrets, disabling strict checks, and logging payloads create risk. Global-environment CI can pass by accident. Inspect inputs, pin dependencies, and document unsupported cases.
+
+              ## Key terms
+              - **Protocol:** A structural typing interface.
+              - **TypedDict:** A dictionary type with named fields.
+              - **Correlation ID:** A value connecting related log events or requests.
+              - **Supply chain:** Dependencies and processes involved in producing your software.
+              - **Observability:** Evidence that helps explain system behaviour.
+              - **CI:** Automated integration checks after code changes.
+
+              ## Check your understanding
+              1. Which security boundaries remain after a type checker passes?
+              2. Which deployment factors matter for a small CLI, and which infrastructure would be excessive?
+
+              ## Further reading
+              Read [typing documentation](https://docs.python.org/3/library/typing.html), [Python logging](https://docs.python.org/3/howto/logging.html), [GitHub Actions documentation](https://docs.github.com/en/actions), and [12-factor app](https://12factor.net/).
+          - slug: harden-release
+            kind: lab
+            title: Harden a package release
+            summary: Add strict type contracts, validated environment configuration, dependency inspection, and a security-focused test suite.
+            duration_min: 60
+            resources:
+              - label: Python typing documentation
+                url: https://docs.python.org/3/library/typing.html
+                kind: link
+              - label: Python Packaging User Guide
+                url: https://packaging.python.org/en/latest/
+                kind: link
+            content_md: |
+              ## Goal
+              Add a small typed contracts module, validated configuration, and failure tests to your CLI package. Review dependencies and logs before producing a release candidate. No live service or real secret is needed.
+
+              ## Before you start
+              Use Python 3 and your src-layout package from the intermediate level. Allow 60 minutes. Install mypy, pytest, and pip-audit in the project environment. Audit tools query vulnerability information; they need network access and may find issues in the test environment itself.
+
+              ## Steps
+              1. Save `src/clipkg/contracts.py` with an interface and a typed event.
+                 ```python
+                 from typing import Protocol, TypedDict
+
+                 class Summary(TypedDict):
+                     count: int
+
+                 class Sink(Protocol):
+                     def emit(self, event: Summary) -> None: ...
+
+                 def summarize(lines: list[str]) -> Summary:
+                     if len(lines) > 10000:
+                         raise ValueError("Input limit exceeded")
+                     return {"count": sum(1 for line in lines if line.strip())}
+
+                 def run(lines: list[str], sink: Sink) -> None:
+                     sink.emit(summarize(lines))
+                 ```
+
+              2. Save `src/clipkg/config.py` with a validated configuration boundary.
+                 ```python
+                 import os
+                 from dataclasses import dataclass
+
+                 @dataclass(frozen=True)
+                 class Settings:
+                     endpoint: str
+                     token: str
+
+                     def __post_init__(self) -> None:
+                         if not self.endpoint.startswith("https://") or not self.token:
+                             raise ValueError("Require HTTPS endpoint and token")
+
+                 def load_settings() -> Settings:
+                     token = os.getenv("SERVICE_TOKEN")
+                     if not token:
+                         raise ValueError("SERVICE_TOKEN is required")
+                     endpoint = os.getenv("SERVICE_ENDPOINT", "https://api.example.invalid")
+                     return Settings(endpoint=endpoint, token=token)
+                 ```
+                 Save both files. No configuration is loaded at import time, and no real token is embedded.
+
+              3. Add `tests/test_hardening.py` with a fake sink and isolated environment changes.
+                 ```python
+                 import pytest
+                 from clipkg.config import load_settings
+                 from clipkg.contracts import run
+
+                 class CollectSink:
+                     def __init__(self):
+                         self.events = []
+
+                     def emit(self, event):
+                         self.events.append(event)
+
+                 def test_summary():
+                     sink = CollectSink()
+                     run(["first", "", "second"], sink)
+                     assert sink.events == [{"count": 2}]
+
+                 def test_limit():
+                     with pytest.raises(ValueError):
+                         run(["text"] * 10001, CollectSink())
+
+                 def test_config(monkeypatch):
+                     monkeypatch.setenv("SERVICE_TOKEN", "<test-token>")
+                     monkeypatch.setenv("SERVICE_ENDPOINT", "https://api.example.invalid")
+                     assert load_settings().token == "<test-token>"
+
+                 def test_missing_token(monkeypatch):
+                     monkeypatch.delenv("SERVICE_TOKEN", raising=False)
+                     with pytest.raises(ValueError):
+                         load_settings()
+                 ```
+                 `monkeypatch` restores environment changes after each test. The values are placeholders, not working credentials.
+
+              4. Run the gates and expect success.
+                 ```bash
+                 python -m mypy --strict src
+                 pytest -q
+                 ```
+                 Add only the missing annotations reported by mypy. Check the package's existing CLI tests as well. If strict checking requires changing an interface, preserve behaviour and rerun the tests.
+
+              5. Inspect dependencies with `pip-audit`. Review the report and record any vulnerable package, its source, and your remediation or accepted-risk decision. Do not hide a finding by removing the report. A scan cannot prove the application is secure.
+
+              6. Review the candidate manually. Test oversized input, an invalid endpoint, and a missing token. Check test captures and logs for real secrets or payloads. Produce a local build artifact only if your packaging setup supports it; verify the actual artifact before calling the release tested.
+
+              ## Expected result
+              Strict checks pass, configuration and limit tests pass, and dependency findings have recorded decisions. The candidate avoids import-time configuration and unsafe deserialization.
+
+              ## Stretch challenge
+              Use CI with pinned tools and least-privilege permissions; failing tests block release.
+
+              ## Troubleshooting
+              - **Mypy needs third-party stubs:** Install the appropriate declared stub package or isolate a boundary deliberately; do not silently type it as Any.
+              - **A test sees another token:** Use monkeypatch consistently and inspect the loaded settings.
+              - **The audit has no network access:** Record the blocked check and rerun in an approved environment.
+              - **The build differs from source:** Inspect included files and test the built artifact in a fresh environment.
+          - slug: production-hardening-review
+            kind: assessment
+            title: Production hardening and release review
+            summary: Prepare a release candidate with secure boundaries, observability, CI checks, and documented operating decisions.
+            duration_min: 60
+            content_md: |
+              ## Task brief
+              Select your CLI package or a small JSON HTTP service you have built. Prepare a production-oriented release candidate for synthetic summaries. The review must address unsafe input, configuration, dependency risk, type contracts, logs, reproducibility, and failure behaviour. If you choose HTTP, use a local test client and explain any missing deployment controls.
+
+              ## What to deliver
+              1. A release candidate repository with typed public interfaces and runtime validation of untrusted input.
+              2. Security review covering input limits, safe deserialization, SQL parameterization if relevant, secrets, dependencies, and known unsupported scenarios.
+              3. Structured diagnostic logs with safe fields, correlation identifiers where useful, and an example from a controlled failure.
+              4. CI checks for tests, lint, types, and artifact installation; a dependency lock or a documented no-runtime-dependency choice. Include access and retention policies for any service.
+              5. A 12-factor deployment note, operating runbook, release artifact or installation evidence, and a submitted URL with revision.
+
+              ## Rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Security boundaries | 30% | Inputs, config, secrets, and data handling have explicit controls. | Basic validation and secret handling exist. | Unsafe executable data or exposed secrets remain. |
+              | Contracts and observability | 25% | Types and runtime checks fit public interfaces; logs are useful and safe. | Contracts exist with some diagnostic gaps. | Hints replace validation or logs expose payloads. |
+              | Release verification | 25% | CI and artifact installation evidence are reproducible. | Local checks pass with incomplete CI evidence. | Release is not repeatable or tested. |
+              | Operations and review | 20% | Runbook, 12-factor choices, limits, and rollback plan are clear. | Basic operating notes exist. | Reviewer cannot operate or recover the release. |
+
+              ## Self-check before submitting
+              Run bad input, missing configuration, oversized payload, dependency failure, and interrupted execution tests. Confirm failures do not leak secrets or leave resources open. Inspect the built artifact's contents and install it cleanly. Verify the logging destination and retention policy do not expose raw data. Run the security and type checks and keep their findings. Review the URL and revision before submitting. If a live endpoint is unavailable, document that it is a local candidate rather than claiming a deployment.
+
+              ## Reflection
+              Which control would you add first after seeing a real incident? Explain a 12-factor factor you deliberately adapted for a CLI, and one operating limit you will not hide from users.
+          - slug: build-and-ship-python-tool
+            kind: project
+            title: "Capstone: Build and ship a production-quality Python service/tool"
+            summary: Build a small CLI or service with tested contracts, CI, documentation, security review, and a reproducible release.
+            duration_min: 150
+            resources:
+              - label: Python Packaging User Guide
+                url: https://packaging.python.org/en/latest/
+                kind: link
+              - label: GitHub Actions documentation
+                url: https://docs.github.com/en/actions
+                kind: link
+              - label: Twelve-Factor App
+                url: https://12factor.net/
+                kind: link
+            content_md: |
+              ## Capstone brief
+              Build and ship a production-quality Python service/tool. A local CLI is valid; you need not build a public web platform. Summarize synthetic UTF-8 text through a CLI or JSON service. Define input contracts, failure behaviour, supported environments, and release evidence before implementation.
+
+              ## Context and users
+              Users are analysts processing controlled exports. Use synthetic ordinary-word notes and deterministic line, word, and byte-count policies. Define whitespace-separated words and Unicode limits; avoid language-aware tokenization claims.
+
+              For a CLI, accept a path or stdin and emit JSON. For a service, use POST /summarize and GET /health. Test HTTP locally and distinguish development-server testing from production deployment. No accounts, payments, private data, or external writes are required.
+
+              ## Requirements
+              ### Functional
+              - Produce counts from synthetic input without nondeterministic ordering or formatting.
+              - Validate missing files, malformed text, empty input, and oversized payloads according to a stated contract.
+              - Return a non-zero CLI exit status or an appropriate HTTP error status for rejected input.
+              - Provide help and usage examples. The HTTP choice must also document request and response examples.
+
+              ### Non-functional
+              - Use a declared Python version, isolated environments, and reproducible dependency instructions.
+              - Separate reusable calculation, configuration, input handling, and presentation.
+              - Keep memory bounded for the chosen scope. If claiming streaming, test the largest supported input and avoid loading it repeatedly.
+              - Write pytest tests for public contracts, failures, and state preservation; use temporary paths rather than a shared working file.
+              - Run mypy in strict mode on public application code and a selected lint configuration. Explain any narrow exception rather than disabling checks broadly.
+              - Add CI for tests, lint, types, and installation of the built artifact. Keep permissions limited and do not echo secrets.
+              - Use safe configuration at startup. No real credential belongs in the repository. Logs must exclude input bodies, tokens, and personal data; include safe outcome and timing fields.
+              - Validate untrusted input and reject executable serialization or configuration paths. Review dependency risk with a scanning tool and record unresolved findings.
+              - Make CLI instructions and HTTP responses readable without color dependence or hidden assumptions. Use explicit errors and include a plain-text explanation of each input rule.
+
+              For HTTP, set body limits and test timeouts. Do not claim production deployment from a development-server test. A CLI needs no HTTP server, authentication system, or cloud database to satisfy a checklist.
+
+              ## Milestones
+              1. **Scope and design, 30 minutes.** Write the input contract, accepted choices, user flows, and a small architecture sketch. Identify one feature you will reject. Define how success and invalid input look before implementation.
+              2. **Core implementation, 30 minutes.** Build reusable calculations and a thin CLI or HTTP wrapper. Add startup configuration and bounded input handling. Run small examples manually, then convert the key examples into tests.
+              3. **Testing and hardening, 40 minutes.** Add boundary cases, failure tests, type checks, lint, and a dependency review. Test the actual artifact installation. Inspect logs for raw content. Resolve high-priority findings before adding optional features.
+              4. **Release and documentation, 20 minutes.** Complete the README, runbook, CI workflow, artifact evidence, and security notes. Explain unsupported cases and recovery steps. Confirm the repository contains no environment directory, cache, or secret.
+              5. **Demo and review, 30 minutes.** Run the documented workflow from a clean installation. Present a normal result and a controlled failure. Walk through one design trade-off and one regression test. Capture the feedback you would act on next.
+
+              These estimates total 150 minutes. If you spend longer debugging, reduce optional features and preserve the required evidence. Do not silently skip the security review because the calculator works.
+
+              ## Deliverables
+              1. A repository URL with the complete source, tests, package metadata, and a revision identifier. Include setup commands that work on the platform you claim to support.
+              2. A built distribution or reproducibly installed command, with installation evidence and an artifact hash or equivalent release record. An editable-only install is development evidence, not proof of a tested distribution.
+              3. A README covering purpose, accepted input, usage, tests, types, lint, and known limitations. For HTTP, add request examples, local test commands, and a clear deployment status.
+              4. A security review, dependency report, and operating runbook. Document configuration requirements, safe log retention, failure responses, rollback or recovery, and any accepted risk.
+              5. A short demo transcript or recording plus a design note explaining the chosen concurrency or processing strategy and one rejected alternative. A transcript must come from an actual run, not invented output.
+
+              ## Evaluation rubric
+              | Criterion | Weight | Excellent | Satisfactory | Needs work |
+              | --- | ---: | --- | --- | --- |
+              | Functional correctness | 20% | Core counts and input policies work across tested boundaries. | Main flows work with minor gaps. | Core behaviour is inconsistent. |
+              | Testing and types | 20% | Tests and strict checks cover meaningful public contracts. | Basic checks exist with some missing cases. | Evidence is absent or superficial. |
+              | Security and failure handling | 20% | Inputs, secrets, dependencies, and logs have explicit reviewed controls. | Basic hardening is present. | Unsafe data paths or disclosure remain. |
+              | Packaging and CI | 15% | A clean artifact install and CI evidence are reproducible. | Local installation works; CI has minor gaps. | Release is not repeatable. |
+              | Design and operations | 15% | Architecture, limits, runbook, and trade-offs are coherent. | Basic design and operating notes exist. | Operator cannot run or recover it. |
+              | Accessibility and communication | 10% | Instructions and errors are clear, usable, and demonstrated. | Main usage is documented. | Reviewer must guess the interface. |
+
+              Aim for at least 70% overall, with no failed functional or security gate, and obtain reviewer approval for the capstone. A high average cannot excuse an unchecked unsafe deserialization path or a repository containing a live secret.
+
+              ## Presentation
+              Use ten minutes. Demonstrate installation, a successful result, and rejected input. Explain validation boundaries, then show tests, CI, and artifact evidence. Discuss concurrency only when needed, one failure, and its recovery route.
+
+              Finish with two limitations: one product boundary and one engineering improvement. For example, explain why the tool is not a general search engine and why a longer streamed input test is still needed. Invite the reviewer to reproduce one command. Submit the URL and revision rather than relying on screenshots alone.
+
+              ## Tips for success
+              Keep scope narrow; validate paths and JSON. Inspect artifacts; record commands, and make errors readable without color. Shipping means another person can install, verify, and operate the release.
+        quiz:
+          title: Production engineering check
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: What does a Protocol primarily describe in the typing system?
+              explanation_md: A Protocol describes required members and signatures for structural compatibility. It does not execute runtime input validation or guarantee authorization.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: A structural interface for compatible classes
+                  correct: true
+                - label: A firewall rule automatically installed at runtime
+                  correct: false
+                - label: A replacement for all automated tests
+                  correct: false
+            - kind: true_false
+              prompt_md: A clean dependency vulnerability scan proves that the application has no security defects.
+              explanation_md: Scanning is a useful checkpoint for known dependency issues. Application logic, configuration, and other risks still need review and testing.
+              bloom: evaluate
+              difficulty: medium
+              options:
+                - label: "True"
+                  correct: false
+                - label: "False"
+                  correct: true
+            - kind: multi_choice
+              prompt_md: Which practices support safe production configuration and diagnostics?
+              explanation_md: Validate required values at startup, use an appropriate secret store, and log safe structured events. Raw payloads and embedded tokens can expose sensitive data.
+              bloom: apply
+              difficulty: medium
+              options:
+                - label: Validate configuration once at the application boundary.
+                  correct: true
+                - label: Use access-controlled secret storage where needed.
+                  correct: true
+                - label: Log non-sensitive correlation fields.
+                  correct: true
+                - label: Include all raw payloads in every exception message.
+                  correct: false
+            - kind: single_choice
+              prompt_md: What does 12-factor guidance say about logs for a service?
+              explanation_md: Treat logs as an event stream rather than trying to manage log files as application state. The execution environment handles collection and destinations.
+              bloom: understand
+              difficulty: medium
+              options:
+                - label: Treat them as event streams managed by the environment.
+                  correct: true
+                - label: Embed every credential in each log record.
+                  correct: false
+                - label: Disable them because metrics replace all diagnostics.
+                  correct: false
+            - kind: single_choice
+              prompt_md: A strict mypy check passes, but an endpoint accepts arbitrary JSON. What is the correct conclusion?
+              explanation_md: Static hints do not validate runtime payloads. Add explicit schema, type, size, and range checks at the untrusted boundary.
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: Runtime validation is still needed at the input boundary.
+                  correct: true
+                - label: Every JSON object has been proven safe.
+                  correct: false
+                - label: Strict mode automatically blocks oversized requests.
+                  correct: false
+    exam:
+      title: Expert level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Which workload commonly benefits from thread-based concurrency in CPython?
+          explanation_md: Blocking I/O can release the GIL while waiting. Threads are commonly useful there, although actual behaviour depends on the library and implementation.
+          bloom: remember
+          difficulty: easy
+          options:
+            - label: Blocking network I/O
+              correct: true
+            - label: A tight CPU-bound Python bytecode loop inside one CPython interpreter
+              correct: false
+            - label: A deadlock that waits forever for a lock
+              correct: false
+        - kind: true_false
+          prompt_md: A generator can reduce materialization but must be recreated for another full pass.
+          explanation_md: A generator is exhausted after consumption. Reuse needs a new generator or a separately maintained reusable collection.
+          bloom: understand
+          difficulty: easy
+          options:
+            - label: "True"
+              correct: true
+            - label: "False"
+              correct: false
+        - kind: single_choice
+          prompt_md: Which comparison best supports a performance claim?
+          explanation_md: A fair comparison uses equal work, recorded setup, a baseline, and repeated measurements. A single hidden-setup sample cannot establish a reliable conclusion.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Equal work, baseline, repeated samples, and recorded environment
+              correct: true
+            - label: One optimized run with no correctness check
+              correct: false
+            - label: A faster result obtained by removing half the required calculations
+              correct: false
+        - kind: true_false
+          prompt_md: A synchronous blocking call inside an asyncio handler can stall unrelated tasks.
+          explanation_md: Blocking prevents the event-loop thread from reaching the next scheduling point. Use an appropriate thread or process boundary for blocking work.
+          bloom: analyze
+          difficulty: medium
+          options:
+            - label: "True"
+              correct: true
+            - label: "False"
+              correct: false
+        - kind: single_choice
+          prompt_md: Which control is appropriate for untrusted input to a JSON-processing service?
+          explanation_md: Check size, types, fields, and ranges and apply resource limits before expensive work. Safe JSON parsing still needs an input policy.
+          bloom: apply
+          difficulty: medium
+          options:
+            - label: Validate the schema and resource limits before processing
+              correct: true
+            - label: Use pickle to preserve arbitrary Python objects
+              correct: false
+            - label: Assume strict mypy annotations enforce the payload
+              correct: false
+        - kind: true_false
+          prompt_md: Environment variables are configuration inputs, not an absolute secrecy boundary.
+          explanation_md: Other processes or diagnostic tools may access them depending on the environment. Use appropriate secret management and access controls where needed.
+          bloom: evaluate
+          difficulty: medium
+          options:
+            - label: "True"
+              correct: true
+            - label: "False"
+              correct: false
+        - kind: single_choice
+          prompt_md: An async fetcher launches unbounded tasks and ignores shutdown. Which investigation is most defensible?
+          explanation_md: Inspect task counts, queue pressure, timeouts, and shutdown completion before changing the architecture. Unbounded work can consume memory and leave operations unfinished.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Measure resource pressure and add bounded work and completion tracking
+              correct: true
+            - label: Assume the GIL bounds task count and memory
+              correct: false
+            - label: Remove error handling so no results need tracking
+              correct: false
+        - kind: single_choice
+          prompt_md: A service passes CI and has no known dependency vulnerabilities. Which remaining release evidence is strongest?
+          explanation_md: Review runtime validation, secret handling, failure recovery, and artifact operation in the intended environment. A green pipeline and dependency scan do not cover every production risk.
+          bloom: evaluate
+          difficulty: hard
+          options:
+            - label: Test hostile inputs and operational failures, then review the release and runbook
+              correct: true
+            - label: Declare all security work complete because CI is green
+              correct: false
+            - label: Disable logging to prevent every possible disclosure
+              correct: false

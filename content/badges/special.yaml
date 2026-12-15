@@ -1,0 +1,37 @@
+# Special badges. Rules are `manual` only: staff award them from the admin area.
+badges:
+  - slug: academy-pioneer
+    name: Academy Pioneer
+    kind: special
+    description_md: Joined Intelligence Systems Academy during its public beta and helped shape the curriculum.
+    criteria_md: Awarded by the academy team to early learners who give thoughtful feedback and help improve the lessons.
+    rule:
+      type: manual
+  - slug: peer-mentor
+    name: Peer Mentor
+    kind: special
+    description_md: Helped other learners with kindness, patience and clear explanations.
+    criteria_md: Awarded by the academy team to learners who answer questions, review work or mentor others in the community.
+    rule:
+      type: manual
+  - slug: content-contributor
+    name: Content Contributor
+    kind: special
+    description_md: Improved a lesson, lab or resource with a clear, accurate suggestion.
+    criteria_md: Awarded when a learner's feedback leads to a meaningful improvement in published learning content.
+    rule:
+      type: manual
+  - slug: internship-ready
+    name: Internship Ready
+    kind: special
+    description_md: Completed the prerequisites and showed a portfolio ready for an internship application.
+    criteria_md: Awarded by the academy team after reviewing an internship application and the applicant's portfolio.
+    rule:
+      type: manual
+  - slug: accessibility-champion
+    name: Accessibility Champion
+    kind: special
+    description_md: Built something that works well for people with disabilities and shared what you learned.
+    criteria_md: Awarded for a capstone or project that demonstrates careful accessibility testing and documentation.
+    rule:
+      type: manual

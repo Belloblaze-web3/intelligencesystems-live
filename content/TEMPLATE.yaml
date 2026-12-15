@@ -1,0 +1,450 @@
+# Template for one program. Copy this file, change the values, and keep the structure.
+# Indentation: two spaces, never tabs. Markdown lives in `|` block scalars.
+slug: sample-program
+title: Sample Program
+category: Data & AI
+accent: '#8e7dff'
+icon: SP
+tagline: One sentence that explains the program.
+summary: Two or three sentences that explain who the program is for and what they will be able to do.
+description_md: |
+  ## Who this is for
+  ...
+
+  ## What you will learn
+  ...
+
+  ## How it works
+  ...
+prerequisites: []
+standards:
+  - name: Bloom's Taxonomy (Revised)
+    note: Objectives are mapped to the cognitive process dimension.
+estimated_hours: 90
+status: published
+levels:
+  - level: beginner
+    title: "Beginner: working with the material"
+    summary: What a learner can do at the beginner level, written as plain sentences.
+    outcomes:
+      - text: Explain the core ideas in your own words.
+        bloom: understand
+      - text: Apply the main technique to a small realistic task.
+        bloom: apply
+    modules:
+      - slug: first-module
+        title: First module title
+        summary: One or two sentences about what this module teaches.
+        objectives:
+          - Describe the purpose of the topic.
+          - Build a small working example.
+        estimated_minutes: 120
+        standards:
+          - name: Bloom's Taxonomy (Revised)
+            note: Objectives mapped to the cognitive process dimension.
+        lessons:
+          - slug: lesson-concept
+            kind: concept
+            title: Lesson title
+            summary: Short summary of the lesson (one sentence).
+            duration_min: 25
+            resources:
+              - label: Official Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson you can ...
+
+              ## Why this matters
+              ...
+
+              ## Core concepts
+              ...
+
+              ## Worked example
+              ...
+
+              ## Common mistakes
+              ...
+
+              ## Key terms
+              ...
+
+              ## Further reading
+              ...
+
+              ## Reflection
+              ...
+          - slug: lesson-lab
+            kind: lab
+            title: Hands-on lab title
+            summary: Short summary of the lab (one sentence).
+            duration_min: 45
+            content_md: |
+              ## Goal
+              ...
+
+              ## Before you start
+              ...
+
+              ## Steps
+              1. First step ...
+
+              ## Expected result
+              ...
+
+              ## Troubleshooting
+              ...
+        quiz:
+          title: Module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which statement is correct about the topic?
+              explanation_md: Why the correct option is right.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Correct option
+                  correct: true
+                - label: Distractor one
+                  correct: false
+                - label: Distractor two
+                  correct: false
+            - kind: true_false
+              prompt_md: Statement about the topic.
+              explanation_md: Why it is true or false.
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Select all that apply.
+              explanation_md: Why these are right.
+              options:
+                - label: Correct one
+                  correct: true
+                - label: Correct two
+                  correct: true
+                - label: Wrong one
+                  correct: false
+    exam:
+      title: Level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Exam question one?
+          explanation_md: Why the correct option is right.
+          difficulty: easy
+          options:
+            - label: Right answer
+              correct: true
+            - label: Wrong answer
+              correct: false
+        - kind: single_choice
+          prompt_md: Exam question two?
+          explanation_md: Why the correct option is right.
+          difficulty: medium
+          options:
+            - label: Right answer
+              correct: true
+            - label: Wrong answer
+              correct: false
+        - kind: single_choice
+          prompt_md: Exam question three?
+          explanation_md: Why the correct option is right.
+          difficulty: hard
+          options:
+            - label: Right answer
+              correct: true
+            - label: Wrong answer
+              correct: false
+
+  - level: intermediate
+    title: "Intermediate: working with the material"
+    summary: What a learner can do at the intermediate level, written as plain sentences.
+    outcomes:
+      - text: Explain the core ideas in your own words.
+        bloom: understand
+      - text: Apply the main technique to a small realistic task.
+        bloom: apply
+    modules:
+      - slug: first-module
+        title: First module title
+        summary: One or two sentences about what this module teaches.
+        objectives:
+          - Describe the purpose of the topic.
+          - Build a small working example.
+        estimated_minutes: 120
+        standards:
+          - name: Bloom's Taxonomy (Revised)
+            note: Objectives mapped to the cognitive process dimension.
+        lessons:
+          - slug: lesson-concept
+            kind: concept
+            title: Lesson title
+            summary: Short summary of the lesson (one sentence).
+            duration_min: 25
+            resources:
+              - label: Official Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson you can ...
+
+              ## Why this matters
+              ...
+
+              ## Core concepts
+              ...
+
+              ## Worked example
+              ...
+
+              ## Common mistakes
+              ...
+
+              ## Key terms
+              ...
+
+              ## Further reading
+              ...
+
+              ## Reflection
+              ...
+          - slug: lesson-lab
+            kind: lab
+            title: Hands-on lab title
+            summary: Short summary of the lab (one sentence).
+            duration_min: 45
+            content_md: |
+              ## Goal
+              ...
+
+              ## Before you start
+              ...
+
+              ## Steps
+              1. First step ...
+
+              ## Expected result
+              ...
+
+              ## Troubleshooting
+              ...
+        quiz:
+          title: Module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which statement is correct about the topic?
+              explanation_md: Why the correct option is right.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Correct option
+                  correct: true
+                - label: Distractor one
+                  correct: false
+                - label: Distractor two
+                  correct: false
+            - kind: true_false
+              prompt_md: Statement about the topic.
+              explanation_md: Why it is true or false.
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Select all that apply.
+              explanation_md: Why these are right.
+              options:
+                - label: Correct one
+                  correct: true
+                - label: Correct two
+                  correct: true
+                - label: Wrong one
+                  correct: false
+    exam:
+      title: Level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Exam question one?
+          explanation_md: Why the correct option is right.
+          difficulty: easy
+          options:
+            - label: Right answer
+              correct: true
+            - label: Wrong answer
+              correct: false
+        - kind: single_choice
+          prompt_md: Exam question two?
+          explanation_md: Why the correct option is right.
+          difficulty: medium
+          options:
+            - label: Right answer
+              correct: true
+            - label: Wrong answer
+              correct: false
+        - kind: single_choice
+          prompt_md: Exam question three?
+          explanation_md: Why the correct option is right.
+          difficulty: hard
+          options:
+            - label: Right answer
+              correct: true
+            - label: Wrong answer
+              correct: false
+
+  - level: expert
+    title: "Expert: working with the material"
+    summary: What a learner can do at the expert level, written as plain sentences.
+    outcomes:
+      - text: Explain the core ideas in your own words.
+        bloom: understand
+      - text: Apply the main technique to a small realistic task.
+        bloom: apply
+    modules:
+      - slug: first-module
+        title: First module title
+        summary: One or two sentences about what this module teaches.
+        objectives:
+          - Describe the purpose of the topic.
+          - Build a small working example.
+        estimated_minutes: 120
+        standards:
+          - name: Bloom's Taxonomy (Revised)
+            note: Objectives mapped to the cognitive process dimension.
+        lessons:
+          - slug: lesson-concept
+            kind: concept
+            title: Lesson title
+            summary: Short summary of the lesson (one sentence).
+            duration_min: 25
+            resources:
+              - label: Official Python documentation
+                url: https://docs.python.org/3/
+                kind: link
+            content_md: |
+              ## Learning objectives
+              By the end of this lesson you can ...
+
+              ## Why this matters
+              ...
+
+              ## Core concepts
+              ...
+
+              ## Worked example
+              ...
+
+              ## Common mistakes
+              ...
+
+              ## Key terms
+              ...
+
+              ## Further reading
+              ...
+
+              ## Reflection
+              ...
+          - slug: lesson-lab
+            kind: lab
+            title: Hands-on lab title
+            summary: Short summary of the lab (one sentence).
+            duration_min: 45
+            content_md: |
+              ## Goal
+              ...
+
+              ## Before you start
+              ...
+
+              ## Steps
+              1. First step ...
+
+              ## Expected result
+              ...
+
+              ## Troubleshooting
+              ...
+        quiz:
+          title: Module quiz
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: Which statement is correct about the topic?
+              explanation_md: Why the correct option is right.
+              bloom: remember
+              difficulty: easy
+              options:
+                - label: Correct option
+                  correct: true
+                - label: Distractor one
+                  correct: false
+                - label: Distractor two
+                  correct: false
+            - kind: true_false
+              prompt_md: Statement about the topic.
+              explanation_md: Why it is true or false.
+              options:
+                - label: 'True'
+                  correct: true
+                - label: 'False'
+                  correct: false
+            - kind: multi_choice
+              prompt_md: Select all that apply.
+              explanation_md: Why these are right.
+              options:
+                - label: Correct one
+                  correct: true
+                - label: Correct two
+                  correct: true
+                - label: Wrong one
+                  correct: false
+    exam:
+      title: Level exam
+      kind: exam
+      pass_percent: 70
+      max_attempts: 2
+      questions:
+        - kind: single_choice
+          prompt_md: Exam question one?
+          explanation_md: Why the correct option is right.
+          difficulty: easy
+          options:
+            - label: Right answer
+              correct: true
+            - label: Wrong answer
+              correct: false
+        - kind: single_choice
+          prompt_md: Exam question two?
+          explanation_md: Why the correct option is right.
+          difficulty: medium
+          options:
+            - label: Right answer
+              correct: true
+            - label: Wrong answer
+              correct: false
+        - kind: single_choice
+          prompt_md: Exam question three?
+          explanation_md: Why the correct option is right.
+          difficulty: hard
+          options:
+            - label: Right answer
+              correct: true
+            - label: Wrong answer
+              correct: false
