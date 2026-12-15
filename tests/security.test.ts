@@ -43,6 +43,8 @@ describe('production hardening', () => {
     expect(String(res.headers['content-security-policy'])).toContain("frame-ancestors 'none'");
     expect(res.headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
     expect(res.headers['cache-control']).toBe('no-store');
+    expect(String(res.headers['permissions-policy'])).toContain('camera=()');
+    expect(String(res.headers['permissions-policy'])).toContain('geolocation=()');
   });
 
   it('uses a __Host- prefixed Secure session cookie and does not expose password hashes', async () => {

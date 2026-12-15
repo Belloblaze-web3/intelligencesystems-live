@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import {
   useForm,
   type DefaultValues,
@@ -21,7 +21,126 @@ import { initials, errorMessage } from '../lib/format';
 import { staff, administrator } from '../lib/format';
 import { useSession } from '../contexts';
 
-export function PageTitle({ children, title }: { children?: ReactNode; title?: string }) {
+export type IconName =
+  | 'compass'
+  | 'route'
+  | 'play'
+  | 'award'
+  | 'clock'
+  | 'sparkles'
+  | 'lock'
+  | 'check'
+  | 'arrow'
+  | 'book'
+  | 'chart';
+export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
+  const paths: Record<IconName, React.ReactNode> = {
+    compass: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="m15 9-2 4-4 2 2-4 4-2Z" />
+      </>
+    ),
+    route: (
+      <>
+        <circle cx="5" cy="6" r="2" />
+        <circle cx="19" cy="18" r="2" />
+        <path d="M5 8v5a5 5 0 0 0 5 5h7M7 6h7a3 3 0 0 1 0 6h-4" />
+      </>
+    ),
+    play: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="m10 8 6 4-6 4V8Z" />
+      </>
+    ),
+    award: (
+      <>
+        <circle cx="12" cy="9" r="5" />
+        <path d="m8 13-2 8 6-3 6 3-2-8m-4-8V2m0 3v2" />
+      </>
+    ),
+    clock: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </>
+    ),
+    sparkles: (
+      <>
+        <path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3ZM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z" />
+      </>
+    ),
+    lock: (
+      <>
+        <rect x="5" y="10" width="14" height="11" rx="3" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+      </>
+    ),
+    check: <path d="m5 12 4 4L19 6" />,
+    arrow: <path d="M4 12h16m-6-6 6 6-6 6" />,
+    book: (
+      <>
+        <path d="M4 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4V4Zm16 0h-6a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h6V4Z" />
+      </>
+    ),
+    chart: (
+      <>
+        <path d="M4 20V11m6 9V4m6 16v-6m6 6V8" />
+        <path d="M2 20h20" />
+      </>
+    ),
+  };
+  return (
+    <svg
+      className="ui-icon"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {paths[name]}
+    </svg>
+  );
+}
+export function CoverImage({
+  src,
+  alt = '',
+  icon,
+  fallbackText = 'Start. Practice. Grow.',
+}: {
+  src?: string | null;
+  alt?: string;
+  icon: string;
+  fallbackText?: string;
+}) {
+  const [imageState, setImageState] = useState<'loading' | 'loaded' | 'failed'>('loading');
+  return (
+    <span className={`media-image-layer ${imageState === 'loaded' ? 'loaded' : ''}`}>
+      <span className="media-fallback">
+        <span aria-hidden="true">{icon}</span>
+        <small>{fallbackText}</small>
+      </span>
+      {src && imageState !== 'failed' && (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onLoad={() => setImageState('loaded')}
+          onError={() => setImageState('failed')}
+        />
+      )}
+    </span>
+  );
+}
+
+export function PageTitle({ children, title }: { children?: string; title?: string }) {
   useEffect(() => {
     document.title = `${title ?? (typeof children === 'string' ? children : 'Academy')} · Intelligence Systems`;
   }, [title, children]);
@@ -193,6 +312,7 @@ export function ValidatedForm<T extends z.ZodType<FieldValues, FieldValues>>({
   const form = useForm<z.input<T>, unknown, z.output<T>>({
     resolver: zodResolver(schema) as unknown as Resolver<z.input<T>, unknown, z.output<T>>,
     defaultValues,
+    mode: 'onTouched',
   });
   const { toast } = useToast();
   const [serverError, setServerError] = useStateSafe<string>();
@@ -477,10 +597,21 @@ export function AuthGuard({
   minimum?: 'learner' | 'staff' | 'admin';
 }) {
   const session = useSession();
-  if (session.loading)
+  const navigate = useNavigate();
+  const location = useLocation();
+  const signedOut = !session.loading && !session.error && !session.user;
+  // Signed-out visitors are sent to sign in and brought back to the page they asked for.
+  // Signed-in users with insufficient roles see the access-denied page instead.
+  useEffect(() => {
+    if (signedOut) {
+      const next = location.pathname + location.search;
+      navigate(`/login?next=${encodeURIComponent(next)}`, { replace: true });
+    }
+  }, [signedOut, navigate, location.pathname, location.search]);
+  if (session.loading || signedOut)
     return (
       <div className="page-shell">
-        <Loading label="Checking your session…" />
+        <Loading label={signedOut ? 'Taking you to sign in…' : 'Checking your session…'} />
       </div>
     );
   if (session.error)
@@ -489,14 +620,7 @@ export function AuthGuard({
         <QueryState error={session.error} retry={() => void session.refresh()} />
       </div>
     );
-  if (!session.user)
-    return (
-      <AccessDenied
-        title="Sign in to open your learning space."
-        message="Your progress, assessments and credentials belong to you."
-        signIn
-      />
-    );
+  if (!session.user) return null;
   if (minimum === 'staff' && !staff(session.user.role)) return <AccessDenied />;
   if (minimum === 'admin' && !administrator(session.user.role)) return <AccessDenied />;
   return children;

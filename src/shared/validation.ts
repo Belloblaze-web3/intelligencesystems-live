@@ -129,3 +129,22 @@ export const paginationSchema = z.object({
 export function pageOffset(page: number, pageSize: number): number {
   return (page - 1) * pageSize;
 }
+
+/**
+ * Returns a safe same-site relative path for post-login redirects, or `/dashboard`.
+ * Rejects absolute URLs, protocol-relative URLs, backslash tricks (`/\evil.com`),
+ * control characters and anything that is not a plain path.
+ */
+export function safeNextPath(next: string | null | undefined): string {
+  if (!next || next.length > 500) return '/dashboard';
+  if (!next.startsWith('/')) return '/dashboard';
+  if (/^\/[/\\]/.test(next)) return '/dashboard';
+  if (
+    [...next].some((character) => {
+      const code = character.charCodeAt(0);
+      return code <= 31 || code === 127 || character === '\\';
+    })
+  )
+    return '/dashboard';
+  return next;
+}

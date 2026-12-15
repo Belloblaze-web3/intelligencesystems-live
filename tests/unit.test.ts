@@ -146,3 +146,24 @@ describe('badge artwork', () => {
     expect(badgeSvg({ name: 'First <Script>', kind: 'module', slug: 'first-script' })).toBe(svg);
   });
 });
+
+describe('safeNextPath', () => {
+  it('allows same-site paths and blocks redirect tricks', async () => {
+    const { safeNextPath } = await import('../src/shared/validation');
+    expect(safeNextPath('/programs/python-programming')).toBe('/programs/python-programming');
+    expect(safeNextPath('/admin?tab=users')).toBe('/admin?tab=users');
+    for (const bad of [
+      'https://evil.example',
+      '//evil.example',
+      '/\\evil.example',
+      '/\\\\evil.example',
+      'javascript:alert(1)',
+      ' /x',
+      '',
+      null,
+      undefined,
+    ]) {
+      expect(safeNextPath(bad as string | null | undefined)).toBe('/dashboard');
+    }
+  });
+});

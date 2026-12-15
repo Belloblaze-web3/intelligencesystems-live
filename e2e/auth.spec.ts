@@ -48,10 +48,13 @@ test.describe('accounts', () => {
     await login(page, email, 'Another-Str0ng-Passphrase-7');
   });
 
-  test('protected pages redirect to sign in', async ({ page }) => {
+  test('protected pages redirect to sign in and return after login', async ({ page }) => {
     await page.goto('/dashboard');
-    await expect(page.getByText('Sign in to open your learning space.')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Sign in' }).first()).toBeVisible();
+    await expect(page).toHaveURL(/\/login\?next=%2Fdashboard/);
+    await page.getByLabel('Email address').fill(DEMO_LEARNER.email);
+    await page.getByLabel(/^Password/).fill(DEMO_LEARNER.password);
+    await page.getByRole('button', { name: 'Sign in' }).click();
+    await expect(page).toHaveURL(/\/dashboard$/);
   });
 
   test('admin area is closed to learners', async ({ page }) => {

@@ -439,3 +439,63 @@ describe('certificates and public verification', () => {
 });
 
 void programId;
+
+describe('tenant isolation and idempotency', () => {
+  it("keeps one learner's submissions, progress and certificates invisible to another", async () => {
+    const alice = await registerVerified(h, 'alice-isolation@example.com');
+    const bob = await registerVerified(h, 'bob-isolation@example.com');
+    await enroll(h, alice);
+    await enroll(h, bob);
+    const lessons = await lessonIds(h, 'sample-program', 'beginner');
+    const assessment = lessons.find((lesson) => lesson.kind === 'assessment')!;
+    const submitted = await api(h, alice, 'POST', `/api/v1/lessons/${assessment.id}/project`, {
+      url: 'https://alice.example/project',
+      notes: 'Alice private notes',
+    });
+    expect(submitted.statusCode).toBe(201);
+    expect((await api(h, alice, 'POST', `/api/v1/lessons/${lessons[0]!.id}/complete`, {})).statusCode).toBe(
+      200,
+    );
+
+    const bobLearning = (await api(h, bob, 'GET', '/api/v1/me/learning')).json() as {
+      courses: { program: { slug: string }; progress: { completedLessons: number }; certificate: unknown }[];
+      badges: unknown[];
+      certificates: unknown[];
+    };
+    const serialized = JSON.stringify(bobLearning);
+    expect(serialized).not.toContain('Alice private notes');
+    expect(serialized).not.toContain('alice.example');
+    expect(bobLearning.certificates).toHaveLength(0);
+    const bobEnrolment = bobLearning.courses.find((item) => item.program.slug === 'sample-program')!;
+    expect(bobEnrolment.progress.completedLessons).toBe(0);
+    const bobExport = (await api(h, bob, 'GET', '/api/v1/me/export')).json();
+    expect(JSON.stringify(bobExport)).not.toContain('alice-isolation@example.com');
+  });
+
+  it('treats repeated enrolment, completion and certificate requests as idempotent', async () => {
+    const repeat = await registerVerified(h, 'repeat@example.com');
+    expect((await api(h, repeat, 'POST', '/api/v1/programs/sample-program/enroll')).statusCode).toBe(201);
+    expect((await api(h, repeat, 'POST', '/api/v1/programs/sample-program/enroll')).statusCode).toBe(200);
+    const rows = await h.db.many('SELECT id FROM enrollments WHERE user_id = $1', [
+      ((await api(h, repeat, 'GET', '/api/v1/me')).json() as { id: string }).id,
+    ]);
+    expect(rows).toHaveLength(1);
+
+    const lessons = await lessonIds(h, 'sample-program', 'beginner');
+    await api(h, repeat, 'POST', `/api/v1/lessons/${lessons[0]!.id}/complete`, {});
+    await api(h, repeat, 'POST', `/api/v1/lessons/${lessons[0]!.id}/complete`, {});
+    const progress = await h.db.one<{ count: string }>(
+      "SELECT count(*)::text AS count FROM lesson_progress WHERE user_id = (SELECT id FROM users WHERE email = 'repeat@example.com')",
+    );
+    expect(progress!.count).toBe('1');
+  });
+
+  it("never returns another user's submission notes through admin-only APIs to a learner", async () => {
+    const learner = await registerVerified(h, 'nosub@example.com');
+    await enroll(h, learner);
+    for (const url of ['/api/v1/admin/submissions', '/api/v1/admin/applications', '/api/v1/admin/users']) {
+      const res = await api(h, learner, 'GET', url);
+      expect([403, 404]).toContain(res.statusCode);
+    }
+  });
+});

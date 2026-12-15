@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+import nodemailer, { type Transporter } from 'nodemailer';
 import type { AppConfig } from '../config';
 import type { Database } from '../db/pool';
 
@@ -71,7 +71,7 @@ export class ResendMailDriver implements MailDriver {
 
 export class SmtpMailDriver implements MailDriver {
   readonly name = 'smtp';
-  private readonly transport: nodemailer.Transporter;
+  private readonly transport: Transporter;
   constructor(
     private readonly from: string,
     options: { host: string; port: number; secure: boolean; user?: string; pass?: string; replyTo?: string },

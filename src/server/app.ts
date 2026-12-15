@@ -125,6 +125,13 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
       : false,
     referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   });
+  // @fastify/helmet does not expose helmet's permissionsPolicy option; set it directly.
+  app.addHook('onRequest', async (_req, reply) => {
+    reply.header(
+      'Permissions-Policy',
+      'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
+    );
+  });
   await app.register(cookie);
   await app.register(rateLimit, {
     global: !config.rateLimitDisabled,

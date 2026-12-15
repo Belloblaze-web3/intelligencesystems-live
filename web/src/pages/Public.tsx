@@ -15,10 +15,12 @@ import { api } from '../api/client';
 import { useSession, useToast } from '../contexts';
 import { cover, price, date, titleCase } from '../lib/format';
 import {
+  CoverImage,
   EmptyState,
   Eyebrow,
   FeedbackForm,
   FieldError,
+  Icon,
   Loading,
   Markdown,
   PageHeading,
@@ -34,14 +36,7 @@ export function ProgramCard({ program, index = 0 }: { program: ProgramSummaryDto
     <article className="program-card" style={{ '--accent': program.accent } as React.CSSProperties}>
       {/* Decorative duplicate of the title link below: hidden from assistive technology to avoid a repeated link. */}
       <Link className="program-cover" to={`/programs/${program.slug}`} aria-hidden="true" tabIndex={-1}>
-        {image ? (
-          <img src={image.src} alt="" loading="lazy" />
-        ) : (
-          <div className="program-art">
-            <span aria-hidden="true">{program.icon}</span>
-            <small>LEARN → BUILD</small>
-          </div>
-        )}
+        <CoverImage key={image?.src} src={image?.src} icon={program.icon} />
         <span className="program-number">0{index + 1}</span>
         <span className="cover-arrow" aria-hidden="true">
           ↗
@@ -64,7 +59,7 @@ export function ProgramCard({ program, index = 0 }: { program: ProgramSummaryDto
           ))}
         </div>
         <div className="program-footer">
-          <span>{program.totals.modules} practical modules</span>
+          <span>{program.estimatedHours ? `${program.estimatedHours} hours · ` : ''}self-paced</span>
           <strong>{price(program)}</strong>
         </div>
       </div>
@@ -72,6 +67,7 @@ export function ProgramCard({ program, index = 0 }: { program: ProgramSummaryDto
   );
 }
 export function Home() {
+  const session = useSession();
   const programs = useQuery({
     queryKey: ['programs', 'home'],
     queryFn: () => api<{ items: ProgramSummaryDto[] }>('/programs'),
@@ -89,7 +85,7 @@ export function Home() {
       <section className="hero">
         <div className="hero-copy">
           <Eyebrow>
-            <span className="live-dot" /> Sequential learning / build what matters
+            <span className="live-dot" /> Your next tech skill starts here
           </Eyebrow>
           <h1>
             Build <em>useful intelligence.</em>
@@ -97,15 +93,15 @@ export function Home() {
             One module at a time.
           </h1>
           <p className="hero-lede">
-            From your first line of Python to production-ready AI systems. A focused learning path across AI,
-            data, engineering and growth—with practical work at every level.
+            Learn in-demand tech skills step by step — start free. From your first line of Python to a
+            portfolio-ready AI project, find a welcoming path that meets you where you are.
           </p>
           <div className="hero-actions">
-            <Link className="button button-primary" to="/programs">
-              Explore the curriculum <span>↗</span>
+            <Link className="button button-primary" to={session.user ? '/dashboard' : '/register'}>
+              Start learning free <Icon name="arrow" size={18} />
             </Link>
-            <Link className="text-link" to="/internships">
-              Explore internships <span>→</span>
+            <Link className="text-link" to="/programs">
+              Browse all programs <span>→</span>
             </Link>
           </div>
           <div className="hero-proof">
@@ -122,7 +118,9 @@ export function Home() {
               <span>levels to explore</span>
             </div>
           </div>
-          <p className="hero-small">Open access to previews. One connected learning record.</p>
+          <p className="hero-small">
+            Explore lesson previews where available. No experience or card needed to get started.
+          </p>
         </div>
         <div className="hero-visual">
           <img
@@ -160,12 +158,66 @@ export function Home() {
           </span>
         </div>
       </section>
+      <section className="trust-strip" aria-label="Learning you can start with confidence">
+        <span>
+          <Icon name="compass" /> {programs.isPending ? '10' : items.length} career paths
+        </span>
+        <span>
+          <Icon name="book" /> {programs.isPending ? '280' : lessonCount} practical lessons
+        </span>
+        <span>
+          <Icon name="award" /> Free, academy-issued certificates
+        </span>
+        <span>
+          <Icon name="clock" /> Learn at your own pace
+        </span>
+        <span>
+          <Icon name="check" /> No card needed for free learning
+        </span>
+      </section>
+      <section className="how-it-works section-shell">
+        <div className="section-heading">
+          <div>
+            <Eyebrow>A clear way forward</Eyebrow>
+            <h2>
+              A simple path to <em>your next skill.</em>
+            </h2>
+          </div>
+          <p className="muted">You don't need to have it all figured out. Begin with one step.</p>
+        </div>
+        <ol className="learning-steps">
+          <li>
+            <span className="step-icon">
+              <Icon name="compass" size={25} />
+            </span>
+            <span className="step-number">01</span>
+            <h3>Pick a path</h3>
+            <p>Choose a subject that interests you. Explore the beginner lessons before you enrol.</p>
+          </li>
+          <li>
+            <span className="step-icon">
+              <Icon name="route" size={25} />
+            </span>
+            <span className="step-number">02</span>
+            <h3>Learn step by step</h3>
+            <p>Work through clear explanations, hands-on labs and useful practice at your own pace.</p>
+          </li>
+          <li>
+            <span className="step-icon">
+              <Icon name="award" size={25} />
+            </span>
+            <span className="step-number">03</span>
+            <h3>Build your next chapter</h3>
+            <p>Earn academy certificates, grow your badge collection and apply for internships.</p>
+          </li>
+        </ol>
+      </section>
       <section className="home-programs section-shell">
         <div className="section-heading">
           <div>
-            <Eyebrow>The curriculum</Eyebrow>
+            <Eyebrow>Start somewhere inspiring</Eyebrow>
             <h2>
-              Choose your <em>next system.</em>
+              Find a path that <em>fits you.</em>
             </h2>
           </div>
           <Link className="text-link" to="/programs">
@@ -205,8 +257,8 @@ export function Home() {
               <em>Build as you grow.</em>
             </h2>
             <p>
-              Each level gives you the foundations, practical experience and confidence for the next. Progress
-              is earned, not guessed.
+              No experience? No problem. Start with the foundations, then grow into deeper projects. You can
+              revisit any lesson as your confidence builds.
             </p>
             <Link to="/programs" className="text-link">
               Find your starting point <span>→</span>
@@ -218,31 +270,29 @@ export function Home() {
                 [
                   'beginner',
                   '01',
-                  'Find your foundations',
-                  'Understand the concepts. Make your first useful thing.',
+                  'New to the subject',
+                  'Beginner gives you a friendly foundation. Learn the basics, try simple examples and build your first useful thing.',
                 ],
                 [
                   'intermediate',
                   '02',
-                  'Connect the pieces',
-                  'Turn knowledge into working systems with real constraints.',
+                  'Ready to go further',
+                  'Intermediate connects the pieces. Turn your new skills into working projects with real-world constraints.',
                 ],
                 [
                   'expert',
                   '03',
-                  'Ship with confidence',
-                  'Design, evaluate and deliver a portfolio-ready solution.',
+                  'Ready to solve a challenge',
+                  'Expert brings everything together. Design, evaluate and deliver a portfolio-ready solution.',
                 ],
               ] as const
             ).map(([key, number, title, text]) => (
               <li key={key} className={key}>
                 <span className="level-number">{number}</span>
                 <div>
-                  <small>{number} / LEVEL</small>
+                  <small>{title}</small>
                   <h3>{LEVEL_LABELS[key]}</h3>
-                  <p>
-                    {title}. {text}
-                  </p>
+                  <p>{text}</p>
                 </div>
                 <span className="level-track" aria-hidden="true" />
               </li>
@@ -261,7 +311,8 @@ export function Home() {
             </h2>
             <p>
               Complete the curriculum, demonstrate your knowledge and unlock a credential with a permanent
-              serial number, a public verification page and a downloadable PDF.
+              serial number, a public verification page and a downloadable PDF. Certificates are
+              academy-issued, not accredited qualifications.
             </p>
             <Link className="button button-primary" to="/policies">
               How credentials work <span>↗</span>
@@ -359,11 +410,13 @@ export function Home() {
       </section>
       <section className="faq-section section-shell">
         <div>
-          <Eyebrow>A few useful answers</Eyebrow>
+          <Eyebrow>Questions are welcome</Eyebrow>
           <h2>
-            Before you <em>begin.</em>
+            Good to know <em>before you begin.</em>
           </h2>
-          <p>Learning is a practice. We keep the path clear and help you make progress you can see.</p>
+          <p>
+            No silly questions. Just a few honest answers to help you take your first step with confidence.
+          </p>
           <a className="text-link" href="mailto:internships@intelligencesystems.in">
             Still curious? Talk to us <span>↗</span>
           </a>
@@ -371,20 +424,20 @@ export function Home() {
         <div className="faq-list">
           {[
             [
-              'Do I need experience to start?',
-              'No. Start with the beginner path and build from there. Each module introduces the ideas and resources needed to practice.',
+              'Is learning really free?',
+              'The curriculum is free to explore now, with free lesson previews and free-program enrolment. Creating an account and learning in a free program does not require a card.',
             ],
             [
-              'Is the academy accredited?',
-              'We map learning to recognised frameworks and issue verifiable academy credentials. Intelligence Systems Academy is not a university or an accredited certifying body.',
+              'What does a certificate mean?',
+              'Certificates recognise academy learning outcomes and can be verified publicly. They are academy-issued, not externally accredited degrees or industry licences. Eligibility requirements are shown on the program page.',
             ],
             [
-              'How do assessments work?',
-              'Complete enrolled lessons, then take the available quizzes or exams. Pass criteria and attempt limits are shown before you begin.',
+              'How much time will it take?',
+              'Learn at your own pace. Program hours are guides, not deadlines; practice and assessments may add time. You can start with a short lesson and come back whenever suits you.',
             ],
             [
-              'Can I share my achievements?',
-              'Yes. Certificates have a public verification URL and serial. You can also choose a public profile to share your academy badges.',
+              'Do I need to finish everything?',
+              'No. Start where you are and progress through the levels at your pace. Choose a beginner path to build foundations first, or review the prerequisites for a more advanced subject.',
             ],
           ].map(([question, answer], index) => (
             <div className={`faq-item ${faq === index ? 'open' : ''}`} key={question}>
@@ -408,13 +461,13 @@ export function Home() {
             ✦
           </span>
           <h2>
-            Your next useful idea
+            Your next chapter
             <br />
             starts <em>here.</em>
           </h2>
-          <p>Explore the curriculum. Build something worth keeping.</p>
-          <Link className="button button-primary" to="/programs">
-            Start learning <span>↗</span>
+          <p>One small step. A world of possibilities. Your learning journey is ready when you are.</p>
+          <Link className="button button-primary" to={session.user ? '/programs' : '/register'}>
+            Start learning free <Icon name="arrow" size={18} />
           </Link>
         </div>
       </section>
@@ -445,11 +498,18 @@ export function Catalog() {
         eyebrow="The curriculum"
         title={
           <>
-            Choose your <em>next system.</em>
+            Find your <em>next tech skill.</em>
           </>
         }
-        description="A connected path from foundations to real-world systems. Learn at your pace; choose your starting level."
-      />{' '}
+        description="Explore practical paths in AI, data, coding and more. Learn a new skill one step at a time — at your own pace."
+      />
+      <div className="catalog-helper">
+        <Icon name="compass" />
+        <p>
+          <strong>Not sure where to start?</strong> Begin with any Beginner level. You can explore lesson
+          previews before enrolling.
+        </p>
+      </div>
       <div className="catalog-toolbar">
         <label className="search-field">
           <span className="sr-only">Search learning programs</span>
@@ -498,14 +558,15 @@ export function Catalog() {
         <QueryState error={query.error} retry={() => void query.refetch()} />
       ) : !query.data?.items.length ? (
         <EmptyState
-          title="No systems match those filters."
+          title="No matching programs — yet."
           action={
             <button className="button button-outline" type="button" onClick={() => setParams({})}>
               Clear filters
             </button>
           }
         >
-          Try another level, category or search term.
+          Try a broader search, such as Python, AI or web development, or browse all levels to discover your
+          next skill.
         </EmptyState>
       ) : (
         <div className="program-grid">
@@ -517,8 +578,8 @@ export function Catalog() {
       <div className="catalog-bottom-note">
         <span aria-hidden="true">✦</span>
         <p>
-          New to this? Start with the beginner level. Every program includes practical work and an opportunity
-          to demonstrate what you have learned.
+          A path for wherever you are today. Start with the foundations, explore a practical lab, and grow at
+          a pace that works for you. Certificates are academy-issued, not accredited qualifications.
         </p>
         <Link to="/verify" className="text-link">
           Explore credentials ↗
@@ -580,9 +641,26 @@ export function ProgramDetail() {
     ),
   );
   const first = allLessons[0];
+  const firstPreview = allLessons.find((lesson) => lesson.isPreview);
+  const outcomes = [
+    ...new Set([
+      ...program.levels.flatMap((level) => level.outcomes.map((outcome) => outcome.text)),
+      ...program.levels.flatMap((level) =>
+        level.modules.flatMap((module) => module.objectives.map((objective) => objective.text)),
+      ),
+    ]),
+  ].slice(0, 6);
   const enrolled = program.enrollment && program.enrollment.status !== 'revoked';
   const canEnroll = !program.enrollment || program.enrollment.status === 'revoked';
   const destination = first ? `/programs/${slug}/lessons/${first.slug}` : null;
+  const startEnrollment = () => {
+    if (!session.user?.emailVerified) {
+      toast('Verify your email address in your dashboard first.', 'info');
+      return;
+    }
+    if (program.priceCents > 0) checkout.mutate();
+    else enroll.mutate();
+  };
   const cta =
     enrolled && destination ? (
       <Link className="button button-primary" to={destination}>
@@ -597,21 +675,14 @@ export function ProgramDetail() {
         type="button"
         className="button button-primary"
         disabled={enroll.isPending || checkout.isPending || (!program.priceCents ? false : !canEnroll)}
-        onClick={() => {
-          if (!session.user?.emailVerified) {
-            toast('Verify your email address in your dashboard first.', 'info');
-            return;
-          }
-          if (program.priceCents > 0) checkout.mutate();
-          else enroll.mutate();
-        }}
+        onClick={startEnrollment}
       >
         {enroll.isPending || checkout.isPending
           ? 'Opening your path…'
           : canEnroll
             ? program.priceCents
               ? `Purchase access · ${price(program)}`
-              : 'Enrol for free'
+              : 'Start learning'
             : 'Resume your path'}{' '}
         <span aria-hidden="true">→</span>
       </button>
@@ -627,10 +698,18 @@ export function ProgramDetail() {
         <div className="program-detail-copy">
           <div className="card-meta">
             <span>{program.category}</span>
+            <Pill tone="lime">{program.priceCents === 0 ? 'Free' : 'Paid access'}</Pill>
             {program.status !== 'published' && <Pill tone="orange">{titleCase(program.status)}</Pill>}
           </div>
           <h1>{program.title}</h1>
           <p className="hero-lede">{program.tagline || program.summary}</p>
+          <div className="program-levels program-header-levels">
+            {program.levels.map((level) => (
+              <Pill key={level.id} tone={level.level}>
+                {LEVEL_LABELS[level.level]}
+              </Pill>
+            ))}
+          </div>
           <div className="detail-stats">
             <span>
               <strong>{program.levels.length}</strong> levels
@@ -647,15 +726,47 @@ export function ProgramDetail() {
               </span>
             )}
           </div>
-          <div className="enrol-actions">
+          <div className="enrol-actions hero-cta-actions">
             {cta}
-            <span className="price-pill">{price(program)}</span>
+            {!session.user && (
+              <Link className="text-link" to="/register">
+                Create free account <span>→</span>
+              </Link>
+            )}
+            {session.user && canEnroll && program.priceCents === 0 && (
+              <button
+                type="button"
+                className="button button-outline button-small"
+                disabled={enroll.isPending}
+                onClick={startEnrollment}
+              >
+                {enroll.isPending ? 'Opening your path…' : 'Enrol for free'}
+              </button>
+            )}
           </div>
+          {firstPreview && (
+            <Link
+              className="text-link lesson-preview-link"
+              to={`/programs/${slug}/lessons/${firstPreview.slug}`}
+            >
+              <Icon name="play" size={18} /> Preview a lesson <span>→</span>
+            </Link>
+          )}
           <p className="hero-small">
             {enrolled
-              ? 'Your progress is saved as you learn.'
-              : 'Start with the foundations. You can explore lesson previews before enrolling.'}
+              ? 'Welcome back. Your progress is saved and your next lesson is waiting.'
+              : 'Start where you are. Explore available previews or sign in to begin. No card needed for free learning.'}
           </p>
+          <p className="credential-note">
+            {program.priceCents === 0 ? 'Free' : price(program)} · Academy-issued certificate
+          </p>
+          {firstPreview && !session.user && (
+            <p className="small-note">
+              Prefer to look first? You can also{' '}
+              <Link to={`/login?next=${encodeURIComponent(location.pathname)}`}>sign in</Link> to an existing
+              account.
+            </p>
+          )}
           {params.get('checkout') === 'success' && (
             <div className="notice" role="status">
               Payment returned. Your enrolment may take a moment to appear after confirmation.
@@ -668,23 +779,25 @@ export function ProgramDetail() {
           )}
         </div>
         <div className="program-detail-art">
-          {cover(program) ? (
-            <img src={cover(program)?.src} alt={cover(program)?.alt} />
-          ) : (
-            <span aria-hidden="true">{program.icon}</span>
-          )}
+          <CoverImage
+            key={cover(program)?.src}
+            src={cover(program)?.src}
+            alt={`${program.title} learning path illustration`}
+            icon={program.icon}
+            fallbackText="A new skill. A clear next step."
+          />
           <div>
-            <small>YOUR LEARNING PATH</small>
-            <strong>Learn → Build → Verify</strong>
+            <small>LEARN AT YOUR OWN PACE</small>
+            <strong>Learn. Practice. Grow.</strong>
           </div>
         </div>
       </section>
       <div className="program-detail-grid">
         <div>
           <section className="content-section">
-            <Eyebrow>What you'll build</Eyebrow>
+            <Eyebrow>What you'll learn</Eyebrow>
             <h2>
-              From foundations to <em>real systems.</em>
+              Build skills that <em>move with you.</em>
             </h2>
             <Markdown content={program.descriptionMd} />
             <div className="standard-list">
@@ -694,7 +807,8 @@ export function ProgramDetail() {
             </div>
             {!!program.prerequisites.length && (
               <div className="prerequisites">
-                <h3>Before you begin</h3>
+                <h3>Who it's for</h3>
+                <p>Useful background to bring to this path:</p>
                 <ul>
                   {program.prerequisites.map((item) => (
                     <li key={item}>{item}</li>
@@ -702,6 +816,37 @@ export function ProgramDetail() {
                 </ul>
               </div>
             )}
+            {!program.prerequisites.length && (
+              <div className="prerequisites">
+                <h3>Who it's for</h3>
+                <p>
+                  No formal prerequisites listed. This path is open to curious learners ready to start with
+                  the foundations.
+                </p>
+              </div>
+            )}
+          </section>
+          <section className="content-section program-outcomes">
+            <Eyebrow>Your learning outcomes</Eyebrow>
+            <h2>Here's what you can work towards.</h2>
+            {outcomes.length ? (
+              <ul className="learning-outcome-list">
+                {outcomes.map((outcome) => (
+                  <li key={outcome}>
+                    <span aria-hidden="true">✓</span>
+                    {outcome}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="muted">
+                Each module introduces clear objectives and practical steps to help you make progress.
+              </p>
+            )}
+            <p className="small-note">
+              Certificate eligibility is checked against lesson completion and any required assessments.
+              Credentials are academy-issued, not accredited qualifications.
+            </p>
           </section>
           <section className="content-section curriculum-section">
             <div className="section-heading">
@@ -781,8 +926,8 @@ export function ProgramDetail() {
           <div className="side-card">
             <Eyebrow>Your starting point</Eyebrow>
             <h3>
-              A clear path.
-              <br />A useful outcome.
+              One step at a time.
+              <br />A skill you can use.
             </h3>
             <ul className="check-list">
               <li>Three connected learning levels</li>
@@ -800,7 +945,7 @@ export function ProgramDetail() {
               ⌁
             </span>
             <h3>
-              Built for the way
+              Made for the way
               <br />
               you learn.
             </h3>
@@ -1062,6 +1207,7 @@ function ApplicationForm({ role }: { role: InternshipRoleDto }) {
               type="checkbox"
               {...form.register('acceptTerms')}
               aria-invalid={!!form.formState.errors.acceptTerms}
+              aria-describedby="apply-terms-error"
             />
             <span>
               I agree to the <Link to="/terms">recruitment terms</Link> and understand how my information will

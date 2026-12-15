@@ -168,3 +168,7 @@ It uploads server/client build, migrations, content, and badge assets for three 
 The delivery branch is `rebuild/professional-v2`; confirm the workflow ran on the actual PR before release. Render targets `main`, not that branch. No coverage percentage, penetration test, or browser-test pass should be inferred from an existing test suite alone.
 
 Related: [Architecture](ARCHITECTURE.md), [API](API.md), [Security](SECURITY.md), [Content](CONTENT.md).
+
+## Manual security and bug-hunt scripts
+
+`scripts/security/probe.mjs` runs 44 HTTP hardening checks (headers, TRACE/TRACK, traversal, SQL injection, XSS input, malformed and oversized bodies, foreign Origin, CSRF, production test hooks, cookie flags, rate limiting, stack traces, CORS) against a production-mode server. `scripts/security/crawl.mjs` crawls the routes as anonymous, learner, admin and mobile personas and reports 404 links, console errors and unnamed controls. See [scripts/security/README.md](../scripts/security/README.md).

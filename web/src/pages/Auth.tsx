@@ -12,10 +12,12 @@ import {
   type AuthResultDto,
   type UserDto,
 } from '@shared/api';
+import { safeNextPath } from '@shared/validation';
 import { api } from '../api/client';
 import { useSession, useToast } from '../contexts';
 import {
   FieldError,
+  Icon,
   PageHeading,
   PageTitle,
   PasswordStrength,
@@ -23,8 +25,6 @@ import {
   ValidatedForm,
 } from '../components/ui';
 
-const safeNext = (next: string | null) =>
-  next?.startsWith('/') && !next.startsWith('//') ? next : '/dashboard';
 function AuthShell({
   eyebrow,
   title,
@@ -48,15 +48,16 @@ function AuthShell({
           ✦
         </span>
         <h2>
-          Useful ideas.
+          Your ideas.
           <br />
-          <em>Working systems.</em>
-          <br />A future you can build.
+          <em>Your next skill.</em>
+          <br />
+          Your next chapter.
         </h2>
-        <p>Learn with intention. Build with practice. Share what you can prove.</p>
+        <p>A welcoming place to learn, practise and grow — one step at a time.</p>
         <div className="auth-quote">
           <span aria-hidden="true">“</span>
-          <p>The best way to understand a system is to build one—and make it useful.</p>
+          <p>You don't need to know everything to start. You just need a clear place to begin.</p>
           <small>THE INTELLIGENCE SYSTEMS APPROACH</small>
         </div>
         <div className="auth-lines" aria-hidden="true">
@@ -68,6 +69,10 @@ function AuthShell({
       <section className="auth-panel">
         <PageHeading eyebrow={eyebrow} title={title} description={description} />
         {children}
+        <p className="auth-trust">
+          <Icon name="check" size={17} /> Free learning. Academy-issued certificates. No card needed for free
+          programs.
+        </p>
         {footer && <div className="auth-footer">{footer}</div>}
       </section>
     </div>
@@ -75,7 +80,7 @@ function AuthShell({
 }
 export function Login() {
   const [params] = useSearchParams();
-  const next = safeNext(params.get('next'));
+  const next = safeNextPath(params.get('next'));
   const session = useSession();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -86,15 +91,15 @@ export function Login() {
         eyebrow="Welcome back"
         title={
           <>
-            Open your <em>learning space.</em>
+            Welcome to your <em>learning space.</em>
           </>
         }
-        description="Pick up where you left off. Your next module is waiting."
+        description="Good to see you again. Pick up your next lesson, or discover a new skill at your own pace."
         footer={
           <>
-            New to the academy?{' '}
+            New here? Join the academy — it's free.{' '}
             <Link to="/register">
-              Create an account <span aria-hidden="true">→</span>
+              Create account <span aria-hidden="true">→</span>
             </Link>
           </>
         }
@@ -160,15 +165,15 @@ export function Register() {
         eyebrow="Your learning starts here"
         title={
           <>
-            Make room for
+            Join the academy —
             <br />
-            <em>your next idea.</em>
+            <em>it's free.</em>
           </>
         }
-        description="Create your academy account and build a learning record that travels with you."
+        description="Start with a beginner-friendly path. Save your progress, collect badges and explore internships when you are ready."
         footer={
           <>
-            Already have an account?{' '}
+            Already learning?{' '}
             <Link to="/login">
               Sign in <span aria-hidden="true">→</span>
             </Link>
@@ -241,6 +246,7 @@ export function Register() {
                   type="checkbox"
                   {...form.register('acceptTerms')}
                   aria-invalid={!!form.formState.errors.acceptTerms}
+                  aria-describedby="register-terms-error"
                 />
                 <span>
                   I accept the <Link to="/terms">Terms of Service</Link>.
@@ -252,6 +258,7 @@ export function Register() {
                   type="checkbox"
                   {...form.register('acceptPrivacy')}
                   aria-invalid={!!form.formState.errors.acceptPrivacy}
+                  aria-describedby="register-privacy-error"
                 />
                 <span>
                   I accept the <Link to="/privacy">Privacy Policy</Link>.
@@ -327,6 +334,8 @@ export function ForgotPassword() {
                   type="email"
                   autoComplete="email"
                   placeholder="you@example.com"
+                  aria-invalid={!!form.formState.errors.email}
+                  aria-describedby="forgot-email-error"
                 />
                 <FieldError id="forgot-email-error" message={form.formState.errors.email?.message} />
               </label>

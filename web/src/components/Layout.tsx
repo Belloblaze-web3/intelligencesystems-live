@@ -103,6 +103,7 @@ export function Layout() {
               <button
                 type="button"
                 className="account-trigger"
+                aria-label={`Account menu for ${user.name}`}
                 aria-expanded={account}
                 aria-controls="accountDropdown"
                 onClick={() => setAccount(!account)}

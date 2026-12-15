@@ -9,9 +9,11 @@ import {
   updateMeSchema,
   type AttemptResultDto,
   type LearningDto,
+  type LearningCourseDto,
   type LessonDetailDto,
   type MetaDto,
   type ProgramDetailDto,
+  type ProgramSummaryDto,
   type QuizDto,
   type QuizInfoDto,
   type CertificateDto,
@@ -29,6 +31,7 @@ import {
   Eyebrow,
   FeedbackForm,
   FieldError,
+  Icon,
   Loading,
   Markdown,
   PageHeading,
@@ -71,16 +74,16 @@ export function Dashboard() {
   return (
     <div className="page-shell">
       <PageHeading
-        eyebrow="Your command centre"
+        eyebrow="Your learning space"
         title={
           <>
-            Keep <em>moving forward.</em>
+            Welcome back, <em>{user.name.split(' ')[0]}.</em>
           </>
         }
-        description={`Good to see you, ${user.name.split(' ')[0]}. Your work, your progress, your next useful idea.`}
+        description="A little progress every day adds up. Here's your next step — at your own pace."
         action={
           <Link className="button button-outline" to="/programs">
-            Explore programs ↗
+            Browse programs ↗
           </Link>
         }
       />
@@ -148,7 +151,7 @@ export function Dashboard() {
             <p>
               Need a little guidance?
               <br />
-              <strong>Explore the learning policies →</strong>
+              <strong>Explore learning & certificates →</strong>
             </p>
           </Link>
         </aside>
@@ -177,26 +180,218 @@ export function Dashboard() {
     </div>
   );
 }
+function useNextLesson(course?: LearningCourseDto) {
+  const queryClient = useQueryClient();
+  const ordered = course
+    ? course.program.levels.flatMap((level) =>
+        level.modules.flatMap((module) => module.lessons.map((lesson) => ({ lesson, module, level }))),
+      )
+    : [];
+  return useQuery({
+    queryKey: [
+      'next-lesson',
+      course?.program.id,
+      course?.progress.completedLessons,
+      course?.progress.totalLessons,
+    ],
+    enabled:
+      !!course &&
+      course.enrollment.status === 'active' &&
+      course.progress.completedLessons < course.progress.totalLessons &&
+      ordered.length > 0,
+    staleTime: 60_000,
+    retry: 1,
+    queryFn: async () => {
+      if (!course) return null;
+      const read = (item: (typeof ordered)[number]) =>
+        queryClient.fetchQuery({
+          queryKey: ['lesson', course.program.slug, item.lesson.slug],
+          queryFn: () =>
+            api<LessonDetailDto>(
+              `/programs/${encodeURIComponent(course.program.slug)}/lessons/${encodeURIComponent(item.lesson.slug)}`,
+            ),
+          staleTime: 60_000,
+        });
+      const completedIds = new Set<string>();
+      const knownIncomplete = ordered.find((item) => {
+        const cached = queryClient.getQueryData<LessonDetailDto>([
+          'lesson',
+          course.program.slug,
+          item.lesson.slug,
+        ]);
+        if (cached?.completed) completedIds.add(cached.id);
+        return cached?.completed === false;
+      });
+      if (knownIncomplete) return knownIncomplete;
+      // The API exposes counts, not a completion-ID list. Check the likely next
+      // lesson first, then a bounded scan for non-sequential completion.
+      const likelyIndex = Math.min(course.progress.completedLessons, ordered.length - 1);
+      const likely = await read(ordered[likelyIndex]!);
+      if (!likely.completed) return ordered[likelyIndex]!;
+      if (likely.completed) completedIds.add(likely.id);
+      let cursor = 0;
+      while (cursor <= likelyIndex) {
+        const batch = ordered.slice(cursor, Math.min(cursor + 6, likelyIndex + 1));
+        const results = await Promise.all(batch.map(read));
+        results.forEach((result) => {
+          if (result.completed) completedIds.add(result.id);
+        });
+        const index = batch.findIndex((_item, position) => !completedIds.has(results[position]!.id));
+        if (index >= 0) return batch[index]!;
+        cursor += batch.length;
+      }
+      return null;
+    },
+  });
+}
+function StarterCard({ program }: { program: ProgramSummaryDto }) {
+  return (
+    <article className="starter-card" style={{ '--accent': program.accent } as CSSProperties}>
+      <span className="starter-icon" aria-hidden="true">
+        {program.icon}
+      </span>
+      <Pill tone="beginner">Beginner friendly</Pill>
+      <h3>
+        <Link to={`/programs/${program.slug}`}>{program.title}</Link>
+      </h3>
+      <p>{program.tagline || program.summary}</p>
+      <div className="starter-meta">
+        <span>{program.totals.lessons} lessons</span>
+        <span>{program.estimatedHours ? `${program.estimatedHours} hours` : 'Self-paced'}</span>
+      </div>
+      <Link className="text-link" to={`/programs/${program.slug}`}>
+        Explore this path <Icon name="arrow" size={17} />
+      </Link>
+    </article>
+  );
+}
+function ContinueLearning({
+  course,
+  resume,
+}: {
+  course?: LearningCourseDto;
+  resume: ReturnType<typeof useNextLesson>;
+}) {
+  if (!course)
+    return (
+      <section className="continue-learning empty-continue">
+        <span className="continue-icon">
+          <Icon name="play" size={26} />
+        </span>
+        <div>
+          <Eyebrow>Continue learning</Eyebrow>
+          <h2>Your first lesson awaits.</h2>
+          <p>Choose a beginner-friendly program and your next step will be waiting right here.</p>
+        </div>
+        <Link className="button button-outline" to="/programs">
+          Explore beginner paths <Icon name="arrow" size={17} />
+        </Link>
+      </section>
+    );
+  const complete =
+    course.progress.completedLessons >= course.progress.totalLessons ||
+    course.enrollment.status === 'completed';
+  const next = resume.data;
+  return (
+    <section className="continue-learning" style={{ '--accent': course.program.accent } as CSSProperties}>
+      <span className="continue-icon">
+        <Icon name={complete ? 'award' : 'play'} size={26} />
+      </span>
+      <div className="continue-copy">
+        <Eyebrow>{complete ? 'A path well explored' : 'Continue learning'}</Eyebrow>
+        <h2>
+          {complete
+            ? 'You made it to the finish line.'
+            : next
+              ? next.lesson.title
+              : resume.isPending
+                ? 'Finding your next lesson…'
+                : 'Your next lesson is waiting.'}
+        </h2>
+        <p>
+          {complete
+            ? 'Take a moment to celebrate your progress. You can revisit any lesson whenever you like.'
+            : next
+              ? `${course.program.title} · ${next.module.title}`
+              : 'Return to your learning path to pick up where you left off.'}
+        </p>
+        {next && (
+          <span className="continue-time">
+            <Icon name="clock" size={15} /> {next.lesson.durationMin} min · {LEVEL_LABELS[next.level.level]}
+          </span>
+        )}
+      </div>
+      <div className="continue-actions">
+        <Link
+          className="button button-primary"
+          to={
+            next
+              ? `/programs/${course.program.slug}/lessons/${next.lesson.slug}`
+              : `/programs/${course.program.slug}`
+          }
+        >
+          {complete ? 'Review your path' : next ? 'Resume' : 'Open learning path'}{' '}
+          <Icon name="arrow" size={18} />
+        </Link>
+        <small>
+          {course.progress.completedLessons} of {course.progress.totalLessons} lessons complete
+        </small>
+      </div>
+    </section>
+  );
+}
 function LearningPanel({ learning }: { learning: ReturnType<typeof useQuery<LearningDto>> }) {
+  const suggestions = useQuery({
+    queryKey: ['programs', 'home'],
+    queryFn: () => api<{ items: ProgramSummaryDto[] }>('/programs'),
+    enabled: !learning.isPending && !learning.error && !learning.data?.courses.length,
+  });
+  const activeCourse = learning.data?.courses.find((course) => course.enrollment.status === 'active');
+  const latestCourse =
+    activeCourse ?? learning.data?.courses.find((course) => course.enrollment.status !== 'revoked');
+  const resume = useNextLesson(latestCourse);
   if (learning.isPending) return <Loading label="Loading your learning record…" rows={5} />;
   if (learning.error) return <QueryState error={learning.error} retry={() => void learning.refetch()} />;
   const data = learning.data;
   if (!data?.courses.length)
     return (
-      <EmptyState
-        title="Your first system is waiting."
-        icon="◎"
-        action={
+      <div className="dashboard-onboarding">
+        <ContinueLearning course={undefined} resume={resume} />
+        <section className="welcome-learning">
+          <Eyebrow>A fresh start, a little at a time</Eyebrow>
+          <h2>Your learning journey starts here.</h2>
+          <p>
+            Pick a path that sparks your curiosity. Start with the beginner level, explore practical lessons
+            and build confidence as you go. You don't need experience to take the first step.
+          </p>
           <Link className="button button-primary" to="/programs">
-            Find your program ↗
+            Browse all programs <Icon name="arrow" size={18} />
           </Link>
-        }
-      >
-        Explore the curriculum and enrol to begin saving your progress.
-      </EmptyState>
+        </section>
+        <section className="starter-section">
+          <div className="dashboard-heading">
+            <div>
+              <h2>Where would you like to begin?</h2>
+              <p className="muted">Three welcoming starting points from our learning community.</p>
+            </div>
+          </div>
+          {suggestions.isPending ? (
+            <Loading rows={2} />
+          ) : suggestions.error ? (
+            <QueryState error={suggestions.error} retry={() => void suggestions.refetch()} />
+          ) : (
+            <div className="starter-grid">
+              {(suggestions.data?.items ?? []).slice(0, 3).map((program) => (
+                <StarterCard key={program.id} program={program} />
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     );
   return (
     <>
+      <ContinueLearning course={latestCourse} resume={resume} />
       <div className="dashboard-heading">
         <div>
           <Eyebrow>My learning</Eyebrow>
@@ -222,8 +417,19 @@ function LearningPanel({ learning }: { learning: ReturnType<typeof useQuery<Lear
                 {course.program.category} · {titleCase(course.enrollment.status)} enrolment
               </p>
             </div>
-            <Link className="button button-outline button-small" to={`/programs/${course.program.slug}`}>
-              Open program ↗
+            <div
+              className="course-progress-ring"
+              style={{ '--progress': `${course.progress.percent * 3.6}deg` } as CSSProperties}
+              aria-hidden="true"
+            >
+              <span>{course.progress.percent}%</span>
+            </div>
+            <Link
+              className="button button-outline button-small"
+              to={`/programs/${course.program.slug}`}
+              aria-label={`Open ${course.program.title} overview`}
+            >
+              Overview ↗
             </Link>
           </div>
           <Progress
@@ -244,11 +450,11 @@ function LearningPanel({ learning }: { learning: ReturnType<typeof useQuery<Lear
           <div className="learning-card-foot">
             <span>
               {course.progress.percent === 100
-                ? 'Path complete. Well earned.'
-                : 'Every lesson builds the next.'}
+                ? 'Path complete. Take a moment to celebrate.'
+                : `${course.progress.completedLessons} of ${course.progress.totalLessons} lessons complete · keep going at your pace.`}
             </span>
             <Link className="text-link" to={firstLesson(course.program)}>
-              Continue learning <span aria-hidden="true">→</span>
+              Open your learning path <span aria-hidden="true">→</span>
             </Link>
           </div>
         </article>
@@ -430,12 +636,13 @@ function learningCertificateIssued(
 function CredentialsPanel({ learning }: { learning: ReturnType<typeof useQuery<LearningDto>> }) {
   if (learning.isPending) return <Loading />;
   if (learning.error) return <QueryState error={learning.error} retry={() => void learning.refetch()} />;
+  const earnedBadges = learning.data?.badges.filter((badge) => badge.earnedAt) ?? [];
   return (
     <>
       <div className="dashboard-heading">
         <div>
           <Eyebrow>Credentials</Eyebrow>
-          <h2>Work worth sharing.</h2>
+          <h2>Your work, worth sharing.</h2>
         </div>
         <Link className="text-link" to="/verify">
           Verify a credential →
@@ -475,17 +682,29 @@ function CredentialsPanel({ learning }: { learning: ReturnType<typeof useQuery<L
           ))
         ) : (
           <div className="span-all">
-            <EmptyState title="Your first credential starts with a lesson." icon="☆">
+            <EmptyState title="Your first certificate is waiting for you." icon="☆">
               <p>
-                Complete a level or program to request an academy certificate. Your earned credentials will
-                appear here.
+                Your learning adds up. Complete a level or program, meet any required assessments and request
+                your academy certificate. It will appear here, ready to share.
               </p>
             </EmptyState>
           </div>
         )}
       </div>
       <h3 className="subheading">Badge collection</h3>
-      <p className="muted">Skills and milestones recognised along your learning path.</p>
+      <p className="muted">Small milestones. Something to be proud of.</p>
+      {!earnedBadges.length && (
+        <div className="achievement-nudge">
+          <Icon name="sparkles" size={22} />
+          <div>
+            <strong>Your first badge is waiting — complete a module.</strong>
+            <p>
+              Quizzes check your understanding, while lessons and learning milestones help you grow your
+              collection.
+            </p>
+          </div>
+        </div>
+      )}
       <div className="badge-grid">
         {learning.data?.badges.map((badge) => (
           <article className={`badge-card ${badge.earnedAt ? 'earned' : 'unearned'}`} key={badge.id}>
@@ -505,11 +724,17 @@ function CredentialsPanel({ learning }: { learning: ReturnType<typeof useQuery<L
             <Pill tone={badge.earnedAt ? 'lime' : 'default'}>{badge.earnedAt ? 'Earned' : 'Locked'}</Pill>
             <h3>{badge.name}</h3>
             <Markdown content={badge.descriptionMd || badge.criteriaMd} />
-            <small>{badge.earnedAt ? `Earned ${date(badge.earnedAt)}` : 'Keep learning to unlock'}</small>
+            <small>
+              {badge.earnedAt ? `Earned ${date(badge.earnedAt)}` : 'Your next milestone · keep learning'}
+            </small>
           </article>
         ))}
       </div>
-      {!learning.data?.badges.length && <EmptyState title="Your collection is taking shape." icon="☆" />}
+      {!learning.data?.badges.length && (
+        <EmptyState title="Your collection is just getting started." icon="☆">
+          <p>Complete a module to begin collecting learning badges.</p>
+        </EmptyState>
+      )}
     </>
   );
 }
@@ -902,6 +1127,9 @@ export function LessonViewer() {
   const levelExam = data
     ? program.data?.levels.find((level) => level.level === data.module.level)?.exam
     : undefined;
+  const lessonSequence =
+    program.data?.levels.flatMap((level) => level.modules.flatMap((module) => module.lessons)) ?? [];
+  const lessonPosition = lessonSequence.findIndex((lesson) => lesson.slug === lessonSlug) + 1;
   const video = videoEmbed(data?.videoUrl);
   return (
     <div className="lesson-page">
@@ -915,7 +1143,7 @@ export function LessonViewer() {
       <div className="lesson-layout">
         <aside className="lesson-sidebar" aria-label="Program curriculum">
           <div className="lesson-sidebar-head">
-            <small>YOUR LEARNING PATH</small>
+            <small>YOUR LEARNING SPACE</small>
             <strong>{program.data?.title ?? 'Curriculum'}</strong>
           </div>
           {program.isPending ? (
@@ -986,7 +1214,15 @@ export function LessonViewer() {
             <>
               <div className="lesson-title-row">
                 <div>
+                  {lessonPosition === 1 && (
+                    <p className="lesson-welcome">
+                      Let's get started. Your next chapter begins with this lesson.
+                    </p>
+                  )}
                   <div className="card-meta">
+                    <span>
+                      Lesson {lessonPosition || 1} of {lessonSequence.length || '—'}
+                    </span>
                     <span>{LEVEL_LABELS[data.module.level]}</span>
                     <span>{LESSON_KIND_LABELS[data.kind]}</span>
                     {data.reviewStatus === 'draft' && <Pill tone="orange">Draft · in review</Pill>}
@@ -1003,12 +1239,12 @@ export function LessonViewer() {
               </div>
               {locked ? (
                 <EmptyState
-                  title="Unlock this lesson. Build your next system."
+                  title="Unlock your next learning step."
                   icon="⌙"
                   action={
                     user ? (
                       <Link className="button button-primary" to={`/programs/${slug}`}>
-                        Return to program to enrol ↗
+                        Explore the program ↗
                       </Link>
                     ) : (
                       <Link
@@ -1173,12 +1409,12 @@ export function LessonViewer() {
                       </span>
                       <div>
                         <h2>
-                          {data.completed || completed ? 'Lesson complete.' : 'Make this learning stick.'}
+                          {data.completed || completed ? 'Lesson complete.' : 'Ready for your next step?'}
                         </h2>
                         <p>
                           {data.completed || completed
                             ? 'You can revisit this lesson whenever you need a refresher.'
-                            : 'Finished the lesson? Save it to your learning record and keep moving.'}
+                            : 'Finished the lesson? Save it to your learning record, then move on whenever you are ready.'}
                         </p>
                       </div>
                     </div>
@@ -1203,7 +1439,10 @@ export function LessonViewer() {
                   )}
                 </>
               )}
-              <nav className="lesson-nav" aria-label="Lesson navigation">
+              <nav
+                className={`lesson-nav lesson-next-bar ${data.previous ? '' : 'lesson-next-only'}`}
+                aria-label="Lesson navigation"
+              >
                 <div>
                   {data.previous && (
                     <Link to={`/programs/${slug}/lessons/${data.previous.slug}`}>
@@ -1214,9 +1453,14 @@ export function LessonViewer() {
                 </div>
                 <div>
                   {data.next && (
-                    <Link to={`/programs/${slug}/lessons/${data.next.slug}`}>
-                      <small>Next lesson →</small>
-                      <strong>{data.next.title}</strong>
+                    <Link className="lesson-nav-next" to={`/programs/${slug}/lessons/${data.next.slug}`}>
+                      <span>
+                        <small>Next lesson</small>
+                        <strong>{data.next.title}</strong>
+                      </span>
+                      <span className="next-lesson-arrow" aria-hidden="true">
+                        <Icon name="arrow" size={20} />
+                      </span>
                     </Link>
                   )}
                 </div>
