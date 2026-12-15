@@ -19,7 +19,8 @@ import {
   type CertificateDto,
   type UserDto,
 } from '@shared/api';
-import { LESSON_KIND_LABELS, LEVEL_LABELS } from '@shared/constants';
+import { CERTIFICATE_KIND_LABELS, LESSON_KIND_LABELS, LEVEL_LABELS } from '@shared/constants';
+import { BillingPanel, CoachWidget, OffersPanel, PlanCard, SecurityMfa, UsdtPanel } from './DashboardPanels';
 import { api, ApiError, downloadApi } from '../api/client';
 import { useSession, useToast } from '../contexts';
 import { badgeArt, date, money, relative, titleCase, videoEmbed } from '../lib/format';
@@ -66,6 +67,9 @@ export function Dashboard() {
     'learning',
     'credentials',
     ...(meta.data?.paymentsEnabled ? ['orders'] : []),
+    'billing',
+    'offers',
+    'usdt',
     'account',
     'security',
     'privacy',
@@ -129,17 +133,19 @@ export function Dashboard() {
                 }}
               >
                 <span className="dash-nav-icon" aria-hidden="true">
-                  {item === 'learning'
-                    ? '▤'
-                    : item === 'credentials'
-                      ? '☆'
-                      : item === 'orders'
-                        ? '◇'
-                        : item === 'security'
-                          ? '⌁'
-                          : item === 'privacy'
-                            ? '◎'
-                            : '○'}
+                  {(
+                    {
+                      learning: '▤',
+                      credentials: '☆',
+                      orders: '◇',
+                      billing: '₵',
+                      offers: '↗',
+                      usdt: '◈',
+                      account: '○',
+                      security: '⌁',
+                      privacy: '◎',
+                    } as Record<string, string>
+                  )[item] ?? '○'}
                 </span>
                 {titleCase(item)}
                 <span aria-hidden="true">›</span>
@@ -159,6 +165,9 @@ export function Dashboard() {
           {selected === 'learning' && <LearningPanel learning={learning} />}
           {selected === 'credentials' && <CredentialsPanel learning={learning} />}
           {selected === 'orders' && <OrdersPanel />}
+          {selected === 'billing' && <BillingPanel />}
+          {selected === 'offers' && <OffersPanel />}
+          {selected === 'usdt' && <UsdtPanel />}
           {selected === 'account' && (
             <AccountPanel
               user={user}
@@ -341,6 +350,14 @@ function ContinueLearning({
   );
 }
 function LearningPanel({ learning }: { learning: ReturnType<typeof useQuery<LearningDto>> }) {
+  return (
+    <>
+      <PlanCard />
+      <LearningBody learning={learning} />
+    </>
+  );
+}
+function LearningBody({ learning }: { learning: ReturnType<typeof useQuery<LearningDto>> }) {
   const suggestions = useQuery({
     queryKey: ['programs', 'home'],
     queryFn: () => api<{ items: ProgramSummaryDto[] }>('/programs'),
@@ -652,34 +669,10 @@ function CredentialsPanel({ learning }: { learning: ReturnType<typeof useQuery<L
         courses={learning.data?.courses ?? []}
         certificates={learning.data?.certificates ?? []}
       />
+      <ExpertUpgrade courses={learning.data?.courses ?? []} />
       <div className="certificate-grid">
         {learning.data?.certificates.length ? (
-          learning.data.certificates.map((cert) => (
-            <article className="certificate-card" key={cert.id}>
-              <div className="certificate-symbol" aria-hidden="true">
-                ✦
-              </div>
-              <Pill tone="lime">{titleCase(cert.kind)} certificate</Pill>
-              <h3>{cert.title}</h3>
-              <p>
-                Issued {date(cert.issuedAt)} · Valid until {date(cert.expiresAt)}
-              </p>
-              <small className="serial">{cert.serial}</small>
-              <div className="certificate-actions">
-                <a
-                  className="button button-outline button-small"
-                  href={`/api/v1/verify/${encodeURIComponent(cert.serial)}/pdf`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Download PDF ↓
-                </a>
-                <Link className="button button-outline button-small" to={`/verify/${cert.serial}`}>
-                  Verify ↗
-                </Link>
-              </div>
-            </article>
-          ))
+          learning.data.certificates.map((cert) => <CertificateCard key={cert.id} cert={cert} />)
         ) : (
           <div className="span-all">
             <EmptyState title="Your first certificate is waiting for you." icon="☆">
@@ -738,6 +731,101 @@ function CredentialsPanel({ learning }: { learning: ReturnType<typeof useQuery<L
     </>
   );
 }
+
+function CertificateCard({ cert }: { cert: CertificateDto }) {
+  const { toast } = useToast();
+  const [downloading, setDownloading] = useState(false);
+  const download = async () => {
+    setDownloading(true);
+    try {
+      await downloadApi(`/verify/${encodeURIComponent(cert.serial)}/pdf`, `${cert.serial}.pdf`);
+    } catch (error) {
+      toast(error instanceof ApiError ? error.message : 'The certificate could not be downloaded.', 'error');
+    } finally {
+      setDownloading(false);
+    }
+  };
+  return (
+    <article className={`certificate-card ${cert.kind === 'expert' ? 'expert' : ''}`}>
+      <div className="certificate-symbol" aria-hidden="true">
+        {cert.kind === 'expert' ? '♛' : '✦'}
+      </div>
+      <Pill tone={cert.kind === 'expert' ? 'expert' : 'lime'}>{CERTIFICATE_KIND_LABELS[cert.kind]}</Pill>
+      <h3>{cert.title}</h3>
+      <p>
+        Issued {date(cert.issuedAt)} · Valid until {date(cert.expiresAt)}
+      </p>
+      <small className="serial">{cert.serial}</small>
+      <div className="certificate-actions">
+        <button
+          className="button button-outline button-small"
+          type="button"
+          onClick={() => void download()}
+          disabled={downloading}
+        >
+          {downloading ? 'Preparing…' : 'Download PDF ↓'}
+        </button>
+        <Link className="button button-outline button-small" to={`/verify/${cert.serial}`}>
+          Verify ↗
+        </Link>
+        {cert.kind === 'internship' && cert.letterAvailable && cert.recommendationUrl && (
+          <a
+            className="button button-outline button-small"
+            href={cert.recommendationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Letter of recommendation ↗
+          </a>
+        )}
+      </div>
+      {cert.kind === 'internship' && !cert.letterAvailable && (
+        <p className="small-note">
+          Unlock the certificate PDF and your mentor's letter of recommendation in{' '}
+          <Link to="/credentials">Credentials</Link>.
+        </p>
+      )}
+    </article>
+  );
+}
+
+function ExpertUpgrade({ courses }: { courses: LearningCourseDto[] }) {
+  const eligible = courses.filter((course) => course.certificate && !course.expertCertificate);
+  const owned = courses.filter((course) => course.expertCertificate);
+  if (!eligible.length && !owned.length) {
+    return (
+      <div className="achievement-nudge" style={{ marginBottom: 18 }}>
+        <Icon name="sparkles" size={22} />
+        <div>
+          <strong>Unlock the Expert Certificate.</strong>
+          <p>
+            Complete a program and earn its free certificate of completion. You can then upgrade to the
+            premium Expert Certificate, a signed, verifiable credential.
+          </p>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <div className="achievement-nudge" style={{ marginBottom: 18 }}>
+      <Icon name="sparkles" size={22} />
+      <div>
+        <strong>
+          {eligible.length ? 'You can upgrade to the Expert Certificate.' : 'Your Expert Certificates'}
+        </strong>
+        <p>
+          {eligible.map((course) => course.program.title).join(', ')}
+          {eligible.length ? '. ' : ''}
+          {owned.length ? `You own: ${owned.map((course) => course.program.title).join(', ')}.` : ''}
+        </p>
+        <Link className="text-link" to="/credentials#expert">
+          See upgrade options →
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 function OrdersPanel() {
   const query = useQuery({ queryKey: ['orders'], queryFn: () => api<{ items: OrderDto[] }>('/me/orders') });
   if (query.isPending) return <Loading />;
@@ -951,6 +1039,7 @@ function SecurityPanel() {
           </div>
         )}
       </section>
+      <SecurityMfa />
       <ConfirmDialog
         open={confirm}
         onClose={() => setConfirm(false)}
@@ -1473,6 +1562,7 @@ export function LessonViewer() {
           )}
         </article>
       </div>
+      <CoachWidget programSlug={slug} lessonSlug={lessonSlug} />
     </div>
   );
 }

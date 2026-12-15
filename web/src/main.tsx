@@ -2,9 +2,11 @@ import { Component, StrictMode, type ErrorInfo, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import App from './App';
+import { BrandLockup } from './components/Logo';
 import { SessionProvider, ToastProvider } from './contexts';
 import './styles.css';
 import './admin.css';
+import './theme.css';
 
 class AppErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };
@@ -19,7 +21,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { error: Error
       return (
         <div className="boundary-error" role="alert">
           <a className="brand" href="/">
-            INTELLIGENCE <b>SYSTEMS</b>
+            <BrandLockup />
           </a>
           <span className="empty-icon" aria-hidden="true">
             !

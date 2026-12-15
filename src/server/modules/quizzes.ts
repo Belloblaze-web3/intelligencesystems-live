@@ -6,6 +6,7 @@ import {
   type QuizDto,
 } from '../../shared/api';
 import { auditFromRequest, recordStatement } from '../audit';
+import { EVENTS, recordEvent } from '../lib/analytics';
 import { badRequest, forbidden, notFound } from '../lib/errors';
 import { requireVerified } from '../security/sessions';
 import { evaluateBadges } from './badges';
@@ -155,6 +156,7 @@ export async function quizRoutes(app: FastifyInstance): Promise<void> {
       result: { score, max: maxScore, scaled: percent / 100, success: passed, completion: true },
     });
     await auditFromRequest(db, req, 'learning.quiz_attempt', 'quiz', quiz.id, { score, maxScore, passed });
+    if (passed) recordEvent(db, EVENTS.quizPassed, { userId: user.id });
     const badges = await evaluateBadges(app.ctx, user);
     reply.code(201);
     return {

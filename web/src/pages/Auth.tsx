@@ -12,6 +12,16 @@ import {
   type AuthResultDto,
   type UserDto,
 } from '@shared/api';
+import { z } from 'zod';
+
+const mfaCodeSchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .min(6, 'Enter the 6-digit code or a recovery code.')
+    .max(20, 'That code is too long.'),
+  remember: z.boolean().optional(),
+});
 import { safeNextPath } from '@shared/validation';
 import { api } from '../api/client';
 import { useSession, useToast } from '../contexts';
@@ -84,17 +94,32 @@ export function Login() {
   const session = useSession();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [challenge, setChallenge] = useState<{
+    token: string;
+    expiresInSeconds: number;
+    remember?: boolean;
+  } | null>(null);
   return (
     <>
       <PageTitle>Log in</PageTitle>
       <AuthShell
-        eyebrow="Welcome back"
+        eyebrow={challenge ? 'Two-step sign in' : 'Welcome back'}
         title={
-          <>
-            Welcome to your <em>learning space.</em>
-          </>
+          challenge ? (
+            <>
+              Confirm it's <em>you.</em>
+            </>
+          ) : (
+            <>
+              Welcome to your <em>learning space.</em>
+            </>
+          )
         }
-        description="Good to see you again. Pick up your next lesson, or discover a new skill at your own pace."
+        description={
+          challenge
+            ? 'Enter the 6-digit code from your authenticator app, or one of your recovery codes.'
+            : 'Good to see you again. Pick up your next lesson, or discover a new skill at your own pace.'
+        }
         footer={
           <>
             New here? Join the academy — it's free.{' '}
@@ -104,52 +129,101 @@ export function Login() {
           </>
         }
       >
-        <ValidatedForm
-          schema={loginSchema}
-          defaultValues={{ email: '', password: '', remember: false }}
-          submitLabel="Sign in"
-          submit={async (values) => {
-            const user = await session.login(values);
-            toast(`Welcome back, ${user.name.split(' ')[0]}.`, 'success');
-            navigate(next);
-          }}
-        >
-          {(form) => (
-            <>
-              <label className="field">
-                <span>Email address</span>
-                <input
-                  {...form.register('email')}
-                  type="email"
-                  autoComplete="username"
-                  placeholder="you@example.com"
-                  aria-invalid={!!form.formState.errors.email}
-                  aria-describedby="login-email-error"
-                />
-                <FieldError id="login-email-error" message={form.formState.errors.email?.message} />
-              </label>
-              <label className="field">
-                <span>Password</span>
-                <input
-                  {...form.register('password')}
-                  type="password"
-                  autoComplete="current-password"
-                  placeholder="Your password"
-                  aria-invalid={!!form.formState.errors.password}
-                  aria-describedby="login-password-error"
-                />
-                <FieldError id="login-password-error" message={form.formState.errors.password?.message} />
-              </label>
-              <div className="form-between">
-                <label className="check-field">
-                  <input type="checkbox" {...form.register('remember')} />
-                  <span>Remember me for 30 days</span>
+        {challenge ? (
+          <ValidatedForm
+            schema={mfaCodeSchema}
+            defaultValues={{ code: '', remember: challenge.remember ?? false }}
+            submitLabel="Verify and sign in"
+            submit={async (values) => {
+              const user = await session.completeMfa({
+                code: values.code,
+                remember: values.remember,
+                challengeToken: challenge.token,
+              });
+              toast(`Welcome back, ${user.name.split(' ')[0]}.`, 'success');
+              navigate(next);
+            }}
+          >
+            {(form) => (
+              <>
+                <label className="field">
+                  <span>Authenticator code</span>
+                  <input
+                    {...form.register('code')}
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    autoFocus
+                    placeholder="123456 or a recovery code"
+                    aria-describedby="mfa-login-error"
+                  />
+                  <FieldError id="mfa-login-error" message={form.formState.errors.code?.message} />
                 </label>
-                <Link to="/forgot-password">Forgot password?</Link>
-              </div>
-            </>
-          )}
-        </ValidatedForm>
+                <button
+                  className="button button-outline button-small"
+                  type="button"
+                  onClick={() => setChallenge(null)}
+                >
+                  Back to sign in
+                </button>
+              </>
+            )}
+          </ValidatedForm>
+        ) : (
+          <ValidatedForm
+            schema={loginSchema}
+            defaultValues={{ email: '', password: '', remember: false }}
+            submitLabel="Sign in"
+            submit={async (values) => {
+              const result = await session.login(values);
+              if ('mfaRequired' in result && result.mfaRequired) {
+                setChallenge({
+                  token: result.challengeToken,
+                  expiresInSeconds: result.expiresInSeconds,
+                  remember: values.remember,
+                });
+                return;
+              }
+              toast(`Welcome back, ${(result as UserDto).name.split(' ')[0]}.`, 'success');
+              navigate(next);
+            }}
+          >
+            {(form) => (
+              <>
+                <label className="field">
+                  <span>Email address</span>
+                  <input
+                    {...form.register('email')}
+                    type="email"
+                    autoComplete="username"
+                    placeholder="you@example.com"
+                    aria-invalid={!!form.formState.errors.email}
+                    aria-describedby="login-email-error"
+                  />
+                  <FieldError id="login-email-error" message={form.formState.errors.email?.message} />
+                </label>
+                <label className="field">
+                  <span>Password</span>
+                  <input
+                    {...form.register('password')}
+                    type="password"
+                    autoComplete="current-password"
+                    placeholder="Your password"
+                    aria-invalid={!!form.formState.errors.password}
+                    aria-describedby="login-password-error"
+                  />
+                  <FieldError id="login-password-error" message={form.formState.errors.password?.message} />
+                </label>
+                <div className="form-between">
+                  <label className="check-field">
+                    <input type="checkbox" {...form.register('remember')} />
+                    <span>Remember me for 30 days</span>
+                  </label>
+                  <Link to="/forgot-password">Forgot password?</Link>
+                </div>
+              </>
+            )}
+          </ValidatedForm>
+        )}
       </AuthShell>
     </>
   );

@@ -4,6 +4,7 @@ import { Database } from './db/pool';
 import { migrate } from './db/migrate';
 import { hashPassword } from './lib/crypto';
 import { seedContent } from './content/seed';
+import { purgeOldAnalytics } from './lib/analytics';
 
 export async function start(): Promise<{ close: () => Promise<void> }> {
   const config = loadConfig();
@@ -18,6 +19,21 @@ export async function start(): Promise<{ close: () => Promise<void> }> {
     'Database migrations up to date',
   );
   await app.ctx.credentials.init();
+
+  if (config.isProd && config.bootstrapOwnerEmail)
+    log.warn(
+      'BOOTSTRAP_OWNER_EMAIL is still set. Once your owner account exists, remove BOOTSTRAP_OWNER_EMAIL and BOOTSTRAP_OWNER_PASSWORD from the hosting environment.',
+    );
+  if (config.isProd && !config.stripe.enabled)
+    log.warn(
+      'Stripe is not configured (STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET). Courses stay free and Pro/cohort checkout is disabled.',
+    );
+  if (config.isProd && config.mail.driver === 'console')
+    log.warn(
+      'MAIL_DRIVER is console: no email is delivered in production. Set RESEND_API_KEY and a verified MAIL_FROM domain.',
+    );
+  if (config.isProd && config.requireStaffMfa)
+    log.info('REQUIRE_STAFF_MFA is on: staff accounts must enrol in MFA.');
 
   // First-boot owner account. Only runs when no owner exists; remove the variables afterwards.
   if (config.bootstrapOwnerEmail && config.bootstrapOwnerPassword) {
@@ -41,6 +57,15 @@ export async function start(): Promise<{ close: () => Promise<void> }> {
     }
   }
 
+  // Analytics retention: purge old first-party events at boot and once a day (privacy-by-design).
+  const purge = () =>
+    purgeOldAnalytics(db, config.analyticsRetentionDays)
+      .then((deleted) => deleted && log.info({ deleted }, 'Purged expired analytics events'))
+      .catch(() => undefined);
+  void purge();
+  const purgeTimer = setInterval(() => void purge(), 24 * 60 * 60 * 1000);
+  purgeTimer.unref();
+
   app.ctx.outbox.start();
   await app.listen({ port: config.port, host: config.host });
   log.info({ port: config.port }, 'Intelligence Systems Academy API listening');
@@ -50,6 +75,7 @@ export async function start(): Promise<{ close: () => Promise<void> }> {
     if (closing) return;
     closing = true;
     log.info('Shutting down');
+    clearInterval(purgeTimer);
     await app.close().catch(() => undefined);
     await db.close().catch(() => undefined);
   };

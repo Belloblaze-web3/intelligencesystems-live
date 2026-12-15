@@ -247,8 +247,9 @@ export interface CertificateRow {
   serial: string;
   kind: CertificateKind;
   user_id: string;
-  program_id: string;
+  program_id: string | null;
   level_id: string | null;
+  reference_id?: string | null;
   issued_at: Date;
   expires_at: Date | null;
   revoked_at: Date | null;
@@ -257,7 +258,7 @@ export interface CertificateRow {
 
 export function toCertificateDto(
   cert: CertificateRow,
-  programSlug: string,
+  programSlug: string | null,
   level: LevelKey | null,
   appOrigin: string,
 ): CertificateDto {
@@ -540,13 +541,22 @@ export async function catalogRoutes(app: FastifyInstance): Promise<void> {
       work_type: 'remote' | 'hybrid' | 'onsite';
       duration: string;
       stipend: string;
+      stipend_cents: number;
+      stipend_currency: string;
+      funding_type: 'sponsored' | 'employer' | 'unpaid';
+      positions: number;
+      mentor_name: string;
       description_md: string;
       requirements_md: string;
       status: 'draft' | 'open' | 'closed';
       program_slug: string | null;
       program_title: string | null;
+      org_slug: string | null;
+      org_name: string | null;
     }>(
-      `SELECT r.*, p.slug AS program_slug, p.title AS program_title FROM internship_roles r LEFT JOIN programs p ON p.id = r.program_id WHERE r.status = 'open' ORDER BY r.sort_order, r.title`,
+      `SELECT r.*, p.slug AS program_slug, p.title AS program_title, o.slug AS org_slug, o.name AS org_name FROM internship_roles r
+       LEFT JOIN programs p ON p.id = r.program_id LEFT JOIN organizations o ON o.id = r.organization_id AND o.status = 'approved'
+       WHERE r.status = 'open' ORDER BY r.sort_order, r.title`,
     );
     return {
       items: rows.map((row) => ({
@@ -558,6 +568,12 @@ export async function catalogRoutes(app: FastifyInstance): Promise<void> {
         workType: row.work_type,
         duration: row.duration,
         stipend: row.stipend,
+        stipendCents: row.stipend_cents,
+        stipendCurrency: row.stipend_currency,
+        fundingType: row.funding_type,
+        positions: row.positions,
+        mentorName: row.mentor_name,
+        organization: row.org_slug ? { slug: row.org_slug, name: row.org_name ?? '' } : null,
         descriptionMd: row.description_md,
         requirementsMd: row.requirements_md,
         status: row.status,
@@ -577,7 +593,7 @@ export async function catalogRoutes(app: FastifyInstance): Promise<void> {
     const { serial } = req.params as { serial: string };
     const cert = await db.one<{
       serial: string;
-      kind: 'level' | 'program';
+      kind: 'level' | 'program' | 'associate' | 'expert' | 'internship';
       payload: Record<string, unknown>;
       revoked_at: Date | null;
       issued_at: Date;
@@ -588,6 +604,13 @@ export async function catalogRoutes(app: FastifyInstance): Promise<void> {
     );
     if (!cert) throw notFound('Credential not found.');
     if (cert.revoked_at) throw new HttpError(410, 'revoked', 'This credential has been revoked.');
+    if (cert.kind === 'internship' && !(await internshipCredentialPaid(db, serial))) {
+      throw new HttpError(
+        402,
+        'payment_required',
+        'This internship certificate is unlocked by the ₦15,000 credential pack. The intern can activate it from their dashboard.',
+      );
+    }
     const level = await db.one<{ level: LevelKey }>(
       'SELECT l.level FROM certificates c JOIN levels l ON l.id = c.level_id WHERE c.serial = $1',
       [serial],
@@ -606,6 +629,73 @@ export async function catalogRoutes(app: FastifyInstance): Promise<void> {
     reply.header('cache-control', 'no-store');
     return pdf;
   });
+
+  app.get('/verify/:serial/recommendation', async (req, reply) => {
+    const { serial } = req.params as { serial: string };
+    const cert = await db.one<{
+      serial: string;
+      kind: string;
+      payload: Record<string, unknown>;
+      revoked_at: Date | null;
+      internship_placement_id: string | null;
+      user_name: string | null;
+    }>(
+      `SELECT c.serial, c.kind, c.payload, c.revoked_at, c.internship_placement_id, u.name AS user_name
+       FROM certificates c LEFT JOIN users u ON u.id = c.user_id WHERE c.serial = $1`,
+      [serial],
+    );
+    if (!cert || cert.kind !== 'internship') throw notFound('Letter of recommendation not found.');
+    if (cert.revoked_at) throw new HttpError(410, 'revoked', 'This credential has been revoked.');
+    const placement = cert.internship_placement_id
+      ? await db.one<{
+          hours: number;
+          mentor_name: string;
+          starts_on: Date | null;
+          ends_on: Date | null;
+          credential_paid_at: Date | null;
+          organization_name: string | null;
+          role_title: string;
+          issued_at: Date | null;
+        }>(
+          `SELECT pl.hours, pl.mentor_name, pl.starts_on, pl.ends_on, pl.credential_paid_at, o.name AS organization_name, r.title AS role_title, pl.letter_issued_at AS issued_at
+           FROM internship_placements pl JOIN internship_roles r ON r.id = pl.role_id LEFT JOIN organizations o ON o.id = pl.organization_id
+           WHERE pl.id = $1`,
+          [cert.internship_placement_id],
+        )
+      : null;
+    if (!placement || !placement.credential_paid_at) {
+      throw new HttpError(
+        402,
+        'payment_required',
+        'The letter of recommendation is unlocked by the internship credential pack.',
+      );
+    }
+    const pdf = await app.ctx.credentials.renderRecommendationPdf({
+      serial: cert.serial,
+      recipientName: String(
+        (cert.payload.credentialSubject as { name?: string } | undefined)?.name ?? cert.user_name ?? '',
+      ),
+      roleTitle: placement.role_title,
+      organizationName: placement.organization_name ?? 'Intelligence Systems Academy',
+      mentorName: placement.mentor_name,
+      hours: placement.hours,
+      startsOn: placement.starts_on ? placement.starts_on.toISOString().slice(0, 10) : null,
+      endsOn: placement.ends_on ? placement.ends_on.toISOString().slice(0, 10) : null,
+      issuedAt: placement.issued_at ?? new Date(),
+    });
+    reply.header('content-type', 'application/pdf');
+    reply.header('content-disposition', `inline; filename="${cert.serial}-recommendation.pdf"`);
+    reply.header('cache-control', 'no-store');
+    return pdf;
+  });
+
+  async function internshipCredentialPaid(conn: typeof db, serial: string): Promise<boolean> {
+    const row = await conn.one<{ paid: boolean }>(
+      `SELECT (pl.credential_paid_at IS NOT NULL) AS paid FROM certificates c JOIN internship_placements pl ON pl.id = c.internship_placement_id WHERE c.serial = $1`,
+      [serial],
+    );
+    return Boolean(row?.paid);
+  }
 
   app.get('/verify/:serial/vc', async (req, reply) => {
     const { serial } = req.params as { serial: string };
@@ -731,6 +821,10 @@ export async function verificationFor(
     };
   }
   const subject = (cert.payload.credentialSubject ?? {}) as { name?: string };
+  const experience = (cert.payload.experience ?? null) as {
+    organizationName?: string;
+    hours?: number;
+  } | null;
   const expired = Boolean(cert.expires_at && cert.expires_at.getTime() < Date.now());
   const status: VerificationDto['status'] =
     cert.revoked_at || revoked ? 'revoked' : expired ? 'expired' : 'valid';
@@ -741,6 +835,9 @@ export async function verificationFor(
     kind: cert.kind,
     title: String(cert.payload.title ?? ''),
     recipientName: subject.name ?? null,
+    ...(experience
+      ? { organizationName: experience.organizationName ?? null, hours: experience.hours ?? null }
+      : {}),
     issuedAt: isoRequired(cert.issued_at),
     expiresAt: iso(cert.expires_at),
     revokedAt: iso(cert.revoked_at ?? revoked?.revoked_at ?? null),

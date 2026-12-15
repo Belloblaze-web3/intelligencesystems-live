@@ -86,7 +86,7 @@ PROD_URL=https://intelligencesystems-live.onrender.com npm run verify:prod
 
 The script checks health/readiness, meta/catalog/internships, unknown certificate status, unauthenticated `/me`, security headers, and HTTPS target. It does not test login, checkout, mail delivery, or a real certificate. Complete those flows separately after configuration.
 
-Render free services have no shell. For additional CLI seeding or one-off recovery, use a supported paid one-off execution environment or a paid plan; do not pretend an absent shell exists. Free database expiry can occur before a documented launch.
+Render free services have no shell. For additional CLI seeding or one-off recovery, use a supported paid one-off execution environment or a paid plan; do not pretend an absent shell exists. The current free database was created in December 2026; Render's dashboard shows a deletion date (expected around 2027-01-14) if the plan is not upgraded. Upgrade to paid PostgreSQL before then.
 
 ## Docker
 
@@ -124,11 +124,15 @@ https://<your-app-origin>/api/v1/webhooks/stripe/webhook
 
 Store the endpoint signing secret as `STRIPE_WEBHOOK_SECRET`. Use Stripe test keys initially. Free programs enrol without checkout; a paid program returns payments-unavailable if the keys are missing. Do not set production price changes until Checkout and the webhook have been tested.
 
-The server verifies the raw webhook signature, deduplicates event IDs, completes paid enrolment, and expires pending orders. A failed event is stored with an error and returns 500; replaying that already-recorded ID acknowledges a duplicate rather than rerunning the handler. Recovery requires a documented corrective process, not merely resending from Stripe. Refund, dispute, subscription, and reconciliation workflows are not implemented. Development Stripe CLI forwarding is optional tooling, not part of the shipped application.
+The server verifies the raw webhook signature, deduplicates event IDs, completes paid enrolment, and expires pending orders. A failed event is stored with an error and returns 500; replaying that already-recorded ID acknowledges a duplicate rather than rerunning the handler. Recovery requires a documented corrective process, not merely resending from Stripe. Pro membership, mentor-led cohorts, employer invoices and expert certificates are added to the same webhook through `src/server/modules/commerce.ts` (subscription, invoice, refund and checkout events are routed by metadata `kind`). Staff can list orders, refund an order from Admin -> Billing, and trigger `POST /api/v1/admin/stripe/reconcile` to re-check pending orders with Stripe. Use Stripe test keys first; development Stripe CLI forwarding (`stripe listen`) is optional tooling.
 
 ## Backups, restore, and secrets retention
 
-Free PostgreSQL has no backups and expires after 30 days without activity. Upgrade before launch. A paid database's platform backups still need an off-provider recovery plan.
+Free PostgreSQL has no backups and expires about 30 days after creation. Upgrade before launch. A paid database's platform backups still need an off-provider recovery plan. `scripts/db-backup.sh` writes a gzip dump plus SHA-256 checksum with a retention window; copy the output off-site (S3/R2) and run it from a scheduled job:
+
+```bash
+DATABASE_URL=postgres://... BACKUP_DIR=/var/backups/isa bash scripts/db-backup.sh
+```
 
 Create an encrypted external custom-format dump and retain the signing-key/application-secret backups separately:
 
@@ -159,10 +163,47 @@ For suspected session/secret compromise:
 3. Generate a replacement `CREDENTIAL_SIGNING_JWK` only with a planned key-rotation procedure. The current implementation has one hard-coded key ID and no retired-key JWKS. Existing JWS credentials fail external verification under the new key unless old public keys remain available to verifiers. Registry verification still reflects current database state. A versioned multi-key approach is planned.
 4. Rotate exposed Resend/database secrets, inspect failed outbox delivery, and notify affected parties through the owner's incident/legal process. Do not publish applicant data in an incident ticket.
 
+## Monetization operations
+
+Product catalogue, prices and the credential ladder are in [Monetization](MONETIZATION.md); prices live in `src/shared/pricing.ts`.
+
+| Setting                                                                                             | Effect when set                                                                                                                                                                           |
+| --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_PRO_MONTHLY`, `STRIPE_PRICE_PRO_ANNUAL` | Enables Pro (US$5.99/month or US$39/year), cohorts, expert certificates and employer invoices. Without keys the checkout routes return 503 and free courses keep working.                 |
+| `STRIPE_PORTAL_CONFIGURATION_ID`, `STRIPE_TAX_ENABLED`                                              | Optional Customer Portal layout and Stripe automatic tax.                                                                                                                                 |
+| `USDT_WALLET_ADDRESS`, `USDT_NGN_RATE`, `USDT_NETWORK`, `USDT_EXPLORER_TX_URL`                      | Enables USDT credential payments. Amount = ceil(naira / rate) USDT, rounded up to the cent. The default example rate (₦1,550/USDT) quotes ₦39,000 as 25.17 USDT and ₦15,000 as 9.68 USDT. |
+| `REQUIRE_STAFF_MFA`                                                                                 | Blocks instructor/admin/owner API routes (403 `mfa_required`) until the staff member enrols TOTP MFA. Turn it on only after the owner has enrolled.                                       |
+| `AI_COACH_API_URL`, `AI_COACH_API_KEY`, `AI_COACH_MODEL`, `AI_COACH_MAX_OUTPUT_TOKENS`              | Enables the in-lesson coach (OpenAI-compatible). Quota: 5 messages/day free, 100/day Pro.                                                                                                 |
+| `EMPLOYER_FEES_ENABLED`, `EMPLOYER_PLACEMENT_FEE_CENTS`                                             | Charges employers for placements (off during launch; employers get six months free).                                                                                                      |
+| `SEO_CANONICAL_ORIGIN`                                                                              | Canonical URL used in metadata and the sitemap.                                                                                                                                           |
+
+### USDT credential payments (Expert Certificate, internship pack)
+
+USDT is collected manually; the server never stores private keys. The learner chooses Expert Certificate (US$29 by card or the naira equivalent in USDT) or the internship pack (₦15,000) after a placement is completed, creates a request, pays to `USDT_WALLET_ADDRESS`, and submits the 64-hex transaction hash. A learner payment is **not** released automatically: staff confirm it in Admin -> USDT payments after checking the block explorer. Daily reconciliation query (read-only):
+
+```sql
+SELECT p.id, p.kind, p.amount_cents, p.status, p.tx_hash, p.created_at, u.email
+FROM usdt_payments p JOIN users u ON u.id = p.user_id
+WHERE p.status IN ('awaiting_payment','submitted')
+ORDER BY p.created_at;
+```
+
+Confirm only when the hash exists on-chain, is the right network, has enough confirmations, and the amount and recipient match. Confirmation issues the Expert Certificate or unlocks the internship certificate and the letter of recommendation PDF; the learner receives an email. Reject with a note when the payment is missing or wrong. A learner may resubmit a hash; a hash can only be attached to one request. If volume grows, replace manual review with a TRON/BEP20 watcher that calls the same confirmation path.
+
+### Staff MFA rollout
+
+1. Each owner/admin opens Dashboard -> Security and enrols an authenticator app; store the recovery codes offline.
+2. Verify a test login completes the second step (`POST /api/v1/auth/mfa`).
+3. Only then set `REQUIRE_STAFF_MFA=true` and redeploy. Recovery codes are single-use; reissue with the password + code.
+
+### Internship credential pack
+
+After Admin -> Placements -> complete (with `issueCredential`), the learner sees the internship certificate and a locked letter of recommendation. The letter PDF (`/verify/:serial/recommendation`) returns 402 until the pack is paid. Interns never pay to apply; the fee covers the certificate and mentor letter only.
+
 ## Free-to-paid upgrade and limits
 
 Switch the Render web service to the paid web plan and database to paid PostgreSQL through the dashboard after owner approval. The planning budgets are $7/month for the web service plus $6/month for PostgreSQL; confirm current pricing and region availability before purchase. Paid web removes sleep behavior; paid PostgreSQL provides a backup-capable service.
 
-Other known limits: memory rate limits are per instance; a single signer key has no rotation history; versioned-key rotation is planned. Browser E2E and axe-core scans cover the main pages, but they are not a full WCAG certification. APP_SECRET rotation does not revoke existing sessions. Admin JSON/YAML export is not a lossless full backup. Review these before relying on the deployment for paid or regulated use.
+Other known limits: memory rate limits are per instance; a single signer key has no rotation history; versioned-key rotation is planned. Browser E2E and axe-core scans cover the main pages, but they are not a full WCAG certification. APP_SECRET rotation does not revoke existing sessions. Admin JSON/YAML export is not a lossless full backup. USDT confirmations are manual (no on-chain watcher), so staff must review the queue daily. Review these before relying on the deployment for paid or regulated use.
 
-Related: [Architecture](ARCHITECTURE.md), [Security](SECURITY.md), [Content](CONTENT.md), [Testing](TESTING.md).
+Related: [Architecture](ARCHITECTURE.md), [Security](SECURITY.md), [Content](CONTENT.md), [Testing](TESTING.md), [Monetization](MONETIZATION.md).

@@ -12,6 +12,9 @@ export TEST_HOOKS_TOKEN=e2e-token
 export RATE_LIMIT_DISABLED=true
 export LOG_LEVEL=warn
 export CONTENT_BETA_BANNER=true
+# USDT credential payments (demo wallet, TRC20) so the credential pages are exercised end to end.
+export USDT_WALLET_ADDRESS="${USDT_WALLET_ADDRESS:-TQmZk1a2b3c4d5e6f7g8h9j0kLmNoPqRsT}"
+export USDT_NGN_RATE="${USDT_NGN_RATE:-1550}"
 
 node --input-type=module -e '
 import pg from "pg";

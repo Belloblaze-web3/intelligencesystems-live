@@ -5,19 +5,13 @@ import { api } from '../api/client';
 import { useSession, useToast } from '../contexts';
 import { staff } from '../lib/format';
 import { Avatar } from './ui';
+import { BrandLockup } from './Logo';
 import type { MetaDto } from '@shared/api';
 
 export function Brand() {
   return (
-    <Link className="brand" to="/" aria-label="Intelligence Systems Academy home">
-      <span className="brand-mark" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </span>
-      <span>
-        INTELLIGENCE <b>SYSTEMS</b>
-      </span>
+    <Link className="brand" to="/">
+      <BrandLockup />
     </Link>
   );
 }
@@ -84,8 +78,11 @@ export function Layout() {
           aria-label="Primary navigation"
         >
           <NavLink to="/programs">Curriculum</NavLink>
+          <NavLink to="/credentials">Credentials</NavLink>
+          <NavLink to="/cohorts">Cohorts</NavLink>
           <NavLink to="/internships">Internships</NavLink>
-          <NavLink to="/verify">Verify a credential</NavLink>
+          <NavLink to="/for-employers">For employers</NavLink>
+          <NavLink to="/pricing">Pricing</NavLink>
           {user && (
             <NavLink className="mobile-only" to="/dashboard">
               My learning
@@ -119,6 +116,9 @@ export function Layout() {
                     <small>{user.email}</small>
                   </div>
                   <Link to="/dashboard">Learning dashboard</Link>
+                  <Link to="/credentials">My credentials</Link>
+                  <Link to="/pro">Billing &amp; plan</Link>
+                  <Link to="/employer">Employer workspace</Link>
                   {staff(user.role) && <Link to="/admin">Staff workspace</Link>}
                   <button type="button" onClick={() => void signOut()}>
                     Sign out <span aria-hidden="true">↗</span>
@@ -151,7 +151,11 @@ export function Layout() {
           <nav aria-label="Academy information">
             <h2>Academy</h2>
             <Link to="/programs">Explore curriculum</Link>
+            <Link to="/credentials">Credentials &amp; badges</Link>
+            <Link to="/cohorts">Mentor-led cohorts</Link>
+            <Link to="/pricing">Pricing</Link>
             <Link to="/internships">Internship board</Link>
+            <Link to="/for-employers">For employers &amp; sponsors</Link>
             <Link to="/verify">Verify a credential</Link>
             <Link to="/policies">Learning & credential policies</Link>
           </nav>
@@ -159,6 +163,7 @@ export function Layout() {
             <h2>Information</h2>
             <Link to="/terms">Terms of Service</Link>
             <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/refunds">Refund Policy</Link>
             <Link to="/accessibility">Accessibility</Link>
           </nav>
         </div>

@@ -124,3 +124,77 @@ export async function sendBadgeEmail(
 ): Promise<void> {
   await send(ctx, 'badge_earned', user.email, templates.badgeEarned(user.name, badge, description));
 }
+
+export async function sendRefundEmail(
+  ctx: AppContext,
+  user: { name: string; email: string },
+  amountCents: number,
+  currency: string,
+): Promise<void> {
+  const amount = new Intl.NumberFormat('en', { style: 'currency', currency }).format(amountCents / 100);
+  await send(ctx, 'refund', user.email, templates.refundIssued(user.name, amount, link(ctx, '/pro')));
+}
+
+export async function sendProWelcomeEmail(
+  ctx: AppContext,
+  user: { name: string; email: string },
+): Promise<void> {
+  await send(ctx, 'pro_welcome', user.email, templates.proWelcome(user.name, link(ctx, '/pro')));
+}
+
+export async function sendCohortEnrolledEmail(
+  ctx: AppContext,
+  user: { name: string; email: string },
+  cohortTitle: string,
+  startsOn: string,
+  slug: string,
+): Promise<void> {
+  await send(
+    ctx,
+    'cohort_enrolled',
+    user.email,
+    templates.cohortEnrolled(user.name, cohortTitle, startsOn, link(ctx, `/cohorts/${slug}`)),
+    `cohort:${slug}:${user.email}`,
+  );
+}
+
+export async function sendInternshipOfferEmail(
+  ctx: AppContext,
+  user: { name: string; email: string },
+  roleTitle: string,
+  stipendCents: number,
+  currency = 'USD',
+): Promise<void> {
+  const stipend = stipendCents
+    ? new Intl.NumberFormat('en', { style: 'currency', currency }).format(stipendCents / 100)
+    : 'to be confirmed with your mentor';
+  await send(
+    ctx,
+    'internship_offer',
+    user.email,
+    templates.internshipOffer(user.name, roleTitle, stipend, link(ctx, '/dashboard')),
+  );
+}
+
+export async function sendPartnerApprovedEmail(
+  ctx: AppContext,
+  user: { name: string; email: string },
+  organization: string,
+  slug: string,
+): Promise<void> {
+  await send(
+    ctx,
+    'partner_approved',
+    user.email,
+    templates.partnerApproved(user.name, organization, link(ctx, `/employer/${slug}`)),
+  );
+}
+
+export async function sendAdminAlert(ctx: AppContext, subject: string, message: string): Promise<void> {
+  await send(
+    ctx,
+    'admin_alert',
+    ctx.config.mail.notificationTo,
+    templates.adminAlert(subject, message, link(ctx, '/admin')),
+  );
+}

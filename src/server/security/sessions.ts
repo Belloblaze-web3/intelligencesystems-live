@@ -2,7 +2,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { AppConfig } from '../config';
 import type { Database } from '../db/pool';
 import { hmacHex, randomToken, safeEqual, sha256Hex } from '../lib/crypto';
-import { forbidden, unauthorized } from '../lib/errors';
+import { forbidden, HttpError, unauthorized } from '../lib/errors';
 import type { SessionRow, UserRow } from '../types';
 import { ADMIN_ROLES, STAFF_ROLES, type Role } from '../../shared/constants';
 
@@ -178,6 +178,18 @@ export function requireRole(minimum: Role) {
   return async (req: FastifyRequest): Promise<UserRow> => {
     const user = await requireAuth(req);
     if (!isStaff(minimum) || !roleAtLeast(user.role, minimum)) throw forbidden();
+    // Rollout switch: once staff have enrolled in MFA, REQUIRE_STAFF_MFA blocks unenrolled accounts.
+    if (req.server.ctx.config.requireStaffMfa) {
+      const mfa = await req.server.ctx.db.one('SELECT enabled_at FROM staff_mfa WHERE user_id = $1', [
+        user.id,
+      ]);
+      if (!mfa?.enabled_at)
+        throw new HttpError(
+          403,
+          'mfa_required',
+          'Enable multi-factor authentication in your account settings to access staff tools.',
+        );
+    }
     return user;
   };
 }
