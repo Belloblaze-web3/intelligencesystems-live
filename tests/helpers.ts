@@ -18,6 +18,9 @@ export function testConfig(extra: Record<string, string> = {}) {
   return loadConfig({
     NODE_ENV: 'test',
     DATABASE_URL: TEST_DB_URL,
+    // Local and CI (postgres:16-alpine) test databases usually have no TLS;
+    // production mode would otherwise default PG_SSL_MODE to `require`.
+    PG_SSL_MODE: process.env.TEST_PG_SSL_MODE ?? 'disable',
     APP_SECRET: 'test-secret-0123456789-abcdefghijklmnop',
     APP_ORIGIN: ORIGIN,
     MAIL_DRIVER: 'memory',
@@ -46,8 +49,8 @@ export async function setupHarness(extra: Record<string, string> = {}): Promise<
 }
 
 export async function teardownHarness(h: Harness): Promise<void> {
-  await h.app.close();
-  await h.db.close();
+  await h?.app?.close();
+  await h?.db?.close();
 }
 
 export async function seedSampleProgram(
