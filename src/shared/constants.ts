@@ -46,7 +46,32 @@ export type BloomLevel = (typeof BLOOM_LEVELS)[number];
 export const DIFFICULTIES = ['easy', 'medium', 'hard'] as const;
 export type Difficulty = (typeof DIFFICULTIES)[number];
 
-export const APPLICATION_STATUSES = ['new', 'reviewing', 'shortlisted', 'rejected', 'hired'] as const;
+export const APPLICATION_STATUSES = [
+  'new',
+  'reviewing',
+  'shortlisted',
+  'offered',
+  'accepted',
+  'hired',
+  'completed',
+  'rejected',
+  'declined',
+  'withdrawn',
+] as const;
+/** Statuses an employer recruiter may set (hiring and completion are confirmed by academy staff). */
+export const EMPLOYER_APPLICATION_STATUSES = ['reviewing', 'shortlisted', 'offered', 'rejected'] as const;
+export const APPLICATION_STATUS_LABELS: Record<ApplicationStatus, string> = {
+  new: 'New',
+  reviewing: 'In review',
+  shortlisted: 'Shortlisted',
+  offered: 'Offer sent',
+  accepted: 'Offer accepted',
+  hired: 'Hired',
+  completed: 'Completed',
+  rejected: 'Not selected',
+  declined: 'Declined',
+  withdrawn: 'Withdrawn',
+};
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 
 export const WORK_TYPES = ['remote', 'hybrid', 'onsite'] as const;
@@ -69,8 +94,15 @@ export const BADGE_RULE_TYPES = [
 ] as const;
 export type BadgeRuleType = (typeof BADGE_RULE_TYPES)[number];
 
-export const CERTIFICATE_KINDS = ['level', 'program'] as const;
+export const CERTIFICATE_KINDS = ['level', 'program', 'internship', 'associate', 'expert'] as const;
 export type CertificateKind = (typeof CERTIFICATE_KINDS)[number];
+export const CERTIFICATE_KIND_LABELS: Record<CertificateKind, string> = {
+  level: 'Beginner certificate',
+  associate: 'Associate certificate',
+  program: 'Certificate of completion',
+  expert: 'Expert certificate',
+  internship: 'Internship completion certificate',
+};
 /** Credentials are valid for two years, then must be renewed (ISO/IEC 17024-aligned practice). */
 export const CERTIFICATE_VALIDITY_YEARS = 2;
 
@@ -84,9 +116,9 @@ export const XAPI_VERBS = {
   achieved: 'http://adlnet.gov/expapi/verbs/achieved',
 } as const;
 
-export const CONSENT_KINDS = ['terms', 'privacy', 'marketing'] as const;
+export const CONSENT_KINDS = ['terms', 'privacy', 'marketing', 'recruitment_share'] as const;
 export type ConsentKind = (typeof CONSENT_KINDS)[number];
-export const LEGAL_VERSIONS = { terms: '2026-12-01', privacy: '2026-12-01' } as const;
+export const LEGAL_VERSIONS = { terms: '2026-12-15', privacy: '2026-12-15', refunds: '2026-12-15' } as const;
 
 export const PAGINATION = { defaultPageSize: 20, maxPageSize: 100 } as const;
 

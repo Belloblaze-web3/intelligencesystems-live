@@ -10,18 +10,20 @@ import {
 } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, setCsrfToken, onUnauthorized } from './api/client';
-import type { AuthResultDto, SessionDto, UserDto } from '@shared/api';
-import { loginSchema, registerSchema } from '@shared/api';
+import type { AuthResultDto, MfaChallengeResultDto, SessionDto, UserDto } from '@shared/api';
+import { loginSchema, mfaChallengeSchema, registerSchema } from '@shared/api';
 import type { z } from 'zod';
 
 type LoginInput = z.input<typeof loginSchema>;
+type MfaInput = z.input<typeof mfaChallengeSchema>;
 type RegisterInput = z.input<typeof registerSchema>;
 interface SessionState {
   user: UserDto | null;
   csrfToken: string | null;
   loading: boolean;
   error: Error | null;
-  login: (input: LoginInput) => Promise<UserDto>;
+  login: (input: LoginInput) => Promise<UserDto | MfaChallengeResultDto>;
+  completeMfa: (input: MfaInput) => Promise<UserDto>;
   register: (input: RegisterInput) => Promise<UserDto | null>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
@@ -57,9 +59,21 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   );
   const login = useCallback(
     async (input: LoginInput) => {
-      const data = await api<AuthResultDto>('/auth/login', {
+      const data = await api<AuthResultDto | MfaChallengeResultDto>('/auth/login', {
         method: 'POST',
         body: loginSchema.parse(input),
+      });
+      if ('mfaRequired' in data && data.mfaRequired) return data;
+      accept(data as AuthResultDto);
+      return (data as AuthResultDto).user;
+    },
+    [accept],
+  );
+  const completeMfa = useCallback(
+    async (input: MfaInput) => {
+      const data = await api<AuthResultDto>('/auth/mfa', {
+        method: 'POST',
+        body: mfaChallengeSchema.parse(input),
       });
       accept(data);
       return data.user;
@@ -102,12 +116,23 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       loading: session.isPending,
       error: session.error,
       login,
+      completeMfa,
       register,
       logout,
       refresh,
       updateUser,
     }),
-    [session.data, session.isPending, session.error, login, register, logout, refresh, updateUser],
+    [
+      session.data,
+      session.isPending,
+      session.error,
+      login,
+      completeMfa,
+      register,
+      logout,
+      refresh,
+      updateUser,
+    ],
   );
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }

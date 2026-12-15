@@ -10,27 +10,32 @@ Relevant threats are stolen passwords/session cookies, CSRF, XSS in authored Mar
 
 ## Implemented controls
 
-| Control              | Implementation and scope                                                                                                     |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Transport headers    | Helmet CSP/HSTS in production; HTTPS origin required; strict-origin-when-cross-origin referrer policy                        |
-| Cookies              | `__Host-isa_sid`, HttpOnly, Secure in production, SameSite=Lax, Path=/; development `isa_sid` is not Secure                  |
-| Sessions             | Random opaque tokens; only SHA-256 token hashes stored; 14/30-day expiry; database lookup requires active account            |
-| CSRF                 | Mutation requests carrying a session cookie require matching `x-csrf-token`; session-bound token is returned after login     |
-| Origin               | Supplied Origin on mutations must match configured origin by host; scheme is not separately compared here                    |
-| Passwords            | scrypt N=32768, r=8, p=1, random 16-byte salt, 64-byte derived key; shared password policy                                   |
-| Lockout              | Five failed checks lock for 15 minutes; successful login clears failures; nonexistent-email login runs dummy scrypt          |
-| Rate limits          | Memory-based per IP; global 300/minute, stricter auth/internship route limits; health exempt                                 |
-| Roles                | Server-side instructor/admin/owner guards and account-status checks; owner/self-demotion safeguards                          |
-| Email verification   | Enrolment, assessments, progress, projects, orders, and certificates require verified email                                  |
-| Input                | Zod body/query/path validation; JSON limit 1 MiB; UUID and slug validation                                                   |
-| SQL                  | Parameterised values and escaped LIKE patterns; dynamic ordering/columns use controlled code, not arbitrary SQL              |
-| XSS                  | React text escaping; authored Markdown sanitised with DOMPurify, with iframe/object/form/style blocked                       |
-| Tokens               | Random 32-byte verification/reset/invite tokens; SHA-256 at rest; single-use lookup and expiry                               |
-| Session revocation   | Login rotates sessions; logout deletes current; password change/reset deletes other sessions; admin suspension blocks access |
-| Data export/deletion | Authenticated JSON export; password-confirmed deletion and anonymous credential serials                                      |
-| Payments             | Raw-body Stripe signature verification; event-ID deduplication; server-side checkout/order logic                             |
-| Email                | Durable outbox; escaped template values; secret headers redacted from Fastify logs                                           |
-| Errors               | Production input/conflict errors use safe messages; unexpected exceptions return generic 500                                 |
+| Control              | Implementation and scope                                                                                                                                                        |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Transport headers    | Helmet CSP/HSTS in production; HTTPS origin required; strict-origin-when-cross-origin referrer policy                                                                           |
+| Cookies              | `__Host-isa_sid`, HttpOnly, Secure in production, SameSite=Lax, Path=/; development `isa_sid` is not Secure                                                                     |
+| Sessions             | Random opaque tokens; only SHA-256 token hashes stored; 14/30-day expiry; database lookup requires active account                                                               |
+| CSRF                 | Mutation requests carrying a session cookie require matching `x-csrf-token`; session-bound token is returned after login                                                        |
+| Origin               | Supplied Origin on mutations must match configured origin by host; scheme is not separately compared here                                                                       |
+| Passwords            | scrypt N=32768, r=8, p=1, random 16-byte salt, 64-byte derived key; shared password policy                                                                                      |
+| Lockout              | Five failed checks lock for 15 minutes; successful login clears failures; nonexistent-email login runs dummy scrypt                                                             |
+| Rate limits          | Memory-based per IP; global 300/minute, stricter auth/internship route limits; health exempt                                                                                    |
+| Roles                | Server-side instructor/admin/owner guards and account-status checks; owner/self-demotion safeguards                                                                             |
+| Email verification   | Enrolment, assessments, progress, projects, orders, and certificates require verified email                                                                                     |
+| Input                | Zod body/query/path validation; JSON limit 1 MiB; UUID and slug validation                                                                                                      |
+| SQL                  | Parameterised values and escaped LIKE patterns; dynamic ordering/columns use controlled code, not arbitrary SQL                                                                 |
+| XSS                  | React text escaping; authored Markdown sanitised with DOMPurify, with iframe/object/form/style blocked                                                                          |
+| Tokens               | Random 32-byte verification/reset/invite tokens; SHA-256 at rest; single-use lookup and expiry                                                                                  |
+| Staff MFA            | TOTP (RFC 6238, 30 s, ±1 step) with 10 single-use recovery codes; codes hashed at rest; `REQUIRE_STAFF_MFA` blocks staff API routes until enrolled                              |
+| Payments             | Stripe Checkout only (no card data touches the server); webhook signatures verified on the raw body; event IDs deduplicated                                                     |
+| USDT                 | Public wallet address only; no private keys or seeds are stored. Learners submit a transaction hash; staff confirm on-chain. Amounts are server-computed, never client-supplied |
+| AI coach             | Disabled unless an API key is configured; message quota per plan; learner text is sent to the configured provider                                                               |
+| Analytics            | Event store keyed by random visitor ID; retention days configurable; funnel dashboard is staff-only                                                                             |
+| Session revocation   | Login rotates sessions; logout deletes current; password change/reset deletes other sessions; admin suspension blocks access                                                    |
+| Data export/deletion | Authenticated JSON export; password-confirmed deletion and anonymous credential serials                                                                                         |
+| Payments             | Raw-body Stripe signature verification; event-ID deduplication; server-side checkout/order logic                                                                                |
+| Email                | Durable outbox; escaped template values; secret headers redacted from Fastify logs                                                                                              |
+| Errors               | Production input/conflict errors use safe messages; unexpected exceptions return generic 500                                                                                    |
 
 The HTTP CSP permits scripts from self only, styles from self/inline, and frames only for specified YouTube/Vimeo origins. HSTS is one year, includes subdomains, and preload is false. Cross-origin embedder policy is disabled for video compatibility. The API sends `no-store`, and `nosniff`.
 

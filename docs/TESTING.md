@@ -16,13 +16,14 @@ Vitest does not use a mock database. Integration tests create a real PostgreSQL 
 
 ## Existing test files
 
-| File                             | Main coverage                                                                                                                        |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `tests/unit.test.ts`             | scrypt, random tokens/comparison, password/schema/config rules, templates, SVG escaping                                              |
-| `tests/auth.test.ts`             | Registration, cookies, CSRF/Origin, verification/reset/invites, lockout, roles, profile/session/data rights, health/hooks            |
-| `tests/catalog-learning.test.ts` | Catalog/access, enrolment, progress, quiz scoring/attempt limits, projects/feedback, certificates/PDF/JWS, revocation/deletion, xAPI |
-| `tests/admin.test.ts`            | Stats/audit, content CRUD/import/export/review, manual badges, applications/outbox/CSV, Stripe event handling                        |
-| `tests/security.test.ts`         | Production headers/cookies/hooks, route rate limiting, SPA/assets/cache, path traversal, API 404                                     |
+| File                             | Main coverage                                                                                                                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/unit.test.ts`             | scrypt, random tokens/comparison, password/schema/config rules, templates, SVG escaping                                                                                          |
+| `tests/auth.test.ts`             | Registration, cookies, CSRF/Origin, verification/reset/invites, lockout, roles, profile/session/data rights, health/hooks                                                        |
+| `tests/catalog-learning.test.ts` | Catalog/access, enrolment, progress, quiz scoring/attempt limits, projects/feedback, certificates/PDF/JWS, revocation/deletion, xAPI                                             |
+| `tests/admin.test.ts`            | Stats/audit, content CRUD/import/export/review, manual badges, applications/outbox/CSV, Stripe event handling                                                                    |
+| `tests/security.test.ts`         | Production headers/cookies/hooks, route rate limiting, SPA/assets/cache, path traversal, API 404                                                                                 |
+| `tests/monetization.test.ts`     | Pro checkout/webhook routing, cohorts, employer invoices/placements, USDT orders/confirmations (incl. amount rounding), staff MFA, AI coach quota, internship pack letter gating |
 
 `tests/helpers.ts` is the harness; `tests/fixtures/program.yaml` is a small three-level program (seven lessons, three questions per quiz/exam). It is not a replacement for production-curriculum validation.
 

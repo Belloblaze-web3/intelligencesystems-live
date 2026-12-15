@@ -85,6 +85,197 @@ export const feedbackSchema = z.object({
   comments: z.string().trim().max(2000).default(''),
 });
 export const checkoutSchema = z.object({ programSlug: slugSchema });
+/** Legacy checkout bodies without `kind` are treated as program purchases. */
+export const checkoutRequestSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('program'),
+    programSlug: slugSchema,
+    coupon: z.string().trim().max(60).optional(),
+  }),
+  z.object({ kind: z.literal('pro'), plan: z.enum(['pro_monthly', 'pro_annual']) }),
+  z.object({
+    kind: z.literal('cohort'),
+    cohortSlug: slugSchema,
+    coupon: z.string().trim().max(60).optional(),
+  }),
+]);
+export const billingPortalSchema = z.object({
+  returnPath: z
+    .string()
+    .trim()
+    .max(120)
+    .regex(/^\/(?!\/)/, 'Use a path inside the academy.')
+    .default('/pro'),
+});
+export const refundOrderSchema = z.object({
+  amountCents: z.number().int().min(1).max(100_000_000).optional(),
+  reason: z.string().trim().min(3, 'Give a short reason.').max(300),
+});
+
+/* ------------------------------ USDT payments ------------------------------ */
+
+export const usdtOrderSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('expert_certificate'), programSlug: slugSchema }),
+  z.object({ kind: z.literal('internship_pack'), serial: z.string().trim().min(6).max(80) }),
+]);
+export const usdtSubmitSchema = z.object({
+  txHash: z
+    .string()
+    .trim()
+    .regex(/^[A-Fa-f0-9]{64}$/, 'Enter the 64-character transaction hash from your wallet.'),
+});
+export const usdtReviewSchema = z.object({
+  note: z.string().trim().max(500).default(''),
+  txHash: z
+    .string()
+    .trim()
+    .regex(/^[A-Fa-f0-9]{64}$/)
+    .optional(),
+});
+
+/* ------------------------------ staff MFA ------------------------------ */
+
+export const mfaSetupSchema = z.object({ password: z.string().min(1).max(128) });
+export const mfaVerifySchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, 'Enter the 6-digit code.'),
+});
+export const mfaDisableSchema = z.object({
+  password: z.string().min(1).max(128),
+  code: z.string().trim().min(6).max(20),
+});
+export const mfaChallengeSchema = z.object({
+  challengeToken: z.string().trim().min(20).max(300),
+  code: z.string().trim().min(6).max(20),
+  remember: z.boolean().optional(),
+});
+
+/* ------------------------------ partners ------------------------------ */
+
+export const organizationCreateSchema = z.object({
+  name: nameSchema,
+  kind: z.enum(['employer', 'sponsor']).default('employer'),
+  website: optionalUrlSchema,
+  contactEmail: emailSchema,
+  country: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^[A-Z]{2}$/, 'Use a two-letter country code.')
+    .optional(),
+  descriptionMd: z.string().trim().max(4000).default(''),
+  websiteHoneypot: z.string().max(200).optional(),
+});
+export const organizationUpdateSchema = z.object({
+  name: nameSchema.optional(),
+  website: optionalUrlSchema,
+  contactEmail: emailSchema.optional(),
+  descriptionMd: z.string().trim().max(4000).optional(),
+});
+export const orgMemberInviteSchema = z.object({
+  email: emailSchema,
+  role: z.enum(['admin', 'recruiter']).default('recruiter'),
+});
+export const orgMemberUpdateSchema = z.object({ role: z.enum(['admin', 'recruiter']) });
+export const orgRoleUpsertSchema = z.object({
+  slug: slugSchema.optional(),
+  title: z.string().trim().min(3).max(160),
+  location: z.string().trim().min(2).max(120).default('Remote'),
+  workType: workTypeSchema.default('remote'),
+  duration: z.string().trim().max(80).default(''),
+  stipendCents: z.number().int().min(0).max(100_000_00).default(0),
+  stipendCurrency: z.enum(['USD']).default('USD'),
+  positions: z.number().int().min(1).max(50).default(1),
+  descriptionMd: z.string().trim().min(20, 'Describe the role in at least 20 characters.').max(8000),
+  requirementsMd: z.string().trim().max(8000).default(''),
+  programSlug: slugSchema.optional(),
+  mentorName: z.string().trim().max(120).default(''),
+});
+export const employerApplicationUpdateSchema = z.object({
+  status: z.enum(['reviewing', 'shortlisted', 'offered', 'rejected']),
+  notes: z.string().trim().max(2000).default(''),
+  offerCents: z.number().int().min(0).max(100_000_00).optional(),
+});
+export const placementCreateSchema = z.object({
+  applicationId: z.string().uuid(),
+  startsOn: z.string().date().optional(),
+  endsOn: z.string().date().optional(),
+  mentorName: z.string().trim().max(120).default(''),
+  feeCents: z.number().int().min(0).max(10_000_000).optional(),
+});
+export const placementCompleteSchema = z.object({
+  hours: z.number().int().min(1).max(5000),
+  mentorName: z.string().trim().min(2).max(120),
+  endsOn: z.string().date().optional(),
+  issueCredential: z.boolean().default(true),
+});
+export const invoiceCreateSchema = z.object({
+  description: z.string().trim().min(3).max(300),
+  amountCents: z.number().int().min(0).max(100_000_000),
+  dueInDays: z.number().int().min(1).max(90).default(30),
+  placementId: z.string().uuid().optional(),
+});
+export const apiKeyCreateSchema = z.object({
+  name: z.string().trim().min(2).max(60).default('Verification key'),
+});
+export const verificationBatchSchema = z.object({
+  serials: z.array(z.string().trim().min(6).max(80)).min(1).max(100),
+});
+export const adminOrganizationCreateSchema = z.object({
+  name: nameSchema,
+  kind: z.enum(['sponsor', 'employer', 'corporate']).default('sponsor'),
+  contactEmail: emailSchema,
+  website: optionalUrlSchema,
+  descriptionMd: z.string().trim().max(4000).default(''),
+  ownerEmail: emailSchema.optional(),
+  notes: z.string().trim().max(2000).default(''),
+});
+export const adminInternshipRoleSchema = z.object({
+  status: z.enum(['draft', 'open', 'closed']).optional(),
+  organizationId: z.string().uuid().nullable().optional(),
+  fundingType: z.enum(['sponsored', 'employer', 'unpaid']).optional(),
+  stipendCents: z.number().int().min(0).max(100_000_00).optional(),
+  positions: z.number().int().min(1).max(50).optional(),
+  feeCents: z.number().int().min(0).max(10_000_000).optional(),
+  mentorName: z.string().trim().max(120).optional(),
+});
+export const offerResponseSchema = z.object({ accept: z.boolean() });
+export const organizationStatusSchema = z.object({
+  status: z.enum(['approved', 'suspended', 'pending']),
+  plan: z.enum(['free', 'posting', 'talent', 'corporate']).optional(),
+  notes: z.string().trim().max(2000).optional(),
+});
+
+/* ------------------------------ cohorts ------------------------------ */
+
+export const cohortUpsertSchema = z.object({
+  slug: slugSchema.optional(),
+  programSlug: slugSchema,
+  title: z.string().trim().min(3).max(160),
+  descriptionMd: z.string().trim().max(8000).default(''),
+  mentorName: z.string().trim().max(120).default(''),
+  startDate: z.string().date(),
+  endDate: z.string().date(),
+  seats: z.number().int().min(1).max(500),
+  scholarshipSeats: z.number().int().min(0).max(500).default(0),
+  priceCents: z.number().int().min(0).max(10_000_000).default(14900),
+  status: z.enum(['draft', 'enrolling', 'running', 'completed', 'cancelled']).default('draft'),
+  enrollmentCloseAt: z.string().datetime({ offset: true }).optional(),
+});
+export const cohortEnrollSchema = z.object({
+  email: emailSchema.optional(),
+  source: z.enum(['scholarship', 'grant', 'admin']).default('scholarship'),
+});
+
+/* ------------------------------ AI coach ------------------------------ */
+
+export const coachMessageSchema = z.object({
+  message: z.string().trim().min(2).max(1500),
+  programSlug: slugSchema.optional(),
+  lessonSlug: slugSchema.optional(),
+});
 export const applySchema = z.object({
   name: nameSchema,
   email: emailSchema,
@@ -99,6 +290,8 @@ export const applySchema = z.object({
   linkedinUrl: optionalUrlSchema,
   message: z.string().trim().min(10, 'Write at least 10 characters.').max(1200),
   acceptTerms: z.literal(true, { message: 'Confirm you agree to the recruitment terms.' }),
+  /** Optional explicit consent to share this application with the partner employer or sponsor. */
+  shareWithEmployer: z.boolean().optional(),
   website: z.string().max(200).optional(), // honeypot
 });
 export const projectReviewSchema = z.object({
@@ -496,13 +689,16 @@ export interface CertificateDto {
   serial: string;
   kind: CertificateKind;
   title: string;
-  programSlug: string;
+  programSlug: string | null;
   level: LevelKey | null;
   issuedAt: string;
   expiresAt: string | null;
   revokedAt: string | null;
   verifyUrl: string;
   pdfUrl: string;
+  /** Internship certificates only: true once the paid credential pack (certificate + letter) is unlocked. */
+  letterAvailable?: boolean;
+  recommendationUrl?: string | null;
 }
 
 export interface LearningCourseDto {
@@ -510,6 +706,8 @@ export interface LearningCourseDto {
   enrollment: EnrollmentSummaryDto;
   progress: { completedLessons: number; totalLessons: number; percent: number };
   certificate: CertificateDto | null;
+  /** Premium Expert Certificate, when the learner has bought it. */
+  expertCertificate?: CertificateDto | null;
 }
 
 export interface LearningDto {
@@ -525,6 +723,9 @@ export interface VerificationDto {
   kind: CertificateKind | null;
   title: string | null;
   recipientName: string | null;
+  /** Present for internship-completion credentials. */
+  organizationName?: string | null;
+  hours?: number | null;
   issuedAt: string | null;
   expiresAt: string | null;
   revokedAt: string | null;
@@ -547,6 +748,13 @@ export interface InternshipRoleDto {
   workType: WorkType;
   duration: string;
   stipend: string;
+  /** Structured stipend in cents; 0 means "discussed during interview". Learners are never charged. */
+  stipendCents: number;
+  stipendCurrency: string;
+  fundingType: 'sponsored' | 'employer' | 'unpaid';
+  positions: number;
+  mentorName: string;
+  organization: { slug: string; name: string } | null;
   descriptionMd: string;
   requirementsMd: string;
   status: 'draft' | 'open' | 'closed';
@@ -703,4 +911,355 @@ export interface OutboxEntryDto {
   lastError: string | null;
   createdAt: string;
   sentAt: string | null;
+}
+
+/* =====================================================================================
+ * MONETIZATION v1 DTOs
+ * ===================================================================================== */
+
+export interface CheckoutResultDto {
+  url: string;
+}
+
+export type UsdtPaymentKind = 'expert_certificate' | 'internship_pack';
+export type UsdtPaymentStatus = 'pending' | 'submitted' | 'confirmed' | 'rejected' | 'expired';
+
+export interface UsdtOptionDto {
+  kind: UsdtPaymentKind;
+  title: string;
+  description: string;
+  amountNgnKobo: number;
+  usdtCents: number;
+  /** True when the signed-in learner can buy this option now (e.g. the completion certificate is earned). */
+  available: boolean;
+  /** Why it is unavailable, if it is. */
+  unavailableReason: string | null;
+}
+
+export interface UsdtConfigDto {
+  enabled: boolean;
+  network: string;
+  walletAddress: string;
+  rate: number;
+  explorerTxUrl: string | null;
+  options: UsdtOptionDto[];
+}
+
+export interface UsdtPaymentDto {
+  id: string;
+  kind: UsdtPaymentKind;
+  title: string;
+  status: UsdtPaymentStatus;
+  amountNgnKobo: number;
+  usdtCents: number;
+  rate: number;
+  network: string;
+  walletAddress: string;
+  txHash: string | null;
+  note: string;
+  certificateSerial: string | null;
+  submittedAt: string | null;
+  confirmedAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminUsdtPaymentDto extends UsdtPaymentDto {
+  user: { id: string; name: string; email: string };
+  confirmedBy: string | null;
+}
+export interface PlanStatusDto {
+  code: 'pro_monthly' | 'pro_annual';
+  name: string;
+  amountCents: number;
+  currency: 'USD';
+  interval: 'month' | 'year';
+  /** True when a Stripe Price ID is configured for this plan. */
+  priceIdConfigured: boolean;
+}
+export interface BillingStatusDto {
+  paymentsEnabled: boolean;
+  taxEnabled: boolean;
+  coachEnabled: boolean;
+  portalAvailable: boolean;
+  plans: PlanStatusDto[];
+}
+export interface EntitlementsDto {
+  plan: 'free' | 'pro';
+  pro: boolean;
+  source: 'free' | 'subscription';
+  status: string | null;
+  currentPeriodEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+  coachMessagesPerDay: number;
+  coachMessagesUsedToday: number;
+  capstoneReviewDays: number;
+  paymentsEnabled: boolean;
+}
+export interface SubscriptionDto {
+  id: string;
+  plan: 'pro_monthly' | 'pro_annual';
+  status: string;
+  currentPeriodEnd: string | null;
+  cancelAtPeriodEnd: boolean;
+  createdAt: string;
+}
+export interface BillingOrderDto {
+  id: string;
+  kind: 'program' | 'cohort';
+  description: string;
+  amountCents: number;
+  refundedCents: number;
+  taxCents: number;
+  discountCents: number;
+  currency: string;
+  status: string;
+  receiptUrl: string | null;
+  createdAt: string;
+  paidAt: string | null;
+}
+export interface BillingOverviewDto {
+  plan: 'free' | 'pro';
+  subscription: SubscriptionDto | null;
+  orders: BillingOrderDto[];
+}
+
+/* ------------------------------ employers and sponsors ------------------------------ */
+
+export interface OrganizationSummaryDto {
+  id: string;
+  slug: string;
+  name: string;
+  kind: 'employer' | 'sponsor' | 'corporate';
+  status: 'pending' | 'approved' | 'suspended';
+  plan: 'free' | 'posting' | 'talent' | 'corporate';
+  role: 'owner' | 'admin' | 'recruiter';
+  openRoles: number;
+  openApplications: number;
+}
+export interface OrgMemberDto {
+  userId: string;
+  name: string;
+  email: string;
+  role: 'owner' | 'admin' | 'recruiter';
+  createdAt: string;
+}
+export interface OrgRoleDto {
+  id: string;
+  slug: string;
+  title: string;
+  location: string;
+  workType: WorkType;
+  status: 'draft' | 'open' | 'closed';
+  fundingType: 'sponsored' | 'employer' | 'unpaid';
+  positions: number;
+  stipendCents: number;
+  stipendCurrency: string;
+  applicants: number;
+  descriptionMd: string;
+  requirementsMd: string;
+  createdAt: string;
+}
+export interface OrganizationDetailDto {
+  id: string;
+  slug: string;
+  name: string;
+  kind: 'employer' | 'sponsor' | 'corporate';
+  status: 'pending' | 'approved' | 'suspended';
+  plan: 'free' | 'posting' | 'talent' | 'corporate';
+  website: string;
+  contactEmail: string;
+  country: string | null;
+  descriptionMd: string;
+  ownerUserId: string | null;
+  createdAt: string;
+  myRole: 'owner' | 'admin' | 'recruiter' | null;
+  members: OrgMemberDto[];
+  roles: OrgRoleDto[];
+  placements: PlacementDto[];
+  invoices: B2bInvoiceDto[];
+  /** Sponsor organisations see impact totals, not candidate personal data. */
+  impact: {
+    fundedRoles: number;
+    stipendsCommittedCents: number;
+    hires: number;
+    completions: number;
+    credentialsIssued: number;
+  };
+}
+export interface EmployerApplicationDto {
+  id: string;
+  role: { id: string; slug: string; title: string };
+  candidate: {
+    name: string;
+    email: string;
+    phone: string;
+    portfolioUrl: string;
+    linkedinUrl: string;
+    message: string;
+  };
+  status: ApplicationStatus;
+  recruiterNotes: string;
+  offerCents: number | null;
+  sharedWithOrgAt: string | null;
+  submittedAt: string;
+  updatedAt: string;
+}
+export interface PlacementDto {
+  id: string;
+  applicationId: string;
+  role: { id: string; slug: string; title: string };
+  organizationId: string | null;
+  candidate: { name: string; email: string } | null;
+  status: 'active' | 'completed' | 'terminated';
+  startsOn: string | null;
+  endsOn: string | null;
+  hours: number;
+  mentorName: string;
+  feeCents: number;
+  feePaid: boolean;
+  certificateSerial: string | null;
+  createdAt: string;
+  completedAt: string | null;
+}
+export interface B2bInvoiceDto {
+  id: string;
+  organizationId: string;
+  description: string;
+  amountCents: number;
+  currency: string;
+  status: 'draft' | 'open' | 'paid' | 'void' | 'uncollectible';
+  hostedUrl: string | null;
+  dueDate: string | null;
+  paidAt: string | null;
+  createdAt: string;
+}
+export interface ApiKeyDto {
+  id: string;
+  name: string;
+  prefix: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+  revokedAt: string | null;
+}
+export interface VerificationResultDto {
+  serial: string;
+  status: VerificationDto['status'];
+  valid: boolean;
+  kind: CertificateKind | null;
+  title: string | null;
+  issuedAt: string | null;
+  expiresAt: string | null;
+}
+export interface AdminOrganizationDto extends OrganizationSummaryDto {
+  contactEmail: string;
+  country: string | null;
+  createdAt: string;
+  notes: string;
+}
+
+/* ------------------------------ cohorts ------------------------------ */
+
+export interface CohortDto {
+  id: string;
+  slug: string;
+  title: string;
+  descriptionMd: string;
+  mentorName: string;
+  startDate: string;
+  endDate: string;
+  seats: number;
+  seatsTaken: number;
+  scholarshipSeats: number;
+  scholarshipSeatsLeft: number;
+  priceCents: number;
+  currency: string;
+  status: 'draft' | 'enrolling' | 'running' | 'completed' | 'cancelled';
+  program: { slug: string; title: string; accent: string };
+  myEnrollment: 'none' | 'active' | 'completed' | 'withdrawn';
+}
+export interface CohortEnrollmentDto {
+  userId: string;
+  name: string;
+  email: string;
+  source: string;
+  status: string;
+  createdAt: string;
+}
+export interface AdminCohortDto extends CohortDto {
+  enrollments: CohortEnrollmentDto[];
+}
+export interface MyCohortDto {
+  cohort: CohortDto;
+  enrollment: { source: string; status: string; createdAt: string };
+}
+
+/* ------------------------------ admin billing and analytics ------------------------------ */
+
+export interface AdminOrderDto extends BillingOrderDto {
+  user: { id: string; name: string; email: string } | null;
+  refundable: boolean;
+  refunds: { id: string; amountCents: number; status: string; reason: string; createdAt: string }[];
+}
+export interface AdminRefundDto {
+  id: string;
+  orderId: string;
+  amountCents: number;
+  status: string;
+  reason: string;
+  createdAt: string;
+  processedAt: string | null;
+  user: { name: string; email: string } | null;
+}
+export interface RevenueDto {
+  paymentsEnabled: boolean;
+  currency: 'USD';
+  grossCents: number;
+  refundedCents: number;
+  taxCents: number;
+  netCents: number;
+  paidOrders: number;
+  activePro: number;
+  proMrrCents: number;
+  employerInvoicedCents: number;
+  employerPaidCents: number;
+  stipendsCommittedCents: number;
+  scholarshipSeats: number;
+  revenueByDay: { date: string; cents: number }[];
+  revenueByKind: { kind: string; cents: number }[];
+  recentOrders: AdminOrderDto[];
+}
+export interface StripeEventDto {
+  id: string;
+  type: string;
+  processedAt: string | null;
+  error: string | null;
+  createdAt: string;
+}
+export interface FunnelDto {
+  days: number;
+  events: { name: string; count: number }[];
+  daily: { date: string; counts: Record<string, number> }[];
+  funnel: { step: string; users: number }[];
+  signups: number;
+}
+export interface CoachReplyDto {
+  reply: string;
+  remainingToday: number;
+}
+export interface MfaStatusDto {
+  enabled: boolean;
+  enabledAt: string | null;
+  requiredForStaff: boolean;
+  recoveryCodesLeft: number;
+}
+export interface MfaSetupDto {
+  secret: string;
+  otpauthUrl: string;
+  issuer: string;
+  account: string;
+}
+export interface MfaChallengeResultDto {
+  mfaRequired: true;
+  challengeToken: string;
+  expiresInSeconds: number;
 }

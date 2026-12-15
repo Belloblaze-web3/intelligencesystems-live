@@ -8,6 +8,7 @@ import {
   type LearningDto,
   type ProjectSubmissionDto,
 } from '../../shared/api';
+import { EVENTS, recordEvent } from '../lib/analytics';
 import { auditFromRequest, recordStatement } from '../audit';
 import { badRequest, forbidden, HttpError, notFound } from '../lib/errors';
 import { iso, isoRequired } from '../mappers';
@@ -124,6 +125,7 @@ export async function learningRoutes(app: FastifyInstance): Promise<void> {
       [user.id, tree.program.id],
     );
     await auditFromRequest(db, req, 'learning.enrolled', 'program', tree.program.id);
+    recordEvent(db, EVENTS.enroll, { userId: user.id, metadata: { programSlug: tree.program.slug } });
     reply.code(201);
     return {
       enrollment: {
@@ -149,6 +151,10 @@ export async function learningRoutes(app: FastifyInstance): Promise<void> {
        ON CONFLICT (user_id, lesson_id) DO UPDATE SET seconds_spent = GREATEST(lesson_progress.seconds_spent, EXCLUDED.seconds_spent)`,
       [user.id, lesson.id, input.secondsSpent ?? 0],
     );
+    recordEvent(db, EVENTS.lessonComplete, {
+      userId: user.id,
+      metadata: { programSlug: lesson.program_slug },
+    });
     void recordStatement(db, {
       userId: user.id,
       verb: 'completed',
@@ -264,6 +270,24 @@ export async function learningRoutes(app: FastifyInstance): Promise<void> {
       [user.id],
     );
     const certificates = await userCertificateRows(app.ctx, user.id);
+    const paidPlacements = new Set(
+      (
+        await db.many<{ id: string }>(
+          'SELECT id FROM internship_placements WHERE user_id = $1 AND credential_paid_at IS NOT NULL',
+          [user.id],
+        )
+      ).map((row) => row.id),
+    );
+    const certificateDtos = toCertificateDtos(app.ctx, certificates).map((cert) => {
+      if (cert.kind !== 'internship') return cert;
+      const row = certificates.find((item) => item.serial === cert.serial);
+      const paid = row?.reference_id ? paidPlacements.has(String(row.reference_id)) : false;
+      return {
+        ...cert,
+        letterAvailable: paid,
+        recommendationUrl: paid ? `/api/v1/verify/${encodeURIComponent(cert.serial)}/recommendation` : null,
+      };
+    });
     const courses: LearningCourseDto[] = [];
     for (const enrollment of enrollments) {
       const tree = await db.one<{ id: string }>('SELECT id FROM programs WHERE id = $1', [
@@ -276,6 +300,9 @@ export async function learningRoutes(app: FastifyInstance): Promise<void> {
       const programCert = certificates.find(
         (cert) => cert.program_id === enrollment.program_id && cert.kind === 'program' && !cert.revoked_at,
       );
+      const expertCert = certificates.find(
+        (cert) => cert.program_id === enrollment.program_id && cert.kind === 'expert' && !cert.revoked_at,
+      );
       courses.push({
         program: summary,
         enrollment: {
@@ -286,12 +313,13 @@ export async function learningRoutes(app: FastifyInstance): Promise<void> {
         },
         progress,
         certificate: programCert ? toCertificateDtos(app.ctx, [programCert])[0]! : null,
+        expertCertificate: expertCert ? toCertificateDtos(app.ctx, [expertCert])[0]! : null,
       });
     }
     return {
       courses,
       badges: await listBadgesForUser(app.ctx, user.id),
-      certificates: toCertificateDtos(app.ctx, certificates),
+      certificates: certificateDtos,
     };
   });
 }

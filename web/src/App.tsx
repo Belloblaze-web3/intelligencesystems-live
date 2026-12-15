@@ -5,8 +5,11 @@ import { Home, Catalog, ProgramDetail, Internships, Verify, StaticPage, NotFound
 import { PublicProfile } from './pages/PublicProfile';
 import { Login, Register, ForgotPassword, ResetPassword, VerifyEmail, AcceptInvite } from './pages/Auth';
 import { Dashboard, LessonViewer, QuizPlayer } from './pages/Learner';
+import { Cohorts, CohortDetail, Credentials, Pricing, ProPage, RefundPage } from './pages/Monetization';
+import { ForEmployers, EmployerHub, EmployerOrg } from './pages/Employer';
 import { AdminLayout, AdminOverview, AdminPrograms } from './pages/Admin';
 import { AdminProgramEditor } from './pages/AdminEditor';
+import { AdminBilling, AdminPartners, AdminCohorts, AdminUsdtPayments } from './pages/AdminMonetization';
 import {
   AdminApplications,
   AdminUsers,
@@ -32,6 +35,36 @@ export default function App() {
           <Route path="internships" element={<Internships />} />
           <Route path="verify" element={<Verify />} />
           <Route path="verify/:serial" element={<Verify />} />
+          <Route path="pricing" element={<Pricing />} />
+          <Route path="credentials" element={<Credentials />} />
+          <Route path="cohorts" element={<Cohorts />} />
+          <Route path="cohorts/:slug" element={<CohortDetail />} />
+          <Route path="refunds" element={<RefundPage />} />
+          <Route path="for-employers" element={<ForEmployers />} />
+          <Route
+            path="employer"
+            element={
+              <AuthGuard>
+                <EmployerHub />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path="employer/:slug"
+            element={
+              <AuthGuard>
+                <EmployerOrg />
+              </AuthGuard>
+            }
+          />
+          <Route
+            path="pro"
+            element={
+              <AuthGuard>
+                <ProPage />
+              </AuthGuard>
+            }
+          />
           <Route path="u/:handle" element={<PublicProfile />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
@@ -80,6 +113,10 @@ export default function App() {
           <Route path="audit" element={adminOnly(<AdminAudit />)} />
           <Route path="certificates" element={adminOnly(<AdminCertificates />)} />
           <Route path="feedback" element={adminOnly(<AdminFeedback />)} />
+          <Route path="billing" element={adminOnly(<AdminBilling />)} />
+          <Route path="usdt-payments" element={adminOnly(<AdminUsdtPayments />)} />
+          <Route path="partners" element={adminOnly(<AdminPartners />)} />
+          <Route path="cohorts" element={adminOnly(<AdminCohorts />)} />
         </Route>
       </Routes>
     </BrowserRouter>

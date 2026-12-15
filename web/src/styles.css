@@ -3676,6 +3676,12 @@ textarea {
   font-size: 25px;
   margin: 14px 0;
 }
+.empty-state > .empty-text {
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 550px;
+  margin: 0 auto 24px;
+}
 .empty-state p {
   color: var(--muted);
   font-size: 13px;

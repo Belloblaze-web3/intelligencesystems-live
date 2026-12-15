@@ -33,6 +33,10 @@ export function AdminLayout() {
           ['outbox', 'Notification outbox', '↗'],
           ['audit', 'Audit trail', '◎'],
           ['feedback', 'Learner feedback', '◇'],
+          ['billing', 'Billing & revenue', '₵'],
+          ['usdt-payments', 'USDT payments', '◈'],
+          ['partners', 'Partners & employers', '↗'],
+          ['cohorts', 'Cohorts', '▤'],
         ]
       : []),
   ];

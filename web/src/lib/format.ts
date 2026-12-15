@@ -61,6 +61,7 @@ export interface AdminProjectDto {
   status: string;
   submittedAt: string;
   lessonTitle: string;
+  priority?: boolean;
   user: { name: string; email: string };
 }
 export interface NewBadgeDto {
@@ -132,6 +133,18 @@ export const coverImages: Record<string, { src: string; alt: string }> = {
   'web-development': {
     src: '/course-illustrations/web-development.webp',
     alt: 'A connected web application taking shape',
+  },
+  'cybersecurity-foundations': {
+    src: '/course-illustrations/cybersecurity-foundations.webp',
+    alt: 'A glowing shield protecting a network of connected systems',
+  },
+  'cloud-devops': {
+    src: '/course-illustrations/cloud-devops.webp',
+    alt: 'A data centre feeding a luminous cloud of connected services',
+  },
+  'data-engineering-sql': {
+    src: '/course-illustrations/data-engineering-sql.webp',
+    alt: 'Data streaming through pipelines into organised tables',
   },
 };
 export const cover = (program: Pick<ProgramSummaryDto, 'slug' | 'coverPath'>) =>

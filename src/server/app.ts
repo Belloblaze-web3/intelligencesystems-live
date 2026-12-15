@@ -22,6 +22,13 @@ import { learningRoutes } from './modules/learning';
 import { quizRoutes } from './modules/quizzes';
 import { internshipRoutes } from './modules/internships';
 import { paymentsRoutes } from './modules/payments';
+import { billingRoutes, adminBillingRoutes } from './modules/billing';
+import { cohortRoutes, adminCohortRoutes } from './modules/cohorts';
+import { employerRoutes, adminPartnerRoutes } from './modules/employers';
+import { coachRoutes } from './modules/coach';
+import { mfaRoutes } from './modules/mfa';
+import { usdtRoutes, adminUsdtRoutes } from './modules/usdt';
+import { headFor, renderHeadHtml, robotsTxt, sitemapXml } from './modules/seo';
 import { adminRoutes } from './modules/admin';
 import { adminContentRoutes } from './modules/admin-content';
 import { testRoutes } from './modules/test';
@@ -173,8 +180,18 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   await app.register(quizRoutes, { prefix: '/api/v1' });
   await app.register(internshipRoutes, { prefix: '/api/v1' });
   await app.register(paymentsRoutes, { prefix: '/api/v1' });
+  await app.register(billingRoutes, { prefix: '/api/v1' });
+  await app.register(cohortRoutes, { prefix: '/api/v1' });
+  await app.register(employerRoutes, { prefix: '/api/v1' });
+  await app.register(coachRoutes, { prefix: '/api/v1' });
+  await app.register(mfaRoutes, { prefix: '/api/v1/me/mfa' });
+  await app.register(usdtRoutes, { prefix: '/api/v1' });
   await app.register(adminContentRoutes, { prefix: '/api/v1/admin' });
   await app.register(adminRoutes, { prefix: '/api/v1/admin' });
+  await app.register(adminBillingRoutes, { prefix: '/api/v1/admin' });
+  await app.register(adminCohortRoutes, { prefix: '/api/v1/admin' });
+  await app.register(adminPartnerRoutes, { prefix: '/api/v1/admin' });
+  await app.register(adminUsdtRoutes, { prefix: '/api/v1/admin' });
   if (config.testHooksToken && !config.isProd) await app.register(testRoutes, { prefix: '/api/v1/test' });
 
   /* ------------------------------------------------------------------ static files and SPA */
@@ -190,6 +207,18 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     });
   }
   if (webDistDir) {
+    app.get('/robots.txt', async (_req, reply) => {
+      reply
+        .header('content-type', 'text/plain; charset=utf-8')
+        .header('cache-control', 'public, max-age=3600');
+      return robotsTxt(ctx);
+    });
+    app.get('/sitemap.xml', async (_req, reply) => {
+      reply
+        .header('content-type', 'application/xml; charset=utf-8')
+        .header('cache-control', 'public, max-age=300');
+      return sitemapXml(ctx);
+    });
     await app.register(fastifyStatic, {
       root: webDistDir,
       prefix: '/',
@@ -215,7 +244,9 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
       if (!String(req.headers.accept ?? '').includes('text/html'))
         return reply.code(404).send({ error: { code: 'not_found', message: 'Not found.' } });
       reply.header('cache-control', 'no-cache').header('content-type', 'text/html; charset=utf-8');
-      return loadIndex();
+      const pathname = String(req.url).split('?')[0] ?? '/';
+      const head = await headFor(ctx, pathname);
+      return renderHeadHtml(await loadIndex(), head, ctx, pathname);
     });
   }
 

@@ -1,4 +1,13 @@
-import { createHash, createHmac, randomBytes, scrypt as scryptCallback, timingSafeEqual } from 'node:crypto';
+import {
+  createCipheriv,
+  createDecipheriv,
+  createHash,
+  createHmac,
+  randomBytes,
+  scrypt as scryptCallback,
+  scryptSync,
+  timingSafeEqual,
+} from 'node:crypto';
 import { promisify } from 'node:util';
 
 type ScryptOptions = { N: number; r: number; p: number; maxmem: number };
@@ -88,4 +97,36 @@ export function escapeHtml(value: unknown): string {
     /[&<>"']/g,
     (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] as string,
   );
+}
+
+/* ------------------------------------------------------------------ small-secret encryption (MFA seeds) */
+
+function secretKey(appSecret: string): Buffer {
+  return Buffer.from(scryptSync(appSecret, 'isa-secret-encryption-v1', 32));
+}
+
+/** AES-256-GCM with a key derived from APP_SECRET. Output: `v1.<iv>.<tag>.<ciphertext>` (base64url). */
+export function encryptSecret(plaintext: string, appSecret: string): string {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv('aes-256-gcm', secretKey(appSecret), iv);
+  const ciphertext = Buffer.concat([cipher.update(plaintext, 'utf8'), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return ['v1', iv.toString('base64url'), tag.toString('base64url'), ciphertext.toString('base64url')].join(
+    '.',
+  );
+}
+
+/** Returns null when the payload is malformed or was encrypted with a different APP_SECRET. */
+export function decryptSecret(payload: string, appSecret: string): string | null {
+  try {
+    const [version, iv, tag, data] = payload.split('.');
+    if (version !== 'v1' || !iv || !tag || data === undefined) return null;
+    const decipher = createDecipheriv('aes-256-gcm', secretKey(appSecret), Buffer.from(iv, 'base64url'));
+    decipher.setAuthTag(Buffer.from(tag, 'base64url'));
+    return Buffer.concat([decipher.update(Buffer.from(data, 'base64url')), decipher.final()]).toString(
+      'utf8',
+    );
+  } catch {
+    return null;
+  }
 }

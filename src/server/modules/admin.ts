@@ -464,8 +464,12 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       lesson_title: string;
       user_name: string;
       user_email: string;
+      priority: boolean;
     }>(
-      'SELECT p.id, p.url, p.notes, p.status, p.submitted_at, l.title AS lesson_title, u.name AS user_name, u.email AS user_email FROM project_submissions p JOIN lessons l ON l.id = p.lesson_id JOIN users u ON u.id = p.user_id WHERE p.status = $1 ORDER BY p.submitted_at DESC LIMIT 100',
+      `SELECT p.id, p.url, p.notes, p.status, p.submitted_at, l.title AS lesson_title, u.name AS user_name, u.email AS user_email,
+        EXISTS (SELECT 1 FROM subscriptions s WHERE s.user_id = p.user_id AND s.status IN ('active','trialing','past_due') AND (s.current_period_end IS NULL OR s.current_period_end > now())) AS priority
+       FROM project_submissions p JOIN lessons l ON l.id = p.lesson_id JOIN users u ON u.id = p.user_id WHERE p.status = $1
+       ORDER BY priority DESC, p.submitted_at ASC LIMIT 100`,
       [status],
     );
     return {
@@ -476,6 +480,7 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
         status: row.status,
         submittedAt: row.submitted_at.toISOString(),
         lessonTitle: row.lesson_title,
+        priority: row.priority,
         user: { name: row.user_name, email: row.user_email },
       })),
     };

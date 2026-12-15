@@ -4,6 +4,7 @@ import {
   changePasswordSchema,
   forgotPasswordSchema,
   loginSchema,
+  mfaChallengeSchema,
   registerSchema,
   resetPasswordSchema,
   tokenSchema,
@@ -27,7 +28,9 @@ import {
   setSessionCookie,
 } from '../security/sessions';
 import { findToken, issueToken } from '../security/tokens';
+import { EVENTS, recordEvent } from '../lib/analytics';
 import { getUserByEmail, getUserById } from './users';
+import { completeMfaChallenge, createMfaChallenge, mfaEnabled } from './mfa';
 import type { UserRow } from '../types';
 
 const LOCK_AFTER = 5;
@@ -108,6 +111,7 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
     const token = await issueToken(db, user.id, 'verify_email');
     await notify.sendVerificationEmail(app.ctx, user, token);
     await auditFromRequest(db, req, 'auth.register', 'user', user.id);
+    recordEvent(db, EVENTS.register, { userId: user.id });
     req.user = user;
     reply.code(201);
     return startSession(app, reply, user);
@@ -153,8 +157,32 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
         [user.id],
       )
     ).rows[0]!;
+    // Second factor for accounts that enabled MFA: return a short-lived challenge instead of a session.
+    if (await mfaEnabled(app.ctx, updated.id)) {
+      const challenge = await createMfaChallenge(app.ctx, updated.id);
+      reply.code(202);
+      return {
+        mfaRequired: true as const,
+        challengeToken: challenge.token,
+        expiresInSeconds: challenge.expiresInSeconds,
+      };
+    }
     await auditFromRequest(db, req, 'auth.login', 'user', user.id);
+    recordEvent(db, EVENTS.login, { userId: user.id });
     return startSession(app, reply, updated, { remember: input.remember });
+  });
+
+  app.post('/mfa', rateLimit(10, 15), async (req, reply) => {
+    const input = mfaChallengeSchema.parse(req.body ?? {});
+    const user = await completeMfaChallenge(app.ctx, input.challengeToken, input.code);
+    const existing = await req.loadSession();
+    if (existing) await destroySession(db, existing.session.token_hash);
+    await db.query(
+      'UPDATE users SET failed_login_count = 0, locked_until = NULL, last_login_at = now() WHERE id = $1',
+      [user.id],
+    );
+    await auditFromRequest(db, req, 'auth.login_mfa', 'user', user.id);
+    return startSession(app, reply, user, { remember: input.remember });
   });
 
   app.get('/session', async (req, reply) => {

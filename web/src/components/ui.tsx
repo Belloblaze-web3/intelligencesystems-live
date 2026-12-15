@@ -228,7 +228,7 @@ export function EmptyState({
         {icon}
       </span>
       <h2>{title}</h2>
-      {children && <p>{children}</p>}
+      {children && <div className="empty-text">{children}</div>}
       {action}
     </div>
   );

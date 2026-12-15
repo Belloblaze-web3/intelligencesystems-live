@@ -89,7 +89,13 @@ Lessons are authored as structured YAML in [`content/programs`](content/programs
 - **Learning** — programs, levels, modules, lessons, quizzes, exams, projects, feedback and progress.
 - **Credentials** — module/level/program/skill badges, PDF certificates, public verification, Ed25519-signed JWS credentials, revocation.
 - **Internships** — listings, applications, review workflow, internal notes, CSV export.
-- **Payments** — Stripe Checkout and signed webhooks grant enrolment; free programs keep working without Stripe.
+- **Monetization** — free programs; Pro membership (AI coach quota, priority review) via Stripe Checkout and Customer Portal; mentor-led cohorts with scholarship seats; employer workspace and sponsorship invoices; revenue dashboard for staff.
+- **Credential ladder** — badges, certificates of completion, associate certificates (intermediate level) and the premium **Expert Certificate** (US$29 by card or ₦39,000 in USDT), each with the academy mark, a public verification page and a signed PDF.
+- **Internship credential pack** — the signed internship certificate and the mentor's letter of recommendation are released after the intern pays ₦15,000 in USDT (TRC20/BEP20), confirmed by staff on the block explorer.
+- **USDT payments** — learner payment requests, transaction-hash submission and staff review in Admin → USDT payments. Learners never pay to apply for internships.
+- **AI learning coach** — optional OpenAI-compatible coach mounted in lessons with per-plan daily quotas.
+- **Staff MFA** — TOTP two-factor authentication with recovery codes; `REQUIRE_STAFF_MFA` locks staff tools until staff enrol.
+- **Payments (Stripe)** — Stripe Checkout and signed webhooks grant enrolment and subscriptions; free programs keep working without Stripe.
 - **Admin** — content editor, JSON/YAML import/export, user access management, badges, audit log, email outbox, xAPI export.
 - **Privacy** — account data export and deletion (GDPR-style), with anonymous revocation records retained for credential integrity.
 - **Email** — durable outbox with retries; console, memory, Resend (HTTPS) and SMTP drivers.
@@ -157,7 +163,11 @@ Start from [`.env.example`](.env.example). Production requires:
 | `APP_SECRET`                                   | ≥32 random characters (token hashing, sessions)           |
 | `CREDENTIAL_SIGNING_JWK`                       | Ed25519 JWK for signing certificates                      |
 | `MAIL_DRIVER` / `RESEND_API_KEY` / `MAIL_FROM` | Transactional email                                       |
-| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET`  | Optional paid programs                                    |
+| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET`  | Card payments (Pro, cohorts, expert certificates)         |
+| `STRIPE_PRICE_PRO_MONTHLY` / `_ANNUAL`         | Stripe Price IDs for Pro                                  |
+| `USDT_WALLET_ADDRESS` / `USDT_NGN_RATE`        | Enable USDT credential payments and set the naira rate    |
+| `REQUIRE_STAFF_MFA=true`                       | Block staff tools until owners/admins enrol in MFA        |
+| `AI_COACH_API_URL` / `AI_COACH_API_KEY`        | Optional AI learning coach (OpenAI-compatible)            |
 | `TRUST_PROXY=true`                             | Behind Render's proxy                                     |
 | `SEED_ON_BOOT=true`                            | Import curriculum into an empty database                  |
 
@@ -229,6 +239,10 @@ After deploying: `PROD_URL=https://intelligencesystems-live.onrender.com npm run
 - [ ] Paid programs via Stripe (pricing already modelled)
 - [ ] Route-level code splitting and performance budget
 - [ ] Upgrade to paid Render plans (always-on, DB backups)
+
+## Monetization
+
+The product catalogue, prices, USDT flow, credential ladder and staff operations are documented in [Monetization](docs/MONETIZATION.md). Prices are defined once in `src/shared/pricing.ts`.
 
 ## Documentation
 

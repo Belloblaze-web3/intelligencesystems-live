@@ -50,27 +50,33 @@ Email verification tokens last 24 hours, reset tokens one hour, and invites 72 h
 
 ## Module layout and shared contracts
 
-| Location                                                            | Responsibility                                              |
-| ------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `src/server/app.ts`                                                 | Plugins, routes, error handling, health, static/SPA serving |
-| `src/server/config.ts`                                              | Environment schema and production guards                    |
-| `src/server/index.ts`                                               | Startup, migrations, bootstrap, graceful shutdown           |
-| `src/server/modules/auth.ts`, `me.ts`                               | Accounts, authentication, profile, data rights              |
-| `src/server/modules/catalog.ts`                                     | Public catalog, program trees, verification, issuer         |
-| `src/server/modules/learning.ts`, `quizzes.ts`                      | Enrolment, progress, projects, feedback, assessments        |
-| `src/server/modules/internships.ts`                                 | Public application intake                                   |
-| `src/server/modules/admin.ts`                                       | Staff operations, review, exports, audit                    |
-| `src/server/modules/admin-content.ts`                               | Content CRUD, quiz replacement, import/export               |
-| `src/server/modules/badges.ts`, `certificates.ts`, `credentials.ts` | Awards, eligibility, PDF/JWS credentials                    |
-| `src/server/modules/payments.ts`                                    | Checkout, orders, Stripe webhook                            |
-| `src/server/modules/users.ts`, `test.ts`                            | User lookup; non-production test hooks                      |
-| `src/server/security/*`                                             | Session middleware, guards, email tokens                    |
-| `src/server/mail/*`, `notify.ts`, `audit.ts`                        | Mail delivery, templates, audit/xAPI writes                 |
-| `src/server/db/*`                                                   | Pool/transactions and checksum-tracked migrations           |
-| `src/server/content/*`                                              | YAML import/seed, export, SVG badge generation              |
-| `src/shared/api.ts`                                                 | Request schemas and response DTO contracts                  |
-| `src/shared/content.ts`, `constants.ts`, `validation.ts`            | Content schema, enumerations, shared validation             |
-| `web/src/pages/*`                                                   | Public, auth, learner, admin UI                             |
+| Location                                                            | Responsibility                                               |
+| ------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `src/server/app.ts`                                                 | Plugins, routes, error handling, health, static/SPA serving  |
+| `src/server/config.ts`                                              | Environment schema and production guards                     |
+| `src/server/index.ts`                                               | Startup, migrations, bootstrap, graceful shutdown            |
+| `src/server/modules/auth.ts`, `me.ts`                               | Accounts, authentication, profile, data rights               |
+| `src/server/modules/catalog.ts`                                     | Public catalog, program trees, verification, issuer          |
+| `src/server/modules/learning.ts`, `quizzes.ts`                      | Enrolment, progress, projects, feedback, assessments         |
+| `src/server/modules/internships.ts`                                 | Public application intake                                    |
+| `src/server/modules/admin.ts`                                       | Staff operations, review, exports, audit                     |
+| `src/server/modules/admin-content.ts`                               | Content CRUD, quiz replacement, import/export                |
+| `src/server/modules/badges.ts`, `certificates.ts`, `credentials.ts` | Awards, eligibility, PDF/JWS credentials                     |
+| `src/server/modules/payments.ts`                                    | Program checkout, orders, Stripe webhook                     |
+| `src/server/modules/commerce.ts`, `billing.ts`                      | Pro/cohort/expert checkout, subscriptions, refunds, revenue  |
+| `src/server/modules/cohorts.ts`, `employers.ts`                     | Mentor-led cohorts, employer workspace, placements, invoices |
+| `src/server/modules/usdt.ts`                                        | USDT payment requests and staff confirmation                 |
+| `src/server/modules/mfa.ts`, `lib/totp.ts`                          | Staff TOTP MFA with recovery codes                           |
+| `src/server/modules/coach.ts`, `seo.ts`, `lib/analytics.ts`         | AI coach, per-route SEO/sitemap, analytics funnel            |
+| `src/shared/pricing.ts`                                             | Single source of prices, limits and USDT conversion          |
+| `src/server/modules/users.ts`, `test.ts`                            | User lookup; non-production test hooks                       |
+| `src/server/security/*`                                             | Session middleware, guards, email tokens                     |
+| `src/server/mail/*`, `notify.ts`, `audit.ts`                        | Mail delivery, templates, audit/xAPI writes                  |
+| `src/server/db/*`                                                   | Pool/transactions and checksum-tracked migrations            |
+| `src/server/content/*`                                              | YAML import/seed, export, SVG badge generation               |
+| `src/shared/api.ts`                                                 | Request schemas and response DTO contracts                   |
+| `src/shared/content.ts`, `constants.ts`, `validation.ts`            | Content schema, enumerations, shared validation              |
+| `web/src/pages/*`                                                   | Public, auth, learner, admin UI                              |
 
 ## Data model
 

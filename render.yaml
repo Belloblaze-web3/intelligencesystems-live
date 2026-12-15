@@ -38,6 +38,24 @@ services:
         sync: false
       - key: BOOTSTRAP_OWNER_PASSWORD
         sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_PRO_MONTHLY
+        sync: false
+      - key: STRIPE_PRICE_PRO_ANNUAL
+        sync: false
+      - key: USDT_WALLET_ADDRESS
+        sync: false
+      - key: USDT_NGN_RATE
+        sync: false
+      - key: REQUIRE_STAFF_MFA
+        sync: false
+      - key: AI_COACH_API_URL
+        sync: false
+      - key: AI_COACH_API_KEY
+        sync: false
 
 databases:
   - name: academy-db

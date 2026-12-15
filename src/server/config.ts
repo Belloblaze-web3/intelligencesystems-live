@@ -14,6 +14,8 @@ const envSchema = z
     PORT: z.coerce.number().int().min(1).max(65535).default(3000),
     HOST: z.string().default('0.0.0.0'),
     APP_ORIGIN: z.string().url().default('http://localhost:5173'),
+    /** Public canonical domain for sitemap/canonical tags (defaults to APP_ORIGIN). Use your custom domain. */
+    SEO_CANONICAL_ORIGIN: z.string().url().optional(),
     DATABASE_URL: z.string().optional(),
     PG_SSL_MODE: z.enum(['disable', 'require', 'verify-full']).optional(),
     PG_POOL_MAX: z.coerce.number().int().min(1).max(50).default(10),
@@ -33,6 +35,33 @@ const envSchema = z
     SMTP_PASS: z.string().optional(),
     STRIPE_SECRET_KEY: z.string().optional(),
     STRIPE_WEBHOOK_SECRET: z.string().optional(),
+    /** Optional Stripe Price IDs; when absent checkout uses inline prices from src/shared/pricing.ts. */
+    STRIPE_PRICE_PRO_MONTHLY: z.string().optional(),
+    STRIPE_PRICE_PRO_ANNUAL: z.string().optional(),
+    /** Stripe Tax (requires activating Stripe Tax in the dashboard first). Off by default. */
+    STRIPE_TAX_ENABLED: bool(false),
+    STRIPE_PORTAL_CONFIGURATION_ID: z.string().optional(),
+    /** Employer placement fees are off until tax/legal review is complete. */
+    EMPLOYER_FEES_ENABLED: bool(false),
+    EMPLOYER_PLACEMENT_FEE_CENTS: z.coerce.number().int().min(0).max(10_000_000).default(50_000),
+    /**
+     * USDT (stablecoin) payments for premium credentials. Enabled when USDT_WALLET_ADDRESS is set.
+     * Payments are confirmed by an admin after checking the transaction on a block explorer.
+     */
+    USDT_WALLET_ADDRESS: z.string().min(20).max(120).optional(),
+    USDT_NETWORK: z.enum(['TRC20', 'BEP20']).default('TRC20'),
+    /** Naira per 1 USDT, used to quote the exact amount to send. Review weekly. */
+    USDT_NGN_RATE: z.coerce.number().positive().max(100_000).default(1550),
+    /** Optional block-explorer link prefix shown to admins/learners for checking a transaction. */
+    USDT_EXPLORER_TX_URL: z.string().url().optional(),
+    /** OpenAI-compatible chat-completions endpoint for the Pro study coach; disabled when unset. */
+    AI_COACH_API_URL: z.string().url().optional(),
+    AI_COACH_API_KEY: z.string().optional(),
+    AI_COACH_MODEL: z.string().default('gpt-4.1-mini'),
+    AI_COACH_MAX_OUTPUT_TOKENS: z.coerce.number().int().min(100).max(2000).default(400),
+    /** Block staff/admin API access until the account has enrolled in MFA. Enable after enrolling the owner. */
+    REQUIRE_STAFF_MFA: bool(false),
+    ANALYTICS_RETENTION_DAYS: z.coerce.number().int().min(30).max(3650).default(400),
     CREDENTIAL_SIGNING_JWK: z.string().optional(),
     RATE_LIMIT_DISABLED: bool(false),
     ENABLE_REGISTRATIONS: bool(true),
@@ -118,6 +147,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env) {
     port: env.PORT,
     host: env.HOST,
     appOrigin: env.APP_ORIGIN.replace(/\/$/, ''),
+    seoOrigin: (env.SEO_CANONICAL_ORIGIN ?? env.APP_ORIGIN).replace(/\/$/, ''),
     appHost: (() => {
       try {
         return new URL(env.APP_ORIGIN).host;
@@ -150,7 +180,33 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env) {
       secretKey: env.STRIPE_SECRET_KEY,
       webhookSecret: env.STRIPE_WEBHOOK_SECRET,
       enabled: Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET),
+      priceIds: {
+        pro_monthly: env.STRIPE_PRICE_PRO_MONTHLY,
+        pro_annual: env.STRIPE_PRICE_PRO_ANNUAL,
+      } as Partial<Record<'pro_monthly' | 'pro_annual', string>>,
+      taxEnabled: env.STRIPE_TAX_ENABLED,
+      portalConfigurationId: env.STRIPE_PORTAL_CONFIGURATION_ID,
     },
+    employer: {
+      feesEnabled: env.EMPLOYER_FEES_ENABLED,
+      placementFeeCents: env.EMPLOYER_PLACEMENT_FEE_CENTS,
+    },
+    usdt: {
+      enabled: Boolean(env.USDT_WALLET_ADDRESS),
+      walletAddress: env.USDT_WALLET_ADDRESS ?? '',
+      network: env.USDT_NETWORK,
+      rate: env.USDT_NGN_RATE,
+      explorerTxUrl: env.USDT_EXPLORER_TX_URL,
+    },
+    coach: {
+      enabled: Boolean(env.AI_COACH_API_URL && env.AI_COACH_API_KEY),
+      apiUrl: env.AI_COACH_API_URL,
+      apiKey: env.AI_COACH_API_KEY,
+      model: env.AI_COACH_MODEL,
+      maxOutputTokens: env.AI_COACH_MAX_OUTPUT_TOKENS,
+    },
+    requireStaffMfa: env.REQUIRE_STAFF_MFA,
+    analyticsRetentionDays: env.ANALYTICS_RETENTION_DAYS,
     credentialSigningJwk: env.CREDENTIAL_SIGNING_JWK,
     seedOnBoot: env.SEED_ON_BOOT,
     rateLimitDisabled: env.RATE_LIMIT_DISABLED,

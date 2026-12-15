@@ -166,6 +166,73 @@ export function badgeEarned(name: string, badge: string, description: string): E
   );
 }
 
+export function refundIssued(name: string, amount: string, link: string): EmailContent {
+  return finish(
+    'Your refund has been processed — Intelligence Systems Academy',
+    `Hello ${name},\n\nA refund of ${amount} has been processed for your account. Refunds usually reach your card within 5–10 business days, depending on your bank.\n\nQuestions? Reply to this email.`,
+    layout(
+      'Refund processed',
+      `${para(`Hello ${name},`)}${para(`We have processed a refund of ${amount}. Refunds usually reach your card within 5–10 business days, depending on your bank. Any paid course access associated with a full refund has been closed; certificates you already earned remain valid records of your learning.`)}${button('View your account', link)}${para('If anything looks wrong, reply to this email and a human will help.')}${signoff}`,
+    ),
+  );
+}
+
+export function proWelcome(name: string, link: string): EmailContent {
+  return finish(
+    'Pro is active — Intelligence Systems Academy',
+    `Hello ${name},\n\nPro is active on your account: priority capstone review and the AI study coach are unlocked. Manage your plan any time from your account.\n\n${link}`,
+    layout(
+      'Pro is active',
+      `${para(`Welcome to Pro, ${name}.`)}${para('Your capstone reviews move to the priority queue (target two business days) and the AI study coach is unlocked with a 100-message daily limit. Courses and credentials stay free — Pro only adds convenience.')}${button('Manage your plan', link)}${signoff}`,
+    ),
+  );
+}
+
+export function cohortEnrolled(name: string, cohort: string, starts: string, link: string): EmailContent {
+  return finish(
+    `You are enrolled: ${cohort} — Intelligence Systems Academy`,
+    `Hello ${name},\n\nYou are enrolled in ${cohort}, starting ${starts}. Your mentor will be in touch before the kickoff.\n\n${link}`,
+    layout(
+      'Your cohort seat is confirmed',
+      `${para(`You are enrolled in ${cohort}, starting ${starts}.`)}${para('Your mentor will contact you before kickoff with the schedule and the first week’s materials. The self-paced curriculum stays available alongside the cohort.')}${button('Open your cohort', link)}${signoff}`,
+    ),
+  );
+}
+
+export function internshipOffer(name: string, role: string, stipend: string, link: string): EmailContent {
+  return finish(
+    `An offer for ${role} — Intelligence Systems Academy`,
+    `Hello ${name},\n\nA partner has sent you an offer for ${role}. Stipend: ${stipend}. Review it from your dashboard; learners never pay to accept an internship.\n\n${link}`,
+    layout(
+      'You have an internship offer',
+      `${para(`Hello ${name},`)}${para(`A partner employer has sent you an offer for ${role}. Stipend: ${stipend}.`)}${para('Learners never pay to apply for or accept an internship. If you accept, the academy will confirm the placement and your mentor with you before the start date.')}${button('Review your offers', link)}${signoff}`,
+    ),
+  );
+}
+
+export function partnerApproved(name: string, organization: string, link: string): EmailContent {
+  return finish(
+    `${organization} is approved — Intelligence Systems Academy`,
+    `Hello ${name},\n\n${organization} has been approved as an academy partner. You can now post roles, review applications shared by candidates, and manage your team.\n\n${link}`,
+    layout(
+      'Your organisation is approved',
+      `${para(`Hello ${name},`)}${para(`${organization} has been approved as an academy partner. You can now post internship roles and review applications from candidates who have consented to share them with your organisation. Candidates are never charged by you or by us.`)}${button('Open the partner workspace', link)}${signoff}`,
+    ),
+  );
+}
+
+export function adminAlert(subject: string, message: string, link?: string): EmailContent {
+  return finish(
+    `${subject} — academy operations`,
+    `${message}${link ? `\n\n${link}` : ''}`,
+    layout(
+      subject,
+      `${para(message)}${link ? button('Open staff workspace', link) : ''}${signoff}`,
+      'Operational alert from the Intelligence Systems Academy.',
+    ),
+  );
+}
+
 export function toMailMessage(to: string, content: EmailContent, appUrl: string): MailMessage {
   return {
     to,

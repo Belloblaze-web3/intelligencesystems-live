@@ -8,9 +8,11 @@ import {
   type IssuerDto,
   type ProgramDetailDto,
   type ProgramSummaryDto,
+  type LearningDto,
   type VerificationDto,
 } from '@shared/api';
-import { PROGRAM_CATEGORIES, LEVEL_LABELS, type LevelKey } from '@shared/constants';
+import { CERTIFICATE_KIND_LABELS, PROGRAM_CATEGORIES, LEVEL_LABELS, type LevelKey } from '@shared/constants';
+import { CertificatePreview, CredentialTiers } from './Monetization';
 import { api } from '../api/client';
 import { useSession, useToast } from '../contexts';
 import { cover, price, date, titleCase } from '../lib/format';
@@ -319,29 +321,12 @@ export function Home() {
             </Link>
           </div>
           <div className="credential-preview">
-            <div className="mini-certificate">
-              <div className="certificate-brand">INTELLIGENCE SYSTEMS</div>
-              <span className="certificate-star" aria-hidden="true">
-                ✦
-              </span>
-              <small>CERTIFICATE OF ACHIEVEMENT</small>
-              <strong>
-                Your work.
-                <br />
-                Recognised.
-              </strong>
-              <div className="certificate-rule" />
-              <div className="certificate-foot">
-                <span>
-                  Publicly verifiable
-                  <br />
-                  Open Badges-shaped
-                </span>
-                <span className="mini-qr" aria-hidden="true">
-                  ⌗
-                </span>
-              </div>
-            </div>
+            <CertificatePreview
+              kind="expert"
+              title="Artificial Intelligence"
+              name="Your name"
+              serial="ISA-E-2026-EXAMPLE01"
+            />
             <div className="credential-chip chip-top">
               <span aria-hidden="true">✓</span> Signed credentials
             </div>
@@ -369,6 +354,25 @@ export function Home() {
             <p>Download your certificate, share its verification link and inspect issuer details.</p>
           </div>
         </div>
+      </section>
+
+      <section className="section-shell tiers-section">
+        <div className="section-heading">
+          <div>
+            <Eyebrow>Four ways to be recognised</Eyebrow>
+            <h2>
+              Your progress, <em>credentialled.</em>
+            </h2>
+            <p className="page-description">
+              Badges for milestones, certificates of completion for programs, associate certificates for level
+              exams and the premium Expert Certificate for standout learners.
+            </p>
+          </div>
+          <Link className="text-link" to="/credentials">
+            Explore credentials <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <CredentialTiers />
       </section>
       <section className="internship-banner section-shell">
         <div>
@@ -760,6 +764,7 @@ export function ProgramDetail() {
           <p className="credential-note">
             {program.priceCents === 0 ? 'Free' : price(program)} · Academy-issued certificate
           </p>
+          {enrolled && session.user && <ProgramExpertCta slug={slug} />}
           {firstPreview && !session.user && (
             <p className="small-note">
               Prefer to look first? You can also{' '}
@@ -971,6 +976,35 @@ export function ProgramDetail() {
     </div>
   );
 }
+
+function ProgramExpertCta({ slug }: { slug: string }) {
+  const learning = useQuery({ queryKey: ['learning'], queryFn: () => api<LearningDto>('/me/learning') });
+  const course = learning.data?.courses.find((entry) => entry.program.slug === slug);
+  if (!course) return null;
+  if (course.expertCertificate) {
+    return (
+      <p className="small-note">
+        <Pill tone="expert">Expert certificate earned</Pill>{' '}
+        <Link to="/dashboard?tab=credentials">Download it from your dashboard →</Link>
+      </p>
+    );
+  }
+  if (course.certificate) {
+    return (
+      <p className="small-note">
+        You have the certificate of completion.{' '}
+        <Link to="/credentials#expert">Upgrade to the Expert Certificate →</Link>
+      </p>
+    );
+  }
+  return (
+    <p className="small-note">
+      Earn the certificate of completion to unlock the Expert Certificate.{' '}
+      <Link to="/credentials">Learn about credentials →</Link>
+    </p>
+  );
+}
+
 export function Internships() {
   const query = useQuery({
     queryKey: ['internships'],
@@ -1314,7 +1348,7 @@ export function Verify() {
                     </div>
                     <div>
                       <dt>Type</dt>
-                      <dd>{query.data.kind ? `${titleCase(query.data.kind)} certificate` : '—'}</dd>
+                      <dd>{query.data.kind ? CERTIFICATE_KIND_LABELS[query.data.kind] : '—'}</dd>
                     </div>
                     <div>
                       <dt>Issued</dt>
@@ -1424,8 +1458,16 @@ export function StaticPage({ page }: { page: 'terms' | 'privacy' | 'accessibilit
           'Sharing an application does not create an employment offer or guarantee an internship. Information submitted to the board is used for recruitment review.',
         ],
         [
+          'Payments, memberships and refunds',
+          'Free programs do not need a card. Paid programs, mentor-led cohorts, Pro membership, the Expert Certificate and the internship credential pack are sold at the prices shown on the pricing page, in US dollars or, for USDT payments, in Nigerian naira at the rate quoted at checkout. USDT payments are confirmed by the academy team after checking the transaction on the block explorer. Refunds follow the refund policy.',
+        ],
+        [
+          'Expert certificates and internships',
+          'The Expert Certificate is unlocked after the free certificate of completion. Internship certificates and letters of recommendation are issued after the internship is completed and the credential pack has been paid for. These are academy training records and are not accredited qualifications or employment guarantees.',
+        ],
+        [
           'Changes and questions',
-          'We may update policies as the academy develops. Questions can be sent to internships@intelligencesystems.in.',
+          'We may update policies as the academy develops. Questions can be sent to internships@intelligencesystems.in. See the refund policy and pricing page for current terms.',
         ],
       ],
     },
@@ -1449,6 +1491,10 @@ export function StaticPage({ page }: { page: 'terms' | 'privacy' | 'accessibilit
         [
           'Retention and deletion',
           'Some non-personal records are retained for service integrity, including credential revocation identifiers. Delete your account from the dashboard or contact the academy team for assistance.',
+        ],
+        [
+          'Payments and USDT',
+          'Card payments are processed by Stripe, which receives your payment details; we never see your full card number. USDT payments record only the public wallet address shown at checkout and the transaction hash you submit. We do not collect or store wallet private keys or seed phrases, and we will never ask for them.',
         ],
       ],
     },
@@ -1493,6 +1539,10 @@ export function StaticPage({ page }: { page: 'terms' | 'privacy' | 'accessibilit
           'Verify the current status using its public serial. Revoked credentials show as revoked. Renewal requires the academy team to review eligibility and may require re-assessment.',
         ],
         [
+          'Credential tiers',
+          'Badges mark milestones. Certificates of completion are issued when a program is completed. Associate certificates are issued for completed level exams, and the Expert Certificate is the premium upgrade for holders of a certificate of completion. Internship certificates and letters of recommendation are issued after the internship and payment of the credential pack.',
+        ],
+        [
           'Open and portable',
           'Credentials are Open Badges 3.0-shaped JSON-LD documents with Ed25519 signatures and public issuer information. Sharing a verification link does not expose private account data.',
         ],
@@ -1505,8 +1555,9 @@ export function StaticPage({ page }: { page: 'terms' | 'privacy' | 'accessibilit
       <div className="legal-layout">
         <aside>
           <span aria-hidden="true">✦</span>
-          <p>Effective 1 December 2026</p>
+          <p>Effective 16 December 2026</p>
           <Link to="/programs">Explore the curriculum →</Link>
+          <Link to="/refunds">Refund policy →</Link>
           <Link to="/accessibility">Accessibility commitment →</Link>
         </aside>
         <article className="legal-content">
