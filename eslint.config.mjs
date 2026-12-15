@@ -49,4 +49,9 @@ export default tseslint.config(
     files: ['**/*.config.{ts,mjs,js}', 'e2e/**/*.ts'],
     languageOptions: { globals: { ...globals.node } },
   },
+  {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node } },
+    rules: { 'no-console': 'off', 'no-empty': ['error', { allowEmptyCatch: true }] },
+  },
 );

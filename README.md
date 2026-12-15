@@ -26,49 +26,49 @@ Intelligence Systems Academy is a full learning platform, not a course brochure.
 
 All progress, enrolments, assessments and credentials live on the server and are enforced by the API — nothing important is trusted from the browser. Staff manage everything through a built-in admin area: program and lesson editor, users and roles, internship applications, badges, audit log, email outbox and certificate revocation.
 
-| | |
-| --- | --- |
-| **Programs** | 10 (AI, ML, Generative AI, Data Science, Data Engineering & SQL, Python, Web, Cloud & DevOps, Cybersecurity, Digital Marketing) |
-| **Curriculum** | 90 modules, 280 lessons, 90 module quizzes, 30 level exams, 10 capstones |
+|                 |                                                                                                                                                 |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Programs**    | 10 (AI, ML, Generative AI, Data Science, Data Engineering & SQL, Python, Web, Cloud & DevOps, Cybersecurity, Digital Marketing)                 |
+| **Curriculum**  | 90 modules, 280 lessons, 90 module quizzes, 30 level exams, 10 capstones                                                                        |
 | **Credentials** | Module, level, program and skill badges · Level & professional certificate PDFs · Ed25519-signed JWS · QR public verification · 2-year validity |
-| **Accounts** | Email verification, password reset, consent records, invitations, login lockout, session revocation |
-| **Internships** | Public listings, applications, staff review workflow, notes, CSV export |
-| **Payments** | Stripe Checkout + signed webhooks (free programs by default) |
+| **Accounts**    | Email verification, password reset, consent records, invitations, login lockout, session revocation                                             |
+| **Internships** | Public listings, applications, staff review workflow, notes, CSV export                                                                         |
+| **Payments**    | Stripe Checkout + signed webhooks (free programs by default)                                                                                    |
 
 ## Screenshots
 
-| Home | Catalog |
-| --- | --- |
+| Home                                             | Catalog                                                   |
+| ------------------------------------------------ | --------------------------------------------------------- |
 | ![Home page](docs/screenshots/home-desktop.webp) | ![Program catalog](docs/screenshots/catalog-desktop.webp) |
 
-| Learner dashboard | Lesson player |
-| --- | --- |
+| Learner dashboard                                                                    | Lesson player                                                                      |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
 | ![Learner dashboard with progress](docs/screenshots/dashboard-enrolled-desktop.webp) | ![Lesson with sticky next-lesson navigation](docs/screenshots/lesson-desktop.webp) |
 
-| New learner welcome state | Program page |
-| --- | --- |
+| New learner welcome state                                                   | Program page                                                         |
+| --------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | ![Welcoming empty dashboard](docs/screenshots/dashboard-empty-desktop.webp) | ![Program overview](docs/screenshots/program-anonymous-desktop.webp) |
 
-| Mobile home | Mobile lesson |
-| --- | --- |
+| Mobile home                                                                      | Mobile lesson                                                                   |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | <img src="docs/screenshots/home-mobile.webp" width="300" alt="Mobile home page"> | <img src="docs/screenshots/lesson-mobile.webp" width="300" alt="Mobile lesson"> |
 
 ## Curriculum
 
 Every program has three levels with three modules each. Each module contains a set of lessons with learning objectives, reading material, resources and a quiz; each level ends with an exam; each program ends with a capstone project.
 
-| # | Program | Slug | Level | Key outcomes |
-| --- | --- | --- | --- | --- |
-| 1 | Artificial Intelligence | `artificial-intelligence` | Beginner → Expert | AI concepts, search and reasoning, ML pipelines, responsible and production AI |
-| 2 | Machine Learning | `machine-learning` | Beginner → Expert | Supervised/unsupervised learning, model evaluation, deployment and monitoring |
-| 3 | Generative AI & LLMs | `generative-ai-llm` | Beginner → Expert | Prompting, embeddings and RAG, fine-tuning, agents and LLM safety |
-| 4 | Data Science & Analytics | `data-science-analytics` | Beginner → Expert | Statistics, exploratory analysis, visualization and communicating insight |
-| 5 | Data Engineering & SQL | `data-engineering-sql` | Beginner → Expert | SQL, data modeling, ETL/ELT pipelines and warehouse design |
-| 6 | Python Programming | `python-programming` | Beginner → Expert | Language fundamentals, data structures, OOP, tooling and testing |
-| 7 | Web Development | `web-development` | Beginner → Expert | HTML/CSS/JS, React, APIs, accessibility and deployment |
-| 8 | Cloud & DevOps | `cloud-devops` | Beginner → Expert | Linux, containers, CI/CD, IaC, observability and reliability |
-| 9 | Cybersecurity Foundations | `cybersecurity-foundations` | Beginner → Expert | Threats, network security, application security, incident response |
-| 10 | Digital Marketing & Growth | `digital-marketing-growth` | Beginner → Expert | Strategy, SEO/content, analytics, paid channels and growth experiments |
+| #   | Program                    | Slug                        | Level             | Key outcomes                                                                   |
+| --- | -------------------------- | --------------------------- | ----------------- | ------------------------------------------------------------------------------ |
+| 1   | Artificial Intelligence    | `artificial-intelligence`   | Beginner → Expert | AI concepts, search and reasoning, ML pipelines, responsible and production AI |
+| 2   | Machine Learning           | `machine-learning`          | Beginner → Expert | Supervised/unsupervised learning, model evaluation, deployment and monitoring  |
+| 3   | Generative AI & LLMs       | `generative-ai-llm`         | Beginner → Expert | Prompting, embeddings and RAG, fine-tuning, agents and LLM safety              |
+| 4   | Data Science & Analytics   | `data-science-analytics`    | Beginner → Expert | Statistics, exploratory analysis, visualization and communicating insight      |
+| 5   | Data Engineering & SQL     | `data-engineering-sql`      | Beginner → Expert | SQL, data modeling, ETL/ELT pipelines and warehouse design                     |
+| 6   | Python Programming         | `python-programming`        | Beginner → Expert | Language fundamentals, data structures, OOP, tooling and testing               |
+| 7   | Web Development            | `web-development`           | Beginner → Expert | HTML/CSS/JS, React, APIs, accessibility and deployment                         |
+| 8   | Cloud & DevOps             | `cloud-devops`              | Beginner → Expert | Linux, containers, CI/CD, IaC, observability and reliability                   |
+| 9   | Cybersecurity Foundations  | `cybersecurity-foundations` | Beginner → Expert | Threats, network security, application security, incident response             |
+| 10  | Digital Marketing & Growth | `digital-marketing-growth`  | Beginner → Expert | Strategy, SEO/content, analytics, paid channels and growth experiments         |
 
 Lessons are authored as structured YAML in [`content/programs`](content/programs) and imported with review status `draft`; staff review and publish them in the admin editor (see [Content authoring](docs/CONTENT.md)).
 
@@ -111,17 +111,17 @@ The server serves the built SPA and the API from one container (`Dockerfile`). M
 
 ## Technology stack
 
-| Layer | Implementation |
-| --- | --- |
-| Runtime / language | Node.js 22, TypeScript 5.9 (strict) |
-| API | Fastify 5, Zod, `@fastify/helmet`, `@fastify/rate-limit`, `@fastify/cookie` |
-| Client | React 19, React Router 7, Vite 7, TanStack Query, React Hook Form |
-| Database | PostgreSQL 16, SQL migrations, `pg` connection pool |
-| Auth | scrypt passwords, opaque cookie sessions, CSRF tokens |
-| Credentials | `jose` (Ed25519/EdDSA), PDFKit, QR codes |
-| Email / payments | Durable outbox; console, memory, Resend, SMTP; Stripe |
-| Testing / QA | Vitest, Playwright + axe-core, ESLint, Prettier, custom security probes |
-| Deployment / CI | Render, Docker, GitHub Actions |
+| Layer              | Implementation                                                              |
+| ------------------ | --------------------------------------------------------------------------- |
+| Runtime / language | Node.js 22, TypeScript 5.9 (strict)                                         |
+| API                | Fastify 5, Zod, `@fastify/helmet`, `@fastify/rate-limit`, `@fastify/cookie` |
+| Client             | React 19, React Router 7, Vite 7, TanStack Query, React Hook Form           |
+| Database           | PostgreSQL 16, SQL migrations, `pg` connection pool                         |
+| Auth               | scrypt passwords, opaque cookie sessions, CSRF tokens                       |
+| Credentials        | `jose` (Ed25519/EdDSA), PDFKit, QR codes                                    |
+| Email / payments   | Durable outbox; console, memory, Resend, SMTP; Stripe                       |
+| Testing / QA       | Vitest, Playwright + axe-core, ESLint, Prettier, custom security probes     |
+| Deployment / CI    | Render, Docker, GitHub Actions                                              |
 
 ## Getting started
 
@@ -149,49 +149,49 @@ Open <http://localhost:5173>. The demo seed creates verified `learner@example.co
 
 Start from [`.env.example`](.env.example). Production requires:
 
-| Variable | Purpose |
-| --- | --- |
-| `NODE_ENV=production` | Enables production guards |
-| `DATABASE_URL` | PostgreSQL connection string |
-| `APP_ORIGIN` | Public HTTPS origin (Origin/CSRF checks, links in emails) |
-| `APP_SECRET` | ≥32 random characters (token hashing, sessions) |
-| `CREDENTIAL_SIGNING_JWK` | Ed25519 JWK for signing certificates |
-| `MAIL_DRIVER` / `RESEND_API_KEY` / `MAIL_FROM` | Transactional email |
-| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | Optional paid programs |
-| `TRUST_PROXY=true` | Behind Render's proxy |
-| `SEED_ON_BOOT=true` | Import curriculum into an empty database |
+| Variable                                       | Purpose                                                   |
+| ---------------------------------------------- | --------------------------------------------------------- |
+| `NODE_ENV=production`                          | Enables production guards                                 |
+| `DATABASE_URL`                                 | PostgreSQL connection string                              |
+| `APP_ORIGIN`                                   | Public HTTPS origin (Origin/CSRF checks, links in emails) |
+| `APP_SECRET`                                   | ≥32 random characters (token hashing, sessions)           |
+| `CREDENTIAL_SIGNING_JWK`                       | Ed25519 JWK for signing certificates                      |
+| `MAIL_DRIVER` / `RESEND_API_KEY` / `MAIL_FROM` | Transactional email                                       |
+| `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET`  | Optional paid programs                                    |
+| `TRUST_PROXY=true`                             | Behind Render's proxy                                     |
+| `SEED_ON_BOOT=true`                            | Import curriculum into an empty database                  |
 
 Generate secrets with `npm run gen:keys`. See [Operations](docs/OPERATIONS.md) for the full list and deployment procedures.
 
 ## Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | API (watch) + Vite dev server |
-| `npm run build` / `npm start` | Build web + server / run production server |
-| `npm run check` | Typecheck + lint + format check |
-| `npm test` | Vitest unit + integration (real PostgreSQL) |
-| `npm run test:coverage` | Coverage report |
-| `npm run test:e2e` | Playwright E2E (desktop + mobile) |
-| `npm run db:migrate` / `db:reset` / `db:seed` | Database lifecycle |
-| `npm run admin:create -- --email you@example.com` | Create/update a verified staff account |
-| `npm run content:validate` / `content:export` | Validate or export program YAML |
-| `npm run verify:prod` | HTTP smoke checks against a deployed URL |
-| `npm run badges:images` | Generate badge SVG assets |
+| Command                                           | Purpose                                     |
+| ------------------------------------------------- | ------------------------------------------- |
+| `npm run dev`                                     | API (watch) + Vite dev server               |
+| `npm run build` / `npm start`                     | Build web + server / run production server  |
+| `npm run check`                                   | Typecheck + lint + format check             |
+| `npm test`                                        | Vitest unit + integration (real PostgreSQL) |
+| `npm run test:coverage`                           | Coverage report                             |
+| `npm run test:e2e`                                | Playwright E2E (desktop + mobile)           |
+| `npm run db:migrate` / `db:reset` / `db:seed`     | Database lifecycle                          |
+| `npm run admin:create -- --email you@example.com` | Create/update a verified staff account      |
+| `npm run content:validate` / `content:export`     | Validate or export program YAML             |
+| `npm run verify:prod`                             | HTTP smoke checks against a deployed URL    |
+| `npm run badges:images`                           | Generate badge SVG assets                   |
 
 ## Testing and quality
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push and pull request:
 
-| Gate | What it covers |
-| --- | --- |
-| Lint / format / typecheck | ESLint, Prettier, `tsc` for server and client |
-| Vitest (88 tests) | Unit tests plus integration tests against a real PostgreSQL service |
-| Playwright (35 tests) | Registration → verification → enrolment → lessons → quizzes → dashboard → admin, axe-core scans, mobile project, bug-hunt and security regression specs |
-| Docker | Builds the production image and boots it against PostgreSQL |
+| Gate                       | What it covers                                                                                                                                                                                     |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lint / format / typecheck  | ESLint, Prettier, `tsc` for server and client                                                                                                                                                      |
+| Vitest (88 tests)          | Unit tests plus integration tests against a real PostgreSQL service                                                                                                                                |
+| Playwright (35 tests)      | Registration → verification → enrolment → lessons → quizzes → dashboard → admin, axe-core scans, mobile project, bug-hunt and security regression specs                                            |
+| Docker                     | Builds the production image and boots it against PostgreSQL                                                                                                                                        |
 | Security probe (44 checks) | Headers, TRACE/TRACK, path traversal, SQL injection, XSS, invalid JSON, oversized bodies, foreign Origin, CSRF, test hooks in prod, cookie flags, rate limiting, no stack traces, no wildcard CORS |
-| Route crawl | 120 routes × 4 personas (anonymous, learner, admin, mobile) — no 404 links, console errors or unnamed controls |
-| Dependency audit | `npm audit` reports 0 vulnerabilities (root and web) |
+| Route crawl                | 120 routes × 4 personas (anonymous, learner, admin, mobile) — no 404 links, console errors or unnamed controls                                                                                     |
+| Dependency audit           | `npm audit` reports 0 vulnerabilities (root and web)                                                                                                                                               |
 
 Scripts for the probes and crawl live in [`scripts/security`](scripts/security) (see [Testing](docs/TESTING.md)).
 

@@ -83,7 +83,7 @@ const doLogin = (creds) => async (page) => {
 
 await crawl('anonymous', null);
 await crawl('learner', null, doLogin(learner));
-await crawl('admin', null, async (page, ctx) => {
+await crawl('admin', null, async (page) => {
   await doLogin(admin)(page);
   await page.goto(BASE + '/programs/python-programming');
 });
