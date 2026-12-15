@@ -16,6 +16,8 @@ ENV NODE_ENV=production \
     HOST=0.0.0.0
 WORKDIR /app
 RUN groupadd --system app && useradd --system --gid app --no-create-home app
+# Writable scratch dir for development-only data (e.g. the generated dev signing key).
+RUN mkdir -p /app/tmp && chown app:app /app/tmp
 COPY --from=build --chown=app:app /app/package.json /app/package-lock.json ./
 COPY --from=build --chown=app:app /app/node_modules ./node_modules
 COPY --from=build --chown=app:app /app/dist ./dist
