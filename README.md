@@ -10,7 +10,7 @@
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)](https://react.dev/)
 [![Fastify](https://img.shields.io/badge/Fastify-5-000000?logo=fastify&logoColor=white)](https://fastify.dev/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Tests](https://img.shields.io/badge/tests-88%20Vitest%20%C2%B7%2035%20Playwright-6e40c9)](#testing-and-quality)
+[![Tests](https://img.shields.io/badge/tests-89%20Vitest%20%C2%B7%2035%20Playwright-6e40c9)](#testing-and-quality)
 [![Security audit](https://img.shields.io/badge/npm%20audit-0%20vulnerabilities-2ea44f)](SECURITY.md)
 [![License](https://img.shields.io/badge/license-Proprietary-blue)](LICENSE)
 
@@ -186,7 +186,7 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push a
 | Gate                       | What it covers                                                                                                                                                                                     |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Lint / format / typecheck  | ESLint, Prettier, `tsc` for server and client                                                                                                                                                      |
-| Vitest (88 tests)          | Unit tests plus integration tests against a real PostgreSQL service                                                                                                                                |
+| Vitest (89 tests)          | Unit tests plus integration tests against a real PostgreSQL service                                                                                                                                |
 | Playwright (35 tests)      | Registration → verification → enrolment → lessons → quizzes → dashboard → admin, axe-core scans, mobile project, bug-hunt and security regression specs                                            |
 | Docker                     | Builds the production image and boots it against PostgreSQL                                                                                                                                        |
 | Security probe (44 checks) | Headers, TRACE/TRACK, path traversal, SQL injection, XSS, invalid JSON, oversized bodies, foreign Origin, CSRF, test hooks in prod, cookie flags, rate limiting, no stack traces, no wildcard CORS |
