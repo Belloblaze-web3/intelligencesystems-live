@@ -71,13 +71,18 @@ for (const p of [
 // 4. SQL injection / XSS in query strings
 {
   const r = await req(`/api/v1/programs?q=${encodeURIComponent("' OR 1=1--")}`);
-  ok('SQLi q -> 200 empty or safe JSON', r.status === 200 && r.text.startsWith('{'), String(r.status));
+  // A 403 means an edge WAF (e.g. Cloudflare in front of Render) blocked the payload before the app saw it.
+  ok(
+    'SQLi q -> 200 safe JSON or blocked 403',
+    (r.status === 200 && r.text.startsWith('{')) || r.status === 403,
+    String(r.status),
+  );
   const x = await req(`/api/v1/programs?q=${encodeURIComponent('<script>alert(1)</script>')}`);
   ok('XSS q not reflected raw', !x.text.includes('<script>alert(1)</script>'));
   const cat = await req(`/api/v1/programs?category=${encodeURIComponent("x' OR '1'='1")}`);
   ok('SQLi category safe', cat.status === 200 && cat.text.startsWith('{'), String(cat.status));
   const bad = await req('/api/v1/programs/' + encodeURIComponent("' OR 1=1--"));
-  ok('SQLi slug -> 404 json', bad.status === 404, String(bad.status));
+  ok('SQLi slug -> 404 json or blocked 403', bad.status === 404 || bad.status === 403, String(bad.status));
 }
 // 5. Body handling
 {

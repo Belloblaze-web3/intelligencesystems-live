@@ -81,8 +81,21 @@ const envSchema = z
 
 export type AppConfig = ReturnType<typeof loadConfig>;
 
+/**
+ * Hosting dashboards (Render, Heroku, …) "unset" a variable by saving it as an empty string.
+ * Treat blank values as absent so clearing BOOTSTRAP_OWNER_EMAIL cannot crash boot validation.
+ */
+function withoutBlankValues(source: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const cleaned: NodeJS.ProcessEnv = {};
+  for (const [key, value] of Object.entries(source)) {
+    if (typeof value === 'string' && value.trim() === '') continue;
+    cleaned[key] = value;
+  }
+  return cleaned;
+}
+
 export function loadConfig(source: NodeJS.ProcessEnv = process.env) {
-  const parsed = envSchema.safeParse(source);
+  const parsed = envSchema.safeParse(withoutBlankValues(source));
   if (!parsed.success) {
     const details = parsed.error.issues
       .map((issue) => `${issue.path.join('.') || 'env'}: ${issue.message}`)

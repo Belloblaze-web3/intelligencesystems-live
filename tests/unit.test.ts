@@ -167,3 +167,23 @@ describe('safeNextPath', () => {
     }
   });
 });
+
+describe('loadConfig', () => {
+  it('treats empty-string variables as unset (Render clears vars by saving blank)', () => {
+    const config = loadConfig({
+      NODE_ENV: 'production',
+      APP_ORIGIN: 'https://academy.example.org',
+      APP_SECRET: 'x'.repeat(40),
+      DATABASE_URL: 'postgres://u:p@h/db',
+      BOOTSTRAP_OWNER_EMAIL: '',
+      BOOTSTRAP_OWNER_PASSWORD: '',
+      RESEND_API_KEY: '',
+      TRUST_PROXY: '',
+    } as NodeJS.ProcessEnv);
+    expect(config.bootstrapOwnerEmail).toBeUndefined();
+    expect(config.bootstrapOwnerPassword).toBeUndefined();
+    expect(config.mail.resendApiKey).toBeUndefined();
+    expect(config.trustProxy).toBe(true);
+    expect(config.appOrigin).toBe('https://academy.example.org');
+  });
+});
