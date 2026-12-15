@@ -118,6 +118,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: quality
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: isa
+          POSTGRES_PASSWORD: isa
+          POSTGRES_DB: isa_docker
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U isa" --health-interval 5s --health-timeout 5s --health-retries 20
     steps:
       - uses: actions/checkout@v4
       - name: Build image
@@ -125,12 +135,20 @@ jobs:
       - name: Smoke test container
         run: |
           docker rm -f isa >/dev/null 2>&1 || true
-          docker run -d --name isa -e NODE_ENV=development -e APP_SECRET=ci-only-secret-ci-only-secret-000 -p 3000:3000 isa:ci
+          docker run -d --name isa \
+            --add-host=host.docker.internal:host-gateway \
+            -e NODE_ENV=development \
+            -e APP_SECRET=ci-only-secret-ci-only-secret-000 \
+            -e DATABASE_URL=postgres://isa:isa@host.docker.internal:5432/isa_docker \
+            -e PG_SSL_MODE=disable \
+            -e APP_ORIGIN=http://localhost:3000 \
+            -p 3000:3000 isa:ci
           ok=0
           for i in $(seq 1 30); do
-            if curl -fsS http://localhost:3000/healthz >/dev/null; then ok=1; break; fi
+            if curl -fsS http://localhost:3000/readyz >/dev/null; then ok=1; break; fi
             sleep 2
           done
+          curl -fsS http://localhost:3000/healthz >/dev/null && curl -fsS http://localhost:3000/api/v1/meta >/dev/null
           docker logs isa | tail -30
           docker rm -f isa >/dev/null 2>&1 || true
-          if [ "$ok" != "1" ]; then echo "Container did not become healthy"; exit 1; fi
+          if [ "$ok" != "1" ]; then echo "Container did not become ready"; exit 1; fi

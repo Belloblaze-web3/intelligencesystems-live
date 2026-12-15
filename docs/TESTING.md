@@ -163,7 +163,7 @@ It uploads server/client build, migrations, content, and badge assets for three 
 
 **e2e** depends on quality. It provisions a fresh `isa_e2e` PostgreSQL service, rebuilds the app, installs Chromium with `npx playwright install --with-deps chromium`, and runs `npx playwright test`. Playwright starts `scripts/e2e-server.sh` itself. On failure the HTML report, traces, screenshots and videos are uploaded as the `playwright-report` artifact (7 days).
 
-**docker** depends on quality, builds `isa:ci`, and starts the container with `NODE_ENV=development` and a dummy CI app secret. Its smoke loop requests `/healthz` for up to 60 seconds, prints container logs, removes the container, and fails the job if it never became healthy. It does not configure PostgreSQL, so database readiness (`/readyz`) is checked only by local runs and `npm run verify:prod`.
+**docker** depends on quality, builds `isa:ci`, and starts it with `NODE_ENV=development`, a dummy CI app secret, and a disposable `isa_docker` PostgreSQL service reached through `host.docker.internal`. It polls `/readyz` for up to 60 seconds, checks `/healthz` and `/api/v1/meta`, prints container logs, removes the container, and fails the job if it never became ready.
 
 The delivery branch is `rebuild/professional-v2`; confirm the workflow ran on the actual PR before release. Render targets `main`, not that branch. No coverage percentage, penetration test, or browser-test pass should be inferred from an existing test suite alone.
 
