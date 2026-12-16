@@ -34,7 +34,7 @@ test.describe('bug hunt regressions', () => {
     await page.goto('/programs');
     await expect(page.getByText(/\b31\s+lessons/i).first()).toBeVisible();
     const text = await page.locator('main').innerText();
-    expect(text).not.toContain("310 lessons");
+    expect(text).not.toContain('310 lessons');
     expect(text).toMatch(/31\s*lessons/i);
   });
 

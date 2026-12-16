@@ -29,7 +29,7 @@ All progress, enrolments, assessments and credentials live on the server and are
 |                 |                                                                                                                                                 |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Programs**    | 10 (AI, ML, Generative AI, Data Science, Data Engineering & SQL, Python, Web, Cloud & DevOps, Cybersecurity, Digital Marketing)                 |
-| **Curriculum**  | 100 modules, 310 lessons, 100 module quizzes, 30 level exams, 10 capstones                                                                        |
+| **Curriculum**  | 100 modules, 310 lessons, 100 module quizzes, 30 level exams, 10 capstones                                                                      |
 | **Credentials** | Module, level, program and skill badges · Level & professional certificate PDFs · Ed25519-signed JWS · QR public verification · 2-year validity |
 | **Accounts**    | Email verification, password reset, consent records, invitations, login lockout, session revocation                                             |
 | **Internships** | Public listings, applications, staff review workflow, notes, CSV export                                                                         |
