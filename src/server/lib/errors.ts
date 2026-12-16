@@ -69,6 +69,10 @@ export function registerErrorHandler(app: FastifyInstance, options: { notFound?:
     ) {
       return sendError(reply, tooMany());
     }
+    if ((error as { code?: string }).code === '22P02') {
+      // Invalid text representation for a uuid/number path parameter.
+      return sendError(reply, badRequest('That identifier is not valid.'));
+    }
     if ((error as { code?: string }).code === 'FST_ERR_CTP_BODY_TOO_LARGE') {
       return sendError(reply, badRequest('Request body is too large.'));
     }

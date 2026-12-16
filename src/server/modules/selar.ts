@@ -83,7 +83,7 @@ const PRODUCT_SELECT = `SELECT ${PRODUCT_COLUMNS}
     WHERE b.product_id = sp.id AND b.revoked_at IS NULL
   ) bc ON true`;
 
-function toProductDto(row: ProductRow, unlocked: boolean): SelarProductDto {
+function toProductDto(row: ProductRow, unlocked: boolean, showBuyers = false): SelarProductDto {
   return {
     id: row.id,
     slug: row.slug,
@@ -111,7 +111,7 @@ function toProductDto(row: ProductRow, unlocked: boolean): SelarProductDto {
       lessons: Number(row.lesson_count),
     },
     unlocked,
-    buyerCount: Number(row.buyer_count),
+    buyerCount: showBuyers ? Number(row.buyer_count) : 0,
   };
 }
 
@@ -266,13 +266,16 @@ export async function selarRoutes(app: FastifyInstance): Promise<void> {
                 throw badRequest('This access code has expired.');
               if (code.redemptions >= code.max_redemptions)
                 throw badRequest('This access code has already been used.');
+              const redeemed = await client.query(
+                "INSERT INTO selar_redemptions (product_id, user_id, method, code_id) VALUES ($1,$2,'code',$3) ON CONFLICT (user_id, product_id) DO NOTHING RETURNING id",
+                [product.id, user.id, code.id],
+              );
+              if (!redeemed.rowCount)
+                // Another request for this account won the race: roll back so the code is not spent twice.
+                throw conflict('This product is already unlocked for your account.');
               await client.query('UPDATE selar_codes SET redemptions = redemptions + 1 WHERE id = $1', [
                 code.id,
               ]);
-              await client.query(
-                "INSERT INTO selar_redemptions (product_id, user_id, method, code_id) VALUES ($1,$2,'code',$3) ON CONFLICT (user_id, product_id) DO NOTHING",
-                [product.id, user.id, code.id],
-              );
             } else {
               const email = normalizeEmail(input.email!);
               if (email !== normalizeEmail(user.email ?? ''))
@@ -295,10 +298,11 @@ export async function selarRoutes(app: FastifyInstance): Promise<void> {
                 'UPDATE selar_buyers SET redeemed_user_id = $2, redeemed_at = COALESCE(redeemed_at, now()) WHERE id = $1',
                 [buyer.id, user.id],
               );
-              await client.query(
-                "INSERT INTO selar_redemptions (product_id, user_id, method, buyer_id) VALUES ($1,$2,'email',$3) ON CONFLICT (user_id, product_id) DO NOTHING",
+              const redeemed = await client.query(
+                "INSERT INTO selar_redemptions (product_id, user_id, method, buyer_id) VALUES ($1,$2,'email',$3) ON CONFLICT (user_id, product_id) DO NOTHING RETURNING id",
                 [product.id, user.id, buyer.id],
               );
+              if (!redeemed.rowCount) throw conflict('This product is already unlocked for your account.');
             }
             if (locked.program_id) {
               await client.query(
@@ -403,7 +407,7 @@ export async function adminSelarRoutes(app: FastifyInstance): Promise<void> {
     );
     return {
       items: rows.map((row) => ({
-        ...toProductDto(row, false),
+        ...toProductDto(row, false, true),
         downloadUrl: row.download_url,
         createdAt: isoRequired(row.created_at),
         updatedAt: isoRequired(row.updated_at),

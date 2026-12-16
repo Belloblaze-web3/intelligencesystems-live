@@ -348,3 +348,51 @@ describe('selar download products', () => {
     expect(overview.revenueKobo).toBe(250_000);
   });
 });
+
+describe('selar security regressions', () => {
+  it('hides buyer counts from public store responses', async () => {
+    const store = (await api(h, null, 'GET', '/api/v1/selar/store')).json() as { items: SelarProductDto[] };
+    expect(store.items.length).toBeGreaterThan(0);
+    for (const item of store.items) expect(item.buyerCount).toBe(0);
+    const detail = (await api(h, null, 'GET', `/api/v1/selar/products/${COURSE}`)).json() as SelarProductDto;
+    expect(detail.buyerCount).toBe(0);
+    expect(detail).not.toHaveProperty('downloadUrl');
+    const adminList = (await api(h, admin, 'GET', '/api/v1/admin/selar/products')).json() as {
+      items: AdminSelarProductDto[];
+    };
+    expect(adminList.items.some((item) => item.buyerCount > 0)).toBe(true);
+  });
+
+  it('answers invalid identifiers with 400, not 500', async () => {
+    const res = await api(h, admin, 'PATCH', '/api/v1/admin/selar/products/not-a-uuid', { title: 'x' });
+    expect(res.statusCode).toBe(400);
+    expect(res.body).not.toMatch(/stack|at Object/);
+  });
+
+  it('does not spend a code twice when the same account unlocks again', async () => {
+    const created = await api(h, admin, 'POST', `/api/v1/admin/selar/products/${courseProductId}/codes`, {
+      count: 1,
+      maxRedemptions: 1,
+    });
+    const code = (created.json() as { codes: string[] }).codes[0]!;
+    const learner = await registerVerified(h, 'twice@example.com');
+    const first = await unlock(learner, { productSlug: COURSE, code });
+    expect(first.statusCode, first.body).toBe(200);
+    const again = await unlock(learner, { productSlug: COURSE, code });
+    expect(again.statusCode, again.body).toBe(200);
+    expect((again.json() as SelarUnlockResultDto).alreadyUnlocked).toBe(true);
+    const codes = (
+      await api(h, admin, 'GET', `/api/v1/admin/selar/products/${courseProductId}/codes`)
+    ).json() as {
+      items: { label: string; maxRedemptions: number; redemptions: number }[];
+    };
+    const used = codes.items.filter((item) => item.maxRedemptions === 1 && item.redemptions > 0);
+    expect(used.every((item) => item.redemptions === 1)).toBe(true);
+  });
+
+  it('never reveals whether other people are buyers', async () => {
+    const learner = await registerVerified(h, 'nosy@example.com');
+    const other = await unlock(learner, { productSlug: COURSE, email: 'kit@example.com' });
+    expect(other.statusCode).toBe(403);
+  });
+});
