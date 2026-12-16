@@ -61,6 +61,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'machine-learning',
+    selarUrl: 'https://selar.co/9722995ha1',
     priceNaira: 7_500,
     wave: 2,
     hot: false,
@@ -68,6 +69,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'web-development',
+    selarUrl: 'https://selar.co/477xx7tg47',
     priceNaira: 6_500,
     wave: 2,
     hot: false,
@@ -75,6 +77,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'data-engineering-sql',
+    selarUrl: 'https://selar.co/74j9a1dvf5',
     priceNaira: 6_500,
     wave: 2,
     hot: false,
@@ -82,6 +85,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'cloud-devops',
+    selarUrl: 'https://selar.co/5t41y06736',
     priceNaira: 6_500,
     wave: 2,
     hot: false,
@@ -89,6 +93,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'digital-marketing-growth',
+    selarUrl: 'https://selar.co/899e5099f5',
     priceNaira: 2_500,
     wave: 2,
     hot: false,
