@@ -21,6 +21,8 @@ services:
         value: require
       - key: SEED_ON_BOOT
         value: 'true'
+      - key: CONTENT_SYNC_ON_BOOT
+        value: 'true'
       - key: APP_SECRET
         generateValue: true
       - key: DATABASE_URL
