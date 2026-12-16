@@ -4,6 +4,7 @@ import { Database } from './db/pool';
 import { migrate } from './db/migrate';
 import { hashPassword } from './lib/crypto';
 import { seedContent } from './content/seed';
+import { contentHash } from './content/hash';
 import { purgeOldAnalytics } from './lib/analytics';
 
 export async function start(): Promise<{ close: () => Promise<void> }> {
@@ -54,6 +55,36 @@ export async function start(): Promise<{ close: () => Promise<void> }> {
       log.info('SEED_ON_BOOT is set and no programs exist: importing content/');
       const seeded = await seedContent(db, { status: 'published', log: (message) => log.info(message) });
       log.info({ programs: seeded.programs, lessons: seeded.lessons }, 'Content import finished');
+    }
+  }
+
+  if (config.contentSyncOnBoot) {
+    try {
+      const hash = contentHash();
+      const row = await db.query<{ content_hash: string }>(
+        'SELECT content_hash FROM content_sync WHERE id = 1',
+      );
+      const programs = await db.count('SELECT count(*) FROM programs');
+      if (programs > 0 && row.rows[0]?.content_hash !== hash) {
+        log.info(
+          { changed: Boolean(row.rows[0]) },
+          'content/ changed: re-importing published programs (admin edits to lessons are overwritten; review flags are kept)',
+        );
+        const synced = await seedContent(db, {
+          status: 'published',
+          preserveReview: true,
+          log: (message) => log.info(message),
+        });
+        log.info({ programs: synced.programs, lessons: synced.lessons }, 'Content sync finished');
+      }
+      if (row.rows[0]?.content_hash !== hash) {
+        await db.query(
+          'INSERT INTO content_sync (id, content_hash, synced_at) VALUES (1,$1,now()) ON CONFLICT (id) DO UPDATE SET content_hash=EXCLUDED.content_hash, synced_at=now()',
+          [hash],
+        );
+      }
+    } catch (error) {
+      log.error({ err: error }, 'Content sync failed; the previous content stays in place');
     }
   }
 

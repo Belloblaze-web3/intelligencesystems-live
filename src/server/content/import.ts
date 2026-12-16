@@ -7,6 +7,8 @@ export interface ImportOptions {
   status?: ProgramStatus;
   /** Mark imported lessons as reviewed (default keeps them as drafts for expert review). */
   reviewed?: boolean;
+  /** Keep the review_status already stored for existing lessons (used by boot-time content sync). */
+  preserveReview?: boolean;
   createdBy?: string | null;
 }
 
@@ -73,9 +75,9 @@ export async function importProgram(db: Database, rawContent: unknown, options: 
           const lessonRow = await client.query<{ id: string }>(
             `INSERT INTO lessons (module_id, slug, title, kind, summary, content_md, video_url, duration_min, is_preview, sort_order, review_status)
              VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
-             ON CONFLICT (module_id, slug) DO UPDATE SET title=EXCLUDED.title, kind=EXCLUDED.kind, summary=EXCLUDED.summary, content_md=EXCLUDED.content_md, video_url=EXCLUDED.video_url, duration_min=EXCLUDED.duration_min, is_preview=EXCLUDED.is_preview, sort_order=EXCLUDED.sort_order, review_status=EXCLUDED.review_status
+             ON CONFLICT (module_id, slug) DO UPDATE SET title=EXCLUDED.title, kind=EXCLUDED.kind, summary=EXCLUDED.summary, content_md=EXCLUDED.content_md, video_url=EXCLUDED.video_url, duration_min=EXCLUDED.duration_min, is_preview=EXCLUDED.is_preview, sort_order=EXCLUDED.sort_order, review_status = CASE WHEN $12::boolean THEN lessons.review_status ELSE EXCLUDED.review_status END
              RETURNING id`,
-            [moduleId, lesson.slug, lesson.title, lesson.kind, lesson.summary, lesson.content_md, lesson.video_url ?? null, lesson.duration_min, lesson.is_preview ?? false, lessonIndex, reviewStatus],
+            [moduleId, lesson.slug, lesson.title, lesson.kind, lesson.summary, lesson.content_md, lesson.video_url ?? null, lesson.duration_min, lesson.is_preview ?? false, lessonIndex, reviewStatus, options.preserveReview ?? false],
           );
           const lessonId = lessonRow.rows[0]!.id;
           lessonIdsBySlug.set(lesson.slug, lessonId);

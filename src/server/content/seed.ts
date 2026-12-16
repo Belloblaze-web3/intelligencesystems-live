@@ -27,6 +27,8 @@ export interface SeedOptions {
   contentDir?: string;
   status?: ProgramStatus;
   reviewed?: boolean;
+  /** Keep existing lesson review status when re-importing (boot-time content sync). */
+  preserveReview?: boolean;
   log?: (message: string) => void;
 }
 
@@ -48,7 +50,7 @@ export async function seedContent(db: Database, options: SeedOptions = {}): Prom
   const files = existsSync(programsDir) ? readdirSync(programsDir).filter((file) => file.endsWith('.yaml')).sort() : [];
   for (const file of files) {
     const content = parse(readFileSync(path.join(programsDir, file), 'utf8'));
-    const imported = await importProgram(db, content, { status, reviewed: options.reviewed });
+    const imported = await importProgram(db, content, { status, reviewed: options.reviewed, preserveReview: options.preserveReview });
     result.programs += 1;
     result.lessons += imported.counts.lessons;
     log(`Imported ${imported.slug}: ${imported.counts.levels} levels, ${imported.counts.modules} modules, ${imported.counts.lessons} lessons, ${imported.counts.quizzes} quizzes, ${imported.counts.questions} questions, ${imported.counts.badges} badges`);

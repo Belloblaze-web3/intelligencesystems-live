@@ -68,6 +68,8 @@ const envSchema = z
     CONTENT_BETA_BANNER: bool(true),
     /** Import content/ programs on boot when the database has no programs yet (handy on Render, which has no shell on free). */
     SEED_ON_BOOT: bool(false),
+    /** Re-import content/ when its hash changes (production has no shell to run db:seed). */
+    CONTENT_SYNC_ON_BOOT: bool(false),
     WEB_DIST_DIR: z.string().default('web/dist'),
     MIGRATIONS_DIR: z.string().default('migrations'),
     /** Test-only: exposes /api/v1/test/* helpers. Never allowed in production. */
@@ -209,6 +211,7 @@ export function loadConfig(source: NodeJS.ProcessEnv = process.env) {
     analyticsRetentionDays: env.ANALYTICS_RETENTION_DAYS,
     credentialSigningJwk: env.CREDENTIAL_SIGNING_JWK,
     seedOnBoot: env.SEED_ON_BOOT,
+    contentSyncOnBoot: env.CONTENT_SYNC_ON_BOOT,
     rateLimitDisabled: env.RATE_LIMIT_DISABLED,
     enableRegistrations: env.ENABLE_REGISTRATIONS,
     contentBetaBanner: env.CONTENT_BETA_BANNER,

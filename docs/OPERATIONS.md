@@ -218,3 +218,7 @@ Switch the Render web service to the paid web plan and database to paid PostgreS
 Other known limits: memory rate limits are per instance; a single signer key has no rotation history; versioned-key rotation is planned. Browser E2E and axe-core scans cover the main pages, but they are not a full WCAG certification. APP_SECRET rotation does not revoke existing sessions. Admin JSON/YAML export is not a lossless full backup. USDT confirmations are manual (no on-chain watcher), so staff must review the queue daily. Review these before relying on the deployment for paid or regulated use.
 
 Related: [Architecture](ARCHITECTURE.md), [Security](SECURITY.md), [Content](CONTENT.md), [Testing](TESTING.md), [Monetization](MONETIZATION.md).
+
+## Content sync on boot
+
+Render's free plan has no shell, so content edits in `content/` never reached production after the first seed. `CONTENT_SYNC_ON_BOOT=true` (set in `render.yaml`) re-imports all published programs, special badges and internships on boot whenever a SHA-256 hash of `content/programs/*.yaml`, `content/badges/special.yaml` and `content/internships.yaml` differs from the value stored in the `content_sync` table (migration 007). Learner progress is keyed by slugs and is preserved. Lesson review flags (`draft` / `reviewed`) are preserved too. Lesson text edited in Admin is overwritten by the file version, so edit files and open a PR for lasting changes. Set `CONTENT_SYNC_ON_BOOT=false` to freeze the database copy.
