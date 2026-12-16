@@ -253,6 +253,7 @@ Staff routes (admin/owner, MFA-gated when `REQUIRE_STAFF_MFA=true`): `GET /api/v
 | `GET /api/v1/selar/products/:slug`       | Public   | -> `SelarProductDetailDto` (course includes the program detail with `selar` info)           |
 | `GET /api/v1/me/selar`                   | Auth     | -> unlocked products for the signed-in account                                              |
 | `POST /api/v1/selar/unlock`              | Verified | `selarUnlockSchema` (`email` or `code`) -> `SelarUnlockResultDto`; rate limited per account |
+| `GET /api/v1/selar/download/:slug`       | Verified | Unlocked learners only: streams the private course-guide PDF (attachment, `no-store`)       |
 | `GET /api/v1/admin/selar/overview`       | Admin    | -> counts (products, buyers, redemptions, codes)                                            |
 | `GET /api/v1/admin/selar/products`       | Admin    | -> `AdminSelarProductDto[]` (includes `downloadUrl`)                                        |
 | `POST /api/v1/admin/selar/products`      | Admin    | `selarProductCreateSchema` (course from program, or download) -> product                    |

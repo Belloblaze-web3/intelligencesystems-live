@@ -4,7 +4,7 @@ The academy sells premium courses and digital guides through [Selar](https://sel
 
 ## How it works
 
-1. A product is created in Admin → Selar store. Course products are built from a published program. Digital downloads are PDFs or similar files hosted anywhere with a public HTTPS link.
+1. A product is created in Admin → Selar store. Course products are built from a published program. Digital downloads use either a private PDF in `private/selar` (served after unlock) or an external public HTTPS link.
 2. An admin pastes the Selar product link (for example `https://selar.co/your-product`) and switches the product on. A product can only be switched on when it has a Selar link and a price above zero.
 3. Active course products disappear from the free curriculum (`/programs`) and appear in the **Academy store** (`/store`). Free self-enrolment on those programs is refused with `selar_required`.
 4. Buyers pay on Selar. After payment Selar shows its thank-you page; set the product's **redirect (thank-you) link** in Selar to `https://<your-domain>/unlock` so buyers land on the unlock page.
@@ -33,13 +33,18 @@ Buyer e-mails are matched only when they equal the signed-in, verified account's
 
 ## Files
 
-| Area       | File                                                                                 |
-| ---------- | ------------------------------------------------------------------------------------ |
-| Schema     | `migrations/008_selar.sql`, `migrations/009_selar_starter_kit_content.sql`           |
-| Helpers    | `src/shared/selar.ts` (Naira formatting, CSV parsing, code normalisation)            |
-| API        | `src/server/modules/selar.ts`, DTOs and Zod schemas in `src/shared/api.ts`           |
-| Storefront | `web/src/pages/Selar.tsx` (`/store`, `/store/:slug`, `/unlock`), `web/src/selar.css` |
-| Admin      | `web/src/pages/AdminSelar.tsx` (`/admin/selar`)                                      |
-| Tests      | `tests/selar.test.ts`                                                                |
+| Area       | File                                                                                                |
+| ---------- | --------------------------------------------------------------------------------------------------- |
+| Schema     | `migrations/008_selar.sql`, `009_selar_starter_kit_content.sql`, `010_selar_course_guides.sql`      |
+| Guides     | `scripts/selar/` (catalog, Typst converter, builder, migration generator); PDFs in `private/selar/` |
+| Helpers    | `src/shared/selar.ts` (Naira formatting, CSV parsing, code normalisation)                           |
+| API        | `src/server/modules/selar.ts`, DTOs and Zod schemas in `src/shared/api.ts`                          |
+| Storefront | `web/src/pages/Selar.tsx` (`/store`, `/store/:slug`, `/unlock`), `web/src/selar.css`                |
+| Admin      | `web/src/pages/AdminSelar.tsx` (`/admin/selar`)                                                     |
+| Tests      | `tests/selar.test.ts`                                                                               |
+
+## Course guides
+
+Ten course-guide PDFs (₦2,500–₦12,500) are generated from the program content with `npx tsx scripts/selar/build-guides.ts --all`. They live in `private/selar/<program-slug>.pdf`, which the Docker image ships but never serves statically. A buyer who unlocks the product gets `downloadUrl` = `/api/v1/selar/download/<program-slug>-selar`; the route needs a signed-in, e-mail-verified learner with a redemption for that product (staff can preview). Prices and copy live in `scripts/selar/catalog.ts`; regenerate the migration with `npx tsx scripts/selar/gen-catalog-migration.ts > migrations/010_selar_course_guides.sql`.
 
 Access codes are stored as SHA-256 hashes. The raw codes are returned only once, at creation.
