@@ -26,6 +26,8 @@ COPY --from=build --chown=app:app /app/dist ./dist
 COPY --from=build --chown=app:app /app/migrations ./migrations
 COPY --from=build --chown=app:app /app/content ./content
 COPY --from=build --chown=app:app /app/public/badges ./public/badges
+# Private Selar course-guide PDFs (served only after a purchase is unlocked).
+COPY --from=build --chown=app:app /app/private ./private
 COPY --from=build --chown=app:app /app/web/dist ./web/dist
 USER app
 EXPOSE 3000

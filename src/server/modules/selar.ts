@@ -1,4 +1,6 @@
 import { randomInt } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 import type { FastifyInstance } from 'fastify';
 import {
   selarBuyerAddSchema,
@@ -43,6 +45,7 @@ interface ProductRow {
   selar_url: string;
   price_kobo: number;
   download_url: string | null;
+  download_file: string | null;
   is_active: boolean;
   sort_order: number;
   created_at: Date;
@@ -93,6 +96,7 @@ function toProductDto(row: ProductRow, unlocked: boolean, showBuyers = false): S
     descriptionMd: row.description_md,
     selarUrl: row.selar_url,
     priceKobo: row.price_kobo,
+    downloadUrl: unlocked ? downloadLink(row) : null,
     isActive: row.is_active,
     sortOrder: row.sort_order,
     program: row.program_slug
@@ -113,6 +117,17 @@ function toProductDto(row: ProductRow, unlocked: boolean, showBuyers = false): S
     unlocked,
     buyerCount: showBuyers ? Number(row.buyer_count) : 0,
   };
+}
+
+/** Private PDF (served after unlock) takes precedence over an external link. */
+export function downloadLink(row: {
+  slug: string;
+  kind: 'course' | 'download';
+  download_file: string | null;
+  download_url: string | null;
+}): string | null {
+  if (row.download_file) return `/api/v1/selar/download/${row.slug}`;
+  return row.kind === 'download' ? row.download_url : null;
 }
 
 async function unlockedProductIds(db: Database, userId: string | undefined): Promise<Set<string>> {
@@ -210,6 +225,39 @@ export async function selarRoutes(app: FastifyInstance): Promise<void> {
     const programDetail = row.program_id ? await programDetailFor(db, app, row.program_id, req.user) : null;
     return { ...toProductDto(row, unlocked), programDetail };
   });
+
+  /**
+   * Private course-guide PDF. Only signed-in, e-mail-verified learners who unlocked the product (or staff)
+   * can download it; files live in private/selar and are never served by the static handler.
+   */
+  app.get(
+    '/selar/download/:slug',
+    { config: { rateLimit: { max: 30, timeWindow: 60_000 } } },
+    async (req, reply) => {
+      const user = await requireVerified(req);
+      const { slug } = req.params as { slug: string };
+      const row = await productBySlug(db, slug);
+      if (!row || (!row.is_active && user.role !== 'admin' && user.role !== 'owner') || !row.download_file)
+        throw notFound('File not found.');
+      const isStaff = user.role === 'admin' || user.role === 'owner';
+      if (!isStaff && !(await userHasSelarAccess(db, user.id, row.id)))
+        throw forbidden('Unlock this purchase first to download the file.');
+      const filePath = path.resolve('private/selar', row.download_file);
+      const expected = path.resolve('private/selar');
+      if (!filePath.startsWith(expected + path.sep)) throw notFound('File not found.');
+      let data: Buffer;
+      try {
+        data = await readFile(filePath);
+      } catch {
+        throw notFound('File not found.');
+      }
+      reply.header('content-type', 'application/pdf');
+      reply.header('content-disposition', `attachment; filename="${row.slug}.pdf"`);
+      reply.header('cache-control', 'private, no-store');
+      reply.header('x-content-type-options', 'nosniff');
+      return reply.send(data);
+    },
+  );
 
   /** Products the signed-in learner has unlocked. */
   app.get('/me/selar', async (req): Promise<{ items: SelarProductDto[] }> => {
@@ -328,7 +376,7 @@ export async function selarRoutes(app: FastifyInstance): Promise<void> {
         unlocked: true,
         alreadyUnlocked: result.alreadyUnlocked,
         product: toProductDto(refreshed!, true),
-        downloadUrl: product.kind === 'download' ? product.download_url : null,
+        downloadUrl: downloadLink(product),
         continueUrl: result.programId ? await firstLessonPath(db, result.programId) : null,
       };
     },
@@ -409,6 +457,7 @@ export async function adminSelarRoutes(app: FastifyInstance): Promise<void> {
       items: rows.map((row) => ({
         ...toProductDto(row, false, true),
         downloadUrl: row.download_url,
+        downloadFile: row.download_file,
         createdAt: isoRequired(row.created_at),
         updatedAt: isoRequired(row.updated_at),
         redeemedCount: Number(row.redeemed_count),

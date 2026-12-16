@@ -610,6 +610,8 @@ export interface SelarProductDto {
   totals: { levels: number; modules: number; lessons: number };
   /** True when the signed-in learner has unlocked this product. */
   unlocked: boolean;
+  /** Download link, only present once unlocked (course-guide PDF or external download). */
+  downloadUrl: string | null;
   buyerCount: number;
 }
 
@@ -629,6 +631,8 @@ export interface SelarUnlockResultDto {
 
 export interface AdminSelarProductDto extends SelarProductDto {
   downloadUrl: string | null;
+  /** Private PDF in private/selar, served after unlock. */
+  downloadFile: string | null;
   createdAt: string;
   updatedAt: string;
   buyerCount: number;

@@ -356,7 +356,7 @@ describe('selar security regressions', () => {
     for (const item of store.items) expect(item.buyerCount).toBe(0);
     const detail = (await api(h, null, 'GET', `/api/v1/selar/products/${COURSE}`)).json() as SelarProductDto;
     expect(detail.buyerCount).toBe(0);
-    expect(detail).not.toHaveProperty('downloadUrl');
+    expect(detail.downloadUrl).toBeNull();
     const adminList = (await api(h, admin, 'GET', '/api/v1/admin/selar/products')).json() as {
       items: AdminSelarProductDto[];
     };
@@ -394,5 +394,49 @@ describe('selar security regressions', () => {
     const learner = await registerVerified(h, 'nosy@example.com');
     const other = await unlock(learner, { productSlug: COURSE, email: 'kit@example.com' });
     expect(other.statusCode).toBe(403);
+  });
+
+  it('serves a private course-guide PDF only to learners who unlocked the purchase', async () => {
+    const fs = await import('node:fs/promises');
+    const path = await import('node:path');
+    const dir = path.resolve('private/selar');
+    const file = path.join(dir, 'sample-program.pdf');
+    await fs.mkdir(dir, { recursive: true });
+    await fs.writeFile(file, '%PDF-1.4\n% test\n');
+    try {
+      await h.db.query("UPDATE selar_products SET download_file = 'sample-program.pdf' WHERE slug = $1", [
+        COURSE,
+      ]);
+      const url = `/api/v1/selar/download/${COURSE}`;
+
+      const anon = await api(h, null, 'GET', url);
+      expect(anon.statusCode).toBe(401);
+
+      await h.db.query("INSERT INTO selar_buyers (product_id, email) VALUES ($1, 'dl-buyer@example.com')", [
+        courseProductId,
+      ]);
+      const buyer = await registerVerified(h, 'dl-buyer@example.com', 'Guide Buyer');
+      const notYet = await api(h, buyer, 'GET', url);
+      expect(notYet.statusCode).toBe(403);
+      expect(notYet.body).not.toContain('%PDF');
+
+      const unlocked = await unlock(buyer, { productSlug: COURSE, email: 'dl-buyer@example.com' });
+      expect(unlocked.statusCode, unlocked.body).toBe(200);
+      expect((unlocked.json() as SelarUnlockResultDto).downloadUrl).toBe(url);
+
+      const ok = await api(h, buyer, 'GET', url);
+      expect(ok.statusCode, ok.body).toBe(200);
+      expect(ok.headers['content-type']).toMatch(/application\/pdf/);
+      expect(ok.headers['cache-control']).toMatch(/no-store/);
+      expect(ok.body.startsWith('%PDF')).toBe(true);
+
+      const mine = (await api(h, buyer, 'GET', '/api/v1/me/selar')).json() as { items: SelarProductDto[] };
+      expect(mine.items[0]!.downloadUrl).toBe(url);
+
+      const missing = await api(h, buyer, 'GET', '/api/v1/selar/download/not-a-product');
+      expect(missing.statusCode).toBe(404);
+    } finally {
+      await fs.rm(file, { force: true });
+    }
   });
 });

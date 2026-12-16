@@ -201,9 +201,23 @@ export function SelarProductPage() {
           <Totals product={data} />
           <div className="enrol-actions hero-cta-actions">
             {data.unlocked ? (
-              <Link className="button button-primary" to={`/unlock?product=${data.slug}`}>
-                Open access <span aria-hidden="true">→</span>
-              </Link>
+              <>
+                {data.downloadUrl && (
+                  <a
+                    className="button button-primary"
+                    href={data.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Download guide <span aria-hidden="true">↓</span>
+                  </a>
+                )}
+                {data.kind === 'course' && (
+                  <Link className="button button-primary" to={`/unlock?product=${data.slug}`}>
+                    Open access <span aria-hidden="true">→</span>
+                  </Link>
+                )}
+              </>
             ) : (
               <>
                 <BuyButton product={data} large />
@@ -483,6 +497,11 @@ export function Unlock() {
                   <Link className="text-link" to={`/programs/${item.program.slug}`}>
                     Open course <span aria-hidden="true">→</span>
                   </Link>
+                )}
+                {item.downloadUrl && (
+                  <a className="text-link" href={item.downloadUrl} target="_blank" rel="noopener noreferrer">
+                    Download guide <span aria-hidden="true">↓</span>
+                  </a>
                 )}
               </li>
             ))}
