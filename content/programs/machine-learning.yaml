@@ -2,6 +2,7 @@
 slug: machine-learning
 title: Machine Learning
 category: Data & AI
+credential_tier: expert
 accent: '#b8f57a'
 icon: ML
 tagline: Learn to build, evaluate and ship models that solve real problems.

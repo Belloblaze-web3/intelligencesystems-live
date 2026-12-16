@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { BADGE_KINDS, BADGE_RULE_TYPES, LEVELS, PROGRAM_STATUSES } from './constants';
+import { BADGE_KINDS, BADGE_RULE_TYPES, CREDENTIAL_TIERS, LEVELS, PROGRAM_STATUSES } from './constants';
 import {
   bloomSchema,
   difficultySchema,
@@ -134,6 +134,8 @@ export const contentProgramSchema = z.object({
   slug: slugSchema,
   title: z.string().trim().min(3).max(160),
   category: z.string().trim().min(2).max(60),
+  /** Credential track shown on the program card (badge, certificate, associate, expert). */
+  credential_tier: z.enum(CREDENTIAL_TIERS).default('certificate'),
   accent: hexColorSchema.default('#8e7dff'),
   icon: z.string().trim().min(1).max(4).default('IS'),
   tagline: z.string().trim().min(3).max(200),

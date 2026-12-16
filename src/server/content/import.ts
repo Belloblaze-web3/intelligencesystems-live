@@ -31,16 +31,16 @@ export async function importProgram(db: Database, rawContent: unknown, options: 
     if (existing.rows[0]) {
       programId = existing.rows[0].id;
       await client.query(
-        `UPDATE programs SET title=$2, tagline=$3, summary=$4, description_md=$5, category=$6, accent=$7, icon=$8, prerequisites=$9, standards=$10, estimated_hours=$11, status=$12,
+        `UPDATE programs SET title=$2, tagline=$3, summary=$4, description_md=$5, category=$6, accent=$7, icon=$8, prerequisites=$9, standards=$10, estimated_hours=$11, status=$12, credential_tier=$13,
           published_at = CASE WHEN $12 = 'published' AND published_at IS NULL THEN now() ELSE published_at END
          WHERE id=$1`,
-        [programId, content.title, content.tagline, content.summary, content.description_md, content.category, content.accent, content.icon, content.prerequisites, JSON.stringify(content.standards), content.estimated_hours ?? null, status],
+        [programId, content.title, content.tagline, content.summary, content.description_md, content.category, content.accent, content.icon, content.prerequisites, JSON.stringify(content.standards), content.estimated_hours ?? null, status, content.credential_tier],
       );
     } else {
       const inserted = await client.query<{ id: string }>(
-        `INSERT INTO programs (slug, title, tagline, summary, description_md, category, accent, icon, prerequisites, standards, estimated_hours, status, published_at, created_by)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING id`,
-        [content.slug, content.title, content.tagline, content.summary, content.description_md, content.category, content.accent, content.icon, content.prerequisites, JSON.stringify(content.standards), content.estimated_hours ?? null, status, status === 'published' ? new Date() : null, options.createdBy ?? null],
+        `INSERT INTO programs (slug, title, tagline, summary, description_md, category, accent, icon, prerequisites, standards, estimated_hours, status, published_at, created_by, credential_tier)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15) RETURNING id`,
+        [content.slug, content.title, content.tagline, content.summary, content.description_md, content.category, content.accent, content.icon, content.prerequisites, JSON.stringify(content.standards), content.estimated_hours ?? null, status, status === 'published' ? new Date() : null, options.createdBy ?? null, content.credential_tier],
       );
       programId = inserted.rows[0]!.id;
     }

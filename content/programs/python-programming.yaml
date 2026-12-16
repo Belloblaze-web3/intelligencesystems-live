@@ -1,6 +1,7 @@
 slug: python-programming
 title: Python Programming
 category: Software Engineering
+credential_tier: badge
 accent: "#62e7ff"
 icon: PY
 tagline: From first script to production-grade Python.

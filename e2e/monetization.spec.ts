@@ -26,6 +26,19 @@ test.describe('monetization pages', () => {
     });
   }
 
+  test('curriculum filters programs by credential tier', async ({ page }) => {
+    await expectNoConsoleErrors(page, async () => {
+      await page.goto('/programs');
+      await expect(page.locator('.program-card').first()).toBeVisible();
+      await page.getByRole('button', { name: 'Expert certificate' }).click();
+      await expect(page.locator('.program-card.cred-expert')).toHaveCount(3);
+      await expect(page.locator('.cred-ribbon').first()).toBeVisible();
+      await page.getByRole('button', { name: 'Skill badges' }).click();
+      await expect(page.locator('.program-card')).toHaveCount(2);
+      await expect(page.locator('.program-card.cred-badge')).toHaveCount(2);
+    });
+  });
+
   test('pricing shows the free, Pro and expert tiers with the internship pack price', async ({ page }) => {
     await page.goto('/pricing');
     await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();

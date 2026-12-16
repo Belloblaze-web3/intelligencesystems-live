@@ -97,6 +97,11 @@ export function Dashboard() {
           <div>
             <h2>Verify your email to start your learning record.</h2>
             <p>We sent a verification link to {user.email}. Check your inbox, including your spam folder.</p>
+            <p className="small-note">
+              Email not arriving? Use <strong>Resend verification</strong> below, or ask the academy team
+              (internships@intelligencesystems.in) — staff can send your link by WhatsApp or SMS and mark your
+              email verified for you.
+            </p>
           </div>
           <button
             className="button button-outline button-small"

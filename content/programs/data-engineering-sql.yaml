@@ -2,6 +2,7 @@
 slug: data-engineering-sql
 title: Data Engineering & SQL
 category: Data & AI
+credential_tier: associate
 accent: '#62e7ff'
 icon: DE
 tagline: Design reliable data pipelines and query them with confidence.

@@ -1,5 +1,5 @@
 import type { BadgeDto, CertificateDto, LearningCourseDto, ProgramSummaryDto } from '@shared/api';
-import { LEVEL_LABELS, type LevelKey, type Role } from '@shared/constants';
+import { LEVEL_LABELS, type CredentialTier, type LevelKey, type Role } from '@shared/constants';
 
 export interface PublicProfileDto {
   name: string;
@@ -104,52 +104,52 @@ export const continueLesson = (course: LearningCourseDto) => {
 export const coverImages: Record<string, { src: string; alt: string }> = {
   'python-programming': {
     src: '/course-illustrations/python-programming.webp',
-    alt: 'Python code and an emerging software system',
+    alt: 'A young programmer typing Python on a laptop in a bright classroom',
   },
   'artificial-intelligence': {
     src: '/course-illustrations/artificial-intelligence.webp',
-    alt: 'An AI robotic system automating connected tasks',
+    alt: 'An AI engineer reviewing data visualisations at a research lab',
   },
   'machine-learning': {
     src: '/course-illustrations/machine-learning.webp',
-    alt: 'A learning machine adapting to incoming data patterns',
+    alt: 'Students and a mentor discussing machine-learning charts on a whiteboard',
   },
   'data-science-analytics': {
     src: '/course-illustrations/data-science.webp',
-    alt: 'Data structures revealing patterns and insights',
+    alt: 'A data analyst studying charts on her laptop',
   },
   'data-science': {
     src: '/course-illustrations/data-science.webp',
-    alt: 'Data structures revealing patterns and insights',
+    alt: 'A data analyst studying charts on her laptop',
   },
   'digital-marketing-growth': {
     src: '/course-illustrations/digital-marketing.webp',
-    alt: 'A digital campaign reaching a connected audience',
+    alt: 'A digital marketer reviewing social media analytics',
   },
   'generative-ai': {
     src: '/course-illustrations/generative-ai.webp',
-    alt: 'Generative AI transforming a network into a new creation',
+    alt: 'Students chatting with an AI assistant while a mentor looks on',
   },
   'web-development': {
     src: '/course-illustrations/web-development.webp',
-    alt: 'A connected web application taking shape',
+    alt: 'Two web developers collaborating on a website design',
   },
   'cybersecurity-foundations': {
     src: '/course-illustrations/cybersecurity-foundations.webp',
-    alt: 'A glowing shield protecting a network of connected systems',
+    alt: 'A cybersecurity analyst working in a security operations centre',
   },
   'cloud-devops': {
     src: '/course-illustrations/cloud-devops.webp',
-    alt: 'A data centre feeding a luminous cloud of connected services',
+    alt: 'A cloud engineer at a multi-monitor workstation',
   },
   'data-engineering-sql': {
     src: '/course-illustrations/data-engineering-sql.webp',
-    alt: 'Data streaming through pipelines into organised tables',
+    alt: 'A data engineer holding a tablet beside server racks',
   },
 };
 export const cover = (program: Pick<ProgramSummaryDto, 'slug' | 'coverPath'>) =>
   program.coverPath
-    ? { src: program.coverPath, alt: `${program.slug} curriculum illustration` }
+    ? { src: program.coverPath, alt: `${program.slug} course photograph` }
     : coverImages[program.slug];
 export const levelTitle = (level: LevelKey) => LEVEL_LABELS[level];
 export const errorMessage = (error: unknown) =>
@@ -199,3 +199,41 @@ export const badgeArt = (badge: Pick<BadgeDto, 'name' | 'kind'>) => {
   };
   return letters[badge.kind] ?? badge.name.slice(0, 1);
 };
+
+/** Credential track shown on every program card (colour, icon, ribbon shape and CTA differ by tier). */
+export const credentialTierMeta: Record<
+  CredentialTier,
+  { label: string; short: string; blurb: string; icon: string; cta: string }
+> = {
+  badge: {
+    label: 'Skill badges',
+    short: 'Badges',
+    blurb: 'Collect a skill badge for every module you finish, then the certificate of completion.',
+    icon: '◆',
+    cta: 'Start earning badges',
+  },
+  certificate: {
+    label: 'Certificate of completion',
+    short: 'Certificates',
+    blurb: 'Earn the academy certificate of completion when you finish all three levels.',
+    icon: '✦',
+    cta: 'Earn your certificate',
+  },
+  associate: {
+    label: 'Associate certificate',
+    short: 'Associate',
+    blurb: 'Earn the associate certificate after the intermediate level, plus the program certificate.',
+    icon: '⛨',
+    cta: 'Earn your associate certificate',
+  },
+  expert: {
+    label: 'Expert certificate',
+    short: 'Expert',
+    blurb:
+      'Associate and program certificates, plus the premium Expert Certificate that proves expert-level skill.',
+    icon: '★',
+    cta: 'Unlock the expert certificate',
+  },
+};
+export const tierOf = (program: Pick<ProgramSummaryDto, 'credentialTier'>) =>
+  credentialTierMeta[program.credentialTier] ?? credentialTierMeta.certificate;

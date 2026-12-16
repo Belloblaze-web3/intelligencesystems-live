@@ -83,7 +83,8 @@ Lessons are authored as structured YAML in [`content/programs`](content/programs
 
 ## Features
 
-- **Accounts & security** — email/password with scrypt hashing, email verification, password reset, invitations, consent records, login rate limiting and lockout.
+- **Accounts & security** — email/password with scrypt hashing, email verification, password reset, invitations, consent records, login rate limiting and lockout. **Verification without a mail provider:** staff copy the verification link from the outbox, resend it, or mark an address verified.
+- **Credential tracks** — every course card, filter and program page shows the credential it leads to (skill badges, certificate of completion, associate certificate, expert certificate), with distinct colours, ribbon shapes and CTAs. See [Credentials research](docs/CREDENTIALS_RESEARCH.md).
 - **Sessions** — database-backed, opaque, `__Host-` HttpOnly cookies with CSRF tokens, Origin checks and server-side revocation.
 - **Roles** — `learner`, `instructor`, `admin`, `owner`, enforced by the API and the UI.
 - **Learning** — programs, levels, modules, lessons, quizzes, exams, projects, feedback and progress.

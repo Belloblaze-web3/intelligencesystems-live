@@ -4,6 +4,7 @@ import type {
   BadgeKind,
   BloomLevel,
   CertificateKind,
+  CredentialTier,
   Difficulty,
   EnrollmentSource,
   LevelKey,
@@ -316,6 +317,7 @@ export const programUpsertSchema = z.object({
   icon: z.string().trim().min(1).max(4).default('IS'),
   coverPath: z.string().trim().max(500).nullable().optional(),
   status: z.enum(['draft', 'review', 'published', 'archived']).default('draft'),
+  credentialTier: z.enum(['badge', 'certificate', 'associate', 'expert']).optional(),
   priceCents: z.number().int().min(0).max(1000000).default(0),
   currency: z.string().trim().toUpperCase().length(3).default('USD'),
   sortOrder: z.number().int().min(0).max(10000).default(0),
@@ -404,6 +406,8 @@ export const applicationUpdateSchema = z.object({
 export const userUpdateSchema = z.object({
   role: roleSchema.optional(),
   status: z.enum(['active', 'suspended']).optional(),
+  /** Staff override: mark the account's email as verified (for learners who cannot receive mail). */
+  verifyEmail: z.boolean().optional(),
 });
 export const inviteUserSchema = z.object({
   email: emailSchema,
@@ -500,6 +504,7 @@ export interface ProgramSummaryDto {
   tagline: string;
   summary: string;
   category: string;
+  credentialTier: CredentialTier;
   accent: string;
   icon: string;
   coverPath: string | null;
@@ -888,6 +893,7 @@ export interface AdminStatsDto {
   badges: { awarded: number };
   applications: { total: number; new: number };
   outbox: { pending: number; failed: number };
+  mail: { driver: string; delivering: boolean };
   recentSignups: { id: string; name: string; email: string; createdAt: string }[];
 }
 
@@ -911,6 +917,9 @@ export interface OutboxEntryDto {
   lastError: string | null;
   createdAt: string;
   sentAt: string | null;
+  /** Detail only: rendered message bodies and the first action link (e.g. email verification). */
+  bodyText?: string;
+  actionUrl?: string | null;
 }
 
 /* =====================================================================================

@@ -1,6 +1,7 @@
 slug: cloud-devops
 title: Cloud & DevOps
 category: Cloud & Security
+credential_tier: associate
 accent: '#62e7ff'
 icon: CLD
 tagline: Automate, deploy and operate reliable cloud systems.

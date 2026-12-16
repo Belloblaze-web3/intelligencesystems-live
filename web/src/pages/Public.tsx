@@ -15,7 +15,7 @@ import { CERTIFICATE_KIND_LABELS, PROGRAM_CATEGORIES, LEVEL_LABELS, type LevelKe
 import { CertificatePreview, CredentialTiers } from './Monetization';
 import { api } from '../api/client';
 import { useSession, useToast } from '../contexts';
-import { cover, price, date, titleCase } from '../lib/format';
+import { cover, credentialTierMeta, price, date, tierOf, titleCase } from '../lib/format';
 import {
   CoverImage,
   EmptyState,
@@ -34,14 +34,24 @@ import {
 
 export function ProgramCard({ program, index = 0 }: { program: ProgramSummaryDto; index?: number }) {
   const image = cover(program);
+  const tier = tierOf(program);
   return (
-    <article className="program-card" style={{ '--accent': program.accent } as React.CSSProperties}>
+    <article
+      className={`program-card cred-${program.credentialTier}`}
+      style={{ '--accent': program.accent } as React.CSSProperties}
+    >
       {/* Decorative duplicate of the title link below: hidden from assistive technology to avoid a repeated link. */}
       <Link className="program-cover" to={`/programs/${program.slug}`} aria-hidden="true" tabIndex={-1}>
         <CoverImage key={image?.src} src={image?.src} icon={program.icon} />
         <span className="program-number">0{index + 1}</span>
         <span className="cover-arrow" aria-hidden="true">
           ↗
+        </span>
+        <span className="cred-ribbon">
+          <span className="cred-ribbon-icon" aria-hidden="true">
+            {tier.icon}
+          </span>
+          {tier.label}
         </span>
       </Link>
       <div className="program-card-body">
@@ -61,7 +71,10 @@ export function ProgramCard({ program, index = 0 }: { program: ProgramSummaryDto
           ))}
         </div>
         <div className="program-footer">
-          <span>{program.estimatedHours ? `${program.estimatedHours} hours · ` : ''}self-paced</span>
+          <span className="cred-cta">
+            {program.estimatedHours ? `${program.estimatedHours} h · ` : ''}
+            {tier.cta}
+          </span>
           <strong>{price(program)}</strong>
         </div>
       </div>
@@ -483,6 +496,7 @@ export function Catalog() {
   const category = params.get('category') ?? '';
   const q = params.get('q') ?? '';
   const level = params.get('level') ?? '';
+  const tier = params.get('tier') ?? '';
   const query = useQuery({
     queryKey: ['programs', { category, q, level }],
     queryFn: () =>
@@ -550,12 +564,41 @@ export function Catalog() {
         <p>
           <strong>{query.data?.items.length ?? '—'}</strong> learning paths available
         </p>
-        {(category || q || level) && (
+        {(category || q || level || tier) && (
           <button type="button" className="text-button" onClick={() => setParams({})}>
             Clear filters ×
           </button>
         )}
       </div>
+      <div className="cred-filter" role="group" aria-label="Filter by credential">
+        <button
+          type="button"
+          className={`cred-chip cred-chip-all ${tier ? '' : 'is-active'}`}
+          aria-pressed={!tier}
+          onClick={() => change('tier', '')}
+        >
+          All credentials
+        </button>
+        {Object.entries(credentialTierMeta).map(([key, meta]) => (
+          <button
+            type="button"
+            key={key}
+            className={`cred-chip cred-chip-${key} ${tier === key ? 'is-active' : ''}`}
+            aria-pressed={tier === key}
+            onClick={() => change('tier', key)}
+          >
+            <span className="cred-chip-icon" aria-hidden="true">
+              {meta.icon}
+            </span>
+            {meta.label}
+          </button>
+        ))}
+      </div>
+      {tier && credentialTierMeta[tier as keyof typeof credentialTierMeta] && (
+        <p className="cred-filter-note">
+          {credentialTierMeta[tier as keyof typeof credentialTierMeta].blurb}
+        </p>
+      )}
       {query.isPending ? (
         <Loading />
       ) : query.error ? (
@@ -574,9 +617,11 @@ export function Catalog() {
         </EmptyState>
       ) : (
         <div className="program-grid">
-          {query.data.items.map((program, index) => (
-            <ProgramCard key={program.id} program={program} index={index} />
-          ))}
+          {query.data.items
+            .filter((program) => !tier || program.credentialTier === tier)
+            .map((program, index) => (
+              <ProgramCard key={program.id} program={program} index={index} />
+            ))}
         </div>
       )}
       <div className="catalog-bottom-note">
@@ -702,10 +747,16 @@ export function ProgramDetail() {
         <div className="program-detail-copy">
           <div className="card-meta">
             <span>{program.category}</span>
+            <span className={`cred-pill cred-${program.credentialTier}`}>
+              <span aria-hidden="true">{tierOf(program).icon}</span> {tierOf(program).label}
+            </span>
             <Pill tone="lime">{program.priceCents === 0 ? 'Free' : 'Paid access'}</Pill>
             {program.status !== 'published' && <Pill tone="orange">{titleCase(program.status)}</Pill>}
           </div>
           <h1>{program.title}</h1>
+          <p className={`cred-note cred-note-${program.credentialTier}`}>
+            <strong>{tierOf(program).cta}.</strong> {tierOf(program).blurb}
+          </p>
           <p className="hero-lede">{program.tagline || program.summary}</p>
           <div className="program-levels program-header-levels">
             {program.levels.map((level) => (

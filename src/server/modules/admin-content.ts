@@ -85,8 +85,8 @@ export async function adminContentRoutes(app: FastifyInstance): Promise<void> {
     const input = programUpsertSchema.parse(req.body ?? {});
     try {
       const row = await db.one<{ id: string }>(
-        `INSERT INTO programs (slug, title, tagline, summary, description_md, category, accent, icon, cover_path, status, price_cents, currency, sort_order, estimated_hours, prerequisites, standards, published_at, created_by)
-         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18) RETURNING id`,
+        `INSERT INTO programs (slug, title, tagline, summary, description_md, category, accent, icon, cover_path, status, price_cents, currency, sort_order, estimated_hours, prerequisites, standards, credential_tier, published_at, created_by)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19) RETURNING id`,
         [
           input.slug,
           input.title,
@@ -104,6 +104,7 @@ export async function adminContentRoutes(app: FastifyInstance): Promise<void> {
           input.estimatedHours ?? null,
           input.prerequisites,
           JSON.stringify(input.standards),
+          input.credentialTier ?? 'certificate',
           input.status === 'published' ? new Date() : null,
           req.user!.id,
         ],
@@ -132,7 +133,7 @@ export async function adminContentRoutes(app: FastifyInstance): Promise<void> {
     const status = input.status ?? (existing.status as AdminProgramDto['status']);
     await db.query(
       `UPDATE programs SET title=COALESCE($2,title), tagline=COALESCE($3,tagline), summary=COALESCE($4,summary), description_md=COALESCE($5,description_md), category=COALESCE($6,category), accent=COALESCE($7,accent), icon=COALESCE($8,icon), cover_path=COALESCE($9,cover_path), status=$10, price_cents=COALESCE($11,price_cents), currency=COALESCE($12,currency), sort_order=COALESCE($13,sort_order), estimated_hours=COALESCE($14,estimated_hours), prerequisites=COALESCE($15,prerequisites), standards=COALESCE($16,standards),
-        published_at = CASE WHEN $10 = 'published' AND published_at IS NULL THEN now() ELSE published_at END WHERE id=$1`,
+        published_at = CASE WHEN $10 = 'published' AND published_at IS NULL THEN now() ELSE published_at END, credential_tier = COALESCE($17, credential_tier) WHERE id=$1`,
       [
         id,
         input.title ?? null,
@@ -150,6 +151,7 @@ export async function adminContentRoutes(app: FastifyInstance): Promise<void> {
         input.estimatedHours ?? null,
         input.prerequisites ?? null,
         input.standards ? JSON.stringify(input.standards) : null,
+        input.credentialTier ?? null,
       ],
     );
     await auditFromRequest(db, req, 'admin.program_updated', 'program', id, { status });
