@@ -14,11 +14,14 @@ export interface GuideEntry {
   promise: string;
   /** Extra outcomes for "What you will learn" (shown after the curriculum-derived ones). */
   extras?: string[];
+  /** Public Selar checkout link once the listing is live. */
+  selarUrl?: string;
 }
 
 export const GUIDE_CATALOG: GuideEntry[] = [
   {
     slug: 'generative-ai-llm',
+    selarUrl: 'https://selar.co/7y3p686641',
     priceNaira: 12_500,
     wave: 1,
     hot: true,
@@ -26,6 +29,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'artificial-intelligence',
+    selarUrl: 'https://selar.co/m57747749u',
     priceNaira: 12_500,
     wave: 1,
     hot: true,
@@ -33,6 +37,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'data-science-analytics',
+    selarUrl: 'https://selar.co/42p1977761',
     priceNaira: 9_900,
     wave: 1,
     hot: true,
@@ -40,6 +45,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'python-programming',
+    selarUrl: 'https://selar.co/9347631j37',
     priceNaira: 7_900,
     wave: 1,
     hot: true,
@@ -47,6 +53,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'cybersecurity-foundations',
+    selarUrl: 'https://selar.co/79fkyl8824',
     priceNaira: 8_900,
     wave: 1,
     hot: true,
