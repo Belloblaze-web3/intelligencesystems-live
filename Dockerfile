@@ -13,9 +13,9 @@ RUN npm run build && npm prune --omit=dev
 FROM node:22-bookworm-slim AS runtime
 ENV NODE_ENV=production \
     PORT=3000 \
-    HOST=0.0.0.0 \
-    # Re-import content/ on boot when its files change (Render has no shell). Override with CONTENT_SYNC_ON_BOOT=false.
-    CONTENT_SYNC_ON_BOOT=true
+    HOST=0.0.0.0
+# Re-import content/ on boot when its files change (Render has no shell). Override with CONTENT_SYNC_ON_BOOT=false.
+ENV CONTENT_SYNC_ON_BOOT=true
 WORKDIR /app
 RUN groupadd --system app && useradd --system --gid app --no-create-home app
 # Writable scratch dir for development-only data (e.g. the generated dev signing key).
