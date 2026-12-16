@@ -86,7 +86,7 @@ export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 export const WORK_TYPES = ['remote', 'hybrid', 'onsite'] as const;
 export type WorkType = (typeof WORK_TYPES)[number];
 
-export const ENROLLMENT_SOURCES = ['free', 'purchase', 'grant', 'admin'] as const;
+export const ENROLLMENT_SOURCES = ['free', 'purchase', 'grant', 'admin', 'selar'] as const;
 export type EnrollmentSource = (typeof ENROLLMENT_SOURCES)[number];
 
 export const BADGE_KINDS = ['module', 'skill', 'level', 'program', 'special'] as const;

@@ -16,7 +16,9 @@ import type {
   MetaDto,
   VerificationDto,
   BadgeDto,
+  SelarProgramAccessDto,
 } from '../../shared/api';
+import { activeSelarProductForProgram, userHasSelarAccess } from './selar';
 import {
   API_PREFIX,
   APP_NAME,
@@ -286,7 +288,7 @@ export async function buildProgramDetail(
   user: UserRow | null,
 ): Promise<ProgramDetailDto> {
   const { db } = app.ctx;
-  const [questionCounts, stats, enrollment] = await Promise.all([
+  const [questionCounts, stats, enrollment, selarProduct] = await Promise.all([
     db.many<{ quiz_id: string; count: string }>(
       'SELECT quiz_id, count(*)::text AS count FROM questions WHERE quiz_id = ANY($1::uuid[]) GROUP BY quiz_id',
       [tree.quizzes.map((quiz) => quiz.id).concat('00000000-0000-0000-0000-000000000000')],
@@ -307,7 +309,16 @@ export async function buildProgramDetail(
           [user.id, tree.program.id],
         )
       : Promise.resolve(null),
+    activeSelarProductForProgram(db, tree.program.id),
   ]);
+  const selar: SelarProgramAccessDto | null = selarProduct
+    ? {
+        productSlug: selarProduct.slug,
+        priceKobo: selarProduct.price_kobo,
+        selarUrl: selarProduct.selar_url,
+        unlocked: await userHasSelarAccess(db, user?.id, selarProduct.id),
+      }
+    : null;
   const countMap = new Map(questionCounts.map((row) => [row.quiz_id, Number(row.count)]));
   const levels: LevelDto[] = tree.levels.map((level) => ({
     id: level.id,
@@ -361,6 +372,7 @@ export async function buildProgramDetail(
         }
       : null,
     publishedAt: iso(tree.program.published_at),
+    selar,
   };
 }
 
@@ -384,12 +396,15 @@ export async function catalogRoutes(app: FastifyInstance): Promise<void> {
     mailEnabled: config.mail.driver !== 'console',
     standards: [...STANDARDS_FRAMEWORKS],
     contentBeta: config.contentBetaBanner,
+    selarStoreEnabled: true,
   }));
 
   app.get('/programs', async (req) => {
     const query = (req.query ?? {}) as { category?: string; q?: string; level?: string };
     const params: unknown[] = [];
-    let where = "p.status = 'published'";
+    // Programs sold through the Selar store live in the store, not in the free curriculum.
+    let where =
+      "p.status = 'published' AND NOT EXISTS (SELECT 1 FROM selar_products sp WHERE sp.program_id = p.id AND sp.kind = 'course' AND sp.is_active)";
     if (query.category) {
       params.push(query.category);
       where += ` AND p.category = $${params.length}`;

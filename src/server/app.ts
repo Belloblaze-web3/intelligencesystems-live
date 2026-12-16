@@ -31,6 +31,7 @@ import { usdtRoutes, adminUsdtRoutes } from './modules/usdt';
 import { headFor, renderHeadHtml, robotsTxt, sitemapXml } from './modules/seo';
 import { adminRoutes } from './modules/admin';
 import { adminContentRoutes } from './modules/admin-content';
+import { selarRoutes, adminSelarRoutes } from './modules/selar';
 import { testRoutes } from './modules/test';
 
 export interface BuildAppOptions {
@@ -192,6 +193,8 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   await app.register(adminCohortRoutes, { prefix: '/api/v1/admin' });
   await app.register(adminPartnerRoutes, { prefix: '/api/v1/admin' });
   await app.register(adminUsdtRoutes, { prefix: '/api/v1/admin' });
+  await app.register(selarRoutes, { prefix: '/api/v1' });
+  await app.register(adminSelarRoutes, { prefix: '/api/v1/admin' });
   if (config.testHooksToken && !config.isProd) await app.register(testRoutes, { prefix: '/api/v1/test' });
 
   /* ------------------------------------------------------------------ static files and SPA */

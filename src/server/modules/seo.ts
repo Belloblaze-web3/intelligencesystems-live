@@ -45,6 +45,16 @@ const STATIC_PAGES: Record<string, { title: string; description: string; index?:
     description:
       'Eight-week mentor-led cohorts with paid seats and sponsored scholarships. Live guidance alongside the free self-paced curriculum.',
   },
+  '/store': {
+    title: `Courses store — buy and unlock premium courses | ${APP_NAME}`,
+    description:
+      'Premium, project-based courses from Intelligence Systems Academy. Pay securely on Selar, then unlock lifetime access with your order e-mail or access code.',
+  },
+  '/unlock': {
+    title: `Unlock your purchase | ${APP_NAME}`,
+    description: 'Unlock the course you bought on Selar using your order e-mail or access code.',
+    index: false,
+  },
   '/verify': {
     title: `Verify a credential | ${APP_NAME}`,
     description:
@@ -129,6 +139,34 @@ export async function headFor(ctx: AppContext, pathname: string): Promise<SeoHea
           ],
         };
       }
+    }
+
+    const storeMatch = /^\/store\/([a-z0-9-]+)$/.exec(clean);
+    if (storeMatch) {
+      const product = await ctx.db.one<{
+        title: string;
+        tagline: string;
+        description_md: string;
+        price_kobo: number;
+      }>(
+        'SELECT title, tagline, description_md, price_kobo FROM selar_products WHERE slug = $1 AND is_active',
+        [storeMatch[1]],
+      );
+      if (product)
+        return {
+          title: `${product.title} | ${APP_NAME} Store`,
+          description:
+            (
+              product.tagline ||
+              product.description_md
+                .replace(/[#*`>_-]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim()
+            ).slice(0, 160) || DEFAULT_DESCRIPTION,
+          canonical: `/store/${storeMatch[1]}`,
+          robots: 'index,follow',
+        };
+      return { ...staticHead('/store'), robots: 'noindex,follow' };
     }
 
     const lessonMatch = /^\/programs\/([a-z0-9-]+)\/lessons\/([a-z0-9-]+)$/.exec(clean);
@@ -290,6 +328,7 @@ export async function sitemapXml(ctx: AppContext): Promise<string> {
   const urls: { loc: string; lastmod?: string; priority: string }[] = [
     ['/', '1.0'],
     ['/programs', '0.9'],
+    ['/store', '0.8'],
     ['/internships', '0.8'],
     ['/pricing', '0.7'],
     ['/for-employers', '0.7'],
@@ -313,6 +352,15 @@ export async function sitemapXml(ctx: AppContext): Promise<string> {
   const cohorts = await ctx.db.many<{ slug: string }>(
     "SELECT slug FROM cohorts WHERE status IN ('enrolling','running','completed') ORDER BY start_date DESC LIMIT 200",
   );
+  const storeProducts = await ctx.db.many<{ slug: string; updated_at: Date }>(
+    'SELECT slug, updated_at FROM selar_products WHERE is_active ORDER BY sort_order, title',
+  );
+  for (const product of storeProducts)
+    urls.push({
+      loc: `${base}/store/${product.slug}`,
+      lastmod: product.updated_at.toISOString().slice(0, 10),
+      priority: '0.7',
+    });
   for (const cohort of cohorts) urls.push({ loc: `${base}/cohorts/${cohort.slug}`, priority: '0.6' });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
     .map(
@@ -334,6 +382,7 @@ export function robotsTxt(ctx: AppContext): string {
     'Disallow: /employer',
     'Disallow: /pro',
     'Disallow: /verify',
+    'Disallow: /unlock',
     'Disallow: /account',
     '',
     `Sitemap: ${ctx.config.seoOrigin}/sitemap.xml`,

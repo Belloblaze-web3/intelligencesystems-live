@@ -78,6 +78,7 @@ export function Layout() {
           aria-label="Primary navigation"
         >
           <NavLink to="/programs">Curriculum</NavLink>
+          <NavLink to="/store">Store</NavLink>
           <NavLink to="/credentials">Credentials</NavLink>
           <NavLink to="/cohorts">Cohorts</NavLink>
           <NavLink to="/internships">Internships</NavLink>
@@ -151,6 +152,8 @@ export function Layout() {
           <nav aria-label="Academy information">
             <h2>Academy</h2>
             <Link to="/programs">Explore curriculum</Link>
+            <Link to="/store">Academy store (Selar)</Link>
+            <Link to="/unlock">Unlock a Selar purchase</Link>
             <Link to="/credentials">Credentials &amp; badges</Link>
             <Link to="/cohorts">Mentor-led cohorts</Link>
             <Link to="/pricing">Pricing</Link>

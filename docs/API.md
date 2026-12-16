@@ -245,6 +245,28 @@ Webhook errors use simple `{error:string}` bodies: missing configuration 503, mi
 
 Staff routes (admin/owner, MFA-gated when `REQUIRE_STAFF_MFA=true`): `GET /api/v1/admin/revenue`, `/admin/orders`, `/admin/refunds`, `/admin/stripe/events`, `POST /admin/stripe/reconcile`, `GET /admin/analytics/funnel`, `/admin/usdt-payments` (list/get/confirm/reject), `/admin/organizations` (+`/invoices`, `/api-keys`), `/admin/internship-roles`, `/admin/placements` (create, `/complete`, `/terminate`), `/admin/cohorts` (create/patch/enroll). Employer workspace: `/api/v1/employer/organizations/*` (detail, members, roles, applications, API keys) and `GET /api/v1/me/organizations`. Organisation API keys authenticate employer API calls; the raw key is shown once. All admin routes are defined in `src/server/modules/{billing,employers,cohorts,usdt}.ts`.
 
+## Selar store
+
+| Method/path                              | Access   | Input -> response                                                                           |
+| ---------------------------------------- | -------- | ------------------------------------------------------------------------------------------- |
+| `GET /api/v1/selar/store`                | Public   | -> `{items: SelarProductDto[]}` active products only                                        |
+| `GET /api/v1/selar/products/:slug`       | Public   | -> `SelarProductDetailDto` (course includes the program detail with `selar` info)           |
+| `GET /api/v1/me/selar`                   | Auth     | -> unlocked products for the signed-in account                                              |
+| `POST /api/v1/selar/unlock`              | Verified | `selarUnlockSchema` (`email` or `code`) -> `SelarUnlockResultDto`; rate limited per account |
+| `GET /api/v1/admin/selar/overview`       | Admin    | -> counts (products, buyers, redemptions, codes)                                            |
+| `GET /api/v1/admin/selar/products`       | Admin    | -> `AdminSelarProductDto[]` (includes `downloadUrl`)                                        |
+| `POST /api/v1/admin/selar/products`      | Admin    | `selarProductCreateSchema` (course from program, or download) -> product                    |
+| `PATCH /api/v1/admin/selar/products/:id` | Admin    | `selarProductUpdateSchema`; activation requires a Selar URL and price > 0                   |
+| `GET /api/v1/admin/selar/buyers`         | Admin    | Query product, page -> `PageDto<AdminSelarBuyerDto>`                                        |
+| `POST /api/v1/admin/selar/buyers/import` | Admin    | `selarBuyerImportSchema` (CSV or pasted e-mails) -> imported/skipped counts                 |
+| `POST /api/v1/admin/selar/buyers`        | Admin    | `selarBuyerAddSchema` -> one buyer                                                          |
+| `DELETE /api/v1/admin/selar/buyers/:id`  | Admin    | revokes a buyer                                                                             |
+| `GET /api/v1/admin/selar/codes`          | Admin    | -> `AdminSelarCodeDto[]` (codes are never shown again)                                      |
+| `POST /api/v1/admin/selar/codes`         | Admin    | `selarCodeCreateSchema` -> `{codes: string[]}` shown once                                   |
+| `DELETE /api/v1/admin/selar/codes/:id`   | Admin    | revokes a code                                                                              |
+
+Active course products are removed from `GET /api/v1/programs`; free self-enrolment returns `403 selar_required`. See [Selar store](SELAR.md).
+
 ## Staff content routes
 
 All `/api/v1/admin/*` content routes require instructor or above. Full response contracts are the Admin DTOs above. Program slug cannot be changed through PATCH; level key, module slug and lesson slug are likewise immutable through their PATCH routes.

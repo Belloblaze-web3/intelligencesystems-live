@@ -17,6 +17,7 @@ import type {
   UserStatus,
   WorkType,
 } from './constants';
+import type { SelarProductKind } from './selar';
 import {
   applicationStatusSchema,
   difficultySchema,
@@ -579,6 +580,90 @@ export interface ProgramDetailDto extends Omit<ProgramSummaryDto, 'levels'> {
   certificatePolicy: CertificatePolicyDto;
   enrollment: EnrollmentSummaryDto | null;
   publishedAt: string | null;
+  /** Set when the program is sold through the Selar store. */
+  selar: SelarProgramAccessDto | null;
+}
+
+/* ------------------------------ Selar storefront ------------------------------ */
+
+export interface SelarProgramAccessDto {
+  productSlug: string;
+  priceKobo: number;
+  selarUrl: string;
+  /** True when the signed-in learner has unlocked this program through Selar. */
+  unlocked: boolean;
+}
+
+export interface SelarProductDto {
+  id: string;
+  slug: string;
+  kind: SelarProductKind;
+  title: string;
+  tagline: string;
+  descriptionMd: string;
+  selarUrl: string;
+  priceKobo: number;
+  isActive: boolean;
+  sortOrder: number;
+  program: { slug: string; title: string; accent: string; icon: string; category: string } | null;
+  estimatedHours: number | null;
+  totals: { levels: number; modules: number; lessons: number };
+  /** True when the signed-in learner has unlocked this product. */
+  unlocked: boolean;
+  buyerCount: number;
+}
+
+export interface SelarProductDetailDto extends SelarProductDto {
+  programDetail: ProgramDetailDto | null;
+}
+
+export interface SelarUnlockResultDto {
+  unlocked: true;
+  alreadyUnlocked: boolean;
+  product: SelarProductDto;
+  /** Download link for digital products; null for courses. */
+  downloadUrl: string | null;
+  /** Where the learner continues next (first lesson for courses). */
+  continueUrl: string | null;
+}
+
+export interface AdminSelarProductDto extends SelarProductDto {
+  downloadUrl: string | null;
+  createdAt: string;
+  updatedAt: string;
+  buyerCount: number;
+  redeemedCount: number;
+  activeCodeCount: number;
+}
+
+export interface AdminSelarBuyerDto {
+  id: string;
+  email: string;
+  orderReference: string | null;
+  note: string;
+  redeemedAt: string | null;
+  redeemedUser: { id: string; name: string; email: string } | null;
+  revokedAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminSelarCodeDto {
+  id: string;
+  label: string;
+  maxRedemptions: number;
+  redemptions: number;
+  expiresAt: string | null;
+  revokedAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminSelarOverviewDto {
+  products: number;
+  activeProducts: number;
+  buyers: number;
+  redeemed: number;
+  accessCodes: number;
+  revenueKobo: number;
 }
 
 export interface EnrollmentSummaryDto {
@@ -775,6 +860,8 @@ export interface MetaDto {
   standards: string[];
   /** True when draft lessons are visible with a review banner. */
   contentBeta: boolean;
+  /** The Selar storefront is available. */
+  selarStoreEnabled: boolean;
 }
 
 /* ------------------------------ admin DTOs ------------------------------ */
@@ -1272,3 +1359,72 @@ export interface MfaChallengeResultDto {
   challengeToken: string;
   expiresInSeconds: number;
 }
+
+/* ------------------------------ Selar storefront schemas ------------------------------ */
+
+const accessCodeInput = z
+  .string()
+  .trim()
+  .min(8, 'Enter a valid access code.')
+  .max(40, 'Enter a valid access code.');
+
+export const selarUnlockSchema = z
+  .object({
+    productSlug: slugSchema,
+    email: emailSchema.optional(),
+    code: accessCodeInput.optional(),
+  })
+  .refine((value) => Boolean(value.email || value.code), {
+    message: 'Enter the e-mail you used on Selar or an access code.',
+  });
+
+export const selarProductCreateSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('course'),
+    programId: z.uuid(),
+    selarUrl: z.union([z.literal(''), httpsUrlSchema]),
+    priceKobo: z.number().int().min(0).max(100_000_000),
+  }),
+  z.object({
+    kind: z.literal('download'),
+    slug: slugSchema,
+    title: z.string().trim().min(3).max(160),
+    tagline: z.string().trim().max(300).default(''),
+    descriptionMd: z.string().trim().max(20_000).default(''),
+    selarUrl: z.union([z.literal(''), httpsUrlSchema]),
+    priceKobo: z.number().int().min(0).max(100_000_000),
+    downloadUrl: z.union([z.literal(''), httpsUrlSchema]).optional(),
+  }),
+]);
+
+export const selarProductUpdateSchema = z
+  .object({
+    title: z.string().trim().min(3).max(160),
+    tagline: z.string().trim().max(300),
+    descriptionMd: z.string().trim().max(20_000),
+    selarUrl: z.union([z.literal(''), httpsUrlSchema]),
+    priceKobo: z.number().int().min(0).max(100_000_000),
+    downloadUrl: z.union([z.literal(''), httpsUrlSchema]).nullable(),
+    isActive: z.boolean(),
+    sortOrder: z.number().int().min(0).max(10_000),
+  })
+  .partial()
+  .refine((value) => Object.keys(value).length > 0, { message: 'Nothing to update.' });
+
+export const selarBuyerImportSchema = z.object({
+  csv: z.string().min(3, 'Paste at least one e-mail address.').max(2_000_000, 'Paste fewer rows at a time.'),
+  note: z.string().trim().max(200).default(''),
+});
+
+export const selarBuyerAddSchema = z.object({
+  email: emailSchema,
+  orderReference: z.string().trim().max(120).optional(),
+  note: z.string().trim().max(200).default(''),
+});
+
+export const selarCodeCreateSchema = z.object({
+  count: z.number().int().min(1).max(500),
+  label: z.string().trim().max(120).default(''),
+  maxRedemptions: z.number().int().min(1).max(10_000).default(1),
+  expiresAt: z.string().datetime({ offset: true }).optional(),
+});

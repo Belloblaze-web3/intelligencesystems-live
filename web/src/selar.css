@@ -1,0 +1,280 @@
+/* Selar storefront and unlock page */
+.selar-page {
+  display: grid;
+  gap: 28px;
+}
+.selar-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.selar-steps li {
+  position: relative;
+  padding: 18px 18px 18px 56px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.selar-steps li > span {
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent, var(--cyan));
+  color: #04121a;
+  font-weight: 700;
+  font-size: 14px;
+}
+.selar-steps p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.selar-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.selar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    var(--panel);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+.selar-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.selar-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.selar-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.selar-card > p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.selar-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.selar-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.selar-card-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.selar-card-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.selar-price {
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+.selar-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+.selar-soon {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.selar-hero .hero-cta-actions {
+  flex-wrap: wrap;
+}
+.selar-body {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+@media (max-width: 860px) {
+  .selar-body {
+    grid-template-columns: 1fr;
+  }
+}
+.selar-body h2,
+.selar-curriculum h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+.selar-curriculum {
+  align-self: start;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.selar-curriculum details {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.selar-curriculum summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.selar-curriculum ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0 0 0 4px;
+  display: grid;
+  gap: 10px;
+}
+.selar-curriculum li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.95rem;
+}
+.selar-curriculum small {
+  color: var(--muted);
+}
+.selar-signin {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.selar-signin p {
+  margin: 0;
+}
+.selar-form {
+  display: grid;
+  gap: 18px;
+  max-width: 560px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.selar-method {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.selar-method legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.selar-method label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.selar-field {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+.selar-field input {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong, var(--line));
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+.selar-field input:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+.selar-field small {
+  font-weight: 400;
+  color: var(--muted);
+}
+.selar-code-input {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-family: ui-monospace, monospace;
+}
+.form-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 99, 99, 0.12);
+  border: 1px solid rgba(255, 99, 99, 0.35);
+  color: var(--pink);
+}
+.selar-success {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  max-width: 620px;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(120, 230, 140, 0.35);
+  background: rgba(120, 230, 140, 0.08);
+}
+.selar-success h2 {
+  margin: 0;
+}
+.selar-reset {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+.selar-mine {
+  max-width: 620px;
+}
+.selar-mine ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.selar-mine li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}

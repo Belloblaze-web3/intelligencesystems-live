@@ -33,6 +33,7 @@ export function AdminLayout() {
           ['outbox', 'Notification outbox', '↗'],
           ['audit', 'Audit trail', '◎'],
           ['feedback', 'Learner feedback', '◇'],
+          ['selar', 'Selar store', '₦'],
           ['billing', 'Billing & revenue', '₵'],
           ['usdt-payments', 'USDT payments', '◈'],
           ['partners', 'Partners & employers', '↗'],

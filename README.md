@@ -245,6 +245,8 @@ After deploying: `PROD_URL=https://intelligencesystems-live.onrender.com npm run
 
 The product catalogue, prices, USDT flow, credential ladder and staff operations are documented in [Monetization](docs/MONETIZATION.md). Prices are defined once in `src/shared/pricing.ts`.
 
+Courses and digital guides are also sold through Selar. Active Selar products appear only in the **Academy store** (`/store`) instead of the free curriculum, and buyers unlock them at `/unlock` with their Selar order e-mail or a one-time access code. Setup is covered in [Selar store](docs/SELAR.md).
+
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
@@ -253,6 +255,7 @@ The product catalogue, prices, USDT flow, credential ladder and staff operations
 - [Security](docs/SECURITY.md)
 - [Content authoring](docs/CONTENT.md)
 - [Testing](docs/TESTING.md)
+- [Selar store (selling courses)](docs/SELAR.md)
 
 ## Contributing
 

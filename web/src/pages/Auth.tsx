@@ -231,6 +231,8 @@ export function Login() {
 export function Register() {
   const session = useSession();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const next = safeNextPath(params.get('next'));
   const { toast } = useToast();
   return (
     <>
@@ -270,7 +272,7 @@ export function Register() {
             const user = await session.register(values);
             if (user) {
               toast('Account created. Check your inbox to verify your email.', 'success');
-              navigate('/dashboard');
+              navigate(next === '/' ? '/dashboard' : next);
             }
           }}
         >

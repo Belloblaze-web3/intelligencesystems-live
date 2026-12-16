@@ -16,6 +16,7 @@ import { CertificatePreview, CredentialTiers } from './Monetization';
 import { api } from '../api/client';
 import { useSession, useToast } from '../contexts';
 import { cover, credentialTierMeta, price, date, tierOf, titleCase } from '../lib/format';
+import { formatNaira } from '@shared/selar';
 import {
   CoverImage,
   EmptyState,
@@ -710,6 +711,19 @@ export function ProgramDetail() {
     if (program.priceCents > 0) checkout.mutate();
     else enroll.mutate();
   };
+  const selar = program.selar;
+  const selarCta = selar ? (
+    <div className="selar-card-actions">
+      {selar.selarUrl ? (
+        <a className="button button-primary" href={selar.selarUrl} target="_blank" rel="noopener noreferrer">
+          Buy on Selar · {formatNaira(selar.priceKobo)} <span aria-hidden="true">↗</span>
+        </a>
+      ) : null}
+      <Link className="button button-outline" to={`/unlock?product=${encodeURIComponent(selar.productSlug)}`}>
+        Already bought? Unlock access
+      </Link>
+    </div>
+  ) : null;
   const cta =
     enrolled && destination ? (
       <Link className="button button-primary" to={destination}>
@@ -719,6 +733,8 @@ export function ProgramDetail() {
       <Link className="button button-primary" to={`/login?next=${encodeURIComponent(location.pathname)}`}>
         Sign in to start <span>→</span>
       </Link>
+    ) : selarCta ? (
+      selarCta
     ) : (
       <button
         type="button"
@@ -739,7 +755,7 @@ export function ProgramDetail() {
   return (
     <div className="page-shell">
       <div className="breadcrumbs">
-        <Link to="/programs">Curriculum</Link>
+        <Link to={selar ? '/store' : '/programs'}>{selar ? 'Academy store' : 'Curriculum'}</Link>
         <span aria-hidden="true">/</span>
         <span>{program.category}</span>
       </div>
@@ -750,7 +766,11 @@ export function ProgramDetail() {
             <span className={`cred-pill cred-${program.credentialTier}`}>
               <span aria-hidden="true">{tierOf(program).icon}</span> {tierOf(program).label}
             </span>
-            <Pill tone="lime">{program.priceCents === 0 ? 'Free' : 'Paid access'}</Pill>
+            {selar ? (
+              <Pill tone="cyan">On Selar · {formatNaira(selar.priceKobo)}</Pill>
+            ) : (
+              <Pill tone="lime">{program.priceCents === 0 ? 'Free' : 'Paid access'}</Pill>
+            )}
             {program.status !== 'published' && <Pill tone="orange">{titleCase(program.status)}</Pill>}
           </div>
           <h1>{program.title}</h1>
@@ -788,7 +808,7 @@ export function ProgramDetail() {
                 Create free account <span>→</span>
               </Link>
             )}
-            {session.user && canEnroll && program.priceCents === 0 && (
+            {session.user && canEnroll && program.priceCents === 0 && !selar && (
               <button
                 type="button"
                 className="button button-outline button-small"
@@ -810,10 +830,13 @@ export function ProgramDetail() {
           <p className="hero-small">
             {enrolled
               ? 'Welcome back. Your progress is saved and your next lesson is waiting.'
-              : 'Start where you are. Explore available previews or sign in to begin. No card needed for free learning.'}
+              : selar
+                ? 'This program is sold through Selar. Buy it on Selar, then unlock it here with the e-mail you used.'
+                : 'Start where you are. Explore available previews or sign in to begin. No card needed for free learning.'}
           </p>
           <p className="credential-note">
-            {program.priceCents === 0 ? 'Free' : price(program)} · Academy-issued certificate
+            {selar ? formatNaira(selar.priceKobo) : program.priceCents === 0 ? 'Free' : price(program)} ·
+            Academy-issued certificate
           </p>
           {enrolled && session.user && <ProgramExpertCta slug={slug} />}
           {firstPreview && !session.user && (

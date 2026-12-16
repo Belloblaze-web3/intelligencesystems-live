@@ -7,6 +7,8 @@ import { Login, Register, ForgotPassword, ResetPassword, VerifyEmail, AcceptInvi
 import { Dashboard, LessonViewer, QuizPlayer } from './pages/Learner';
 import { Cohorts, CohortDetail, Credentials, Pricing, ProPage, RefundPage } from './pages/Monetization';
 import { ForEmployers, EmployerHub, EmployerOrg } from './pages/Employer';
+import { Store, SelarProductPage, Unlock } from './pages/Selar';
+import { AdminSelar } from './pages/AdminSelar';
 import { AdminLayout, AdminOverview, AdminPrograms } from './pages/Admin';
 import { AdminProgramEditor } from './pages/AdminEditor';
 import { AdminBilling, AdminPartners, AdminCohorts, AdminUsdtPayments } from './pages/AdminMonetization';
@@ -30,6 +32,9 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="programs" element={<Catalog />} />
+          <Route path="store" element={<Store />} />
+          <Route path="store/:slug" element={<SelarProductPage />} />
+          <Route path="unlock" element={<Unlock />} />
           <Route path="programs/:slug" element={<ProgramDetail />} />
           <Route path="programs/:slug/lessons/:lessonSlug" element={<LessonViewer />} />
           <Route path="internships" element={<Internships />} />
@@ -117,6 +122,7 @@ export default function App() {
           <Route path="usdt-payments" element={adminOnly(<AdminUsdtPayments />)} />
           <Route path="partners" element={adminOnly(<AdminPartners />)} />
           <Route path="cohorts" element={adminOnly(<AdminCohorts />)} />
+          <Route path="selar" element={adminOnly(<AdminSelar />)} />
         </Route>
       </Routes>
     </BrowserRouter>

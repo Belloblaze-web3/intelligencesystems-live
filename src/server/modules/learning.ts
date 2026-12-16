@@ -15,6 +15,7 @@ import { iso, isoRequired } from '../mappers';
 import { requireVerified } from '../security/sessions';
 import { evaluateBadges, listBadgesForUser } from './badges';
 import { buildProgramDetail, loadProgramTree, type ProgramTree } from './catalog';
+import { activeSelarProductForProgram } from './selar';
 import {
   issueLevelCertificate,
   issueProgramCertificate,
@@ -110,6 +111,14 @@ export async function learningRoutes(app: FastifyInstance): Promise<void> {
         },
       };
     }
+    const selarProduct = await activeSelarProductForProgram(db, tree.program.id);
+    if (selarProduct)
+      throw new HttpError(
+        403,
+        'selar_required',
+        'This program is sold through the Selar store. Buy it on Selar, then unlock it with the e-mail you used.',
+        { selarProduct: selarProduct.slug },
+      );
     if (tree.program.price_cents > 0) {
       if (!config.stripe.enabled)
         throw new HttpError(403, 'payments_unavailable', 'This program is not open for enrolment yet.');

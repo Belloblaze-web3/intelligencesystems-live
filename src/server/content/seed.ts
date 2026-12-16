@@ -86,5 +86,31 @@ export async function seedContent(db: Database, options: SeedOptions = {}): Prom
     log(`Internship roles: ${roles.length}`);
   }
 
+  // Draft Selar course products for programs that don't have one yet (inactive until an admin adds a Selar link).
+  const hasSelar = await db.one<{ present: boolean }>("SELECT to_regclass('public.selar_products') IS NOT NULL AS present");
+  if (hasSelar?.present) {
+    await db.query(
+      `INSERT INTO selar_products (slug, kind, program_id, title, tagline, description_md, price_kobo, sort_order)
+       SELECT p.slug || '-selar', 'course', p.id, p.title, p.tagline, p.summary,
+         CASE p.slug
+           WHEN 'artificial-intelligence' THEN 2500000
+           WHEN 'machine-learning' THEN 2500000
+           WHEN 'generative-ai-llm' THEN 2000000
+           WHEN 'data-science-analytics' THEN 2000000
+           WHEN 'data-engineering-sql' THEN 2000000
+           WHEN 'cloud-devops' THEN 2000000
+           WHEN 'python-programming' THEN 1500000
+           WHEN 'cybersecurity-foundations' THEN 1500000
+           WHEN 'web-development' THEN 1500000
+           WHEN 'digital-marketing-growth' THEN 1200000
+           ELSE 1500000
+         END,
+         p.sort_order
+       FROM programs p
+       WHERE p.status = 'published'
+       ON CONFLICT (slug) DO NOTHING`,
+    );
+  }
+
   return result;
 }
