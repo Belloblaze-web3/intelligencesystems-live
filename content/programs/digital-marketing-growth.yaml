@@ -46,7 +46,7 @@ standards:
   - name: Universal Design for Learning
     url: https://udlguidelines.cast.org/
     note: Multiple representations and ways to demonstrate learning support inclusive teaching.
-estimated_hours: 100
+estimated_hours: 103
 status: published
 badges: []
 levels:
@@ -2258,6 +2258,132 @@ levels:
                 - label: 'True'
                   correct: true
                 - label: 'False'
+                  correct: false
+      - slug: ai-first-privacy-first-growth
+        title: "AI-first and privacy-first growth"
+        summary: "Adapt campaigns to AI-powered search and feeds, measure results with consent-aware analytics, and build a growth plan that respects privacy rules."
+        objectives:
+          - "Explain how AI Overviews and AI Mode change search visibility and write a content plan that earns citations."
+          - "Design a consent-aware measurement plan and judge a paid short-form video campaign against privacy and policy rules."
+        estimated_minutes: 150
+        standards:
+          - name: "Google Search Central: AI features and your website"
+            url: "https://developers.google.com/search/docs/appearance/ai-features"
+            note: "Official guidance on how AI Overviews and AI Mode use indexed content."
+          - name: "Google Analytics consent mode"
+            url: "https://support.google.com/analytics/answer/9976101"
+            note: "Consent mode helps measurement adjust when users decline cookies."
+          - name: "TikTok for Business"
+            url: "https://www.tiktok.com/business/en"
+            note: "Creative and measurement guidance for short-form video advertising."
+        lessons:
+          - slug: ai-overviews-visibility
+            kind: concept
+            title: "Getting found when AI answers first"
+            summary: "Learn how AI Overviews, AI Mode and answer engines summarise sources, and which content practices earn citations and clicks."
+            duration_min: 40
+            resources:
+              - label: "Google: AI features and your website"
+                url: "https://developers.google.com/search/docs/appearance/ai-features"
+                kind: link
+              - label: "TikTok for Business"
+                url: "https://www.tiktok.com/business/en"
+                kind: link
+            content_md: |
+              ## The shift
+              People increasingly ask search engines and assistants direct questions and receive a generated answer with citations. Google's guidance says AI Overviews and AI Mode use the same crawling and indexing systems as classic search, so there is no separate AI-only submission step. What changes is competition for attention: your page may be summarised rather than clicked.
+              ## What earns citations
+              Content that states a clear answer early, uses structured headings and lists, shows first-hand experience, cites reliable sources and stays technically accessible is easier to select as a source. Pages built only to chase keywords, with thin or duplicated text, are weaker. Freshness, depth and unique data matter more than volume.
+              ## Practical playbook
+              Map ten questions your audience asks. For each, write a concise answer, add supporting detail and link to evidence. Use FAQ-style structure where it helps, keep pages fast, and check with Google Search Console how impressions change. Brand mentions and reviews still influence trust.
+              ## Ethics
+              Do not publish AI-generated text without editing and fact-checking. Do not fabricate reviews, citations or credentials. Google's policies treat deceptive practices as spam risk.
+          - slug: consent-aware-measurement-lab
+            kind: lab
+            title: "Lab: consent-aware analytics"
+            summary: "Plan and simulate a consent banner flow and compare reported versus actual conversions using Google Analytics consent mode concepts."
+            duration_min: 50
+            resources:
+              - label: "Google Analytics: consent mode"
+                url: "https://support.google.com/analytics/answer/9976101"
+                kind: link
+              - label: "Google: AI features"
+                url: "https://developers.google.com/search/docs/appearance/ai-features"
+                kind: link
+            content_md: |
+              ## Goal
+              Understand why marketing numbers shrink when users decline tracking, and how tools estimate the gap without collecting personal data from everyone.
+              ## Steps
+              1. Write a one-page data flow: which tool collects what, why, and on what lawful basis. Note that regional privacy laws differ, so confirm with a qualified adviser for real campaigns.
+              2. In a spreadsheet, model 1,000 visitors: 40% accept, 50% reject, 10% ignore. Estimate how many conversions appear in reports under a basic versus modelled-consent setup.
+              3. List the events you would tag as advertising, analytics and functional. Explain why a purchase must still work when analytics is declined.
+              4. Check the Google Analytics documentation on consent mode and advanced consent mode. Write the limits of each in your own words.
+              5. Draft a banner copy that is honest, equally weighted for accept and reject, and does not nag.
+              ## Acceptance
+              Your model, data flow and banner copy are coherent, and you can explain in three sentences why reported conversions are lower than true conversions.
+          - slug: short-form-video-campaign
+            kind: project
+            title: "AI-assisted short-form video campaign"
+            summary: "Plan a three-video campaign for TikTok or Reels, create it with AI-assisted tools, test three hooks and report results honestly."
+            duration_min: 60
+            resources:
+              - label: "TikTok for Business"
+                url: "https://www.tiktok.com/business/en"
+                kind: link
+              - label: "Google Analytics: consent mode"
+                url: "https://support.google.com/analytics/answer/9976101"
+                kind: link
+            content_md: |
+              ## Brief
+              Short-form video drives discovery, but success depends on the first two seconds and on honest claims. You will plan a small campaign for a fictional local business, produce it, and present a test plan and results template.
+              ## Steps
+              1. Choose a fictional Nigerian business (for example a bakery or tutoring service). Define audience, offer and one call to action.
+              2. Write three hooks (first line plus visual), a shot list and a 20-second script. Use an AI assistant to draft variants, then edit for accuracy and tone.
+              3. Produce the videos with available tools. Keep music and footage licences documented; disclose realistic limits of AI-generated people or voices.
+              4. Define the test: three hooks, one audience, equal budget, tracked by a unique link and UTMs. State the metric (hold rate, click-through or leads) and a stopping rule.
+              5. Report: hypothesis, creative decisions, what you would measure, and how you would avoid misleading claims.
+              ## Submission
+              Scripts, videos, test plan and report. Rubric: creative quality 25%, measurement design 30%, compliance and honesty 25%, analysis plan 20%.
+        quiz:
+          title: "AI-first and privacy-first growth check"
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: "According to Google, how should a site be prepared for AI Overviews?"
+              explanation_md: "Google says AI features use the same crawling and indexing systems as Search."
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: "Make useful, crawlable content; there is no separate AI submission"
+                  correct: true
+                - label: "Pay Google for AI placement"
+                  correct: false
+                - label: "Block all crawlers"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "What problem does consent mode address?"
+              explanation_md: "Consent mode helps measurement models adjust when users decline consent."
+              bloom: remember
+              difficulty: hard
+              options:
+                - label: "Adjusting measurement when users decline tracking"
+                  correct: true
+                - label: "Blocking ads for everyone"
+                  correct: false
+                - label: "Removing all cookies automatically"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "A client asks for AI-generated customer testimonials that never happened. What do you do?"
+              explanation_md: "Fake testimonials are deceptive and risk platform and legal penalties."
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: "Refuse and offer real reviews or clearly labelled illustrative examples"
+                  correct: true
+                - label: "Publish them, because competitors do"
+                  correct: false
+                - label: "Publish them with small print"
                   correct: false
     exam:
       title: Expert level exam

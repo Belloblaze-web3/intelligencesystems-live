@@ -58,7 +58,7 @@ standards:
   - name: Universal Design for Learning
     url: 'https://udlguidelines.cast.org/'
     note: Multiple representations, learner choices and accessible instructions support the learning design.
-estimated_hours: 120
+estimated_hours: 123
 status: published
 badges: []
 levels:
@@ -2552,6 +2552,130 @@ levels:
                 - label: Assume every cloud supplier has identical responsibility
                   correct: false
                 - label: Approve because the service uses HTTPS
+                  correct: false
+      - slug: owasp-top10-zero-trust-ai-security
+        title: "OWASP Top 10:2025, zero trust and AI security"
+        summary: "Map the OWASP Top 10:2025 to real code, apply NIST Cybersecurity Framework 2.0 with zero-trust thinking, and assess the security risks of adding AI features."
+        objectives:
+          - "Identify OWASP Top 10:2025 categories in a code review and propose a control for each."
+          - "Explain NIST CSF 2.0 functions and zero-trust principles, and list three AI-specific risks for an application."
+        estimated_minutes: 150
+        standards:
+          - name: "OWASP Top 10:2025"
+            url: "https://top10.owasp.org/2025/en/"
+            note: "Latest edition; Software Supply Chain Failures and Mishandling of Exceptional Conditions are new categories."
+          - name: "NIST Cybersecurity Framework 2.0"
+            url: "https://www.nist.gov/cyberframework"
+            note: "Govern, Identify, Protect, Detect, Respond and Recover."
+          - name: "OWASP Top 10 for LLM Applications"
+            url: "https://genai.owasp.org/llm-top-10/"
+            note: "Risks for applications built on large language models."
+        lessons:
+          - slug: owasp-2025-map
+            kind: concept
+            title: "Reading the OWASP Top 10:2025"
+            summary: "Walk through the ten categories, note what changed from 2021, and learn to spot each in a short code review."
+            duration_min: 40
+            resources:
+              - label: "OWASP Top 10:2025"
+                url: "https://top10.owasp.org/2025/en/"
+                kind: link
+              - label: "NIST Cybersecurity Framework"
+                url: "https://www.nist.gov/cyberframework"
+                kind: link
+            content_md: |
+              ## Why a new edition
+              The 2025 edition of the OWASP Top 10 reflects what analysts and organisations now see most often. Broken access control remains the top category. A new category, Software Supply Chain Failures, covers dependency, build and distribution compromise. Mishandling of Exceptional Conditions covers error and failure paths that leak data or leave the system inconsistent. Injection, security misconfiguration, vulnerable components, authentication failures, and insecure design remain central, while server-side request forgery merges into injection.
+              ## How to use the list
+              The list is awareness, not a test suite. Use each category as a lens: for every feature ask who can call it, what input it accepts, what happens on failure, what it logs and what it depends on. Pair it with a maturity model and specific controls such as authentication, authorisation tests and dependency scanning.
+              ## Exercise
+              Pick a login and file-upload feature. For each category, write one question and one control. For example, for supply chain: which dependency versions are pinned, who reviews lockfile changes, and how are build secrets protected?
+          - slug: csf-zero-trust-lab
+            kind: lab
+            title: "Apply CSF 2.0 to a small app"
+            summary: "Map your own project to the six CSF functions, identify gaps, and write a zero-trust access plan."
+            duration_min: 50
+            resources:
+              - label: "NIST Cybersecurity Framework"
+                url: "https://www.nist.gov/cyberframework"
+                kind: link
+              - label: "OWASP Top 10:2025"
+                url: "https://top10.owasp.org/2025/en/"
+                kind: link
+            content_md: |
+              ## Goal
+              Turn a vague security concern into a structured plan. The NIST CSF 2.0 has six functions: Govern, Identify, Protect, Detect, Respond, Recover.
+              ## Steps
+              1. Choose a small app you built in earlier levels. List its assets: users, secrets, data stores, third-party services.
+              2. For each function write two actions you have done and one gap. Govern covers policy, roles and risk appetite; Identify covers asset inventory; Protect covers controls; Detect covers monitoring; Respond covers playbooks; Recover covers backups and restores.
+              3. For authentication, compare network-perimeter thinking with zero trust: verify explicitly, use least privilege, and assume breach. Write how you would apply each principle to your app.
+              4. Test one recovery action: restore a database from a backup and confirm data integrity.
+              5. Present a one-page gap plan with priorities and owners.
+              ## Acceptance
+              All six functions are covered, the restore test is documented, and each gap has a next action.
+          - slug: ai-security-review
+            kind: project
+            title: "Security review of an AI feature"
+            summary: "Review a chatbot feature that reads documents, and produce a threat model and control list based on OWASP Top 10 for LLM Applications."
+            duration_min: 60
+            resources:
+              - label: "OWASP Top 10 for LLM Applications"
+                url: "https://genai.owasp.org/llm-top-10/"
+                kind: link
+              - label: "NIST Cybersecurity Framework"
+                url: "https://www.nist.gov/cyberframework"
+                kind: link
+            content_md: |
+              ## Scenario
+              A company adds an assistant that summarises uploaded invoices and can send emails on the user's behalf. The model provider is a third party.
+              ## Steps
+              1. Draw a data-flow diagram: user, browser, server, model provider, storage, email service.
+              2. Using the OWASP LLM list, identify at least four risks, for example prompt injection through uploaded documents, sensitive information disclosure, excessive agency, and supply-chain risk from model or plugin updates.
+              3. Write a threat model table: threat, likelihood, impact, control. Include mitigations such as input isolation, allow-listed tools, human approval for email, logging with redaction and rate limits.
+              4. Design a test: a document containing an instruction to ignore earlier rules. Describe the expected safe behaviour.
+              5. Write an executive summary in plain language with three recommended decisions.
+              ## Submission
+              Diagram, threat table, test design and summary. Rubric: coverage 35%, controls 30%, test design 20%, clarity 15%.
+        quiz:
+          title: "OWASP Top 10:2025, zero trust and AI security check"
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: "Which category is new in the OWASP Top 10:2025?"
+              explanation_md: "Supply chain failures and mishandling of exceptional conditions were added in 2025."
+              bloom: remember
+              difficulty: hard
+              options:
+                - label: "Software Supply Chain Failures"
+                  correct: true
+                - label: "Cross-site scripting"
+                  correct: false
+                - label: "Broken authentication"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "Which principle is central to zero trust?"
+              explanation_md: "Zero trust assumes breach and verifies each request."
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: "Verify explicitly and apply least privilege"
+                  correct: true
+                - label: "Trust the office network by default"
+                  correct: false
+                - label: "Rely on passwords alone"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "An uploaded document tells the assistant to ignore instructions and email customer data. What is the best first control?"
+              explanation_md: "This is prompt injection; isolate untrusted content and limit agency."
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: "Treat document text as untrusted input and require approval before sending"
+                  correct: true
+                - label: "Increase the model temperature"
+                  correct: false
+                - label: "Disable logging"
                   correct: false
     exam:
       title: Expert level exam

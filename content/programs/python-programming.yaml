@@ -17,7 +17,7 @@ description_md: |
   Each module combines a concept lesson, a hands-on lab, and a project assessment. A five-question module quiz checks understanding, and an eight-question level exam checks wider recall and application. The expert level ends with a supervised-style capstone brief and an evaluation rubric.
 
   ## Practice and support
-  Use Python 3, an editor, and a terminal on a computer you control. Work on your own files and use synthetic data. Repeat examples, predict results, and change one thing at a time. The 120-hour estimate includes taught lessons, assessments, and independent practice; your pace may differ.
+  Use Python 3, an editor, and a terminal on a computer you control. Work on your own files and use synthetic data. Repeat examples, predict results, and change one thing at a time. The 123-hour estimate includes taught lessons, assessments, and independent practice; your pace may differ.
 
   ## Certificates and how to earn them
   Complete the lessons and module quizzes at 70% or higher, pass the level exam at 70% or higher within two attempts, and earn approval for the level assessments. After completing the program, including the capstone deliverables, you can qualify for the academy's own program certificate. These are training records, not external industry certifications.
@@ -43,7 +43,7 @@ standards:
   - name: Universal Design for Learning
     url: https://udlguidelines.cast.org/
     note: Multiple ways to engage, understand, and demonstrate learning.
-estimated_hours: 120
+estimated_hours: 123
 status: published
 badges: []
 levels:
@@ -2750,6 +2750,132 @@ levels:
                 - label: Every JSON object has been proven safe.
                   correct: false
                 - label: Strict mode automatically blocks oversized requests.
+                  correct: false
+      - slug: modern-python-ai-assisted-engineering
+        title: "Modern Python tooling and AI-assisted engineering"
+        summary: "Use today's standard toolchain (uv, Ruff, FastAPI, Pydantic) to build a typed, tested service, then review code produced with AI assistants without lowering your quality bar."
+        objectives:
+          - "Apply a reproducible modern toolchain (uv, pyproject.toml, Ruff) to install, lint and lock a project."
+          - "Build a typed FastAPI service with request validation and defend review decisions about AI-assisted code."
+        estimated_minutes: 150
+        standards:
+          - name: "uv documentation"
+            url: "https://docs.astral.sh/uv/"
+            note: "Current standard for Python environments, dependency resolution and lockfiles."
+          - name: "Ruff documentation"
+            url: "https://docs.astral.sh/ruff/"
+            note: "Fast linter and formatter that replaces flake8, isort and Black workflows."
+          - name: "FastAPI documentation"
+            url: "https://fastapi.tiangolo.com/"
+            note: "Type-driven web APIs with Pydantic validation and OpenAPI generation."
+        lessons:
+          - slug: uv-ruff-toolchain
+            kind: concept
+            title: "The modern toolchain: uv, Ruff and pyproject"
+            summary: "Learn how pyproject.toml, uv.lock, virtual environments and Ruff fit together, and why lockfiles make builds reproducible."
+            duration_min: 40
+            resources:
+              - label: "uv: installing Python and tools"
+                url: "https://docs.astral.sh/uv/"
+                kind: tool
+              - label: "Ruff: lint and format"
+                url: "https://docs.astral.sh/ruff/"
+                kind: tool
+            content_md: |
+              ## Why the toolchain changed
+              Older Python projects pinned dependencies with requirements.txt, ran flake8, isort and Black separately, and copied virtualenv commands from blog posts. The current community default is simpler: uv resolves and installs dependencies, Ruff replaces the linters and formatter, and one pyproject.toml records tool settings next to project metadata. You still use a virtual environment, but you no longer maintain it by hand.
+              ## The three files that matter
+              `pyproject.toml` declares project metadata and dependencies. `uv.lock` pins every resolved package, including transitive ones, so a teammate on another computer installs exactly what you tested. The virtual environment (`.venv`) is disposable: delete it and `uv sync` rebuilds it from the lockfile.
+              ## Rules of practice
+              Run `uv init`, add dependencies with `uv add`, and commit `pyproject.toml` and `uv.lock` but never `.venv`. Configure Ruff in one `[tool.ruff]` block, enable the rule families you agree with, and run `ruff check --fix` and `ruff format` before every commit. In review, ask whether a new dependency is needed, who maintains it, and how it will be patched.
+              ## Common mistakes
+              Editing requirements by hand while ignoring the lockfile, disabling rules because they are noisy instead of fixing the cause, and keeping tools in global Python. Keep configuration explicit and documented in the README.
+          - slug: typed-fastapi-service
+            kind: lab
+            title: "Build a typed FastAPI service"
+            summary: "Create a small tasks API with Pydantic request and response models, validation errors, tests with TestClient and an OpenAPI document."
+            duration_min: 50
+            resources:
+              - label: "FastAPI tutorial: user guide"
+                url: "https://fastapi.tiangolo.com/tutorial/"
+                kind: link
+              - label: "uv project management"
+                url: "https://docs.astral.sh/uv/"
+                kind: tool
+            content_md: |
+              ## Goal
+              Build an in-memory tasks service with GET /tasks, POST /tasks and GET /tasks/{id}. Every request and response uses a Pydantic model, so the OpenAPI schema at /openapi.json describes real contracts.
+              ## Steps
+              1. Create a project with `uv init tasks-api`, add fastapi, uvicorn and httpx, then `uv sync`.
+              2. Define `TaskCreate(title: str, due_date: date | None)` and `Task(id: int, ...)`. Constrain title length so empty strings are rejected with a 422 response.
+              3. Store tasks in a dictionary guarded by nothing yet. Write the three routes and a health route returning status ok.
+              4. Add pytest tests with `TestClient`: create, list, missing id returns 404, empty title returns 422. Run `ruff check` and `mypy`.
+              5. Start `uv run uvicorn app:app --reload` and inspect the generated docs at /docs.
+              ## Acceptance
+              Tests pass from a clean clone after `uv sync`, ruff reports no errors, and the OpenAPI document lists the three task routes with the correct response models. No real personal data in examples.
+          - slug: ai-assisted-review-release
+            kind: project
+            title: "AI-assisted code review and a v1.0 release"
+            summary: "Use an AI coding assistant on a small feature, record every suggestion, verify it with tests, then publish a tagged release with notes."
+            duration_min: 60
+            resources:
+              - label: "FastAPI: testing guide"
+                url: "https://fastapi.tiangolo.com/tutorial/testing/"
+                kind: link
+              - label: "uv: publishing and tools"
+                url: "https://docs.astral.sh/uv/"
+                kind: tool
+            content_md: |
+              ## Brief
+              Add a PATCH /tasks/{id} endpoint to your service with the help of an AI assistant, such as the one built into your editor. The project is about judgement: assistants generate plausible code that may be wrong, insecure or unmaintained, and you are accountable for what you ship.
+              ## Steps
+              1. Write a short spec: accepted fields, validation rules, error codes. Give the spec to the assistant and save each suggestion verbatim in `assistant_log.md`.
+              2. Review each suggestion against the spec. Mark it accepted, edited or rejected and give a one-line reason. Rejected examples include silent type coercion, missing validation and copied code with unknown licences.
+              3. Implement or correct the endpoint yourself where needed. Add tests for partial updates, unknown ids and invalid field types.
+              4. Run `uv sync`, `ruff check`, `mypy`, and pytest from a clean clone. Fix every failure.
+              5. Tag the release `v1.0.0` with release notes listing the feature, the tests added and two review lessons.
+              ## Submission
+              Repository link, `assistant_log.md`, test output and the release notes. Rubric: contract correctness 30%, test coverage of failures 30%, review reasoning 25%, reproducibility 15%.
+        quiz:
+          title: "Modern Python tooling and AI-assisted engineering check"
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: "What does uv.lock guarantee for a teammate?"
+              explanation_md: "The lockfile pins the exact resolved versions, including transitive dependencies."
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: "The same resolved package versions"
+                  correct: true
+                - label: "Faster tests without dependencies"
+                  correct: false
+                - label: "That tests cannot fail"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "A request sends title as an empty string to your FastAPI model. What happens?"
+              explanation_md: "Pydantic validates request bodies and FastAPI converts failures into 422 responses."
+              bloom: apply
+              difficulty: hard
+              options:
+                - label: "FastAPI returns 422 because validation fails"
+                  correct: true
+                - label: "FastAPI stores it silently"
+                  correct: false
+                - label: "The server crashes permanently"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "An AI assistant suggests code that passes no tests. What is the correct response?"
+              explanation_md: "Assistants produce suggestions; the engineer is responsible for verifying them."
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: "Review it, write tests, and reject or edit what you cannot justify"
+                  correct: true
+                - label: "Merge it because it compiles"
+                  correct: false
+                - label: "Disable the tests to unblock the merge"
                   correct: false
     exam:
       title: Expert level exam

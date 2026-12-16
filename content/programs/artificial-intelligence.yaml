@@ -49,7 +49,7 @@ standards:
   - name: xAPI 1.0.3
     url: https://github.com/adlnet/xAPI-Spec
     note: Learning records follow the platform's supported xAPI statement design; this version is pinned for this program.
-estimated_hours: 120
+estimated_hours: 123
 status: published
 badges: []
 levels:
@@ -2714,6 +2714,132 @@ levels:
                 - label: Contain the exposure and investigate before resuming
                   correct: true
                 - label: Delete the warning from the report
+                  correct: false
+      - slug: agentic-ai-and-ai-regulation
+        title: "Agentic AI and AI regulation"
+        summary: "Build a small tool-using AI agent with the Model Context Protocol, and understand EU AI Act and NIST AI RMF obligations for deploying AI systems."
+        objectives:
+          - "Explain how MCP separates AI applications from tools and design a safe agent with human approval and limits."
+          - "Map an AI system to EU AI Act risk tiers and NIST AI RMF functions and list the documentation needed."
+        estimated_minutes: 150
+        standards:
+          - name: "Model Context Protocol"
+            url: "https://modelcontextprotocol.io"
+            note: "Open standard for connecting AI applications to tools and data sources."
+          - name: "EU AI Act (official information)"
+            url: "https://artificialintelligenceact.eu"
+            note: "Regulation (EU) 2024/1689; risk-based obligations; official text and guidance."
+          - name: "NIST AI Risk Management Framework"
+            url: "https://www.nist.gov/itl/ai-risk-management-framework"
+            note: "Govern, Map, Measure, Manage for AI risk."
+        lessons:
+          - slug: agents-and-mcp
+            kind: concept
+            title: "From prompts to agents"
+            summary: "Learn what an agent loop is, how the Model Context Protocol exposes tools and resources, and which safeguards stop runaway actions."
+            duration_min: 40
+            resources:
+              - label: "Model Context Protocol"
+                url: "https://modelcontextprotocol.io"
+                kind: link
+              - label: "NIST AI RMF"
+                url: "https://www.nist.gov/itl/ai-risk-management-framework"
+                kind: link
+            content_md: |
+              ## What an agent is
+              An agent is a model that plans, calls tools and observes results in a loop until a goal is met. The risk rises with the number of actions it can take. A good agent design constrains what the model can do, not only what it says.
+              ## Model Context Protocol
+              MCP standardises how an AI application (the host) connects to servers that offer tools, resources and prompts. The host controls which servers and permissions are available. A tool should have a narrow schema, explicit limits and useful errors. Resources expose read-only context such as documents or schemas.
+              ## Safe design
+              Use allow-lists, typed arguments, timeouts, rate limits and logging. Require human approval for irreversible actions such as payments, deletions or external emails. Treat tool output as untrusted input. Give the agent a budget of steps.
+              ## Evaluation
+              Test the agent on known tasks, injection attempts and missing tools. Measure success rate, cost, and unsafe-action rate. Record failures and fix the prompt, tool or permission.
+          - slug: mcp-agent-lab
+            kind: lab
+            title: "Build a small MCP tool server"
+            summary: "Create an MCP server exposing two read-only tools over synthetic data, connect it to a client, and log every call."
+            duration_min: 50
+            resources:
+              - label: "Model Context Protocol"
+                url: "https://modelcontextprotocol.io"
+                kind: link
+              - label: "NIST AI RMF"
+                url: "https://www.nist.gov/itl/ai-risk-management-framework"
+                kind: link
+            content_md: |
+              ## Goal
+              Implement the MCP concepts with synthetic data and no real credentials.
+              ## Steps
+              1. Follow the quickstart for the official SDK (TypeScript or Python) to create a server with two tools: `lookup_order(id)` and `list_cities()`.
+              2. Define input schemas with limits and return clear error results for unknown ids.
+              3. Log each call with timestamp, tool name and argument, excluding sensitive values.
+              4. Connect a client and run three prompts that require the tools. Observe how the client decides to call them.
+              5. Add one restriction: a maximum of five calls per request, and record what happens when the limit is reached.
+              ## Acceptance
+              Both tools work, errors are structured, logs exist, and the limit is enforced.
+          - slug: ai-act-rmf-assessment
+            kind: project
+            title: "Regulatory and risk assessment"
+            summary: "Classify an AI use case under the EU AI Act, map it to the NIST AI RMF, and write the governance pack a reviewer would expect."
+            duration_min: 60
+            resources:
+              - label: "EU AI Act information"
+                url: "https://artificialintelligenceact.eu"
+                kind: link
+              - label: "NIST AI RMF"
+                url: "https://www.nist.gov/itl/ai-risk-management-framework"
+                kind: link
+            content_md: |
+              ## Brief
+              The EU AI Act uses a risk-based approach. Prohibited practices include certain manipulative or social-scoring uses. High-risk systems (for example in hiring, education assessment and critical services) face obligations on risk management, data governance, logging, human oversight and documentation. Limited-risk systems have transparency duties; minimal-risk systems few. General-purpose AI models have their own rules. The NIST AI RMF gives a practical governance structure: Govern, Map, Measure, Manage.
+              ## Steps
+              1. Choose one use case, such as a CV-screening tool, a student-support chatbot, or a content moderation filter.
+              2. Classify it under the Act and justify the tier with the categories in the official text. Note where the law applies and where local rules may differ.
+              3. Map risks using the RMF functions: who governs, what is mapped, which measures, how they are managed.
+              4. Write the governance pack: intended use, out-of-scope uses, data sources, evaluation results, human oversight steps, incident process and limitations.
+              5. Give a go or no-go recommendation with conditions.
+              ## Submission
+              Classification, risk register, governance pack. Rubric: accuracy 35%, risk thinking 35%, documentation 20%, judgement 10%.
+        quiz:
+          title: "Agentic AI and AI regulation check"
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: "What does the Model Context Protocol standardise?"
+              explanation_md: "MCP defines a common interface between hosts, clients and servers."
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: "How AI applications connect to tools and data sources"
+                  correct: true
+                - label: "The size of language models"
+                  correct: false
+                - label: "The price of GPUs"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "Which action should normally require human approval in an agent?"
+              explanation_md: "Irreversible actions carry the highest cost of error."
+              bloom: apply
+              difficulty: hard
+              options:
+                - label: "Irreversible actions such as payments or deletions"
+                  correct: true
+                - label: "Reading a public web page"
+                  correct: false
+                - label: "Formatting text"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "Which EU AI Act category covers a system used to score students for admission?"
+              explanation_md: "Education access and assessment uses are listed as high-risk under Annex III."
+              bloom: analyze
+              difficulty: hard
+              options:
+                - label: "High-risk, with obligations on oversight and documentation"
+                  correct: true
+                - label: "Minimal-risk"
+                  correct: false
+                - label: "Prohibited in all cases"
                   correct: false
     exam:
       kind: exam
