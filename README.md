@@ -103,6 +103,32 @@ sequenceDiagram
 
 The AI Productivity Starter Kit (₦2,500) and a draft course product for every program are seeded **inactive**; they go live once you paste a Selar link and switch them on. Full setup: [Selar store](docs/SELAR.md).
 
+### Selar launch
+
+Each program has a printable **course guide PDF** (learning objectives, worked examples, labs, projects, resources and a capstone brief) with a square cover. The listing lives on Selar; the product's redirect URL is `https://intelligencesystems-live.onrender.com/unlock?product=<slug>-selar`, and no file is attached on Selar, so the guide can only be downloaded from ISA after a verified unlock. Guides are generated with `npx tsx scripts/selar/build-guides.ts`; prices and links live in `scripts/selar/catalog.ts`, and migrations 011 (wave 1) and 012 (wave 2) are generated from it.
+
+**Wave 1 — hot demand (launched first)**
+
+| Course guide | Price | Selar listing |
+|---|---|---|
+| Generative AI & Large Language Models | ₦12,500 | https://selar.co/7y3p686641 |
+| Artificial Intelligence | ₦12,500 | https://selar.co/m57747749u |
+| Data Science & Analytics | ₦9,900 | https://selar.co/42p1977761 |
+| Cybersecurity Foundations | ₦8,900 | https://selar.co/79fkyl8824 |
+| Python Programming | ₦7,900 | https://selar.co/9347631j37 |
+
+**Wave 2**
+
+| Course guide | Price | Selar listing |
+|---|---|---|
+| Machine Learning | ₦7,500 | https://selar.co/9722995ha1 |
+| Web Development | ₦6,500 | https://selar.co/477xx7tg47 |
+| Data Engineering & SQL | ₦6,500 | https://selar.co/74j9a1dvf5 |
+| Cloud & DevOps | ₦6,500 | https://selar.co/5t41y06736 |
+| Digital Marketing & Growth | ₦2,500 | https://selar.co/899e5099f5 |
+
+**Buyer flow:** Selar checkout → automatic redirect to `/unlock?product=<slug>-selar` → buyer signs in with the same verified e-mail used to pay (or enters an access code) → the guide downloads from `/api/v1/selar/download/<slug>`, which returns 401/403 unless the buyer's unlock is recorded. The public `/store` lists only products with a Selar link; it never exposes the PDFs.
+
 ## How learning works
 
 1. **Discover** — browse the catalog, filter by level or credential, preview the first lesson of any program for free.
@@ -231,7 +257,7 @@ After deploying: `PROD_URL=https://intelligencesystems-live.onrender.com npm run
 **Launch checklist**
 
 - [x] Selar storefront, buyer unlock and access codes live
-- [ ] Create the Selar products, paste their links in Admin → Selar store, set the Selar redirect to `/unlock`
+- [x] Create the 10 Selar course-guide products and link them in the store (see [Selar launch](#selar-launch))
 - [ ] Resend sending domain for verification and reset emails
 - [ ] Bootstrap the owner account and enable `REQUIRE_STAFF_MFA`
 - [ ] Subject-matter review of the 310 draft lessons and publish
@@ -258,7 +284,7 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push a
 | Gate                       | What it covers                                                                                                                                               |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Lint / format / typecheck  | ESLint, Prettier, `tsc` for server and client                                                                                                                |
-| Vitest (125 tests)         | Unit tests plus integration tests against a real PostgreSQL service, including the Selar store and unlock flow                                               |
+| Vitest (131 tests)         | Unit tests plus integration tests against a real PostgreSQL service, including the Selar store and unlock flow                                               |
 | Playwright (50 tests)      | Registration → verification → enrolment → lessons → quizzes → dashboard → admin, axe-core scans, mobile project, bug-hunt and security regressions           |
 | Docker                     | Builds the production image and boots it against PostgreSQL                                                                                                  |
 | Security probe (44 checks) | Headers, TRACE/TRACK, path traversal, SQL injection, XSS, invalid JSON, oversized bodies, foreign Origin, CSRF, cookie flags, rate limiting, no stack traces |
