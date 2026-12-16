@@ -131,6 +131,14 @@ export function AdminOverview() {
           </Link>
         }
       />
+      {!stats.mail?.delivering && (
+        <div className="notice notice-warning admin-mail-warning" role="status">
+          <strong>Email delivery is off.</strong> No messages leave the server until RESEND_API_KEY and a
+          verified MAIL_FROM domain are set. New learners can still be verified: open{' '}
+          <Link to="/admin/outbox">Notification outbox</Link>, press <em>Copy link</em> on their verification
+          email and send the link by WhatsApp, SMS or email.
+        </div>
+      )}
       <div className="admin-stats-grid">
         {cards.map(([label, value, note, path]) => (
           <Link className="admin-stat-card" to={`/admin/${path}`} key={label}>

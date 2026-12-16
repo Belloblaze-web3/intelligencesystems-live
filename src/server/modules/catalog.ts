@@ -42,6 +42,7 @@ interface ProgramRow {
   summary: string;
   description_md: string;
   category: string;
+  credential_tier: string;
   accent: string;
   icon: string;
   cover_path: string | null;
@@ -226,6 +227,7 @@ export function toProgramSummary(tree: ProgramTree): ProgramSummaryDto {
     tagline: program.tagline,
     summary: program.summary,
     category: program.category,
+    credentialTier: program.credential_tier as ProgramSummaryDto['credentialTier'],
     accent: program.accent,
     icon: program.icon,
     coverPath: program.cover_path,

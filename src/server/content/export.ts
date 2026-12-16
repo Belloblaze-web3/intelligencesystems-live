@@ -24,7 +24,7 @@ async function loadQuiz(db: Database, quiz: QuizRow): Promise<ContentQuiz> {
 
 /** Reconstructs the YAML-importable content tree for a program (used by export scripts and the admin editor). */
 export async function exportProgramContent(db: Database, programId: string): Promise<ContentProgram> {
-  const program = await db.one<{ slug: string; title: string; category: string; accent: string; icon: string; tagline: string; summary: string; description_md: string; prerequisites: string[]; standards: { name: string; note?: string; url?: string }[]; estimated_hours: string | number | null; status: 'draft' | 'review' | 'published' | 'archived' }>('SELECT * FROM programs WHERE id = $1', [programId]);
+  const program = await db.one<{ slug: string; title: string; category: string; accent: string; icon: string; tagline: string; summary: string; description_md: string; prerequisites: string[]; standards: { name: string; note?: string; url?: string }[]; estimated_hours: string | number | null; credential_tier: ContentProgram['credential_tier']; status: 'draft' | 'review' | 'published' | 'archived' }>('SELECT * FROM programs WHERE id = $1', [programId]);
   if (!program) throw new Error('Program not found.');
   const levels = await db.many<LevelRow>('SELECT * FROM levels WHERE program_id = $1 ORDER BY sort_order, level', [programId]);
   const modules = await db.many<ModuleRow>('SELECT * FROM modules WHERE level_id = ANY($1::uuid[]) ORDER BY sort_order, title', [levels.map((level) => level.id)]);
@@ -62,6 +62,7 @@ export async function exportProgramContent(db: Database, programId: string): Pro
     slug: program.slug,
     title: program.title,
     category: program.category,
+    credential_tier: program.credential_tier ?? 'certificate',
     accent: program.accent,
     icon: program.icon,
     tagline: program.tagline,

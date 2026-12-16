@@ -1,6 +1,7 @@
 slug: cloud-devops
 title: Cloud & DevOps
 category: Cloud & Security
+credential_tier: associate
 accent: '#62e7ff'
 icon: CLD
 tagline: Automate, deploy and operate reliable cloud systems.
@@ -13,7 +14,7 @@ description_md: |
   You will work with Linux permissions, DNS and HTTP, Git, continuous integration, Docker, Terraform, deployment configuration, monitoring and incident response. The expert level adds Kubernetes, service-level objectives, security controls, software supply chains and cost governance.
 
   ## How it works
-  Each module has a concept lesson, a hands-on lab and a submitted assessment. Start with local tools and disposable resources. Use official documentation to check versions, quotas and current service terms. The 130-hour estimate includes reading, labs, revision, assessments and the capstone; recorded lesson durations cover only the core sessions.
+  Each module has a concept lesson, a hands-on lab and a submitted assessment. Start with local tools and disposable resources. Use official documentation to check versions, quotas and current service terms. The 133-hour estimate includes reading, labs, revision, assessments and the capstone; recorded lesson durations cover only the core sessions.
 
   ## Certificates and how to earn them
   Level certificates require completion of all lessons and assessments in that level, passing each module quiz at 70% within three attempts, and passing the level exam at 70% within two attempts. The program certificate additionally requires an approved capstone. These are academy learning records, not external industry certifications or evidence of professional accreditation.
@@ -42,7 +43,7 @@ standards:
   - name: Universal Design for Learning
     url: https://udlguidelines.cast.org/
     note: Multiple representations, accessible instructions and flexible practice support participation.
-estimated_hours: 130
+estimated_hours: 133
 status: published
 badges: []
 levels:
@@ -2735,6 +2736,135 @@ levels:
                 - label: Remove the need to review permissions
                   correct: false
                 - label: Guarantee artifacts are signed automatically
+                  correct: false
+      - slug: platform-engineering-gitops-finops
+        title: "Platform engineering, GitOps and FinOps"
+        summary: "Operate Kubernetes deployments with GitOps, observe systems with OpenTelemetry, and bring cost into engineering decisions with the FinOps framework."
+        objectives:
+          - "Explain GitOps reconciliation with Argo CD and OpenTofu and apply it to a small cluster manifest set."
+          - "Design an observability and cost plan using OpenTelemetry and the FinOps Framework."
+        estimated_minutes: 150
+        standards:
+          - name: "Argo CD documentation"
+            url: "https://argo-cd.readthedocs.io"
+            note: "Declarative GitOps continuous delivery for Kubernetes."
+          - name: "OpenTofu documentation"
+            url: "https://opentofu.org/docs/"
+            note: "Open-source fork of Terraform for declarative infrastructure."
+          - name: "OpenTelemetry documentation"
+            url: "https://opentelemetry.io/docs/"
+            note: "Vendor-neutral traces, metrics and logs."
+          - name: "FinOps Framework"
+            url: "https://www.finops.org/framework/"
+            note: "Operating model for cloud cost accountability."
+        lessons:
+          - slug: gitops-reconciliation
+            kind: concept
+            title: "GitOps and infrastructure as code"
+            summary: "Learn desired-state reconciliation, drift, and why Git becomes the source of truth for cluster and cloud resources."
+            duration_min: 40
+            resources:
+              - label: "Argo CD documentation"
+                url: "https://argo-cd.readthedocs.io"
+                kind: link
+              - label: "OpenTofu documentation"
+                url: "https://opentofu.org/docs/"
+                kind: link
+            content_md: |
+              ## Git as the source of truth
+              In GitOps, the desired state of a system is stored in Git. A controller such as Argo CD watches the repository and compares it with the live cluster, then reconciles differences. Every change is a pull request with review and history, and drift is visible because the controller reports it.
+              ## Two layers
+              OpenTofu manages cloud resources such as networks, clusters and buckets. Argo CD manages workloads inside a cluster (deployments, services, policies). Together they let a team rebuild an environment from code.
+              ## Practices
+              Use separate repositories or directories per environment, enable auto-sync only with care, and require approvals for production. Keep secrets out of Git; use a secret manager or sealed secrets. Test plans with `tofu plan` and review them like code.
+              ## Failure modes
+              Controller permissions that are too broad, unreviewed auto-sync deleting resources, and state files committed to Git. Define rollback: `git revert` plus sync, and check that the revert restores the intended state.
+          - slug: otel-observability-lab
+            kind: lab
+            title: "Instrument a service with OpenTelemetry"
+            summary: "Add traces and metrics to a small HTTP service, run a local collector, and find a slow request from the trace data."
+            duration_min: 50
+            resources:
+              - label: "OpenTelemetry documentation"
+                url: "https://opentelemetry.io/docs/"
+                kind: link
+              - label: "Argo CD documentation"
+                url: "https://argo-cd.readthedocs.io"
+                kind: link
+            content_md: |
+              ## Goal
+              See one request across two services. Use the OpenTelemetry SDK for your language of choice, the OpenTelemetry Collector running locally, and a viewer such as Jaeger.
+              ## Steps
+              1. Start the collector and a tracing backend with the documented Docker commands. Confirm both are reachable.
+              2. Instrument a small service: create a span for the request handler and a child span for a slow call that sleeps for a random time.
+              3. Add a metric (request count by status code) and a log with the trace id.
+              4. Send traffic, find the slowest trace and identify the slow child span.
+              5. Write down the attributes you would add in production, and what personal data must never be put in attributes.
+              ## Acceptance
+              A trace shows parent and child spans, the slow request is visible, and your notes explain correlation between logs and traces.
+          - slug: finops-plan
+            kind: project
+            title: "Platform and cost plan"
+            summary: "Write a platform-engineering plan for a small startup: GitOps flow, SLOs, observability budget and cost ownership."
+            duration_min: 60
+            resources:
+              - label: "FinOps Framework"
+                url: "https://www.finops.org/framework/"
+                kind: link
+              - label: "OpenTelemetry documentation"
+                url: "https://opentelemetry.io/docs/"
+                kind: link
+            content_md: |
+              ## Brief
+              Cloud spend grows quietly when nobody owns it. FinOps is a practice for making engineering, finance and product share responsibility for cost. Platform engineering builds the self-service path that makes good defaults easy.
+              ## Steps
+              1. Describe a startup with three services, two environments and a monthly budget. List cost drivers: compute, storage, egress, logs, and monitoring.
+              2. Map each driver to an owner and a monthly target. Define one guardrail, such as budget alerts at 80 percent.
+              3. Propose platform capabilities: golden pipeline, environment templates, default resource requests and limits, and GitOps promotion between environments.
+              4. Define observability cost control: sampling traces, retention periods and log levels by environment.
+              5. Write the plan with a diagram, risks, and the first three actions to take next sprint.
+              ## Submission
+              Plan, diagram and a cost table. Rubric: ownership clarity 30%, technical soundness 35%, cost reasoning 25%, clarity 10%.
+        quiz:
+          title: "Platform engineering, GitOps and FinOps check"
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: "What does a GitOps controller such as Argo CD do?"
+              explanation_md: "Controllers continuously compare live state with Git and reconcile drift."
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: "Reconciles live state to the desired state in Git"
+                  correct: true
+                - label: "Writes new code for you"
+                  correct: false
+                - label: "Deletes Git history"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "Which OpenTelemetry signal would show the slow call inside a request?"
+              explanation_md: "Traces record spans along the request path, including timings."
+              bloom: apply
+              difficulty: hard
+              options:
+                - label: "A trace with child spans"
+                  correct: true
+                - label: "A spreadsheet"
+                  correct: false
+                - label: "A DNS record"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "Why is a cost owner per service part of FinOps?"
+              explanation_md: "FinOps assigns accountability to teams who can change consumption."
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: "It makes cost a shared engineering decision rather than a surprise"
+                  correct: true
+                - label: "It removes the need for monitoring"
+                  correct: false
+                - label: "It increases fixed costs"
                   correct: false
     exam:
       title: Expert level exam

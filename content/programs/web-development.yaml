@@ -2,6 +2,7 @@
 slug: web-development
 title: Web Development
 category: Software Engineering
+credential_tier: certificate
 accent: '#7067ff'
 icon: WEB
 tagline: Build fast, accessible and secure websites and web apps.
@@ -14,7 +15,7 @@ description_md: |
   You will build accessible interfaces, connect applications to APIs, add types and automated tests, and evaluate performance and security. The expert level ends with a full-stack application, a deployment plan and an evidence-based review.
 
   ## How it works
-  Each level contains three modules. Read the concept lesson, complete a guided lab, then submit a practical assessment. Module quizzes check your understanding. Level exams cover the level's main ideas. The final capstone brings the work together. The 130-hour estimate includes guided study, practice and project development; it is a planning estimate, not a deadline.
+  Each level contains three core modules, and the expert level adds a 2026 update module. Read the concept lesson, complete a guided lab, then submit a practical assessment. Module quizzes check your understanding. Level exams cover the level's main ideas. The final capstone brings the work together. The 133-hour estimate includes guided study, practice and project development; it is a planning estimate, not a deadline.
 
   ## Certificates and how to earn them
   Earn a level certificate by completing that level's modules and passing its practical assessments and exam with the required score. Complete all levels and the capstone to complete the program. These are internal learning credentials, not professional certifications or university qualifications.
@@ -49,7 +50,7 @@ standards:
   - name: Universal Design for Learning (UDL)
     url: https://udlguidelines.cast.org/
     note: Multiple ways to engage, represent ideas and demonstrate learning.
-estimated_hours: 130
+estimated_hours: 133
 status: published
 badges: []
 levels:
@@ -2481,6 +2482,130 @@ levels:
                 - label: 'True'
                   correct: true
                 - label: 'False'
+                  correct: false
+      - slug: react19-nextjs-wcag22
+        title: "React 19, Next.js and WCAG 2.2"
+        summary: "Modernise a front end with React 19 features, build a Next.js App Router page with server rendering, and audit it against WCAG 2.2 Level AA."
+        objectives:
+          - "Apply React 19 features (actions, useFormStatus, useOptimistic, ref as a prop) in a form workflow."
+          - "Build and audit a Next.js page so it meets WCAG 2.2 Level AA requirements such as target size and focus not obscured."
+        estimated_minutes: 150
+        standards:
+          - name: "React 19 release"
+            url: "https://react.dev/blog/2024/12/05/react-19"
+            note: "Current stable features: actions, form hooks, use(), ref as a prop."
+          - name: "Next.js documentation"
+            url: "https://nextjs.org/docs"
+            note: "App Router, server components and server actions."
+          - name: "WCAG 2.2"
+            url: "https://www.w3.org/TR/WCAG22/"
+            note: "W3C Recommendation; Level AA includes new criteria 2.4.11, 2.5.7, 2.5.8, 3.3.8."
+        lessons:
+          - slug: react19-forms-actions
+            kind: concept
+            title: "React 19: actions, forms and optimistic UI"
+            summary: "Learn what changed in React 19, from forwardRef removal to useActionState, useFormStatus and useOptimistic in forms."
+            duration_min: 40
+            resources:
+              - label: "React 19 release notes"
+                url: "https://react.dev/blog/2024/12/05/react-19"
+                kind: link
+              - label: "React documentation"
+                url: "https://react.dev/learn"
+                kind: link
+            content_md: |
+              ## What changed
+              React 19 made several ideas first-class. Actions let you pass an async function to a form so pending state, errors and resets are handled by the runtime. `useActionState` manages result and pending state together, `useFormStatus` lets a child component read the parent form's status, and `useOptimistic` shows an instant result before the server confirms it. `ref` is now a normal prop, so `forwardRef` is rarely needed. `use()` reads promises and context.
+              ## Practical consequences
+              Fewer effects are needed for submission flows, which removes common bugs such as duplicated requests and stale error messages. State updates from actions are batched and ordering-aware. Server Components and Server Actions integrate with frameworks such as Next.js, but they are framework features, not core React.
+              ## Mistakes to avoid
+              Assuming a new API is a drop-in replacement everywhere, forgetting accessible error messages in action results, and showing optimistic UI without a rollback when the request fails. Announce errors with `aria-live` and keep focus on the field that failed. Upgrade in small steps, keep tests, and read migration notes for removed APIs such as `renderToStaticMarkup` changes and `forwardRef` deprecation.
+          - slug: nextjs-app-router-page
+            kind: lab
+            title: "Build a Next.js App Router page"
+            summary: "Create a Next.js app with a server component page, a client form using a server action, loading and error boundaries, and metadata."
+            duration_min: 50
+            resources:
+              - label: "Next.js documentation"
+                url: "https://nextjs.org/docs"
+                kind: link
+              - label: "React 19 release notes"
+                url: "https://react.dev/blog/2024/12/05/react-19"
+                kind: link
+            content_md: |
+              ## Goal
+              Build a small Next.js application with an App Router page that lists items from a synthetic JSON file and lets a visitor submit a short note through a server action.
+              ## Steps
+              1. Create the project with `npx create-next-app@latest` and choose TypeScript and the App Router. Note the versions installed.
+              2. Add `app/notes/page.tsx` as a server component that reads synthetic notes from a file and renders a list. Add `loading.tsx` and `error.tsx` for the route segment.
+              3. Add a client form component that calls a server action defined in `actions.ts`, validating input on the server and returning a readable error message.
+              4. Show pending state with `useFormStatus` in the submit button and `aria-live` feedback for errors.
+              5. Add page metadata with `export const metadata`, then run `npm run build` and `npm run lint`.
+              ## Acceptance
+              The build succeeds, the list renders on the server (check the page source), an invalid submission shows an announced error, and no secrets are sent to the browser.
+          - slug: wcag22-audit
+            kind: project
+            title: "WCAG 2.2 AA audit and remediation"
+            summary: "Audit your Next.js page with keyboard and screen-reader testing, document every failure, fix it, and publish an accessibility statement."
+            duration_min: 60
+            resources:
+              - label: "WCAG 2.2"
+                url: "https://www.w3.org/TR/WCAG22/"
+                kind: link
+              - label: "Next.js documentation"
+                url: "https://nextjs.org/docs"
+                kind: link
+            content_md: |
+              ## Brief
+              Many teams treat accessibility as a checklist at the end. WCAG 2.2 added criteria that catch real user problems: Target Size (Minimum) 2.5.8, Focus Not Obscured 2.4.11, Dragging Movements 2.5.7, and Accessible Authentication 3.3.8. Audit the page you built in the lab.
+              ## Steps
+              1. Create an audit sheet: criterion number, what you observed, severity, evidence (screenshot or note), fix.
+              2. Test with keyboard only (Tab, Shift+Tab, Enter, Space, Escape), 200% zoom, and a screen reader such as NVDA or VoiceOver. Run axe or Lighthouse and record automated findings separately from manual findings.
+              3. Fix every Level A and AA failure you find. Add a skip link, visible focus styles, sufficient contrast and a minimum 24 by 24 CSS pixel target size.
+              4. Re-test after fixes and record before and after results.
+              5. Publish `accessibility.md`: scope, standards followed, known limitations and contact route.
+              ## Submission
+              Audit sheet, fixes, re-test evidence and statement. Rubric: completeness of findings 30%, correct fixes 35%, evidence quality 25%, statement clarity 10%.
+        quiz:
+          title: "React 19, Next.js and WCAG 2.2 check"
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: "Which React 19 hook lets a child button read its parent form's pending state?"
+              explanation_md: "useFormStatus reads the status of the enclosing form."
+              bloom: remember
+              difficulty: hard
+              options:
+                - label: "useFormStatus"
+                  correct: true
+                - label: "useEffect"
+                  correct: false
+                - label: "useRef"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "What does WCAG 2.2 criterion 2.5.8 require at Level AA?"
+              explanation_md: "Target Size (Minimum) sets a 24 by 24 CSS pixel minimum with spacing and inline exceptions."
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: "Interactive targets of at least 24 by 24 CSS pixels, with defined exceptions"
+                  correct: true
+                - label: "Every target exactly 48 pixels"
+                  correct: false
+                - label: "No pointer input allowed"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "Where should a server action validate submitted input?"
+              explanation_md: "Server actions run on the server and must validate untrusted input there."
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: "On the server, because the browser can send anything"
+                  correct: true
+                - label: "Only in the browser"
+                  correct: false
+                - label: "Nowhere, since TypeScript enforces it"
                   correct: false
     exam:
       title: Expert level exam

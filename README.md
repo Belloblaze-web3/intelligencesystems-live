@@ -29,7 +29,7 @@ All progress, enrolments, assessments and credentials live on the server and are
 |                 |                                                                                                                                                 |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Programs**    | 10 (AI, ML, Generative AI, Data Science, Data Engineering & SQL, Python, Web, Cloud & DevOps, Cybersecurity, Digital Marketing)                 |
-| **Curriculum**  | 90 modules, 280 lessons, 90 module quizzes, 30 level exams, 10 capstones                                                                        |
+| **Curriculum**  | 100 modules, 310 lessons, 100 module quizzes, 30 level exams, 10 capstones                                                                      |
 | **Credentials** | Module, level, program and skill badges · Level & professional certificate PDFs · Ed25519-signed JWS · QR public verification · 2-year validity |
 | **Accounts**    | Email verification, password reset, consent records, invitations, login lockout, session revocation                                             |
 | **Internships** | Public listings, applications, staff review workflow, notes, CSV export                                                                         |
@@ -55,7 +55,7 @@ All progress, enrolments, assessments and credentials live on the server and are
 
 ## Curriculum
 
-Every program has three levels with three modules each. Each module contains a set of lessons with learning objectives, reading material, resources and a quiz; each level ends with an exam; each program ends with a capstone project.
+Every program has three levels with three core modules each, plus one 2026-update module at expert level (10 modules and 31 lessons per program). Each module contains a set of lessons with learning objectives, reading material, resources and a quiz; each level ends with an exam; each program ends with a capstone project.
 
 | #   | Program                    | Slug                        | Level             | Key outcomes                                                                   |
 | --- | -------------------------- | --------------------------- | ----------------- | ------------------------------------------------------------------------------ |
@@ -83,7 +83,8 @@ Lessons are authored as structured YAML in [`content/programs`](content/programs
 
 ## Features
 
-- **Accounts & security** — email/password with scrypt hashing, email verification, password reset, invitations, consent records, login rate limiting and lockout.
+- **Accounts & security** — email/password with scrypt hashing, email verification, password reset, invitations, consent records, login rate limiting and lockout. **Verification without a mail provider:** staff copy the verification link from the outbox, resend it, or mark an address verified.
+- **Credential tracks** — every course card, filter and program page shows the credential it leads to (skill badges, certificate of completion, associate certificate, expert certificate), with distinct colours, ribbon shapes and CTAs. See [Credentials research](docs/CREDENTIALS_RESEARCH.md).
 - **Sessions** — database-backed, opaque, `__Host-` HttpOnly cookies with CSRF tokens, Origin checks and server-side revocation.
 - **Roles** — `learner`, `instructor`, `admin`, `owner`, enforced by the API and the UI.
 - **Learning** — programs, levels, modules, lessons, quizzes, exams, projects, feedback and progress.
@@ -197,7 +198,7 @@ CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push a
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Lint / format / typecheck  | ESLint, Prettier, `tsc` for server and client                                                                                                                                                      |
 | Vitest (89 tests)          | Unit tests plus integration tests against a real PostgreSQL service                                                                                                                                |
-| Playwright (35 tests)      | Registration → verification → enrolment → lessons → quizzes → dashboard → admin, axe-core scans, mobile project, bug-hunt and security regression specs                                            |
+| Playwright (50 tests)      | Registration → verification → enrolment → lessons → quizzes → dashboard → admin, axe-core scans, mobile project, bug-hunt and security regression specs                                            |
 | Docker                     | Builds the production image and boots it against PostgreSQL                                                                                                                                        |
 | Security probe (44 checks) | Headers, TRACE/TRACK, path traversal, SQL injection, XSS, invalid JSON, oversized bodies, foreign Origin, CSRF, test hooks in prod, cookie flags, rate limiting, no stack traces, no wildcard CORS |
 | Route crawl                | 120 routes × 4 personas (anonymous, learner, admin, mobile) — no 404 links, console errors or unnamed controls                                                                                     |
@@ -234,7 +235,7 @@ After deploying: `PROD_URL=https://intelligencesystems-live.onrender.com npm run
 - [x] Professional rebuild: real accounts, enrolment, certificates, internships, Stripe-ready
 - [x] Student-welcoming UI refresh, accessibility and mobile polish
 - [x] Security hardening and bug-hunt regression suite
-- [ ] Subject-matter review of the 280 draft lessons and publish
+- [ ] Subject-matter review of the 310 draft lessons and publish
 - [ ] Resend sending domain + verification/reset emails in production
 - [ ] Paid programs via Stripe (pricing already modelled)
 - [ ] Route-level code splitting and performance budget

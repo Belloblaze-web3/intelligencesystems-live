@@ -200,6 +200,17 @@ Confirm only when the hash exists on-chain, is the right network, has enough con
 
 After Admin -> Placements -> complete (with `issueCredential`), the learner sees the internship certificate and a locked letter of recommendation. The letter PDF (`/verify/:serial/recommendation`) returns 402 until the pack is paid. Interns never pay to apply; the fee covers the certificate and mentor letter only.
 
+## Email verification without a mail provider
+
+Production only delivers email when `RESEND_API_KEY` (and a verified `MAIL_FROM` domain) or `SMTP_HOST` is set. Until then the app runs with the console driver: the admin overview shows an "Email delivery is off" banner and no message leaves the server. Verification still works through staff:
+
+1. **Admin -> People & access -> Manage access -> Resend verification email** re-queues the message for the learner.
+2. **Admin -> Notification outbox** lists every queued message. Press **Copy link** on a learner's verification email and send the link by WhatsApp, SMS or email. The link opens the public verify page and verifies the learner immediately.
+3. If a learner cannot receive the link, staff can use **Mark email as verified** in People & access (audited as `admin.user_verified`).
+4. To deliver email automatically, add `RESEND_API_KEY` in Render (or set `MAIL_DRIVER=smtp` with SMTP settings) and verify the sending domain in Resend.
+
+The same Copy link action works for password reset and invitation emails.
+
 ## Free-to-paid upgrade and limits
 
 Switch the Render web service to the paid web plan and database to paid PostgreSQL through the dashboard after owner approval. The planning budgets are $7/month for the web service plus $6/month for PostgreSQL; confirm current pricing and region availability before purchase. Paid web removes sleep behavior; paid PostgreSQL provides a backup-capable service.

@@ -2,6 +2,7 @@
 slug: machine-learning
 title: Machine Learning
 category: Data & AI
+credential_tier: expert
 accent: '#b8f57a'
 icon: ML
 tagline: Learn to build, evaluate and ship models that solve real problems.
@@ -44,7 +45,7 @@ standards:
   - name: Universal Design for Learning (UDL)
     url: https://udlguidelines.cast.org/
     note: Learners may choose accessible representations and demonstrate outcomes through reports or narrated demonstrations.
-estimated_hours: 130
+estimated_hours: 133
 status: published
 badges: []
 levels:
@@ -2688,6 +2689,132 @@ levels:
                 - label: A/B tests never produce measurements.
                   correct: false
                 - label: Model latency is irrelevant to outcomes.
+                  correct: false
+      - slug: modern-deep-learning-llm-fine-tuning
+        title: "Modern deep-learning stack and LLM fine-tuning"
+        summary: "Build and train with the current PyTorch workflow, track experiments, and fine-tune an open model with LoRA using the Hugging Face ecosystem while applying NIST AI RMF thinking."
+        objectives:
+          - "Implement a small training loop in PyTorch 2.x with mixed precision, a scheduler and experiment tracking."
+          - "Fine-tune a small open model with LoRA and evaluate it against a baseline."
+        estimated_minutes: 150
+        standards:
+          - name: "PyTorch tutorials"
+            url: "https://pytorch.org/tutorials"
+            note: "Official tutorials covering training, distributed work and optimisation."
+          - name: "Hugging Face PEFT"
+            url: "https://huggingface.co/docs/peft"
+            note: "Parameter-efficient fine-tuning including LoRA."
+          - name: "NIST AI RMF"
+            url: "https://www.nist.gov/itl/ai-risk-management-framework"
+            note: "Risk management for machine-learning systems."
+        lessons:
+          - slug: pytorch-modern-loop
+            kind: concept
+            title: "The modern PyTorch training loop"
+            summary: "Learn PyTorch 2.x features: torch.compile, mixed precision, learning-rate schedules and experiment tracking."
+            duration_min: 40
+            resources:
+              - label: "PyTorch tutorials"
+                url: "https://pytorch.org/tutorials"
+                kind: link
+              - label: "Hugging Face PEFT"
+                url: "https://huggingface.co/docs/peft"
+                kind: link
+            content_md: |
+              ## The basics that stay
+              A loop still does forward pass, loss, zero_grad, backward, step. Use a Dataset and DataLoader, separate train and validation loaders, and set seeds for reproducibility. Log loss and metrics every epoch.
+              ## What modernised
+              `torch.compile` can speed up models with little code change. Automatic mixed precision (bf16 or fp16) reduces memory and speeds training on supported hardware. Learning-rate schedulers such as cosine decay improve stability. Checkpoint the best validation score, not the last epoch.
+              ## Tracking
+              Record configuration, metrics, code version and environment for every run. Use a tool such as MLflow, Weights and Biases or TensorBoard; even a CSV with git hash is a start. Compare runs on a fixed validation split.
+              ## Pitfalls
+              Leaking validation data, testing many settings and reporting the best without acknowledging selection bias, and training on data you have no right to use. Keep a data card and check licences.
+          - slug: lora-finetune-lab
+            kind: lab
+            title: "Fine-tune a small model with LoRA"
+            summary: "Adapt a small open model to a synthetic support-ticket classification task with PEFT and compare against the base model."
+            duration_min: 50
+            resources:
+              - label: "Hugging Face PEFT"
+                url: "https://huggingface.co/docs/peft"
+                kind: link
+              - label: "PyTorch tutorials"
+                url: "https://pytorch.org/tutorials"
+                kind: link
+            content_md: |
+              ## Goal
+              Fine-tuning all weights is costly. LoRA trains small low-rank matrices attached to existing layers, which fits on modest hardware and produces small adapter files.
+              ## Steps
+              1. Generate 200 synthetic ticket texts with labels (for example billing, login, bug), split into train, validation and test.
+              2. Load a small model and tokenizer from the Hugging Face Hub that is licensed for your use, and configure a LoRA adapter with rank 8 to 16.
+              3. Train for a short run with a low learning rate, saving the best checkpoint. Record time and memory used.
+              4. Evaluate the base model and the adapted model on the same test set: accuracy, per-class metrics and examples of failures.
+              5. Save the adapter, a model card and a training script with seeds. Do not publish the model without reviewing the base licence.
+              ## Acceptance
+              Evaluation is on held-out data, the base comparison is reported, and the model card documents data, limits and intended use.
+          - slug: ml-risk-evaluation
+            kind: project
+            title: "Evaluate and document a model under AI RMF"
+            summary: "Run an evaluation plan for your adapted model: slices, robustness, bias checks and a model card."
+            duration_min: 60
+            resources:
+              - label: "NIST AI RMF"
+                url: "https://www.nist.gov/itl/ai-risk-management-framework"
+                kind: link
+              - label: "Hugging Face PEFT"
+                url: "https://huggingface.co/docs/peft"
+                kind: link
+            content_md: |
+              ## Brief
+              A model that scores 95 percent overall can still fail a small group. Responsible deployment asks who is affected, what could go wrong, and what evidence you have.
+              ## Steps
+              1. Define intended use, users and the decision the model supports (assist, not replace, a human).
+              2. Create evaluation slices: short versus long inputs, different languages or spellings, adversarial inputs with jargon and typos.
+              3. Measure accuracy and calibration per slice. Report uncertainty with confidence intervals for small samples.
+              4. Check for leakage (duplicate texts across splits), licence and privacy issues, and potential bias in the synthetic labels.
+              5. Write a model card and a risk register following the AI RMF functions: risks, measures, owners, triggers for review.
+              ## Submission
+              Evaluation notebook, model card, risk register. Rubric: rigour 35%, slice analysis 30%, documentation 25%, communication 10%.
+        quiz:
+          title: "Modern deep-learning stack and LLM fine-tuning check"
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: "Which order is correct in a PyTorch training step?"
+              explanation_md: "Gradients must be cleared before computing new ones, then backward and step."
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: "forward, loss, zero_grad, backward, step"
+                  correct: true
+                - label: "step, backward, loss, forward"
+                  correct: false
+                - label: "zero_grad, forward, step, loss, backward"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "What does LoRA do during fine-tuning?"
+              explanation_md: "LoRA adds low-rank matrices and trains only those."
+              bloom: remember
+              difficulty: hard
+              options:
+                - label: "Trains small low-rank adapters while freezing base weights"
+                  correct: true
+                - label: "Retrains the tokenizer only"
+                  correct: false
+                - label: "Deletes the base model"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "Your fine-tuned model scores 95% overall but 60% on long inputs. What should you report?"
+              explanation_md: "Slice reporting is honest and informs mitigation."
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: "Both figures with slice details and a plan to improve"
+                  correct: true
+                - label: "Only the overall figure"
+                  correct: false
+                - label: "Only the weakest figure"
                   correct: false
     exam:
       title: Expert level exam

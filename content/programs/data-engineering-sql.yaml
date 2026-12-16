@@ -2,6 +2,7 @@
 slug: data-engineering-sql
 title: Data Engineering & SQL
 category: Data & AI
+credential_tier: associate
 accent: '#62e7ff'
 icon: DE
 tagline: Design reliable data pipelines and query them with confidence.
@@ -44,7 +45,7 @@ standards:
   - name: ACM Computing Curricula 2023
     url: https://csed.acm.org/
     note: Curriculum mapping draws on data management, systems, security, and computing practice areas.
-estimated_hours: 130
+estimated_hours: 133
 status: published
 badges: []
 levels:
@@ -2735,6 +2736,134 @@ levels:
                 - label: 'False'
                   correct: false
 
+      - slug: modern-data-stack-dbt-iceberg
+        title: "The modern data stack"
+        summary: "Design an analytics pipeline with data contracts, dbt transformations, open table formats such as Apache Iceberg, and DuckDB for local development."
+        objectives:
+          - "Model an analytics pipeline in dbt with tested sources, documented contracts and incremental models."
+          - "Explain how Iceberg and open table formats solve table evolution and choose a storage and query strategy for a scenario."
+        estimated_minutes: 150
+        standards:
+          - name: "dbt documentation"
+            url: "https://docs.getdbt.com"
+            note: "SQL transformations with tests, documentation and lineage."
+          - name: "Apache Iceberg"
+            url: "https://iceberg.apache.org"
+            note: "Open table format with schema evolution, snapshots and time travel."
+          - name: "DuckDB documentation"
+            url: "https://duckdb.org/docs/"
+            note: "Local analytical engine for development and testing."
+        lessons:
+          - slug: dbt-contracts-tests
+            kind: concept
+            title: "dbt: contracts, tests and documentation"
+            summary: "Learn how dbt models, sources, tests and contracts turn a pile of SQL scripts into a governed pipeline."
+            duration_min: 40
+            resources:
+              - label: "dbt documentation"
+                url: "https://docs.getdbt.com"
+                kind: link
+              - label: "DuckDB documentation"
+                url: "https://duckdb.org/docs/"
+                kind: link
+            content_md: |
+              ## From scripts to models
+              A data pipeline that starts as cron jobs and SQL files becomes hard to trust when tables change silently. dbt treats each transformation as a versioned model in a project with tests, documentation and lineage. `dbt build` runs models and tests in dependency order.
+              ## Sources and contracts
+              Declare raw tables as sources with freshness checks. Add `not_null`, `unique`, `relationships` and custom tests to protect keys. A model contract fixes column names and types so downstream consumers break loudly when something changes, rather than silently receiving wrong data.
+              ## Development loop
+              Run dbt against DuckDB locally for speed, then the same models against the production warehouse. Use `dbt docs generate` and `dbt docs serve` to share lineage. For large tables, incremental models process only new rows with a filter on an updated_at column.
+              ## Warning signs
+              Untested models, undocumented columns, and owners who are no-one. Treat documentation as part of the definition of done.
+          - slug: dbt-duckdb-lab
+            kind: lab
+            title: "Build a dbt project on DuckDB"
+            summary: "Create a dbt project with one source, two models, tests and documentation, run it against DuckDB and inspect lineage."
+            duration_min: 50
+            resources:
+              - label: "dbt documentation"
+                url: "https://docs.getdbt.com"
+                kind: link
+              - label: "DuckDB documentation"
+                url: "https://duckdb.org/docs/"
+                kind: link
+            content_md: |
+              ## Goal
+              Transform a synthetic orders file into a tested reporting model using dbt with the DuckDB adapter.
+              ## Steps
+              1. Install dbt with your package manager or `uv`/pip, and the `dbt-duckdb` adapter. Run `dbt init` with the duckdb profile.
+              2. Load a synthetic CSV into DuckDB and declare it as a source in `sources.yml` with a freshness check.
+              3. Write `stg_orders.sql` (cleaning and typing) and `monthly_revenue.sql` (aggregation by month and region). Reference the first with `ref()`.
+              4. Add `schema.yml` tests: unique and not_null on order_id, accepted values for status. Run `dbt build`.
+              5. Run `dbt docs generate` and `dbt docs serve` to show lineage and the test results.
+              ## Acceptance
+              `dbt build` passes, a deliberately broken row makes a test fail, and lineage shows the source flowing into both models.
+          - slug: iceberg-open-table-format
+            kind: project
+            title: "Design an open-table architecture"
+            summary: "Compare plain Parquet, partitioned files and Apache Iceberg for a scenario, then write an architecture decision record."
+            duration_min: 60
+            resources:
+              - label: "Apache Iceberg"
+                url: "https://iceberg.apache.org"
+                kind: link
+              - label: "dbt documentation"
+                url: "https://docs.getdbt.com"
+                kind: link
+            content_md: |
+              ## Brief
+              Teams moved from managing partitions of files to open table formats such as Delta Lake and Apache Iceberg, which add transactions, schema evolution, snapshots and time travel on top of object storage. You will choose for a scenario.
+              ## Scenario
+              An events table receives 500 million rows per day, needs nightly corrections, schema changes every quarter, and must support point-in-time queries for audits.
+              ## Steps
+              1. Research Iceberg features: hidden partitioning, snapshots, time travel, metadata files, and how queries prune data. Use the official documentation.
+              2. Compare plain Parquet, partitioned Parquet and Iceberg on five criteria: correctness of updates, schema evolution, query performance, operational cost, and tool compatibility.
+              3. Identify where dbt fits (models on top of the table format) and where maintenance jobs (compaction, snapshot expiry) are needed.
+              4. Write an architecture decision record: context, options, decision, consequences, and the experiment you would run first.
+              5. Include one failure mode, such as small-file problems, and how to detect it.
+              ## Submission
+              ADR plus a one-page diagram. Rubric: reasoning 40%, accuracy of trade-offs 35%, operational awareness 25%.
+        quiz:
+          title: "The modern data stack check"
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: "What is the main purpose of a dbt test?"
+              explanation_md: "Tests check assumptions such as uniqueness and not-null constraints."
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: "Detect data quality problems before consumers rely on a model"
+                  correct: true
+                - label: "Speed up Python execution"
+                  correct: false
+                - label: "Replace documentation"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "Which Iceberg feature supports queries of a table as it existed yesterday?"
+              explanation_md: "Iceberg keeps snapshots, enabling time-travel queries."
+              bloom: remember
+              difficulty: hard
+              options:
+                - label: "Snapshots and time travel"
+                  correct: true
+                - label: "Hidden caching only"
+                  correct: false
+                - label: "A CSV export"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "A table needs daily corrections and quarterly schema changes. Which choice is strongest?"
+              explanation_md: "Transactional table formats handle updates and schema evolution safely."
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: "An open table format with transactional updates and schema evolution"
+                  correct: true
+                - label: "Overwriting the whole directory nightly"
+                  correct: false
+                - label: "Storing JSON strings without schema"
+                  correct: false
     exam:
       title: Expert level exam
       kind: exam

@@ -21,6 +21,15 @@ export const LEVEL_LABELS: Record<LevelKey, string> = {
   expert: 'Expert',
 };
 
+export const CREDENTIAL_TIERS = ['badge', 'certificate', 'associate', 'expert'] as const;
+export type CredentialTier = (typeof CREDENTIAL_TIERS)[number];
+export const CREDENTIAL_TIER_LABELS: Record<CredentialTier, string> = {
+  badge: 'Skill badges',
+  certificate: 'Certificate of completion',
+  associate: 'Associate certificate',
+  expert: 'Expert certificate',
+};
+
 export const PROGRAM_STATUSES = ['draft', 'review', 'published', 'archived'] as const;
 export type ProgramStatus = (typeof PROGRAM_STATUSES)[number];
 

@@ -32,10 +32,10 @@ async function patchLesson(page: Page, id: string, contentMd: string) {
 test.describe('bug hunt regressions', () => {
   test('catalog cards show per-program lesson counts', async ({ page }) => {
     await page.goto('/programs');
-    await expect(page.getByText(/\b28\s+lessons/i).first()).toBeVisible();
+    await expect(page.getByText(/\b31\s+lessons/i).first()).toBeVisible();
     const text = await page.locator('main').innerText();
-    expect(text).not.toContain('280 lessons');
-    expect(text).toMatch(/28\s*lessons/i);
+    expect(text).not.toContain('310 lessons');
+    expect(text).toMatch(/31\s*lessons/i);
   });
 
   test('authored HTML in lesson content is sanitized', async ({ page, browser }) => {

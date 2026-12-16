@@ -1,6 +1,7 @@
 slug: data-science-analytics
 title: Data Science & Analytics
 category: Data & AI
+credential_tier: certificate
 accent: '#ffb86b'
 icon: DS
 tagline: Turn data into decisions with statistics, analysis and storytelling.
@@ -49,7 +50,7 @@ standards:
   - name: Universal Design for Learning
     url: https://udlguidelines.cast.org/
     note: Learners can use spreadsheets or code, text or spoken explanations, and additional practice time.
-estimated_hours: 110
+estimated_hours: 113
 status: published
 badges: []
 levels:
@@ -2662,6 +2663,132 @@ levels:
                 - label: 'True'
                   correct: true
                 - label: 'False'
+                  correct: false
+      - slug: modern-analytics-stack-ai-assisted
+        title: "Modern analytics stack and AI-assisted analysis"
+        summary: "Analyse data with Polars and DuckDB, a fast modern alternative to pandas workflows, and use AI assistants to speed up exploration without outsourcing verification or data-protection duties."
+        objectives:
+          - "Use Polars (eager and lazy) and DuckDB SQL to clean and aggregate a synthetic dataset reproducibly."
+          - "Evaluate AI-generated analysis output and apply Nigeria's Data Protection Act 2023 to a data-sharing decision."
+        estimated_minutes: 150
+        standards:
+          - name: "Polars documentation"
+            url: "https://docs.pola.rs/"
+            note: "Rust-based DataFrame library with lazy query optimisation and a pandas-compatible API layer."
+          - name: "DuckDB documentation"
+            url: "https://duckdb.org/docs/"
+            note: "In-process analytical SQL database used for local analytics and Parquet/CSV queries."
+          - name: "Nigeria Data Protection Act 2023"
+            url: "https://ndpc.gov.ng"
+            note: "Regulatory context for handling personal data; Nigeria Data Protection Commission."
+        lessons:
+          - slug: polars-duckdb-basics
+            kind: concept
+            title: "Polars and DuckDB: a faster analytics workflow"
+            summary: "Learn lazy and eager evaluation in Polars, expressions, and how DuckDB queries Parquet files with SQL inside your process."
+            duration_min: 40
+            resources:
+              - label: "Polars documentation"
+                url: "https://docs.pola.rs/"
+                kind: link
+              - label: "DuckDB documentation"
+                url: "https://duckdb.org/docs/"
+                kind: link
+            content_md: |
+              ## Two tools, one workflow
+              Polars and DuckDB both process data faster than classic single-threaded pandas code because they use vectorised, multithreaded engines. Polars is a DataFrame library: you write expressions such as `pl.col("amount").sum()` that are compiled and optimised. DuckDB is an SQL database that runs inside your program, so you can run `SELECT` statements directly on CSV or Parquet files with no server.
+              ## Lazy evaluation
+              `pl.scan_csv` returns a lazy frame. Nothing runs until you call `.collect()`, so Polars can push filters down, prune columns and choose join strategies. This is the biggest difference from pandas: build the query, then execute once.
+              ## DuckDB in practice
+              Connect with `duckdb.connect()` and query a file: `SELECT region, SUM(amount) FROM 'sales.parquet' GROUP BY 1 ORDER BY 2 DESC`. The Arrow integration moves data between DuckDB and Polars without copying, which makes the two a practical pair.
+              ## When to choose which
+              Use Polars for expressive column work inside Python; use DuckDB when SQL is the clearer language or when the data lives in Parquet. Both handle data larger than memory better than naive pandas code.
+          - slug: lazy-pipeline-lab
+            kind: lab
+            title: "Build a lazy Polars and DuckDB pipeline"
+            summary: "Clean a synthetic sales file, compute regional aggregates with Polars lazy mode, cross-check the same numbers with DuckDB, and document the result."
+            duration_min: 50
+            resources:
+              - label: "Polars documentation"
+                url: "https://docs.pola.rs/"
+                kind: link
+              - label: "DuckDB documentation"
+                url: "https://duckdb.org/docs/"
+                kind: link
+            content_md: |
+              ## Goal
+              Take a synthetic CSV of orders with columns date, region, product, quantity and amount. Produce monthly revenue by region and identify the top three products.
+              ## Steps
+              1. Generate the synthetic file with a seed so results are reproducible. Include a few negative amounts and missing regions to test cleaning.
+              2. Load with `pl.scan_csv`. Filter invalid rows, cast types, add a month column, group by month and region, and `.collect()` once. Print the plan with `.explain()` before collecting.
+              3. Run the same aggregation in DuckDB using a `read_csv_auto` query. Compare results row by row in a notebook cell.
+              4. Save the result to Parquet and check the schema with `pl.read_parquet_schema`.
+              5. Write `notes.md`: what the plan showed, which engine you would choose next time and why.
+              ## Acceptance
+              Both engines give identical totals, cleaning rules are explicit, and rerunning the script reproduces the file from scratch.
+          - slug: ai-assisted-analysis-dpia
+            kind: project
+            title: "AI-assisted analysis and data-protection review"
+            summary: "Use an AI assistant to draft analysis code and a short data-protection note; verify every claim yourself and decide what may be shared."
+            duration_min: 60
+            resources:
+              - label: "Nigeria Data Protection Act information"
+                url: "https://ndpc.gov.ng"
+                kind: link
+              - label: "DuckDB documentation"
+                url: "https://duckdb.org/docs/"
+                kind: link
+            content_md: |
+              ## Brief
+              Analysts increasingly use assistants to write SQL and pandas-style code. The risk is accepting plausible but wrong output, or pasting customer data into a tool that logs it. You will use an assistant carefully and document the decision.
+              ## Steps
+              1. Ask an assistant for three analyses of your synthetic file (trend, segment comparison, anomaly flag). Save the prompts and outputs.
+              2. Verify each result with an independent method (recompute in DuckDB or Polars, or a hand calculation on a small sample). Record discrepancies.
+              3. Identify one piece of personal data a real company might store. Using the NDPA 2023, summarise lawful basis, data minimisation and what a data subject can request.
+              4. Decide whether personal data may be sent to an AI tool. Write a short recommendation with reasoning.
+              5. Assemble `report.md`: findings, verification log, assistant review and data-protection note.
+              ## Submission
+              Code, verification log and report. Rubric: analytical correctness 35%, verification discipline 30%, data-protection reasoning 25%, communication 10%.
+        quiz:
+          title: "Modern analytics stack and AI-assisted analysis check"
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: "What happens when you call .collect() on a Polars lazy frame?"
+              explanation_md: "Lazy frames build a query plan; collect() executes it with optimisations."
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: "The optimised query executes"
+                  correct: true
+                - label: "Only the first row is loaded"
+                  correct: false
+                - label: "The file is deleted"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "Which DuckDB feature makes it convenient for local analytics?"
+              explanation_md: "DuckDB is an in-process database that reads files directly."
+              bloom: apply
+              difficulty: hard
+              options:
+                - label: "It runs in-process and can query CSV or Parquet files directly"
+                  correct: true
+                - label: "It requires a separate cloud cluster"
+                  correct: false
+                - label: "It only works with JSON"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "An assistant produces a chart summary that conflicts with your recomputation. What should you do?"
+              explanation_md: "Verification beats plausibility; document the discrepancy."
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: "Treat the recomputation as the evidence and investigate the difference"
+                  correct: true
+                - label: "Use the assistant result because it is more detailed"
+                  correct: false
+                - label: "Delete both and start over"
                   correct: false
     exam:
       title: 'Expert level exam'

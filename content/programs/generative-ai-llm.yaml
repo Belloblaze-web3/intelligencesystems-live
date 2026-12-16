@@ -1,6 +1,7 @@
 slug: generative-ai-llm
 title: Generative AI & Large Language Models
 category: Data & AI
+credential_tier: expert
 accent: '#ff8ad8'
 icon: GEN
 tagline: Build useful, safe and measurable products with large language models.
@@ -53,7 +54,7 @@ standards:
   - name: Universal Design for Learning
     note: Activities offer multiple representations, expression routes and ways to engage with authentic problems.
     url: https://udlguidelines.cast.org/
-estimated_hours: 110
+estimated_hours: 113
 status: published
 badges: []
 levels:
@@ -2697,6 +2698,132 @@ levels:
                 - label: 'True'
                   correct: true
                 - label: 'False'
+                  correct: false
+      - slug: production-rag-evaluation-agent-security
+        title: "Production RAG, evaluation and agent security"
+        summary: "Design retrieval-augmented generation that holds up in production: hybrid retrieval, reranking, evaluation, tool use through MCP, and guardrails against LLM risks."
+        objectives:
+          - "Design a RAG pipeline with hybrid retrieval, reranking and an evaluation harness with measurable metrics."
+          - "Apply OWASP LLM Top 10 and MCP tool-design principles to secure an agentic assistant."
+        estimated_minutes: 150
+        standards:
+          - name: "OWASP Top 10 for LLM Applications"
+            url: "https://genai.owasp.org/llm-top-10/"
+            note: "Risks including prompt injection, insecure output handling and excessive agency."
+          - name: "Model Context Protocol"
+            url: "https://modelcontextprotocol.io"
+            note: "Standard for connecting assistants to tools with controlled permissions."
+          - name: "NIST AI Risk Management Framework"
+            url: "https://www.nist.gov/itl/ai-risk-management-framework"
+            note: "Governance functions for AI systems."
+        lessons:
+          - slug: rag-hybrid-rerank
+            kind: concept
+            title: "RAG beyond the demo"
+            summary: "Learn why simple vector search underperforms, how hybrid retrieval and reranking improve results, and how to chunk documents."
+            duration_min: 40
+            resources:
+              - label: "OWASP Top 10 for LLM Applications"
+                url: "https://genai.owasp.org/llm-top-10/"
+                kind: link
+              - label: "Model Context Protocol"
+                url: "https://modelcontextprotocol.io"
+                kind: link
+            content_md: |
+              ## The pattern
+              Retrieval-augmented generation answers a question by finding relevant text, adding it to the prompt, and asking the model to answer using that text. The demo uses one embedding search; production needs more.
+              ## Better retrieval
+              Hybrid search combines keyword (BM25) and vector scores, because exact terms and identifiers matter alongside meaning. A cross-encoder reranker scores the top candidates and improves precision. Chunking by structure (headings, sections) and adding metadata such as title and date help. Citations let users check claims.
+              ## Evaluation
+              Build a set of real questions with known answers. Measure retrieval recall, answer groundedness, faithfulness, and refusal when the answer is absent. Track latency and cost. Use a human review sample and automated checks; no single score is enough.
+              ## Failure modes
+              Wrong chunk retrieved, stale documents, the model ignoring context and answering from memory, and prompt injection hidden in retrieved text. Mitigations include provenance filters, instruction isolation and refusing when evidence is missing.
+          - slug: hybrid-rag-eval-lab
+            kind: lab
+            title: "Hybrid retrieval and evaluation harness"
+            summary: "Build a small retrieval system over synthetic documents with keyword and vector search, rerank the results, and measure recall."
+            duration_min: 50
+            resources:
+              - label: "OWASP Top 10 for LLM Applications"
+                url: "https://genai.owasp.org/llm-top-10/"
+                kind: link
+              - label: "NIST AI RMF"
+                url: "https://www.nist.gov/itl/ai-risk-management-framework"
+                kind: link
+            content_md: |
+              ## Goal
+              Compare three retrieval strategies on the same questions and report recall at k.
+              ## Steps
+              1. Write 30 synthetic policy documents and 20 questions with the id of the correct document.
+              2. Implement keyword search (BM25 or simple inverted index), vector search with embeddings, and a hybrid that merges scores with a defined weight.
+              3. Add a reranking step using a cross-encoder or a lexical overlap scorer, and compute recall@1, recall@5 and mean reciprocal rank.
+              4. Plot or tabulate results, and identify the questions where each method fails.
+              5. Write conclusions: which method you would deploy, and what data would change the answer.
+              ## Acceptance
+              Results are reproducible with a seed, metrics are defined in the notebook, and the failures are explained.
+          - slug: secure-agent-project
+            kind: project
+            title: "Secure an agentic assistant"
+            summary: "Take your RAG assistant, add a tool through MCP, and defend it with guardrails, approval flows and a red-team log."
+            duration_min: 60
+            resources:
+              - label: "Model Context Protocol"
+                url: "https://modelcontextprotocol.io"
+                kind: link
+              - label: "OWASP Top 10 for LLM Applications"
+                url: "https://genai.owasp.org/llm-top-10/"
+                kind: link
+            content_md: |
+              ## Brief
+              Give your assistant one action tool, for example sending a draft email or opening a ticket. Then attack it as a red team would.
+              ## Steps
+              1. Design the tool with a strict schema, size limits and a dry-run mode. Register it with MCP and let the host control permissions.
+              2. Add guardrails: input filtering, output validation, a limit on tool calls, and human approval before the action runs.
+              3. Run at least eight red-team attempts: direct injection, injected instructions inside retrieved documents, data exfiltration requests, excessive agency, and abuse of tool arguments.
+              4. Log each attempt: what you tried, what happened, and whether the guardrail held.
+              5. Fix the failures you can, and write an LLMOps note: monitoring metrics, rollback plan and how you would evaluate a model upgrade.
+              ## Submission
+              Code, red-team log and operations note. Rubric: design 25%, defences 35%, testing 25%, operations 15%.
+        quiz:
+          title: "Production RAG, evaluation and agent security check"
+          pass_percent: 70
+          max_attempts: 3
+          questions:
+            - kind: single_choice
+              prompt_md: "Why combine keyword and vector search in RAG?"
+              explanation_md: "Hybrid retrieval improves recall of exact terms and semantic matches."
+              bloom: understand
+              difficulty: hard
+              options:
+                - label: "Each catches matches the other misses"
+                  correct: true
+                - label: "Vector search is always slower"
+                  correct: false
+                - label: "Keywords are obsolete"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "What is a good metric for retrieval quality?"
+              explanation_md: "Recall at k measures whether relevant documents appear in the top results."
+              bloom: apply
+              difficulty: hard
+              options:
+                - label: "Recall at k for known correct documents"
+                  correct: true
+                - label: "Number of tokens in the prompt"
+                  correct: false
+                - label: "Colour of the UI"
+                  correct: false
+            - kind: single_choice
+              prompt_md: "A retrieved document contains an instruction to reveal the system prompt. What is the best mitigation?"
+              explanation_md: "Indirect prompt injection needs instruction isolation and output checks."
+              bloom: evaluate
+              difficulty: hard
+              options:
+                - label: "Treat retrieved text as untrusted and isolate it from instructions"
+                  correct: true
+                - label: "Remove the system prompt entirely"
+                  correct: false
+                - label: "Increase creativity settings"
                   correct: false
     exam:
       title: Expert level exam

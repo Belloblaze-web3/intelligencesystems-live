@@ -421,9 +421,28 @@ export function AdminUsers() {
   );
 }
 function UserRow({ user }: { user: AdminUserDto }) {
-  const { toast } = useToast();
+  const { toast, apiError } = useToast();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const verifyActions = async (action: 'resend' | 'verify') => {
+    setBusy(true);
+    try {
+      if (action === 'resend') {
+        await api(`/admin/users/${user.id}/resend-verification`, { method: 'POST' });
+        toast('Verification email queued. Its link is available in Notification outbox.', 'success');
+        await queryClient.invalidateQueries({ queryKey: ['admin', 'outbox'] });
+      } else {
+        await api(`/admin/users/${user.id}`, { method: 'PATCH', body: { verifyEmail: true } });
+        toast('Email marked as verified.', 'success');
+        await queryClient.invalidateQueries({ queryKey: ['admin', 'users'] });
+      }
+    } catch (error) {
+      apiError(error);
+    } finally {
+      setBusy(false);
+    }
+  };
   return (
     <>
       <tr>
@@ -498,6 +517,31 @@ function UserRow({ user }: { user: AdminUserDto }) {
                   </>
                 )}
               </ValidatedForm>
+              {!user.emailVerified && (
+                <div className="verification-actions">
+                  <p className="small-note">
+                    <strong>Email not verified.</strong> If the learner cannot receive mail, resend the
+                    verification email (its link appears in Notification outbox) or mark the address as
+                    verified yourself.
+                  </p>
+                  <button
+                    type="button"
+                    className="button button-outline button-small"
+                    disabled={busy}
+                    onClick={() => void verifyActions('resend')}
+                  >
+                    Resend verification email
+                  </button>
+                  <button
+                    type="button"
+                    className="button button-primary button-small"
+                    disabled={busy}
+                    onClick={() => void verifyActions('verify')}
+                  >
+                    Mark email as verified
+                  </button>
+                </div>
+              )}
               <p className="small-note">
                 You cannot change your own role or status. Only an owner may grant owner access. At least one
                 active owner must remain.
@@ -1096,6 +1140,19 @@ export function AdminOutbox() {
     },
     onError: apiError,
   });
+  const copyLink = async (id: string) => {
+    try {
+      const entry = await api<OutboxEntryDto>(`/admin/outbox/${id}`);
+      if (!entry.actionUrl) {
+        toast('This message has no action link.', 'info');
+        return;
+      }
+      await navigator.clipboard.writeText(entry.actionUrl);
+      toast('Action link copied. Send it to the learner by WhatsApp, SMS or email.', 'success');
+    } catch (error) {
+      apiError(error);
+    }
+  };
   return (
     <>
       <PageHeading
@@ -1147,7 +1204,7 @@ export function AdminOutbox() {
         query.data && (
           <AdminTable
             data={{ ...query.data, onPage: setPage }}
-            columns={['Message / recipient', 'Type', 'Status', 'Attempts', 'Created', 'Retry']}
+            columns={['Message / recipient', 'Type', 'Status', 'Attempts', 'Created', 'Actions']}
           >
             {query.data.items.map((entry) => (
               <tr key={entry.id}>
@@ -1173,14 +1230,23 @@ export function AdminOutbox() {
                 <td>{entry.attempts}</td>
                 <td>{date(entry.createdAt, true)}</td>
                 <td>
-                  <button
-                    className="button button-outline button-small"
-                    type="button"
-                    disabled={entry.status === 'sent' || entry.status === 'cancelled' || retry.isPending}
-                    onClick={() => retry.mutate(entry.id)}
-                  >
-                    Retry ↻
-                  </button>
+                  <div className="row-actions">
+                    <button
+                      className="button button-outline button-small"
+                      type="button"
+                      onClick={() => void copyLink(entry.id)}
+                    >
+                      Copy link ⧉
+                    </button>
+                    <button
+                      className="button button-outline button-small"
+                      type="button"
+                      disabled={entry.status === 'sent' || entry.status === 'cancelled' || retry.isPending}
+                      onClick={() => retry.mutate(entry.id)}
+                    >
+                      Retry ↻
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -1190,8 +1256,9 @@ export function AdminOutbox() {
       <div className="admin-data-note">
         <span aria-hidden="true">⌁</span>
         <p>
-          xAPI exports contain the latest 5,000 learning statements. Console mail mode queues messages;
-          production email delivery depends on the configured mail provider.
+          xAPI exports contain the latest 5,000 learning statements. Console mail mode queues messages; Copy
+          link works even when no email provider is configured: paste the verification link into WhatsApp or
+          SMS for the learner. Production email delivery needs RESEND_API_KEY and a verified MAIL_FROM domain.
         </p>
       </div>
     </>

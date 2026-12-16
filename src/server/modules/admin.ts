@@ -24,7 +24,7 @@ import { requireAdmin } from '../security/sessions';
 import { issueToken } from '../security/tokens';
 import { getUserById } from './users';
 import { evaluateBadges } from './badges';
-import { sendBadgeEmail, sendInviteEmail } from '../notify';
+import { sendBadgeEmail, sendInviteEmail, sendVerificationEmail } from '../notify';
 import { toUserDto } from '../mappers';
 
 const pagination = z.object({
@@ -90,6 +90,10 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       badges: { awarded: badges },
       applications: { total: apps, new: newApps },
       outbox: { pending: outboxPending, failed: outboxFailed },
+      mail: {
+        driver: app.ctx.config.mail.driver,
+        delivering: app.ctx.config.mail.driver === 'resend' || app.ctx.config.mail.driver === 'smtp',
+      },
       recentSignups: signups.map((row) => ({
         id: row.id,
         name: row.name,
@@ -313,7 +317,29 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       'UPDATE users SET role = COALESCE($2, role), status = COALESCE($3, status) WHERE id = $1',
       [id, input.role ?? null, input.status ?? null],
     );
+    if (input.verifyEmail === true && !target.email_verified_at) {
+      await db.query(
+        'UPDATE users SET email_verified_at = now() WHERE id = $1 AND email_verified_at IS NULL',
+        [id],
+      );
+      await db.query(
+        "UPDATE email_tokens SET used_at = now() WHERE user_id = $1 AND kind = 'verify_email' AND used_at IS NULL",
+        [id],
+      );
+      await auditFromRequest(db, req, 'admin.user_verified', 'user', id);
+    }
     await auditFromRequest(db, req, 'admin.user_updated', 'user', id, input);
+    return { ok: true };
+  });
+
+  app.post('/users/:id/resend-verification', async (req) => {
+    const { id } = z.object({ id: z.string().uuid() }).parse(req.params);
+    const target = await getUserById(db, id);
+    if (!target) throw notFound('User not found.');
+    if (target.email_verified_at) return { ok: true, alreadyVerified: true };
+    const token = await issueToken(db, target.id, 'verify_email');
+    await sendVerificationEmail(app.ctx, target, token);
+    await auditFromRequest(db, req, 'admin.verification_resent', 'user', id);
     return { ok: true };
   });
 
@@ -554,6 +580,40 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       total,
       page,
       pageSize,
+    };
+  });
+
+  app.get('/outbox/:id', async (req): Promise<OutboxEntryDto> => {
+    const { id } = z.object({ id: z.string().uuid() }).parse(req.params);
+    const row = await db.one<{
+      id: string;
+      kind: string;
+      recipient: string;
+      subject: string;
+      status: OutboxEntryDto['status'];
+      attempts: number;
+      last_error: string | null;
+      body_text: string;
+      created_at: Date;
+      sent_at: Date | null;
+    }>(
+      'SELECT id, kind, recipient, subject, status, attempts, last_error, body_text, created_at, sent_at FROM notification_outbox WHERE id = $1',
+      [id],
+    );
+    if (!row) throw notFound('Message not found.');
+    const link = (row.body_text.match(/https?:\/\/[^\s)"'>]+/) ?? [])[0] ?? null;
+    return {
+      id: row.id,
+      kind: row.kind,
+      recipient: row.recipient,
+      subject: row.subject,
+      status: row.status,
+      attempts: row.attempts,
+      lastError: row.last_error,
+      createdAt: row.created_at.toISOString(),
+      sentAt: iso(row.sent_at),
+      bodyText: row.body_text,
+      actionUrl: link,
     };
   });
 
