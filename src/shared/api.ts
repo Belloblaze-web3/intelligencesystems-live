@@ -812,6 +812,41 @@ export interface LearningDto {
   certificates: CertificateDto[];
 }
 
+export type CredentialTrackKind = 'badge' | 'level' | 'associate' | 'completion' | 'expert-level' | 'expert';
+
+/** One credential a course can award, with the learner's 100% completion progress toward it. */
+export interface CredentialTrackDto {
+  key: string;
+  kind: CredentialTrackKind;
+  label: string;
+  title: string;
+  scope: 'module' | 'level' | 'program';
+  level: LevelKey | null;
+  earned: boolean;
+  earnedAt: string | null;
+  serial: string | null;
+  percent: number;
+  lessons: { completed: number; total: number };
+  quizzes: { passed: number; total: number };
+  exams: { passed: number; total: number };
+  /** What is still missing before the credential is issued (empty once complete). */
+  remaining: string[];
+  /** True when the learner reached 100% and can claim the certificate now. */
+  actionable: boolean;
+}
+
+export interface CourseCredentialProgressDto {
+  program: { slug: string; title: string };
+  percent: number;
+  credentials: CredentialTrackDto[];
+  earnedCount: number;
+  totalCount: number;
+}
+
+export interface CredentialProgressDto {
+  courses: CourseCredentialProgressDto[];
+}
+
 export interface VerificationDto {
   status: 'valid' | 'expired' | 'revoked' | 'not_found';
   valid: boolean;

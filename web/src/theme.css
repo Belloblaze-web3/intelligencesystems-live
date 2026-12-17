@@ -1361,3 +1361,105 @@ table th {
   gap: 8px;
   flex-wrap: wrap;
 }
+
+/* ------------------------------------------- credential tracker (100% completion) */
+.cred-track {
+  display: grid;
+  gap: 18px;
+}
+.cred-track-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 22px 22px 8px;
+}
+.cred-track-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+.cred-track-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.cred-track-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.cred-track-item {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.cred-track-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  background: var(--panel-2);
+}
+.cred-track-item.is-earned .cred-track-mark {
+  color: #04121a;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.cred-track-item.is-locked .cred-track-mark {
+  color: var(--subtle);
+}
+.cred-track-title {
+  font-weight: 600;
+}
+.cred-track-meta {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: 2px;
+}
+.cred-track-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  max-width: 420px;
+}
+.cred-track-progress .progress-wrap {
+  flex: 1;
+}
+.cred-track-action {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.cred-track-action .button {
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+.cred-track-level {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  color: var(--subtle);
+}
+@media (max-width: 640px) {
+  .cred-track-item {
+    grid-template-columns: 30px 1fr;
+  }
+  .cred-track-action {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}

@@ -304,18 +304,23 @@ export class CredentialService {
       .font('Helvetica-Bold')
       .fontSize(30)
       .text(input.recipientName, 70, 236, { width: W - 300 });
-    doc
-      .fillColor(ink)
-      .font('Helvetica')
-      .fontSize(15)
-      .text(`has successfully completed the ${input.title}`, 70, 290, { width: W - 300 });
+    // Program title under the recipient; wraps up to two lines and pushes the note below it.
+    const titleText = input.title.trim() || 'the academy program';
+    const titleWidth = W - 260;
+    doc.fillColor(ink).font('Helvetica').fontSize(15);
+    const titleY = 290;
+    doc.text(`has successfully completed the ${titleText}`, 70, titleY, {
+      width: titleWidth,
+      lineGap: 2,
+    });
+    const titleBottom = Math.max(doc.y, titleY + doc.currentLineHeight());
     doc
       .fillColor(muted)
       .fontSize(12)
       .text(
         'The credential is registered in a public verification registry, signed with Ed25519 and valid for two years from the issue date.',
         70,
-        318,
+        titleBottom + 12,
         { width: W - 320, lineGap: 3 },
       );
 

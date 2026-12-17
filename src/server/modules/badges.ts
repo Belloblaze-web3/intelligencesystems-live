@@ -2,6 +2,7 @@ import type { AppContext, UserRow, BadgeRule } from '../types';
 import type { BadgeDto } from '../../shared/api';
 import { sendBadgeEmail } from '../notify';
 import { isoRequired } from '../mappers';
+import { completionStatus, type CompletionStatus } from './completion';
 
 interface BadgeRow {
   id: string;
@@ -14,54 +15,8 @@ interface BadgeRow {
   rule: BadgeRule;
 }
 
-interface Structure {
-  lessonsByModule: Map<string, Set<string>>;
-  modulesByLevel: Map<string, Set<string>>;
-  levelsByProgram: Map<string, Set<string>>;
-  allLessonIds: Set<string>;
-}
-
-async function loadStructure(ctx: AppContext): Promise<Structure> {
-  const lessons = await ctx.db.many<{ id: string; module_id: string }>('SELECT id, module_id FROM lessons');
-  const modules = await ctx.db.many<{ id: string; level_id: string }>('SELECT id, level_id FROM modules');
-  const levels = await ctx.db.many<{ id: string; program_id: string }>('SELECT id, program_id FROM levels');
-  const lessonsByModule = new Map<string, Set<string>>();
-  for (const lesson of lessons) {
-    if (!lessonsByModule.has(lesson.module_id)) lessonsByModule.set(lesson.module_id, new Set());
-    lessonsByModule.get(lesson.module_id)!.add(lesson.id);
-  }
-  const modulesByLevel = new Map<string, Set<string>>();
-  for (const module of modules) {
-    if (!modulesByLevel.has(module.level_id)) modulesByLevel.set(module.level_id, new Set());
-    modulesByLevel.get(module.level_id)!.add(module.id);
-  }
-  const levelsByProgram = new Map<string, Set<string>>();
-  for (const level of levels) {
-    if (!levelsByProgram.has(level.program_id)) levelsByProgram.set(level.program_id, new Set());
-    levelsByProgram.get(level.program_id)!.add(level.id);
-  }
-  return {
-    lessonsByModule,
-    modulesByLevel,
-    levelsByProgram,
-    allLessonIds: new Set(lessons.map((lesson) => lesson.id)),
-  };
-}
-
-function lessonIdsForLevel(structure: Structure, levelId: string): string[] {
-  const out: string[] = [];
-  for (const moduleId of structure.modulesByLevel.get(levelId) ?? [])
-    for (const lessonId of structure.lessonsByModule.get(moduleId) ?? []) out.push(lessonId);
-  return out;
-}
-
-function lessonIdsForProgram(structure: Structure, programId: string): string[] {
-  return [...(structure.levelsByProgram.get(programId) ?? [])].flatMap((levelId) =>
-    lessonIdsForLevel(structure, levelId),
-  );
-}
-
 interface UserLearning {
+  userId: string;
   completed: Set<string>;
   passedQuizzes: Set<string>;
   approvedProjects: Set<string>;
@@ -80,35 +35,54 @@ async function loadLearning(ctx: AppContext, userId: string): Promise<UserLearni
     ),
   ]);
   return {
+    userId,
     completed: new Set(progress.map((row) => row.lesson_id)),
     passedQuizzes: new Set(quizzes.map((row) => row.quiz_id)),
     approvedProjects: new Set(projects.map((row) => row.lesson_id)),
   };
 }
 
-function ruleSatisfied(rule: BadgeRule, structure: Structure, learning: UserLearning): boolean {
-  switch (rule.type) {
-    case 'lesson_complete':
-      return Boolean(rule.lessonId && learning.completed.has(rule.lessonId));
-    case 'module_complete': {
-      const ids = [...(structure.lessonsByModule.get(rule.moduleId ?? '') ?? [])];
-      return ids.length > 0 && ids.every((id) => learning.completed.has(id));
+type RuleEvaluator = (rule: BadgeRule) => Promise<boolean>;
+
+/**
+ * Module, level and program badges are "certified" badges: they require 100% completion of the
+ * scope, meaning every lesson completed and every quiz, test and exam passed.
+ */
+function scopeKey(rule: BadgeRule): string {
+  return `${rule.type}:${rule.moduleId ?? rule.levelId ?? rule.programId ?? rule.lessonId ?? ''}`;
+}
+
+function makeEvaluator(ctx: AppContext, learning: UserLearning): RuleEvaluator {
+  const cache = new Map<string, Promise<CompletionStatus>>();
+  const status = (rule: BadgeRule) => {
+    const key = scopeKey(rule);
+    if (!cache.has(key)) {
+      const scope =
+        rule.type === 'module_complete'
+          ? { moduleId: rule.moduleId }
+          : rule.type === 'level_complete'
+            ? { levelId: rule.levelId }
+            : { programId: rule.programId };
+      cache.set(key, completionStatus(ctx, learning.userId, scope));
     }
-    case 'quiz_pass':
-      return Boolean(rule.quizId && learning.passedQuizzes.has(rule.quizId));
-    case 'project_approved':
-      return Boolean(rule.lessonId && learning.approvedProjects.has(rule.lessonId));
-    case 'level_complete': {
-      const ids = rule.levelId ? lessonIdsForLevel(structure, rule.levelId) : [];
-      return ids.length > 0 && ids.every((id) => learning.completed.has(id));
+    return cache.get(key)!;
+  };
+  return async (rule) => {
+    switch (rule.type) {
+      case 'lesson_complete':
+        return Boolean(rule.lessonId && learning.completed.has(rule.lessonId));
+      case 'module_complete':
+      case 'level_complete':
+      case 'program_complete':
+        return (await status(rule)).complete;
+      case 'quiz_pass':
+        return Boolean(rule.quizId && learning.passedQuizzes.has(rule.quizId));
+      case 'project_approved':
+        return Boolean(rule.lessonId && learning.approvedProjects.has(rule.lessonId));
+      default:
+        return false; // manual awards are made by staff
     }
-    case 'program_complete': {
-      const ids = rule.programId ? lessonIdsForProgram(structure, rule.programId) : [];
-      return ids.length > 0 && ids.every((id) => learning.completed.has(id));
-    }
-    default:
-      return false; // manual awards are made by staff
-  }
+  };
 }
 
 /** Evaluates all published badge rules for a user and awards any newly satisfied badges. Idempotent. */
@@ -130,10 +104,11 @@ export async function evaluateBadges(
   );
   const candidates = badges.filter((badge) => !awarded.has(badge.id));
   if (!candidates.length) return [];
-  const [structure, learning] = await Promise.all([loadStructure(ctx), loadLearning(ctx, user.id)]);
+  const learning = await loadLearning(ctx, user.id);
+  const satisfied = makeEvaluator(ctx, learning);
   const earned: BadgeDto[] = [];
   for (const badge of candidates) {
-    if (!ruleSatisfied(badge.rule, structure, learning)) continue;
+    if (!(await satisfied(badge.rule))) continue;
     const inserted = await ctx.db.query(
       'INSERT INTO badge_awards (badge_id, user_id) VALUES ($1,$2) ON CONFLICT (user_id, badge_id) WHERE revoked_at IS NULL DO NOTHING RETURNING awarded_at',
       [badge.id, user.id],

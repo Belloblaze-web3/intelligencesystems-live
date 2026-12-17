@@ -200,11 +200,44 @@ export async function lessonIds(
   }));
 }
 
+/** Passes every quiz, test and exam in a level (or the whole program when no level is given). */
+export async function passAllQuizzes(h: Harness, auth: Authed, level?: string): Promise<void> {
+  const quizzes = level
+    ? await h.db.many<{ id: string }>(
+        `SELECT q.id FROM quizzes q WHERE q.level_id IN (SELECT id FROM levels WHERE program_id = (SELECT id FROM programs WHERE slug = 'sample-program') AND level = $1)
+           OR q.module_id IN (SELECT m.id FROM modules m JOIN levels lv ON lv.id = m.level_id WHERE lv.program_id = (SELECT id FROM programs WHERE slug = 'sample-program') AND lv.level = $1)`,
+        [level],
+      )
+    : await h.db.many<{ id: string }>(
+        `SELECT q.id FROM quizzes q WHERE q.program_id = (SELECT id FROM programs WHERE slug = 'sample-program')
+           OR q.level_id IN (SELECT id FROM levels WHERE program_id = (SELECT id FROM programs WHERE slug = 'sample-program'))
+           OR q.module_id IN (SELECT m.id FROM modules m JOIN levels lv ON lv.id = m.level_id WHERE lv.program_id = (SELECT id FROM programs WHERE slug = 'sample-program'))`,
+      );
+  for (const quiz of quizzes) {
+    const res = await api(h, auth, 'POST', `/api/v1/quizzes/${quiz.id}/attempts`, {
+      answers: await correctAnswers(h, quiz.id),
+    });
+    if (res.statusCode === 400) {
+      // Attempts already used: fine as long as the assessment was already passed.
+      const passed = await h.db.one(
+        'SELECT 1 FROM quiz_attempts WHERE user_id = $1 AND quiz_id = $2 AND passed = true',
+        [auth.user.id, quiz.id],
+      );
+      assert.ok(passed, res.body);
+      continue;
+    }
+    assert.equal(res.statusCode, 201, res.body);
+    assert.equal((res.json() as { passed: boolean }).passed, true, res.body);
+  }
+}
+
+/** 100% completion: every lesson completed and every quiz, test and exam passed. */
 export async function completeAll(h: Harness, auth: Authed, level?: string): Promise<void> {
   for (const lesson of await lessonIds(h, 'sample-program', level)) {
     const res = await api(h, auth, 'POST', `/api/v1/lessons/${lesson.id}/complete`, {});
     assert.equal(res.statusCode, 200, res.body);
   }
+  await passAllQuizzes(h, auth, level);
 }
 
 export async function correctAnswers(h: Harness, quizId: string): Promise<Record<string, string[]>> {

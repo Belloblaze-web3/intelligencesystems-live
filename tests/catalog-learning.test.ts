@@ -4,6 +4,7 @@ import { importJWK, compactVerify } from 'jose';
 import {
   api,
   completeAll,
+  passAllQuizzes,
   correctAnswers,
   createStaff,
   enroll,
@@ -21,6 +22,7 @@ import {
 import type {
   AttemptResultDto,
   CertificateDto,
+  CredentialProgressDto,
   LessonDetailDto,
   QuizDto,
   VerificationDto,
@@ -175,7 +177,13 @@ describe('progress, quizzes and badges', () => {
       badges: BadgeDto[];
     };
     expect(data.courses[0]!.progress.completedLessons).toBe(2);
-    expect(data.badges.some((badge) => badge.slug.includes('module') || badge.kind === 'module')).toBe(true);
+    // Certified module badges require 100%: lessons alone are not enough until the module quiz is passed.
+    const beforeQuiz = await api(h, learner, 'GET', '/api/v1/me/credential-progress');
+    const tracker = (beforeQuiz.json() as CredentialProgressDto).courses[0]!;
+    const moduleTrack = tracker.credentials.find((track) => track.kind === 'badge')!;
+    expect(moduleTrack.earned).toBe(false);
+    expect(moduleTrack.percent).toBeLessThan(100);
+    expect(moduleTrack.remaining.join(' ')).toMatch(/quiz/i);
   });
 
   it('grades quiz attempts and reveals explanations only after submitting', async () => {
@@ -207,6 +215,14 @@ describe('progress, quizzes and badges', () => {
     const stats = (await (await api(h, learner, 'GET', `/api/v1/quizzes/${quizInfo.id}`)).json()) as QuizDto;
     expect(stats.passed).toBe(true);
     expect(stats.attemptsUsed).toBe(2);
+    const earned = await api(h, learner, 'GET', '/api/v1/me/learning');
+    expect((earned.json() as { badges: BadgeDto[] }).badges.some((badge) => badge.kind === 'module')).toBe(
+      true,
+    );
+    const tracker = await api(h, learner, 'GET', '/api/v1/me/credential-progress');
+    const tracks = (tracker.json() as CredentialProgressDto).courses[0]!.credentials;
+    expect(tracks.find((track) => track.kind === 'badge')!.earned).toBe(false);
+    void earned;
     const outsider = await registerVerified(h, 'quiz-outsider@example.com');
     expect((await api(h, outsider, 'GET', `/api/v1/quizzes/${quizInfo.id}`)).statusCode).toBe(403);
     const anon = await api(h, null, 'GET', `/api/v1/quizzes/${quizInfo.id}`);
@@ -288,7 +304,29 @@ describe('certificates and public verification', () => {
   });
 
   it('requires the level exam to be passed', async () => {
-    await completeAll(h, learner, 'beginner');
+    // 100% rule: lessons plus every module quiz and the level exam are required for the certificate.
+    for (const lesson of await lessonIds(h, 'sample-program', 'beginner')) {
+      await api(h, learner, 'POST', `/api/v1/lessons/${lesson.id}/complete`, {});
+    }
+    expect(
+      (
+        await api(h, learner, 'POST', '/api/v1/programs/sample-program/certificates', {
+          kind: 'level',
+          levelId,
+        })
+      ).statusCode,
+    ).toBe(400);
+    await passAllQuizzes(h, learner, 'beginner');
+    const tracker = (await (
+      await api(h, learner, 'GET', '/api/v1/me/credential-progress')
+    ).json()) as CredentialProgressDto;
+    const course = tracker.courses.find((item) => item.program.slug === 'sample-program')!;
+    const beginnerBadges = course.credentials.filter(
+      (track) => track.kind === 'badge' && track.level === 'beginner',
+    );
+    expect(beginnerBadges.length).toBeGreaterThan(0);
+    expect(beginnerBadges.every((track) => track.earned)).toBe(true);
+    expect(course.credentials.find((track) => track.kind === 'level')!.actionable).toBe(true);
     const exam = await examIdForLevel(h, levelId);
     const answers = await correctAnswers(h, exam);
     await api(h, learner, 'POST', `/api/v1/quizzes/${exam}/attempts`, { answers });
@@ -350,17 +388,6 @@ describe('certificates and public verification', () => {
 
   it('issues the professional certificate after every lesson and exam', async () => {
     await completeAll(h, learner);
-    const detail = await programDetail(h, learner);
-    for (const level of detail.levels) {
-      const exam = await examIdForLevel(h, level.id);
-      await h.db.query('DELETE FROM quiz_attempts WHERE user_id = $1 AND quiz_id = $2', [
-        learner.user.id,
-        exam,
-      ]);
-      await api(h, learner, 'POST', `/api/v1/quizzes/${exam}/attempts`, {
-        answers: await correctAnswers(h, exam),
-      });
-    }
     const res = await api(h, learner, 'POST', '/api/v1/programs/sample-program/certificates', {
       kind: 'program',
     });

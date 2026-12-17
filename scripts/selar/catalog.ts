@@ -146,6 +146,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'cisco-ccnp-cybersecurity',
+    selarUrl: 'https://selar.co/1507nkf757',
     priceNaira: 11_900,
     wave: 4,
     hot: false,
@@ -154,6 +155,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'ibm-watsonx-ai-architecture',
+    selarUrl: 'https://selar.co/1t34057u09',
     priceNaira: 9_500,
     wave: 4,
     hot: false,
@@ -162,6 +164,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'microsoft-azure-administrator',
+    selarUrl: 'https://selar.co/609678419u',
     priceNaira: 8_900,
     wave: 4,
     hot: false,
@@ -170,6 +173,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'nvidia-ai-infrastructure-operations',
+    selarUrl: 'https://selar.co/1b07691n57',
     priceNaira: 8_900,
     wave: 4,
     hot: false,
@@ -178,6 +182,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'ibm-data-science-foundations',
+    selarUrl: 'https://selar.co/c0557q110k',
     priceNaira: 6_500,
     wave: 4,
     hot: false,
@@ -186,6 +191,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'cisco-ccst-networking',
+    selarUrl: 'https://selar.co/6577110401',
     priceNaira: 4_900,
     wave: 4,
     hot: false,
@@ -194,6 +200,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'ibm-ai-literacy',
+    selarUrl: 'https://selar.co/7316913lci',
     priceNaira: 2_500,
     wave: 4,
     hot: false,

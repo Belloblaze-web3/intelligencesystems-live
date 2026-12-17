@@ -108,10 +108,10 @@ export async function importProgram(db: Database, rawContent: unknown, options: 
     for (const level of content.levels) {
       for (const module of level.modules) {
         badgeSpecs.push({
-          slug: `${content.slug}-${module.slug}`.slice(0, 80),
+          slug: `${content.slug}-${level.level}-${module.slug}`.slice(0, 80),
           name: `${module.title} — module badge`,
-          description_md: `Mastered every lesson in ${module.title} (${level.title} level).`,
-          criteria_md: `Complete all ${module.lessons.length} lessons in the module ${module.title}.`,
+          description_md: `Mastered every lesson, quiz and test in ${module.title} (${level.title} level).`,
+          criteria_md: `Reach 100% in the module ${module.title}: complete all ${module.lessons.length} lessons and pass every quiz and test.`,
           kind: 'module',
           rule: { type: 'module_complete', moduleId: moduleIdsBySlug.get(module.slug) },
         });
@@ -119,8 +119,8 @@ export async function importProgram(db: Database, rawContent: unknown, options: 
       badgeSpecs.push({
         slug: `${content.slug}-${level.level}`.slice(0, 80),
         name: `${content.title} — ${level.title} level`,
-        description_md: `Completed every module in the ${level.title} level of ${content.title}.`,
-        criteria_md: `Complete every lesson in the ${level.title} level.`,
+        description_md: `Completed 100% of the ${level.title} level of ${content.title}.`,
+        criteria_md: `Complete every lesson and pass every quiz, test and exam in the ${level.title} level.`,
         kind: 'level',
         rule: { type: 'level_complete', levelId: levelIdsByKey.get(level.level) },
       });
@@ -128,8 +128,8 @@ export async function importProgram(db: Database, rawContent: unknown, options: 
     badgeSpecs.push({
       slug: `${content.slug}-professional`,
       name: `${content.title} — Professional`,
-      description_md: `Completed the full ${content.title} program (beginner to expert).`,
-      criteria_md: 'Complete every lesson, pass every level exam and request the professional certificate.',
+      description_md: `Completed 100% of the full ${content.title} program (beginner to expert).`,
+      criteria_md: 'Complete every lesson and pass every quiz, test and exam, then request the professional certificate.',
       kind: 'program',
       rule: { type: 'program_complete', programId },
     });

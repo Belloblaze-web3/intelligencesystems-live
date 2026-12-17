@@ -594,8 +594,8 @@ function CertificateRequests({
       <Eyebrow>Certificate eligibility</Eyebrow>
       <h3>Turn completed work into a credential.</h3>
       <p>
-        Complete every lesson and any required assessment. The academy checks your learning record before
-        issuing a certificate.
+        Reach 100%: complete every lesson and pass every quiz, test and exam. The academy re-checks your
+        learning record before issuing a certificate.
       </p>
       {eligibleCourses.map((course) => (
         <div className="certificate-request-row" key={course.program.id}>

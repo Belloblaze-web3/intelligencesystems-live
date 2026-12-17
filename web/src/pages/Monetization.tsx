@@ -9,6 +9,8 @@ import {
   type EntitlementsDto,
   type LearningDto,
   type MyCohortDto,
+  type CredentialProgressDto,
+  type CredentialTrackDto,
   type ProgramSummaryDto,
   type UsdtOptionDto,
   type UsdtPaymentDto,
@@ -39,6 +41,7 @@ import {
   PageHeading,
   PageTitle,
   Pill,
+  Progress,
   QueryState,
   ValidatedForm,
 } from '../components/ui';
@@ -503,6 +506,152 @@ export function Pricing() {
 /* =====================================================================================
  * Credentials (tier ladder + expert upgrade)
  * =================================================================================== */
+
+/**
+ * Credential tracker: every badge and certificate a course can award, shown on the credentials page
+ * with its 100% completion progress. Certificates stay locked until the learner completes every
+ * lesson, quiz, test and exam; the server re-checks completion before issuing anything.
+ */
+function CredentialTracker() {
+  const session = useSession();
+  const { toast, apiError } = useToast();
+  const queryClient = useQueryClient();
+  const tracker = useQuery({
+    queryKey: ['credential-progress'],
+    queryFn: () => api<CredentialProgressDto>('/me/credential-progress'),
+    enabled: Boolean(session.user),
+  });
+  const claim = useMutation({
+    mutationFn: ({ slug, kind, levelId }: { slug: string; kind: 'level' | 'program'; levelId?: string }) =>
+      api<{ certificate: { serial: string } }>(`/programs/${slug}/certificates`, {
+        method: 'POST',
+        body: { kind, ...(levelId ? { levelId } : {}) },
+      }),
+    onSuccess: () => {
+      toast('Certificate issued. Your public verification record is ready.', 'success');
+      void queryClient.invalidateQueries({ queryKey: ['credential-progress'] });
+      void queryClient.invalidateQueries({ queryKey: ['learning'] });
+    },
+    onError: apiError,
+  });
+  if (!session.user) return null;
+  if (tracker.isPending)
+    return (
+      <section className="content-section" style={{ marginTop: 40 }}>
+        <Loading />
+      </section>
+    );
+  if (tracker.error)
+    return (
+      <section className="content-section" style={{ marginTop: 40 }}>
+        <QueryState error={tracker.error} retry={() => void tracker.refetch()} />
+      </section>
+    );
+  const courses = tracker.data?.courses ?? [];
+  if (!courses.length) return null;
+  const mark = (track: CredentialTrackDto) => (track.earned ? '✓' : track.percent > 0 ? '…' : '🔒');
+  const describe = (track: CredentialTrackDto) => {
+    if (track.earned) return track.earnedAt ? `Earned ${date(track.earnedAt)}` : 'Earned';
+    const parts: string[] = [
+      `Lessons ${track.lessons.completed}/${track.lessons.total}`,
+      `Quizzes ${track.quizzes.passed}/${track.quizzes.total}`,
+    ];
+    if (track.exams.total) parts.push(`Exams ${track.exams.passed}/${track.exams.total}`);
+    return `Locked · ${parts.join(' · ')}${track.remaining.length ? ` · ${track.remaining.join(', ')}` : ''}`;
+  };
+  return (
+    <section className="content-section" style={{ marginTop: 40 }}>
+      <div className="section-heading">
+        <div>
+          <Eyebrow>Credential tracker</Eyebrow>
+          <h2>Every certificate you can earn — and what unlocks it.</h2>
+        </div>
+      </div>
+      <p className="muted" style={{ maxWidth: 720 }}>
+        Badges, associate certificates, certificates of completion and the Expert Certificate are visible from
+        day one. They are issued only after you reach 100%: every lesson completed and every quiz, test and
+        exam passed.
+      </p>
+      <div className="cred-track" style={{ marginTop: 18 }}>
+        {courses.map((course) => (
+          <article className="cred-track-card" key={course.program.slug}>
+            <header className="cred-track-head">
+              <h3>
+                <Link to={`/programs/${course.program.slug}`}>{course.program.title}</Link>
+              </h3>
+              <Pill tone={course.percent === 100 ? 'expert' : 'default'}>
+                {course.earnedCount} of {course.totalCount} credentials · {course.percent}% complete
+              </Pill>
+            </header>
+            <ul className="cred-track-list">
+              {course.credentials.map((track) => {
+                const isCert = track.scope !== 'module' && track.kind !== 'badge';
+                const levelId =
+                  track.key.startsWith('cert:') && track.key !== 'cert:program'
+                    ? track.key.slice(5)
+                    : undefined;
+                const kind = levelId ? 'level' : 'program';
+                return (
+                  <li
+                    key={track.key}
+                    className={`cred-track-item ${track.earned ? 'is-earned' : 'is-locked'}`}
+                  >
+                    <span className="cred-track-mark" aria-hidden="true">
+                      {mark(track)}
+                    </span>
+                    <div>
+                      <div className="cred-track-title">
+                        {track.label}
+                        {track.scope !== 'program' ? `: ${track.title}` : ''}
+                        {track.level ? <span className="cred-track-level"> · {track.level}</span> : null}
+                      </div>
+                      <div className="cred-track-meta">{describe(track)}</div>
+                      {!track.earned && track.percent < 100 && (
+                        <div className="cred-track-progress">
+                          <Progress value={track.percent} />
+                          <span className="muted">{track.percent}%</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="cred-track-action">
+                      {track.earned && track.serial && (
+                        <Link
+                          className="button button-outline"
+                          to={`/verify/${encodeURIComponent(track.serial)}`}
+                        >
+                          Open
+                        </Link>
+                      )}
+                      {track.earned && track.kind === 'expert' && (
+                        <span className="muted">Recommended for internship completion</span>
+                      )}
+                      {!track.earned && track.kind === 'expert' && (
+                        <span className="muted">Unlocks after completion certificate</span>
+                      )}
+                      {track.actionable && isCert && track.kind !== 'expert' && (
+                        <button
+                          type="button"
+                          className="button button-primary"
+                          disabled={claim.isPending}
+                          onClick={() =>
+                            claim.mutate({ slug: course.program.slug, kind, ...(levelId ? { levelId } : {}) })
+                          }
+                        >
+                          Claim certificate
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function Credentials() {
   const session = useSession();
   const learning = useQuery({
@@ -527,7 +676,7 @@ export function Credentials() {
     (cert) => cert.kind === 'internship' && !cert.letterAvailable,
   );
   const allCerts = learning.data?.certificates ?? [];
-  const badges = learning.data?.badges ?? [];
+  const badges = (learning.data?.badges ?? []).filter((badge) => badge.earnedAt);
   return (
     <div className="page-shell">
       <PageTitle>Credentials</PageTitle>
@@ -646,6 +795,7 @@ export function Credentials() {
           )}
         </section>
       )}
+      <CredentialTracker />
       {session.user && (
         <section className="content-section" style={{ marginTop: 40 }}>
           <div className="section-heading">

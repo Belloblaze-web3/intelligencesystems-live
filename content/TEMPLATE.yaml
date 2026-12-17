@@ -174,7 +174,7 @@ levels:
       - text: Apply the main technique to a small realistic task.
         bloom: apply
     modules:
-      - slug: first-module
+      - slug: intermediate-first-module
         title: First module title
         summary: One or two sentences about what this module teaches.
         objectives:
@@ -316,7 +316,7 @@ levels:
       - text: Apply the main technique to a small realistic task.
         bloom: apply
     modules:
-      - slug: first-module
+      - slug: expert-first-module
         title: First module title
         summary: One or two sentences about what this module teaches.
         objectives:

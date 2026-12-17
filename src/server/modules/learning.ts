@@ -5,6 +5,7 @@ import {
   feedbackSchema,
   submitProjectSchema,
   type LearningCourseDto,
+  type CredentialProgressDto,
   type LearningDto,
   type ProjectSubmissionDto,
 } from '../../shared/api';
@@ -23,6 +24,7 @@ import {
   userCertificateRows,
 } from './certificates';
 import { isStaff } from '../security/sessions';
+import { credentialProgress } from './credential-progress';
 
 interface LessonWithProgram {
   id: string;
@@ -264,6 +266,11 @@ export async function learningRoutes(app: FastifyInstance): Promise<void> {
     );
     reply.code(201);
     return { ok: true };
+  });
+
+  app.get('/me/credential-progress', async (req): Promise<CredentialProgressDto> => {
+    const user = await requireVerified(req);
+    return credentialProgress(app.ctx, user.id);
   });
 
   app.get('/me/learning', async (req): Promise<LearningDto> => {

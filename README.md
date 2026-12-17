@@ -12,7 +12,7 @@ A full-stack learning platform for practical, verifiable technology skills — a
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)](https://react.dev/)
 [![Fastify](https://img.shields.io/badge/Fastify-5-000000?logo=fastify&logoColor=white)](https://fastify.dev/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Tests](https://img.shields.io/badge/tests-125%20Vitest%20%C2%B7%2050%20Playwright-6e40c9)](#testing-and-quality)
+[![Tests](https://img.shields.io/badge/tests-132%20Vitest%20%C2%B7%2050%20Playwright-6e40c9)](#testing-and-quality)
 [![License](https://img.shields.io/badge/license-Proprietary-blue)](LICENSE)
 
 [Live site](https://intelligencesystems-live.onrender.com) · [Academy store](https://intelligencesystems-live.onrender.com/store) · [Report a bug](https://github.com/Belloblaze-web3/intelligencesystems-live/issues) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
@@ -151,27 +151,51 @@ Each program has a printable **course guide PDF** (learning objectives, worked e
 | Microsoft Azure Fundamentals                 | ₦6,500  | [https://selar.co/m747725t70](https://selar.co/m747725t70) |
 | NVIDIA AI Foundations                        | ₦5,900  | [https://selar.co/9541995zez](https://selar.co/9541995zez) |
 
-**Wave 4 — vendor-aligned**
+**Wave 4 — vendor-aligned, full beginner-to-expert catalog (live on Selar)**
 
-| Course guide                          | Price   | Selar listing |
-| ------------------------------------- | ------- | ------------- |
-| Cisco CCNP Cybersecurity              | ₦11,900 | launching     |
-| IBM watsonx AI Solutions              | ₦9,500  | launching     |
-| Microsoft Azure Administrator         | ₦8,900  | launching     |
-| NVIDIA AI Infrastructure & Operations | ₦8,900  | launching     |
-| IBM Data Science Foundations          | ₦6,500  | launching     |
-| Cisco CCST Networking                 | ₦4,900  | launching     |
-| IBM AI Literacy                       | ₦2,500  | launching     |
+| Course guide                          | Price   | Selar listing                                              |
+| ------------------------------------- | ------- | ---------------------------------------------------------- |
+| Cisco CCNP Cybersecurity              | ₦11,900 | [https://selar.co/1507nkf757](https://selar.co/1507nkf757) |
+| IBM watsonx AI Solutions              | ₦9,500  | [https://selar.co/1t34057u09](https://selar.co/1t34057u09) |
+| Microsoft Azure Administrator         | ₦8,900  | [https://selar.co/609678419u](https://selar.co/609678419u) |
+| NVIDIA AI Infrastructure & Operations | ₦8,900  | [https://selar.co/1b07691n57](https://selar.co/1b07691n57) |
+| IBM Data Science Foundations          | ₦6,500  | [https://selar.co/c0557q110k](https://selar.co/c0557q110k) |
+| Cisco CCST Networking                 | ₦4,900  | [https://selar.co/6577110401](https://selar.co/6577110401) |
+| IBM AI Literacy                       | ₦2,500  | [https://selar.co/7316913lci](https://selar.co/7316913lci) |
+
+All 22 course guides are now live on Selar (waves 1–4), sold across Cisco, Microsoft, NVIDIA, IBM and the original ISA curriculum.
 
 **Buyer flow:** Selar checkout → automatic redirect to `/unlock?product=<slug>-selar` → buyer signs in with the same verified e-mail used to pay (or enters an access code) → the guide downloads from `/api/v1/selar/download/<slug>`, which returns 401/403 unless the buyer's unlock is recorded. The public `/store` lists only products with a Selar link; it never exposes the PDFs.
+
+## Credentials and the 100% completion rule
+
+Every credential a course can award is visible on the **Credentials** page from day one, together with the
+learner's exact progress toward it. Nothing is issued before the course is **100% complete**, which the server
+computes from a single source of truth (`src/server/modules/completion.ts`): every lesson completed **and**
+every quiz, test and exam passed.
+
+| Credential                      | Awarded for                                                                               | Scope      |
+| ------------------------------- | ----------------------------------------------------------------------------------------- | ---------- |
+| Certified badge                 | One badge per module: all lessons + all module quizzes/tests                              | Module     |
+| Level badge                     | Every module in a level at 100%                                                           | Level      |
+| Beginner certificate            | Beginner level at 100%, including the level exam                                          | Level      |
+| Associate certificate           | Intermediate level at 100%, including the level exam                                      | Level      |
+| Expert level certificate        | Expert level at 100%, including the level exam and capstone                               | Level      |
+| Certificate of completion       | Whole course at 100%: every lesson, quiz, test and exam                                   | Course     |
+| Expert certificate              | Certificate of completion plus the Expert upgrade (recommended for internship completion) | Course     |
+| Internship certificate + letter | Mentor-confirmed internship completion, unlocked credential pack                          | Internship |
+
+The tracker is exposed read-only at `GET /api/v1/me/credential-progress`; certificates are only ever written by
+the gated issue functions in `certificates.ts`, which re-evaluate completion on every request. Certificates are
+Open Badges 3.0-shaped JSON-LD signed with Ed25519 and carry the academy branding and logo on the PDF.
 
 ## How learning works
 
 1. **Discover** — browse the catalog, filter by level or credential, preview the first lesson of any program for free.
 2. **Enrol** — create an account, verify your email and accept the terms; enrolment is recorded server-side (or buy on Selar and unlock).
 3. **Learn** — work through lessons with progress tracking and "Continue learning" on the dashboard.
-4. **Check** — pass module quizzes and level exams to unlock module and level badges.
-5. **Prove it** — submit the capstone, receive a certificate PDF with a QR code anyone can verify at `/verify/<id>`.
+4. **Check** — complete every lesson and pass every module quiz, test and level exam to unlock certified badges.
+5. **Prove it** — at 100% completion the associate, completion and expert certificates are issued as a PDF with a QR code anyone can verify at `/verify/<id>`.
 6. **Apply** — apply to internships listed on the site; staff review applications and notify applicants by email.
 
 ## Features

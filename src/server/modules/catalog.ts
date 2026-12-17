@@ -649,7 +649,7 @@ export async function catalogRoutes(app: FastifyInstance): Promise<void> {
     );
     const pdf = await app.ctx.credentials.renderCertificatePdf({
       serial: cert.serial,
-      title: String(cert.payload.title ?? ''),
+      title: String(cert.payload.name ?? cert.payload.title ?? ''),
       recipientName: String((cert.payload.credentialSubject as { name?: string } | undefined)?.name ?? ''),
       kind: cert.kind,
       level: level?.level ?? null,

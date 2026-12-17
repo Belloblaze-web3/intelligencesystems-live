@@ -163,6 +163,7 @@ export type ContentBadge = z.infer<typeof contentBadgeSchema>;
 export function validateProgramContent(program: ContentProgram): string[] {
   const problems: string[] = [];
   const seenLevels = new Set<string>();
+  const seenModuleSlugs = new Set<string>();
   program.levels.forEach((level, index) => {
     if (seenLevels.has(level.level)) problems.push(`Duplicate level "${level.level}".`);
     seenLevels.add(level.level);
@@ -172,6 +173,12 @@ export function validateProgramContent(program: ContentProgram): string[] {
       if (moduleSlugs.has(module.slug))
         problems.push(`Duplicate module slug "${module.slug}" in ${level.level}.`);
       moduleSlugs.add(module.slug);
+      // Module slugs must be unique across levels too: they form certified-badge identifiers.
+      if (seenModuleSlugs.has(module.slug))
+        problems.push(
+          `Module slug "${module.slug}" is repeated across levels; it must be unique in the program.`,
+        );
+      seenModuleSlugs.add(module.slug);
       const lessonSlugs = new Set<string>();
       for (const lesson of module.lessons) {
         if (lessonSlugs.has(lesson.slug))

@@ -7,6 +7,7 @@ import { sendCertificateEmail } from '../notify';
 import { defaultExpiry } from './credentials';
 import { toCertificateDto, type CertificateRow } from './catalog';
 import { evaluateBadges } from './badges';
+import { completionStatus } from './completion';
 import { recordStatement } from '../audit';
 import { EVENTS, recordEvent } from '../lib/analytics';
 import type { CertificateKind, LevelKey } from '../../shared/constants';
@@ -96,28 +97,12 @@ export async function issueLevelCertificate(
   );
   if (!enrollment) throw forbidden('Enrol in this program before requesting a certificate.');
 
-  const missing = await ctx.db.count(
-    `SELECT count(*) FROM lessons l JOIN modules m ON m.id = l.module_id
-     LEFT JOIN lesson_progress p ON p.lesson_id = l.id AND p.user_id = $1
-     WHERE m.level_id = $2 AND p.lesson_id IS NULL`,
-    [userId, level.id],
-  );
-  if (missing > 0)
+  const status = await completionStatus(ctx, userId, { levelId: level.id });
+  if (!status.complete)
     throw badRequest(
-      `Complete all ${missing === 1 ? 'lesson' : `${missing} lessons`} in this level before requesting the certificate.`,
+      `This level is ${status.percent}% complete. To earn the certificate you must reach 100%: ${status.remaining.join(', ')}.`,
     );
-
   const exam = await examQuiz(ctx, { levelId: level.id });
-  if (exam) {
-    const passed = await ctx.db.one(
-      'SELECT 1 FROM quiz_attempts WHERE user_id = $1 AND quiz_id = $2 AND passed = true LIMIT 1',
-      [userId, exam.id],
-    );
-    if (!passed)
-      throw badRequest(
-        `Pass the level exam (${exam.pass_percent}% or higher) before requesting the certificate.`,
-      );
-  }
   // The intermediate level earns an Associate certificate; beginner and expert levels keep the level certificate.
   const kind: CertificateKind = level.level === 'intermediate' ? 'associate' : 'level';
   const label = kind === 'associate' ? 'Associate' : level.level === 'expert' ? 'Expert level' : 'Beginner';
@@ -207,7 +192,7 @@ export async function issueExpertCertificate(
     issuedAt,
     expiresAt,
     criteriaNarrative:
-      'Completed every lesson, passed every level and professional exam, earned the certificate of completion, and upgraded to the Expert Certificate.',
+      'Completed 100% of every lesson, quiz, test and exam, earned the certificate of completion, and upgraded to the Expert Certificate.',
     alignments: alignmentsFor(program),
     score: null,
   });
@@ -254,37 +239,11 @@ export async function issueProgramCertificate(
   );
   if (!enrollment) throw forbidden('Enrol in this program before requesting a certificate.');
 
-  const missing = await ctx.db.count(
-    `SELECT count(*) FROM lessons l JOIN modules m ON m.id = l.module_id JOIN levels lv ON lv.id = m.level_id
-     LEFT JOIN lesson_progress p ON p.lesson_id = l.id AND p.user_id = $1 WHERE lv.program_id = $2 AND p.lesson_id IS NULL`,
-    [userId, programId],
-  );
-  if (missing > 0)
+  const status = await completionStatus(ctx, userId, { programId });
+  if (!status.complete)
     throw badRequest(
-      `Complete all lessons in the program (${missing} remaining) before requesting the professional certificate.`,
+      `The program is ${status.percent}% complete. To earn the certificate of completion you must reach 100%: ${status.remaining.join(', ')}.`,
     );
-  const levelExams = await ctx.db.many<{ id: string; pass_percent: number }>(
-    'SELECT id, pass_percent FROM quizzes WHERE level_id IN (SELECT id FROM levels WHERE program_id = $1)',
-    [programId],
-  );
-  for (const exam of levelExams) {
-    const passed = await ctx.db.one(
-      'SELECT 1 FROM quiz_attempts WHERE user_id = $1 AND quiz_id = $2 AND passed = true LIMIT 1',
-      [userId, exam.id],
-    );
-    if (!passed) throw badRequest('Pass every level exam before requesting the professional certificate.');
-  }
-  const programExam = await examQuiz(ctx, { programId });
-  if (programExam) {
-    const passed = await ctx.db.one(
-      'SELECT 1 FROM quiz_attempts WHERE user_id = $1 AND quiz_id = $2 AND passed = true LIMIT 1',
-      [userId, programExam.id],
-    );
-    if (!passed)
-      throw badRequest(
-        `Pass the professional exam (${programExam.pass_percent}% or higher) before requesting the certificate.`,
-      );
-  }
   const existing = await ctx.db.one<CertificateRow & { program_slug: string; level: LevelKey | null }>(
     `SELECT c.*, p.slug AS program_slug, l.level FROM certificates c JOIN programs p ON p.id = c.program_id LEFT JOIN levels l ON l.id = c.level_id WHERE c.user_id = $1 AND c.program_id = $2 AND c.kind = 'program' AND c.revoked_at IS NULL`,
     [userId, programId],
@@ -306,7 +265,8 @@ export async function issueProgramCertificate(
     recipientName: user.name,
     issuedAt,
     expiresAt,
-    criteriaNarrative: 'Completed every lesson, passed every level exam and passed the professional exam.',
+    criteriaNarrative:
+      'Completed every lesson (100%), passed every module quiz, test and the level and professional exams.',
     alignments: alignmentsFor(program),
     score: null,
   });
