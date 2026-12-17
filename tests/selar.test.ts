@@ -128,15 +128,19 @@ describe('selar store management', () => {
     expect(res.statusCode).toBe(409);
   });
 
-  it('moves an active course out of the free catalog into the store', async () => {
+  it('keeps an active Selar course in the catalog, marked as sold on Selar', async () => {
     const res = await api(h, admin, 'PATCH', `/api/v1/admin/selar/products/${courseProductId}`, {
       priceKobo: 1_500_000,
       isActive: true,
     });
     expect(res.statusCode, res.body).toBe(200);
 
-    const catalog = (await api(h, null, 'GET', '/api/v1/programs')).json() as { items: { slug: string }[] };
-    expect(catalog.items.map((item) => item.slug)).not.toContain('sample-program');
+    const catalog = (await api(h, null, 'GET', '/api/v1/programs')).json() as {
+      items: { slug: string; selar: { productSlug: string; priceKobo: number } | null }[];
+    };
+    const listed = catalog.items.find((item) => item.slug === 'sample-program');
+    expect(listed).toBeDefined();
+    expect(listed!.selar).toMatchObject({ productSlug: COURSE, priceKobo: 1_500_000 });
 
     const store = (await api(h, null, 'GET', '/api/v1/selar/store')).json() as { items: SelarProductDto[] };
     expect(store.items).toHaveLength(1);

@@ -515,6 +515,8 @@ export interface ProgramSummaryDto {
   estimatedHours: number | null;
   levels: LevelRefDto[];
   totals: { modules: number; lessons: number; minutes: number };
+  /** Set when the program is sold through the Selar store; lessons unlock only after purchase. */
+  selar?: { productSlug: string; priceKobo: number; selarUrl: string | null } | null;
 }
 
 export interface LessonSummaryDto {

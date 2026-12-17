@@ -402,9 +402,9 @@ export async function catalogRoutes(app: FastifyInstance): Promise<void> {
   app.get('/programs', async (req) => {
     const query = (req.query ?? {}) as { category?: string; q?: string; level?: string };
     const params: unknown[] = [];
-    // Programs sold through the Selar store live in the store, not in the free curriculum.
-    let where =
-      "p.status = 'published' AND NOT EXISTS (SELECT 1 FROM selar_products sp WHERE sp.program_id = p.id AND sp.kind = 'course' AND sp.is_active)";
+    // Every published program is listed. Programs sold through the Selar store stay visible so learners can
+    // browse the curriculum, but their lessons unlock only after a Selar purchase (see program detail).
+    let where = "p.status = 'published'";
     if (query.category) {
       params.push(query.category);
       where += ` AND p.category = $${params.length}`;
@@ -437,18 +437,26 @@ export async function catalogRoutes(app: FastifyInstance): Promise<void> {
           [moduleIds],
         )
       : [];
+    const selarProducts = await db.many<{ program_id: string; slug: string; price_kobo: number; selar_url: string | null }>(
+      "SELECT DISTINCT ON (program_id) program_id, slug, price_kobo, selar_url FROM selar_products WHERE kind = 'course' AND is_active = true AND program_id = ANY($1::uuid[]) ORDER BY program_id",
+      [ids],
+    );
     const items = programs.map((program) => {
       const programLevels = levels.filter((level) => level.program_id === program.id);
       const programLevelIds = new Set(programLevels.map((level) => level.id));
       const programModules = modules.filter((module) => programLevelIds.has(module.level_id));
       const programModuleIds = new Set(programModules.map((module) => module.id));
-      return toProgramSummary({
-        program,
-        levels: programLevels,
-        modules: programModules,
-        lessons: lessons.filter((lesson) => programModuleIds.has(lesson.module_id)),
-        quizzes: [],
-      });
+      const selar = selarProducts.find((product) => product.program_id === program.id);
+      return {
+        ...toProgramSummary({
+          program,
+          levels: programLevels,
+          modules: programModules,
+          lessons: lessons.filter((lesson) => programModuleIds.has(lesson.module_id)),
+          quizzes: [],
+        }),
+        selar: selar ? { productSlug: selar.slug, priceKobo: selar.price_kobo, selarUrl: selar.selar_url } : null,
+      };
     });
     const filtered = query.level
       ? items.filter((item) => item.levels.some((level) => level.level === query.level))

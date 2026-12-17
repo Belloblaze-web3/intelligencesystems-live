@@ -97,7 +97,7 @@ sequenceDiagram
 
 - **`/store`** lists active products with prices in naira and a "Buy on Selar" button.
 - **`/unlock`** verifies the buyer's e-mail (it must match their verified account and the admin's buyer list) or a one-time access code.
-- **Courses** unlock as a normal enrolment (`source = 'selar'`), so progress and certificates work as usual; active Selar courses leave the free curriculum.
+- **Courses** unlock as a normal enrolment (`source = 'selar'`), so progress and certificates work as usual; sold courses stay listed in the catalog with their Selar price, but their lessons unlock only after purchase.
 - **Digital downloads** are returned only to the signed-in buyer.
 - **Admin → Selar store** manages products, buyer imports (Selar order CSV), access codes (shown once, hashed at rest) and revoking buyers or codes for refunds.
 

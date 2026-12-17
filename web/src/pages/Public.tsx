@@ -74,9 +74,9 @@ export function ProgramCard({ program, index = 0 }: { program: ProgramSummaryDto
         <div className="program-footer">
           <span className="cred-cta">
             {program.estimatedHours ? `${program.estimatedHours} h · ` : ''}
-            {tier.cta}
+            {program.selar ? 'Full course · unlock on Selar' : tier.cta}
           </span>
-          <strong>{price(program)}</strong>
+          <strong>{program.selar ? formatNaira(program.selar.priceKobo) : price(program)}</strong>
         </div>
       </div>
     </article>
