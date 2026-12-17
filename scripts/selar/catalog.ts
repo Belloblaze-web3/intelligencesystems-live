@@ -8,7 +8,8 @@
 export interface GuideEntry {
   slug: string;
   priceNaira: number;
-  wave: 1 | 2;
+  /** 1-2: original 10 guides; 3: vendor-aligned launch wave (hot); 4: vendor-aligned second wave. */
+  wave: number;
   hot: boolean;
   /** One-line promise shown on Selar and in the store. */
   promise: string;
@@ -98,6 +99,101 @@ export const GUIDE_CATALOG: GuideEntry[] = [
     wave: 2,
     hot: false,
     promise: 'Grow a business online with strategy, SEO, analytics, paid ads and growth experiments.',
+  },
+  /* ---- 2026 vendor-aligned wave (Cisco, Microsoft, NVIDIA, IBM academies) ---- */
+  {
+    slug: 'microsoft-solutions-architect',
+    priceNaira: 12_500,
+    wave: 3,
+    hot: true,
+    promise:
+      'Design secure, resilient and cost-aware cloud platforms with the Azure Well-Architected Framework.',
+  },
+  {
+    slug: 'nvidia-llm-agents-production',
+    priceNaira: 12_500,
+    wave: 3,
+    hot: true,
+    promise:
+      'Ship reliable generative AI and agentic systems: fine-tuning, RAG, evaluation, deployment and safety.',
+  },
+  {
+    slug: 'cisco-ccna-networking',
+    priceNaira: 9_900,
+    wave: 3,
+    hot: true,
+    promise:
+      'Master routing, switching, security and automation with hands-on labs that mirror the CCNA domains.',
+  },
+  {
+    slug: 'microsoft-azure-fundamentals',
+    priceNaira: 6_500,
+    wave: 3,
+    hot: true,
+    promise: 'Learn cloud, data and security fundamentals through Azure scenarios, governance and identity.',
+  },
+  {
+    slug: 'nvidia-ai-accelerated-computing',
+    priceNaira: 5_900,
+    wave: 3,
+    hot: true,
+    promise: 'Learn accelerated computing, deep learning and LLM applications using free cloud GPUs.',
+  },
+  {
+    slug: 'cisco-ccnp-cybersecurity',
+    priceNaira: 11_900,
+    wave: 4,
+    hot: false,
+    promise:
+      'Detect, hunt and respond to threats: threat modelling, forensics, incident response and SIEM automation.',
+  },
+  {
+    slug: 'ibm-watsonx-ai-architecture',
+    priceNaira: 9_500,
+    wave: 4,
+    hot: false,
+    promise:
+      'Build enterprise data-science and generative AI solutions: scoping, evaluation, RAG and fine-tuning.',
+  },
+  {
+    slug: 'microsoft-azure-administrator',
+    priceNaira: 8_900,
+    wave: 4,
+    hot: false,
+    promise:
+      'Run Azure day to day: identity, storage, compute, networking, backup and monitoring, with least-privilege by design.',
+  },
+  {
+    slug: 'nvidia-ai-infrastructure-operations',
+    priceNaira: 8_900,
+    wave: 4,
+    hot: false,
+    promise:
+      'Understand and operate AI data-centre infrastructure: GPUs, clusters, scheduling, networking and runbooks.',
+  },
+  {
+    slug: 'ibm-data-science-foundations',
+    priceNaira: 6_500,
+    wave: 4,
+    hot: false,
+    promise:
+      'Go from spreadsheet to data scientist: Python, pandas, SQL, visualisation and a portfolio capstone.',
+  },
+  {
+    slug: 'cisco-ccst-networking',
+    priceNaira: 4_900,
+    wave: 4,
+    hot: false,
+    promise:
+      'Learn networking from zero: models, addressing, devices, troubleshooting and security with Packet Tracer.',
+  },
+  {
+    slug: 'ibm-ai-literacy',
+    priceNaira: 2_500,
+    wave: 4,
+    hot: false,
+    promise:
+      'Use AI responsibly at work: literacy, prompting, chatbots and an AI risk register for your organisation.',
   },
 ];
 

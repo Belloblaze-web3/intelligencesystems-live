@@ -173,6 +173,16 @@ export async function activeSelarProductForProgram(
   );
 }
 
+/** Links course products to their programs by slug (run after a content sync adds new programs). Idempotent. */
+export async function linkCourseProducts(db: Database): Promise<number> {
+  const result = await db.query(
+    `UPDATE selar_products sp SET program_id = p.id, title = p.title
+       FROM programs p
+      WHERE sp.kind = 'course' AND sp.slug = p.slug || '-selar' AND (sp.program_id IS DISTINCT FROM p.id)`,
+  );
+  return result.rowCount ?? 0;
+}
+
 export async function userHasSelarAccess(
   db: Database,
   userId: string | undefined,

@@ -146,6 +146,54 @@ export const coverImages: Record<string, { src: string; alt: string }> = {
     src: '/course-illustrations/data-engineering-sql.webp',
     alt: 'A data engineer holding a tablet beside server racks',
   },
+  'microsoft-solutions-architect': {
+    src: '/course-illustrations/microsoft-solutions-architect.webp',
+    alt: 'A solutions architect explaining a cloud architecture diagram on a whiteboard',
+  },
+  'nvidia-llm-agents-production': {
+    src: '/course-illustrations/nvidia-llm-agents.webp',
+    alt: 'An AI engineer reviewing an agent evaluation dashboard',
+  },
+  'cisco-ccna-networking': {
+    src: '/course-illustrations/cisco-ccna.webp',
+    alt: 'Two network engineers configuring routers and switches in a lab',
+  },
+  'microsoft-azure-fundamentals': {
+    src: '/course-illustrations/microsoft-azure-fundamentals.webp',
+    alt: 'A cloud engineer exploring a cloud portal on a large monitor',
+  },
+  'nvidia-ai-accelerated-computing': {
+    src: '/course-illustrations/nvidia-ai-foundations.webp',
+    alt: 'A machine learning student training a model in a computer lab',
+  },
+  'cisco-ccnp-cybersecurity': {
+    src: '/course-illustrations/cisco-ccnp-cybersecurity.webp',
+    alt: 'A security analyst investigating an incident in a security operations centre',
+  },
+  'ibm-watsonx-ai-architecture': {
+    src: '/course-illustrations/ibm-watsonx.webp',
+    alt: 'An AI solutions engineer presenting a generative AI architecture',
+  },
+  'microsoft-azure-administrator': {
+    src: '/course-illustrations/microsoft-azure-administrator.webp',
+    alt: 'A system administrator working in a server room with a laptop',
+  },
+  'nvidia-ai-infrastructure-operations': {
+    src: '/course-illustrations/nvidia-ai-infrastructure.webp',
+    alt: 'An infrastructure engineer inspecting a GPU server rack',
+  },
+  'ibm-data-science-foundations': {
+    src: '/course-illustrations/ibm-data-science.webp',
+    alt: 'A data analyst studying a pandas dataframe and bar chart',
+  },
+  'cisco-ccst-networking': {
+    src: '/course-illustrations/cisco-ccst-networking.webp',
+    alt: 'An IT technician patching cables in a network rack',
+  },
+  'ibm-ai-literacy': {
+    src: '/course-illustrations/ibm-ai-literacy.webp',
+    alt: 'Professionals and students in an AI literacy training session',
+  },
 };
 export const cover = (program: Pick<ProgramSummaryDto, 'slug' | 'coverPath'>) =>
   program.coverPath

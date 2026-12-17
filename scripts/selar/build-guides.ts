@@ -1,6 +1,6 @@
 /**
  * Builds the printable course guides (PDF) for the Selar store.
- * Usage: tsx scripts/selar/build-guides.ts [slug ...]   (no args = wave 1, "--all" = everything)
+ * Usage: tsx scripts/selar/build-guides.ts [slug ...]   (no args = wave 1, "--wave=N" = one wave, "--all" = everything)
  * Output: dist/selar/<slug>.pdf and dist/selar/<slug>.typ
  */
 import { execFileSync } from 'node:child_process';
@@ -53,6 +53,18 @@ const PHOTO: Record<string, string> = {
   'machine-learning': 'machine-learning',
   'python-programming': 'python-programming',
   'web-development': 'web-development',
+  'microsoft-solutions-architect': 'microsoft-solutions-architect',
+  'nvidia-llm-agents-production': 'nvidia-llm-agents',
+  'cisco-ccna-networking': 'cisco-ccna',
+  'microsoft-azure-fundamentals': 'microsoft-azure-fundamentals',
+  'nvidia-ai-accelerated-computing': 'nvidia-ai-foundations',
+  'cisco-ccnp-cybersecurity': 'cisco-ccnp-cybersecurity',
+  'ibm-watsonx-ai-architecture': 'ibm-watsonx',
+  'microsoft-azure-administrator': 'microsoft-azure-administrator',
+  'nvidia-ai-infrastructure-operations': 'nvidia-ai-infrastructure',
+  'ibm-data-science-foundations': 'ibm-data-science',
+  'cisco-ccst-networking': 'cisco-ccst-networking',
+  'ibm-ai-literacy': 'ibm-ai-literacy',
 };
 
 const q = (s: string) => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`;
@@ -275,9 +287,12 @@ function build(entry: GuideEntry): void {
 
 mkdirSync(OUT, { recursive: true });
 const args = process.argv.slice(2);
+const waveArg = args.find((a) => a.startsWith('--wave='));
 const wanted = args.includes('--all')
   ? GUIDE_CATALOG
-  : args.length
-    ? GUIDE_CATALOG.filter((e) => args.includes(e.slug))
-    : GUIDE_CATALOG.filter((e) => e.wave === 1);
+  : waveArg
+    ? GUIDE_CATALOG.filter((e) => e.wave === Number(waveArg.split('=')[1]))
+    : args.length
+      ? GUIDE_CATALOG.filter((e) => args.includes(e.slug))
+      : GUIDE_CATALOG.filter((e) => e.wave === 1);
 for (const entry of wanted) build(entry);

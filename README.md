@@ -76,6 +76,20 @@ Every program has three levels with three core modules each, plus a 2026-update 
 | 8   | Cloud & DevOps             | `cloud-devops`              | Linux, containers, CI/CD, IaC, observability and reliability                   |
 | 9   | Cybersecurity Foundations  | `cybersecurity-foundations` | Threats, network security, application security, incident response             |
 | 10  | Digital Marketing & Growth | `digital-marketing-growth`  | Strategy, SEO/content, analytics, paid channels and growth experiments         |
+| 11  | Cisco CCST Networking | `cisco-ccst-networking` | CCST topic areas: standards, IPv4/IPv6, media, devices, troubleshooting, security |
+| 12  | Cisco CCNA | `cisco-ccna-networking` | CCNA v1.1 domains: fundamentals, access, IP connectivity, services, security, automation |
+| 13  | Cisco CCNP Cybersecurity | `cisco-ccnp-cybersecurity` | Network security, detection, threat hunting and incident response (NIST SP 800-61) |
+| 14  | Microsoft Azure Fundamentals | `microsoft-azure-fundamentals` | AZ-900 topic areas: cloud, data, identity, security and cost |
+| 15  | Microsoft Azure Administrator | `microsoft-azure-administrator` | AZ-104 topic areas: identities, governance, storage, compute and virtual networking |
+| 16  | Microsoft Azure Solutions Architect | `microsoft-solutions-architect` | AZ-305 topic areas: Well-Architected design, identity, data, networking and continuity |
+| 17  | NVIDIA AI Foundations | `nvidia-ai-accelerated-computing` | Accelerated computing, CUDA-style thinking, deep learning and LLMs |
+| 18  | NVIDIA AI Infrastructure & Ops | `nvidia-ai-infrastructure-operations` | GPU platforms, data-centre networking, operations and capacity |
+| 19  | NVIDIA Generative & Agentic AI | `nvidia-llm-agents-production` | LLM applications, RAG, agents and production evaluation |
+| 20  | IBM AI Literacy | `ibm-ai-literacy` | Responsible generative AI literacy for every workplace |
+| 21  | IBM Data Science Foundations | `ibm-data-science-foundations` | Data science method, Python, statistics, visualisation and ML |
+| 22  | IBM watsonx AI Solutions | `ibm-watsonx-ai-architecture` | Enterprise data science and generative AI on the watsonx stack |
+
+**Vendor-aligned programs (11–22)** are independently authored by Intelligence Systems Academy and mapped to the published topic areas and learning objectives of Cisco, Microsoft, NVIDIA and IBM academies (exam blueprints and domain weights checked December 2026; e.g. CCNA v1.1 weights and the AZ-900/AZ-104/AZ-305 domains). ISA is not affiliated with, endorsed by or sponsored by these companies, and completion leads to an ISA certificate, not a vendor certification. Because blueprints change (CCNA v2.0 begins 3 February 2027; several Microsoft fundamentals exams retire in 2026), each program is reviewed against current vendor pages; see `content/programs/*.yaml` `standards` for the references used. Structure check: `node scripts/content-check.mjs <file>`.
 
 Lessons are authored as structured YAML in [`content/programs`](content/programs), validated in CI and imported automatically on boot when they change (see [Content authoring](docs/CONTENT.md)).
 
@@ -126,6 +140,28 @@ Each program has a printable **course guide PDF** (learning objectives, worked e
 | Data Engineering & SQL | ₦6,500 | https://selar.co/74j9a1dvf5 |
 | Cloud & DevOps | ₦6,500 | https://selar.co/5t41y06736 |
 | Digital Marketing & Growth | ₦2,500 | https://selar.co/899e5099f5 |
+
+**Wave 3 — vendor-aligned, hot demand (launched after wave 2)**
+
+| Course guide | Price | Selar listing |
+|---|---|---|
+| Microsoft Azure Solutions Architect | ₦12,500 | launching |
+| NVIDIA Generative & Agentic AI in Production | ₦12,500 | launching |
+| Cisco CCNA | ₦9,900 | launching |
+| Microsoft Azure Fundamentals | ₦6,500 | launching |
+| NVIDIA AI Foundations | ₦5,900 | launching |
+
+**Wave 4 — vendor-aligned**
+
+| Course guide | Price | Selar listing |
+|---|---|---|
+| Cisco CCNP Cybersecurity | ₦11,900 | launching |
+| IBM watsonx AI Solutions | ₦9,500 | launching |
+| Microsoft Azure Administrator | ₦8,900 | launching |
+| NVIDIA AI Infrastructure & Operations | ₦8,900 | launching |
+| IBM Data Science Foundations | ₦6,500 | launching |
+| Cisco CCST Networking | ₦4,900 | launching |
+| IBM AI Literacy | ₦2,500 | launching |
 
 **Buyer flow:** Selar checkout → automatic redirect to `/unlock?product=<slug>-selar` → buyer signs in with the same verified e-mail used to pay (or enters an access code) → the guide downloads from `/api/v1/selar/download/<slug>`, which returns 401/403 unless the buyer's unlock is recorded. The public `/store` lists only products with a Selar link; it never exposes the PDFs.
 

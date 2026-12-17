@@ -6,6 +6,7 @@ import { hashPassword } from './lib/crypto';
 import { seedContent } from './content/seed';
 import { contentHash } from './content/hash';
 import { purgeOldAnalytics } from './lib/analytics';
+import { linkCourseProducts } from './modules/selar';
 
 export async function start(): Promise<{ close: () => Promise<void> }> {
   const config = loadConfig();
@@ -86,6 +87,14 @@ export async function start(): Promise<{ close: () => Promise<void> }> {
     } catch (error) {
       log.error({ err: error }, 'Content sync failed; the previous content stays in place');
     }
+  }
+
+  // Content sync (or a fresh seed) may add programs that already have a Selar product row: link them.
+  try {
+    const linked = await linkCourseProducts(db);
+    if (linked) log.info({ linked }, 'Linked Selar course products to their programs');
+  } catch (error) {
+    log.error({ err: error }, 'Linking Selar course products failed');
   }
 
   // Analytics retention: purge old first-party events at boot and once a day (privacy-by-design).

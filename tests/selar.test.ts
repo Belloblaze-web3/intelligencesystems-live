@@ -12,6 +12,7 @@ import {
   type Authed,
   type Harness,
 } from './helpers';
+import { linkCourseProducts } from '../src/server/modules/selar';
 import type {
   AdminSelarOverviewDto,
   AdminSelarProductDto,
@@ -347,7 +348,7 @@ describe('selar download products', () => {
     const overview = (
       await api(h, admin, 'GET', '/api/v1/admin/selar/overview')
     ).json() as AdminSelarOverviewDto;
-    expect(overview).toMatchObject({ products: 3, activeProducts: 2 });
+    expect(overview).toMatchObject({ products: 15, activeProducts: 2 });
     expect(overview.buyers).toBeGreaterThanOrEqual(1);
     expect(overview.revenueKobo).toBe(250_000);
   });
@@ -442,5 +443,21 @@ describe('selar security regressions', () => {
     } finally {
       await fs.rm(file, { force: true });
     }
+  });
+});
+
+describe('linkCourseProducts', () => {
+  it('links a course product created before its program was imported, idempotently', async () => {
+    const id = await h.db.query(
+      "UPDATE selar_products SET program_id = NULL, title = 'Old title' WHERE slug = 'sample-program-selar'",
+    );
+    expect(id.rowCount).toBe(1);
+    expect(await linkCourseProducts(h.db)).toBe(1);
+    const row = await h.db.one<{ program_id: string; title: string }>(
+      "SELECT program_id, title FROM selar_products WHERE slug = 'sample-program-selar'",
+    );
+    expect(row?.program_id).toBe(programId);
+    expect(row?.title).not.toBe('Old title');
+    expect(await linkCourseProducts(h.db)).toBe(0);
   });
 });

@@ -437,7 +437,12 @@ export async function catalogRoutes(app: FastifyInstance): Promise<void> {
           [moduleIds],
         )
       : [];
-    const selarProducts = await db.many<{ program_id: string; slug: string; price_kobo: number; selar_url: string | null }>(
+    const selarProducts = await db.many<{
+      program_id: string;
+      slug: string;
+      price_kobo: number;
+      selar_url: string | null;
+    }>(
       "SELECT DISTINCT ON (program_id) program_id, slug, price_kobo, selar_url FROM selar_products WHERE kind = 'course' AND is_active = true AND program_id = ANY($1::uuid[]) ORDER BY program_id",
       [ids],
     );
@@ -455,7 +460,9 @@ export async function catalogRoutes(app: FastifyInstance): Promise<void> {
           lessons: lessons.filter((lesson) => programModuleIds.has(lesson.module_id)),
           quizzes: [],
         }),
-        selar: selar ? { productSlug: selar.slug, priceKobo: selar.price_kobo, selarUrl: selar.selar_url } : null,
+        selar: selar
+          ? { productSlug: selar.slug, priceKobo: selar.price_kobo, selarUrl: selar.selar_url }
+          : null,
       };
     });
     const filtered = query.level
