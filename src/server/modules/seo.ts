@@ -21,7 +21,7 @@ const absolute = (ctx: AppContext, path: string) => `${ctx.config.seoOrigin}${pa
 const STATIC_PAGES: Record<string, { title: string; description: string; index?: boolean }> = {
   '/': { title: `${APP_NAME} — build useful intelligence`, description: DEFAULT_DESCRIPTION },
   '/programs': {
-    title: `Curriculum — free AI, data and software programs | ${APP_NAME}`,
+    title: `Curriculum — AI, data and software programs | ${APP_NAME}`,
     description:
       'Ten beginner-to-expert programs: AI, machine learning, generative AI, data science, data engineering, Python, web, cloud, cybersecurity and growth.',
   },
