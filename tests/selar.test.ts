@@ -101,7 +101,11 @@ describe('selar store management', () => {
     const list = await api(h, admin, 'GET', '/api/v1/admin/selar/products');
     const items = (list.json() as { items: AdminSelarProductDto[] }).items;
     expect(items.find((item) => item.id === courseProductId)?.isActive).toBe(false);
-    expect((await api(h, null, 'GET', '/api/v1/selar/store')).json()).toEqual({ items: [] });
+    // Wave-3 vendor guides (migration 014) are already live, so only look at this test's product.
+    const emptyStore = (await api(h, null, 'GET', '/api/v1/selar/store')).json() as {
+      items: SelarProductDto[];
+    };
+    expect(emptyStore.items.filter((item) => item.slug === COURSE)).toEqual([]);
     // Inactive products are still free to enrol.
     const learner = await registerVerified(h, 'free@example.com');
     expect((await api(h, learner, 'POST', '/api/v1/programs/sample-program/enroll')).statusCode).toBe(201);
@@ -144,8 +148,9 @@ describe('selar store management', () => {
     expect(listed!.selar).toMatchObject({ productSlug: COURSE, priceKobo: 1_500_000 });
 
     const store = (await api(h, null, 'GET', '/api/v1/selar/store')).json() as { items: SelarProductDto[] };
-    expect(store.items).toHaveLength(1);
-    expect(store.items[0]).toMatchObject({
+    const mine = store.items.filter((item) => item.slug === COURSE);
+    expect(mine).toHaveLength(1);
+    expect(mine[0]).toMatchObject({
       slug: COURSE,
       kind: 'course',
       priceKobo: 1_500_000,
@@ -231,7 +236,7 @@ describe('selar buyer unlock by e-mail', () => {
     const mine = (await api(h, ada, 'GET', '/api/v1/me/selar')).json() as { items: SelarProductDto[] };
     expect(mine.items.map((item) => item.slug)).toEqual([COURSE]);
     const store = (await api(h, ada, 'GET', '/api/v1/selar/store')).json() as { items: SelarProductDto[] };
-    expect(store.items[0]!.unlocked).toBe(true);
+    expect(store.items.find((item) => item.slug === COURSE)!.unlocked).toBe(true);
 
     // Unlocking again is idempotent.
     const again = await unlock(ada, { productSlug: COURSE, email: 'ada@example.com' });
@@ -348,7 +353,9 @@ describe('selar download products', () => {
     const overview = (
       await api(h, admin, 'GET', '/api/v1/admin/selar/overview')
     ).json() as AdminSelarOverviewDto;
-    expect(overview).toMatchObject({ products: 15, activeProducts: 2 });
+    // 15 seeded products, plus the 5 live wave-3 vendor guides (migration 014) once the content sync has run.
+    expect(overview.products).toBeGreaterThanOrEqual(15);
+    expect(overview.activeProducts).toBeGreaterThanOrEqual(7);
     expect(overview.buyers).toBeGreaterThanOrEqual(1);
     expect(overview.revenueKobo).toBe(250_000);
   });

@@ -103,6 +103,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   /* ---- 2026 vendor-aligned wave (Cisco, Microsoft, NVIDIA, IBM academies) ---- */
   {
     slug: 'microsoft-solutions-architect',
+    selarUrl: 'https://selar.co/dm90995175',
     priceNaira: 12_500,
     wave: 3,
     hot: true,
@@ -111,6 +112,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'nvidia-llm-agents-production',
+    selarUrl: 'https://selar.co/95991v9129',
     priceNaira: 12_500,
     wave: 3,
     hot: true,
@@ -119,6 +121,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'cisco-ccna-networking',
+    selarUrl: 'https://selar.co/1u3b919110',
     priceNaira: 9_900,
     wave: 3,
     hot: true,
@@ -127,6 +130,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'microsoft-azure-fundamentals',
+    selarUrl: 'https://selar.co/m747725t70',
     priceNaira: 6_500,
     wave: 3,
     hot: true,
@@ -134,6 +138,7 @@ export const GUIDE_CATALOG: GuideEntry[] = [
   },
   {
     slug: 'nvidia-ai-accelerated-computing',
+    selarUrl: 'https://selar.co/9541995zez',
     priceNaira: 5_900,
     wave: 3,
     hot: true,
