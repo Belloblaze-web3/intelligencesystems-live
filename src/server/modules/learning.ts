@@ -273,6 +273,13 @@ export async function learningRoutes(app: FastifyInstance): Promise<void> {
     return credentialProgress(app.ctx, user.id);
   });
 
+  // Public credential catalogue: every badge and certificate every published program awards, as
+  // locked previews. Signed-in visitors also see their own progress, earned state and serials.
+  app.get('/credential-catalog', async (req): Promise<CredentialProgressDto> => {
+    const user = req.user?.email_verified_at ? req.user : null;
+    return credentialProgress(app.ctx, user?.id ?? null);
+  });
+
   app.get('/me/learning', async (req): Promise<LearningDto> => {
     const user = req.user!;
     const enrollments = await db.many<{

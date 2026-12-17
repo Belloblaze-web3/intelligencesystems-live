@@ -836,7 +836,11 @@ export interface CredentialTrackDto {
 }
 
 export interface CourseCredentialProgressDto {
-  program: { slug: string; title: string };
+  program: {
+    slug: string;
+    title: string;
+    /** True when the signed-in learner is enrolled. */ enrolled: boolean;
+  };
   percent: number;
   credentials: CredentialTrackDto[];
   earnedCount: number;

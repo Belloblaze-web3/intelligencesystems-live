@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -9,6 +9,7 @@ import {
   type EntitlementsDto,
   type LearningDto,
   type MyCohortDto,
+  type CourseCredentialProgressDto,
   type CredentialProgressDto,
   type CredentialTrackDto,
   type ProgramSummaryDto,
@@ -31,7 +32,8 @@ import { CERTIFICATE_KIND_LABELS } from '@shared/constants';
 import { api } from '../api/client';
 import { useSession, useToast } from '../contexts';
 import { date, money } from '../lib/format';
-import { BrandLockup } from '../components/Logo';
+import { BadgeArtwork } from '../components/BadgeArtwork';
+import { CertificateArtwork, type CertificateArtKind } from '../components/CertificateArtwork';
 import {
   EmptyState,
   Eyebrow,
@@ -47,13 +49,21 @@ import {
 } from '../components/ui';
 
 /* =====================================================================================
- * Certificate preview: the same look as the downloadable PDF (dark navy, gold seal).
+ * Certificate preview: the same classic design as the downloadable PDF (ivory paper, navy and
+ * gold engraved borders, serif typography, foil seal, signatures and QR verification).
  * =================================================================================== */
+const PREVIEW_ART: Record<string, CertificateArtKind> = {
+  program: 'completion',
+  completion: 'completion',
+  associate: 'associate',
+  expert: 'expert',
+  internship: 'internship',
+};
+
 export function CertificatePreview({
   kind = 'program',
   title = 'Professional Certificate',
   name = 'Your name',
-  serial = 'ISA-P-2026-XXXXXXXXXX',
   className = '',
 }: {
   kind?: 'program' | 'associate' | 'expert' | 'internship';
@@ -62,49 +72,10 @@ export function CertificatePreview({
   serial?: string;
   className?: string;
 }) {
-  const label =
-    kind === 'expert'
-      ? 'Expert certificate'
-      : kind === 'associate'
-        ? 'Associate certificate'
-        : kind === 'internship'
-          ? 'Internship completion certificate'
-          : 'Certificate of completion';
   return (
-    <div
-      className={`cert-preview ${kind === 'expert' ? 'expert' : kind === 'associate' ? 'associate' : ''} ${className}`}
-      role="img"
-      aria-label={`Preview of an ${label}`}
-    >
-      <div className="cert-preview-head">
-        <BrandLockup compact />
-      </div>
-      <span className="cert-preview-kind">{label}</span>
-      <h3>Certificate of {kind === 'internship' ? 'Completion' : 'Achievement'}</h3>
-      <span className="cert-name">{name}</span>
-      <p>
-        {kind === 'internship'
-          ? 'has successfully completed a supervised internship and met the academy\u2019s completion requirements.'
-          : `has completed the ${title} learning program and met the assessment requirements.`}
-      </p>
-      <span className="cert-seal" aria-hidden="true">
-        {kind === 'expert'
-          ? 'EXPERT'
-          : kind === 'internship'
-            ? 'VERIFIED'
-            : kind === 'associate'
-              ? 'ASSOC.'
-              : 'SIGNED'}
-      </span>
-      <div className="cert-preview-foot">
-        <span>
-          Publicly verifiable
-          <br />
-          Signed with Ed25519
-        </span>
-        <span className="serial">{serial}</span>
-      </div>
-    </div>
+    <figure className={`cert-art-frame ${className}`}>
+      <CertificateArtwork kind={PREVIEW_ART[kind] ?? 'completion'} title={title} name={name} />
+    </figure>
   );
 }
 
@@ -512,142 +483,449 @@ export function Pricing() {
  * with its 100% completion progress. Certificates stay locked until the learner completes every
  * lesson, quiz, test and exam; the server re-checks completion before issuing anything.
  */
-function CredentialTracker() {
+
+/**
+ * Credential gallery: every badge and certificate every course can award, shown as its real
+ * artwork so students can see exactly what they will earn. Tabs filter by credential type; each
+ * card opens a full-size preview with requirements, progress and a "Claim certificate" action when
+ * the learner has reached 100%. Nothing is issued until every lesson, quiz, test and exam is done —
+ * the server re-checks completion before issuing anything.
+ */
+type GalleryGroup = 'all' | 'badge' | 'level' | 'associate' | 'completion' | 'expert';
+
+const GALLERY_GROUPS: { key: GalleryGroup; label: string; match: (track: CredentialTrackDto) => boolean }[] =
+  [
+    { key: 'all', label: 'All credentials', match: () => true },
+    { key: 'badge', label: 'Badges', match: (track) => track.kind === 'badge' },
+    { key: 'level', label: 'Beginner certificates', match: (track) => track.kind === 'level' },
+    { key: 'associate', label: 'Associate certificates', match: (track) => track.kind === 'associate' },
+    { key: 'completion', label: 'Certificates of completion', match: (track) => track.kind === 'completion' },
+    {
+      key: 'expert',
+      label: 'Expert certificates',
+      match: (track) => track.kind === 'expert' || track.kind === 'expert-level',
+    },
+  ];
+
+type GalleryItem = { track: CredentialTrackDto; course: CourseCredentialProgressDto };
+
+function artKindFor(track: CredentialTrackDto): CertificateArtKind {
+  switch (track.kind) {
+    case 'level':
+      return 'level';
+    case 'associate':
+      return 'associate';
+    case 'expert-level':
+      return 'expert-level';
+    case 'expert':
+      return 'expert';
+    case 'completion':
+      return 'completion';
+    default:
+      return 'level';
+  }
+}
+
+function credentialTitle(track: CredentialTrackDto): string {
+  return track.kind === 'badge' ? track.title.replace(/\s*badge$/i, '') : track.title;
+}
+
+function statusText(track: CredentialTrackDto, enrolled: boolean): string {
+  if (track.earned) return track.earnedAt ? `Earned ${date(track.earnedAt)}` : 'Earned';
+  if (track.actionable) return 'Ready to claim';
+  if (!enrolled) return 'Enrol to start';
+  if (track.percent > 0) return `${track.percent}% complete`;
+  return 'Locked · not started';
+}
+
+function TrackArtwork({
+  track,
+  name,
+  large = false,
+}: {
+  track: CredentialTrackDto;
+  name: string;
+  large?: boolean;
+}) {
+  if (track.kind === 'badge') {
+    return (
+      <BadgeArtwork
+        type={track.level === 'expert' ? 'program' : track.level === 'intermediate' ? 'level' : 'module'}
+        caption="Certified badge"
+        earned={track.earned}
+        label={`${credentialTitle(track)} certified badge${track.earned ? ', earned' : ', not yet earned'}`}
+      />
+    );
+  }
+  return (
+    <CertificateArtwork
+      kind={artKindFor(track)}
+      level={track.level}
+      title={track.title}
+      name={name}
+      serial={track.earned ? track.serial : null}
+      issuedAt={track.earnedAt}
+      label={`${track.label} for ${track.title}${track.earned ? `, serial ${track.serial}` : ', preview, not yet issued'}`}
+      className={large ? 'is-large' : ''}
+    />
+  );
+}
+
+function CredentialModal({
+  item,
+  name,
+  onClose,
+  onClaim,
+  claimPending,
+}: {
+  item: GalleryItem;
+  name: string;
+  onClose: () => void;
+  onClaim: () => void;
+  claimPending: boolean;
+}) {
+  const { track, course } = item;
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [onClose]);
+  const isCert = track.kind !== 'badge';
+  return (
+    <div className="cred-modal-backdrop" onClick={onClose} role="presentation">
+      <div
+        className="cred-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cred-modal-title"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <button
+          ref={closeRef}
+          type="button"
+          className="cred-modal-close"
+          onClick={onClose}
+          aria-label="Close preview"
+        >
+          ×
+        </button>
+        <div className={`cred-modal-art ${track.earned ? 'is-earned' : 'is-locked'}`}>
+          <div className="cred-modal-artwrap">
+            <TrackArtwork track={track} name={name} large />
+            {!track.earned && (
+              <span className="cred-watermark" aria-hidden="true">
+                {track.actionable ? 'Ready to claim' : 'Preview · not yet issued'}
+              </span>
+            )}
+          </div>
+        </div>
+        <div className="cred-modal-body">
+          <Eyebrow>{track.label}</Eyebrow>
+          <h2 id="cred-modal-title">{credentialTitle(track)}</h2>
+          <p className="muted">
+            {[
+              track.title !== credentialTitle(track) ? course.program.title : null,
+              track.level ? `${track.level} level` : null,
+            ]
+              .filter(Boolean)
+              .join(' · ') ||
+              (track.kind === 'completion'
+                ? 'Whole-course completion credential'
+                : track.kind === 'expert'
+                  ? 'Premium expert credential'
+                  : 'Academy credential')}
+          </p>
+          <div className="cred-modal-status">
+            <Pill tone={track.earned ? 'lime' : track.actionable ? 'expert' : 'default'}>
+              {statusText(track, course.program.enrolled)}
+            </Pill>
+            {track.earned && track.serial && <span className="cred-modal-serial">{track.serial}</span>}
+          </div>
+          <dl className="cred-req">
+            <div>
+              <dt>Lessons</dt>
+              <dd>
+                {track.lessons.completed}/{track.lessons.total}
+              </dd>
+            </div>
+            <div>
+              <dt>Quizzes &amp; tests</dt>
+              <dd>
+                {track.quizzes.passed}/{track.quizzes.total}
+              </dd>
+            </div>
+            <div>
+              <dt>Exams</dt>
+              <dd>
+                {track.exams.passed}/{track.exams.total}
+              </dd>
+            </div>
+          </dl>
+          <div className="cred-track-progress">
+            <Progress value={track.percent} />
+            <span className="muted">{track.percent}%</span>
+          </div>
+          {!track.earned && (
+            <p className="muted">
+              {track.kind === 'expert'
+                ? 'The Expert Certificate is unlocked after the free certificate of completion is issued.'
+                : track.remaining.length
+                  ? `Still to do: ${track.remaining.join(' · ')}.`
+                  : 'All requirements are met.'}{' '}
+              Every credential is issued only at 100% completion of the course, assessments, tests, quizzes
+              and exams.
+            </p>
+          )}
+          <div className="cred-modal-actions">
+            {track.actionable && isCert && track.kind !== 'expert' && (
+              <button
+                type="button"
+                className="button button-primary"
+                disabled={claimPending}
+                onClick={onClaim}
+              >
+                Claim certificate
+              </button>
+            )}
+            {track.earned && track.serial && (
+              <>
+                <Link className="button button-outline" to={`/verify/${encodeURIComponent(track.serial)}`}>
+                  Open public record
+                </Link>
+                <a
+                  className="button button-outline"
+                  href={`/api/v1/verify/${encodeURIComponent(track.serial)}/pdf`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Download PDF
+                </a>
+              </>
+            )}
+            {track.kind === 'expert' && !track.earned && (
+              <Link className="text-link" to="#expert" onClick={onClose}>
+                See upgrade options →
+              </Link>
+            )}
+            <Link className="text-link" to={`/programs/${course.program.slug}`} onClick={onClose}>
+              {course.program.enrolled ? 'Continue course' : 'View course'}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CredentialGallery() {
   const session = useSession();
   const { toast, apiError } = useToast();
   const queryClient = useQueryClient();
-  const tracker = useQuery({
-    queryKey: ['credential-progress'],
-    queryFn: () => api<CredentialProgressDto>('/me/credential-progress'),
-    enabled: Boolean(session.user),
+  const catalog = useQuery({
+    queryKey: ['credential-catalog'],
+    queryFn: () => api<CredentialProgressDto>('/credential-catalog'),
   });
+  const [group, setGroup] = useState<GalleryGroup>('all');
+  const [programSlug, setProgramSlug] = useState('all');
+  const [visible, setVisible] = useState(12);
+  const [openItem, setOpenItem] = useState<GalleryItem | null>(null);
   const claim = useMutation({
     mutationFn: ({ slug, kind, levelId }: { slug: string; kind: 'level' | 'program'; levelId?: string }) =>
       api<{ certificate: { serial: string } }>(`/programs/${slug}/certificates`, {
         method: 'POST',
         body: { kind, ...(levelId ? { levelId } : {}) },
       }),
-    onSuccess: () => {
-      toast('Certificate issued. Your public verification record is ready.', 'success');
+    onSuccess: (data) => {
+      toast(`Certificate issued. Serial ${data.certificate.serial}.`, 'success');
+      void queryClient.invalidateQueries({ queryKey: ['credential-catalog'] });
       void queryClient.invalidateQueries({ queryKey: ['credential-progress'] });
       void queryClient.invalidateQueries({ queryKey: ['learning'] });
     },
     onError: apiError,
   });
-  if (!session.user) return null;
-  if (tracker.isPending)
+  const learnerName = session.user?.name ?? 'Your name';
+  const courses = useMemo(() => catalog.data?.courses ?? [], [catalog.data]);
+  const items = useMemo<GalleryItem[]>(
+    () =>
+      courses
+        .filter((course) => programSlug === 'all' || course.program.slug === programSlug)
+        .flatMap((course) => course.credentials.map((track) => ({ track, course }))),
+    [courses, programSlug],
+  );
+  const counts = useMemo(() => {
+    const result = {} as Record<GalleryGroup, { total: number; earned: number }>;
+    for (const entry of GALLERY_GROUPS) {
+      const matching = items.filter((item) => entry.match(item.track));
+      result[entry.key] = {
+        total: matching.length,
+        earned: matching.filter((item) => item.track.earned).length,
+      };
+    }
+    return result;
+  }, [items]);
+  const active = GALLERY_GROUPS.find((entry) => entry.key === group)!;
+  const filtered = items.filter((item) => active.match(item.track));
+  const shown = filtered.slice(0, visible);
+  const close = useCallback(() => setOpenItem(null), []);
+
+  if (catalog.isPending)
     return (
       <section className="content-section" style={{ marginTop: 40 }}>
         <Loading />
       </section>
     );
-  if (tracker.error)
+  if (catalog.error)
     return (
       <section className="content-section" style={{ marginTop: 40 }}>
-        <QueryState error={tracker.error} retry={() => void tracker.refetch()} />
+        <QueryState error={catalog.error} retry={() => void catalog.refetch()} />
       </section>
     );
-  const courses = tracker.data?.courses ?? [];
   if (!courses.length) return null;
-  const mark = (track: CredentialTrackDto) => (track.earned ? '✓' : track.percent > 0 ? '…' : '🔒');
-  const describe = (track: CredentialTrackDto) => {
-    if (track.earned) return track.earnedAt ? `Earned ${date(track.earnedAt)}` : 'Earned';
-    const parts: string[] = [
-      `Lessons ${track.lessons.completed}/${track.lessons.total}`,
-      `Quizzes ${track.quizzes.passed}/${track.quizzes.total}`,
-    ];
-    if (track.exams.total) parts.push(`Exams ${track.exams.passed}/${track.exams.total}`);
-    return `Locked · ${parts.join(' · ')}${track.remaining.length ? ` · ${track.remaining.join(', ')}` : ''}`;
-  };
+
   return (
-    <section className="content-section" style={{ marginTop: 40 }}>
+    <section className="content-section" id="gallery" style={{ marginTop: 40 }}>
       <div className="section-heading">
         <div>
-          <Eyebrow>Credential tracker</Eyebrow>
-          <h2>Every certificate you can earn — and what unlocks it.</h2>
+          <Eyebrow>Credential gallery</Eyebrow>
+          <h2>Every badge and certificate — see exactly what you can earn.</h2>
         </div>
       </div>
-      <p className="muted" style={{ maxWidth: 720 }}>
-        Badges, associate certificates, certificates of completion and the Expert Certificate are visible from
-        day one. They are issued only after you reach 100%: every lesson completed and every quiz, test and
-        exam passed.
+      <p className="muted" style={{ maxWidth: 760 }}>
+        These are the real badge and certificate designs. Choose a type below to see every one; select a card
+        for the full-size certificate, its requirements and your progress. Credentials are issued only at 100%
+        completion of the course, assessments, tests, quizzes and exams.
       </p>
-      <div className="cred-track" style={{ marginTop: 18 }}>
-        {courses.map((course) => (
-          <article className="cred-track-card" key={course.program.slug}>
-            <header className="cred-track-head">
-              <h3>
-                <Link to={`/programs/${course.program.slug}`}>{course.program.title}</Link>
-              </h3>
-              <Pill tone={course.percent === 100 ? 'expert' : 'default'}>
-                {course.earnedCount} of {course.totalCount} credentials · {course.percent}% complete
-              </Pill>
-            </header>
-            <ul className="cred-track-list">
-              {course.credentials.map((track) => {
-                const isCert = track.scope !== 'module' && track.kind !== 'badge';
-                const levelId =
-                  track.key.startsWith('cert:') && track.key !== 'cert:program'
-                    ? track.key.slice(5)
-                    : undefined;
-                const kind = levelId ? 'level' : 'program';
-                return (
-                  <li
-                    key={track.key}
-                    className={`cred-track-item ${track.earned ? 'is-earned' : 'is-locked'}`}
-                  >
-                    <span className="cred-track-mark" aria-hidden="true">
-                      {mark(track)}
-                    </span>
-                    <div>
-                      <div className="cred-track-title">
-                        {track.label}
-                        {track.scope !== 'program' ? `: ${track.title}` : ''}
-                        {track.level ? <span className="cred-track-level"> · {track.level}</span> : null}
-                      </div>
-                      <div className="cred-track-meta">{describe(track)}</div>
-                      {!track.earned && track.percent < 100 && (
-                        <div className="cred-track-progress">
-                          <Progress value={track.percent} />
-                          <span className="muted">{track.percent}%</span>
-                        </div>
-                      )}
-                    </div>
-                    <div className="cred-track-action">
-                      {track.earned && track.serial && (
-                        <Link
-                          className="button button-outline"
-                          to={`/verify/${encodeURIComponent(track.serial)}`}
-                        >
-                          Open
-                        </Link>
-                      )}
-                      {track.earned && track.kind === 'expert' && (
-                        <span className="muted">Recommended for internship completion</span>
-                      )}
-                      {!track.earned && track.kind === 'expert' && (
-                        <span className="muted">Unlocks after completion certificate</span>
-                      )}
-                      {track.actionable && isCert && track.kind !== 'expert' && (
-                        <button
-                          type="button"
-                          className="button button-primary"
-                          disabled={claim.isPending}
-                          onClick={() =>
-                            claim.mutate({ slug: course.program.slug, kind, ...(levelId ? { levelId } : {}) })
-                          }
-                        >
-                          Claim certificate
-                        </button>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </article>
-        ))}
+      <div className="cred-gallery-toolbar">
+        <div className="cred-gallery-tabs" role="tablist" aria-label="Credential types">
+          {GALLERY_GROUPS.map((entry) => (
+            <button
+              key={entry.key}
+              type="button"
+              role="tab"
+              id={`cred-tab-${entry.key}`}
+              aria-selected={group === entry.key}
+              aria-controls="cred-gallery-panel"
+              className={`cred-gallery-tab ${group === entry.key ? 'is-active' : ''}`}
+              onClick={() => {
+                setGroup(entry.key);
+                setVisible(12);
+              }}
+            >
+              {entry.label}
+              <span className="cred-gallery-count">
+                {counts[entry.key].earned
+                  ? `${counts[entry.key].earned}/${counts[entry.key].total}`
+                  : counts[entry.key].total}
+              </span>
+            </button>
+          ))}
+        </div>
+        <label className="cred-gallery-select">
+          <span className="sr-only">Filter by course</span>
+          <select
+            value={programSlug}
+            onChange={(event) => {
+              setProgramSlug(event.target.value);
+              setVisible(12);
+            }}
+          >
+            <option value="all">All courses ({courses.length})</option>
+            {courses.map((course) => (
+              <option key={course.program.slug} value={course.program.slug}>
+                {course.program.title}
+                {course.program.enrolled ? ' (enrolled)' : ''}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
+      <div
+        id="cred-gallery-panel"
+        role="tabpanel"
+        aria-labelledby={`cred-tab-${group}`}
+        className="cred-gallery"
+      >
+        {shown.map((item) => {
+          const { track, course } = item;
+          const isBadge = track.kind === 'badge';
+          return (
+            <button
+              type="button"
+              key={`${course.program.slug}-${track.key}`}
+              className={`cred-card ${isBadge ? 'is-badge' : 'is-cert'} ${track.earned ? 'is-earned' : track.actionable ? 'is-ready' : 'is-locked'}`}
+              onClick={() => setOpenItem(item)}
+            >
+              <span className="cred-card-art">
+                <TrackArtwork track={track} name={learnerName} />
+                {!track.earned && !isBadge && (
+                  <span className="cred-card-lock" aria-hidden="true">
+                    Preview
+                  </span>
+                )}
+              </span>
+              <span className="cred-card-body">
+                <span className="cred-card-kind">
+                  {track.label}
+                  {track.level ? ` · ${track.level}` : ''}
+                </span>
+                <strong className="cred-card-title">{credentialTitle(track)}</strong>
+                <span className="cred-card-program">{course.program.title}</span>
+                <span className="cred-card-foot">
+                  <Pill tone={track.earned ? 'lime' : track.actionable ? 'expert' : 'default'}>
+                    {statusText(track, course.program.enrolled)}
+                  </Pill>
+                  {!track.earned && track.percent > 0 && (
+                    <span className="cred-card-pct">{track.percent}%</span>
+                  )}
+                </span>
+                <span className="sr-only">Open full-size preview</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {!filtered.length && <p className="muted">No {active.label.toLowerCase()} in this course.</p>}
+      {filtered.length > visible && (
+        <div style={{ marginTop: 18 }}>
+          <button
+            type="button"
+            className="button button-outline"
+            onClick={() => setVisible((count) => count + 12)}
+          >
+            Show more ({filtered.length - visible} remaining)
+          </button>
+        </div>
+      )}
+      {openItem && (
+        <CredentialModal
+          item={openItem}
+          name={learnerName}
+          onClose={close}
+          claimPending={claim.isPending}
+          onClaim={() => {
+            const { track, course } = openItem;
+            const levelId =
+              track.key.startsWith('cert:') && track.key !== 'cert:program' ? track.key.slice(5) : undefined;
+            claim.mutate(
+              {
+                slug: course.program.slug,
+                kind: levelId ? 'level' : 'program',
+                ...(levelId ? { levelId } : {}),
+              },
+              { onSuccess: close },
+            );
+          }}
+        />
+      )}
     </section>
   );
 }
@@ -795,7 +1073,7 @@ export function Credentials() {
           )}
         </section>
       )}
-      <CredentialTracker />
+      <CredentialGallery />
       {session.user && (
         <section className="content-section" style={{ marginTop: 40 }}>
           <div className="section-heading">

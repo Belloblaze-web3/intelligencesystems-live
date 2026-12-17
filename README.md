@@ -174,6 +174,19 @@ learner's exact progress toward it. Nothing is issued before the course is **100
 computes from a single source of truth (`src/server/modules/completion.ts`): every lesson completed **and**
 every quiz, test and exam passed.
 
+The **credential gallery** (`/credentials#gallery`) shows the real artwork of every badge and certificate every
+published course awards — module badges, beginner, associate and expert-level certificates, certificates of
+completion and the Expert Certificate — as locked previews for visitors and with live progress, serials and
+"Claim certificate" actions for signed-in learners. It is backed by the public `GET /api/v1/credential-catalog`
+endpoint (`src/server/modules/credential-progress.ts`); signed-in visitors see their own progress in the same
+catalogue. Tabs filter by credential type and a selector filters by course.
+
+Certificates and badges use a classic, international-standard design: ivory paper, navy and gold engraved borders
+with guilloche bands and corner flourishes, serif typography, a foil seal with ribbon, two signature blocks, the
+credential ID, validity dates and a QR code linking to public verification. The on-screen artwork
+(`web/src/components/CertificateArtwork.tsx`, `BadgeArtwork.tsx`) and the PDF (`renderCertificatePdf` in
+`src/server/modules/credentials.ts`) share the same layout, so the preview is what the learner receives.
+
 | Credential                      | Awarded for                                                                               | Scope      |
 | ------------------------------- | ----------------------------------------------------------------------------------------- | ---------- |
 | Certified badge                 | One badge per module: all lessons + all module quizzes/tests                              | Module     |

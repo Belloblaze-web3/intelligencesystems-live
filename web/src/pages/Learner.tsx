@@ -23,7 +23,8 @@ import { CERTIFICATE_KIND_LABELS, LESSON_KIND_LABELS, LEVEL_LABELS } from '@shar
 import { BillingPanel, CoachWidget, OffersPanel, PlanCard, SecurityMfa, UsdtPanel } from './DashboardPanels';
 import { api, ApiError, downloadApi } from '../api/client';
 import { useSession, useToast } from '../contexts';
-import { badgeArt, date, money, relative, titleCase, videoEmbed } from '../lib/format';
+import { date, money, relative, titleCase, videoEmbed } from '../lib/format';
+import { BadgeArtwork } from '../components/BadgeArtwork';
 import { type OrderDto, type UserSession } from '../lib/format';
 import {
   Avatar,
@@ -717,7 +718,29 @@ function CredentialsPanel({ learning }: { learning: ReturnType<typeof useQuery<L
               />
             ) : null}
             <span className="badge-art" aria-hidden="true">
-              {badgeArt(badge)}
+              <BadgeArtwork
+                type={
+                  badge.kind === 'level'
+                    ? 'level'
+                    : badge.kind === 'program'
+                      ? 'program'
+                      : badge.kind === 'skill'
+                        ? 'skill'
+                        : badge.kind === 'special'
+                          ? 'special'
+                          : 'module'
+                }
+                caption={
+                  badge.kind === 'module'
+                    ? 'Certified badge'
+                    : badge.kind === 'program'
+                      ? 'Program'
+                      : badge.kind === 'level'
+                        ? 'Level'
+                        : 'Skill badge'
+                }
+                earned={Boolean(badge.earnedAt)}
+              />
             </span>
             <Pill tone={badge.earnedAt ? 'lime' : 'default'}>{badge.earnedAt ? 'Earned' : 'Locked'}</Pill>
             <h3>{badge.name}</h3>

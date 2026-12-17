@@ -186,6 +186,36 @@ describe('progress, quizzes and badges', () => {
     expect(moduleTrack.remaining.join(' ')).toMatch(/quiz/i);
   });
 
+  it('publicly lists every credential every program awards as locked previews', async () => {
+    const anon = await api(h, null, 'GET', '/api/v1/credential-catalog');
+    expect(anon.statusCode).toBe(200);
+    const catalog = anon.json() as CredentialProgressDto;
+    const course = catalog.courses.find((item) => item.program.slug === 'sample-program')!;
+    expect(course).toBeTruthy();
+    expect(course.program.enrolled).toBe(false);
+    expect(course.earnedCount).toBe(0);
+    const kinds = new Set(course.credentials.map((track) => track.kind));
+    for (const kind of ['badge', 'level', 'associate', 'expert-level', 'completion', 'expert'] as const) {
+      expect(kinds.has(kind)).toBe(true);
+    }
+    for (const track of course.credentials) {
+      expect(track.earned).toBe(false);
+      expect(track.serial).toBeNull();
+      expect(track.percent).toBe(0);
+      expect(track.remaining.length).toBeGreaterThan(0);
+    }
+    const module = course.credentials.find((track) => track.kind === 'badge')!;
+    expect(module.lessons.total).toBeGreaterThan(0);
+    expect(module.quizzes.total).toBeGreaterThan(0);
+    // Signed-in learners see their own progress in the same catalogue.
+    const learner = await registerVerified(h, 'catalog-learner@example.com');
+    await enroll(h, learner, 'sample-program');
+    const mine = (await (
+      await api(h, learner, 'GET', '/api/v1/credential-catalog')
+    ).json()) as CredentialProgressDto;
+    expect(mine.courses.find((item) => item.program.slug === 'sample-program')!.program.enrolled).toBe(true);
+  });
+
   it('grades quiz attempts and reveals explanations only after submitting', async () => {
     const detail = await programDetail(h, learner);
     const quizInfo = detail.levels[0]!.modules[0]!.quiz!;

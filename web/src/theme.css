@@ -1463,3 +1463,342 @@ table th {
     justify-content: flex-start;
   }
 }
+
+/* ------------------------------------------- classic certificate & badge artwork */
+.cert-art-frame {
+  margin: 0;
+  padding: clamp(6px, 1vw, 14px);
+  background: #fff;
+  border-radius: 6px;
+  box-shadow:
+    0 34px 80px -34px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(184, 145, 63, 0.35);
+}
+.cert-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+.badge-art-svg {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.45));
+}
+
+/* ------------------------------------------- credential gallery */
+.cred-gallery-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 22px;
+}
+.cred-gallery-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cred-gallery-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  color: var(--text);
+  font: 500 0.88rem var(--body, inherit);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.cred-gallery-tab:hover {
+  border-color: var(--gold);
+}
+.cred-gallery-tab.is-active {
+  background: linear-gradient(145deg, #f6d58f, #c99a43);
+  border-color: transparent;
+  color: #2a1a00;
+}
+.cred-gallery-tab:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.cred-gallery-count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.cred-gallery-tab.is-active .cred-gallery-count {
+  background: rgba(42, 26, 0, 0.16);
+}
+.cred-gallery-select select {
+  min-width: 240px;
+}
+.cred-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 18px;
+}
+.cred-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.cred-card:hover,
+.cred-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 26px 50px -28px rgba(246, 198, 103, 0.55);
+  outline: none;
+}
+.cred-card.is-earned {
+  border-color: rgba(184, 245, 122, 0.45);
+}
+.cred-card.is-ready {
+  border-color: rgba(246, 198, 103, 0.6);
+}
+.cred-card-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border-radius: 10px;
+  background:
+    radial-gradient(320px 200px at 50% 0%, rgba(79, 124, 255, 0.18), transparent 70%), var(--panel-2);
+  min-height: 0;
+}
+.cred-card.is-badge .cred-card-art {
+  padding: 14px 48px;
+}
+.cred-card.is-locked .cred-card-art .cert-art,
+.cred-card.is-locked .cred-card-art .badge-art-svg {
+  filter: saturate(0.55) brightness(0.92);
+}
+.cred-card-lock {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(6, 10, 34, 0.82);
+  color: #f6e7c4;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 198, 103, 0.45);
+}
+.cred-card-body {
+  display: grid;
+  gap: 3px;
+  margin-top: 12px;
+}
+.cred-card-kind {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.cred-card-title {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.cred-card-program {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.cred-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.cred-card-pct {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ------------------------------------------- credential preview dialog */
+.cred-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 6, 22, 0.82);
+  backdrop-filter: blur(5px);
+}
+.cred-modal {
+  position: relative;
+  width: min(1060px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  box-shadow: 0 50px 120px -40px rgba(0, 0, 0, 0.9);
+}
+.cred-modal-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 26px;
+  background:
+    radial-gradient(520px 340px at 50% 0%, rgba(246, 198, 103, 0.14), transparent 70%),
+    radial-gradient(520px 340px at 50% 100%, rgba(79, 124, 255, 0.18), transparent 70%), #060a22;
+  border-radius: 20px 0 0 20px;
+}
+.cred-modal-art .cert-art-frame {
+  width: 100%;
+}
+.cred-modal-art .badge-art-svg {
+  width: min(260px, 70%);
+  max-width: 260px;
+}
+.cred-modal-artwrap {
+  position: relative;
+  width: 100%;
+}
+.cred-watermark {
+  position: absolute;
+  left: 26px;
+  bottom: 26px;
+  transform: rotate(-8deg);
+  font: 700 clamp(10px, 1vw, 13px) var(--display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fbf8f0;
+  background: rgba(27, 42, 74, 0.86);
+  border: 1px solid rgba(246, 198, 103, 0.7);
+  padding: 5px 12px;
+  border-radius: 6px;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.8);
+}
+.cred-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 30px 28px 26px;
+}
+.cred-modal-body h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.cred-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.cred-modal-close:hover {
+  border-color: var(--gold);
+}
+.cred-modal-status {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cred-modal-serial {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.cred-req {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 4px 0;
+}
+.cred-req div {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.cred-req dt {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+.cred-req dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+.cred-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 14px;
+}
+@media (max-width: 860px) {
+  .cred-modal {
+    grid-template-columns: 1fr;
+  }
+  .cred-modal-art {
+    border-radius: 20px 20px 0 0;
+  }
+  .cred-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .cred-card {
+    padding: 10px;
+  }
+  .cred-card.is-badge .cred-card-art {
+    padding: 12px 26px;
+  }
+  .cred-card-title {
+    font-size: 0.92rem;
+  }
+  .cred-card-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cred-gallery-select select {
+    min-width: 0;
+    width: 100%;
+  }
+  .cred-gallery-select {
+    width: 100%;
+  }
+}

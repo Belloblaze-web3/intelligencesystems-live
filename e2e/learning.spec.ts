@@ -45,7 +45,10 @@ test.describe('learning journey', () => {
       csrfToken: string | null;
     };
     const res = await page.request.post(`/api/v1/programs/python-programming/enroll`, {
-      headers: { 'x-csrf-token': session.csrfToken ?? '', origin: process.env.E2E_BASE_URL ?? 'http://localhost:3100' },
+      headers: {
+        'x-csrf-token': session.csrfToken ?? '',
+        origin: process.env.E2E_BASE_URL ?? 'http://localhost:3100',
+      },
     });
     expect([200, 201, 403, 409]).toContain(res.status());
     await page.goto(`/quiz/${quizId}?from=python-programming`);

@@ -26,6 +26,45 @@ test.describe('monetization pages', () => {
     });
   }
 
+  test('credential gallery shows every badge and certificate and opens a full preview @mobile', async ({
+    page,
+  }) => {
+    await page.goto('/credentials');
+    await expect(page.locator('#gallery .cred-card').first()).toBeVisible();
+    const catalog = (await (await page.request.get('/api/v1/credential-catalog')).json()) as {
+      courses: { credentials: { kind: string }[] }[];
+    };
+    const tracks = catalog.courses.flatMap((course) => course.credentials);
+    const countOf = (kinds: string[]) => tracks.filter((track) => kinds.includes(track.kind)).length;
+    const allTab = page.getByRole('tab', { name: /All credentials/ });
+    await expect(allTab).toContainText(String(tracks.length));
+    await expect(page.getByRole('tab', { name: /^Badges/ })).toContainText(String(countOf(['badge'])));
+    await page.getByRole('tab', { name: /Associate certificates/ }).click();
+    await expect(page.getByRole('tabpanel').locator('.cred-card.is-cert')).toHaveCount(
+      Math.min(12, countOf(['associate'])),
+    );
+    const card = page.locator('#gallery .cred-card').first();
+    await expect(card).toContainText('Associate certificate');
+    await card.click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('img', { name: /Associate certificate/i }).first()).toBeVisible();
+    await expect(dialog).toContainText('Preview · not yet issued');
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await page.getByRole('tab', { name: /^Badges/ }).click();
+    await expect(page.locator('#gallery .cred-card.is-badge').first()).toBeVisible();
+    await page.getByRole('tab', { name: /Certificates of completion/ }).click();
+    await expect(page.getByRole('tabpanel').locator('.cred-card').first()).toContainText(
+      'Certificate of completion',
+    );
+    await page.getByRole('tab', { name: /Expert certificates/ }).click();
+    await expect(page.getByRole('tabpanel').locator('.cred-card').first()).toBeVisible();
+    await expect(page.locator('#gallery')).not.toHaveCount(0);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
   test('curriculum filters programs by credential tier', async ({ page }) => {
     await expectNoConsoleErrors(page, async () => {
       const catalog = (await (await page.request.get('/api/v1/programs?limit=50')).json()) as {
@@ -69,7 +108,7 @@ test.describe('monetization pages', () => {
       'href',
       '/verify',
     );
-    await expect(page.getByText(/ISA-P-2026-7KQ3M8VZ1A/)).toBeVisible();
+    await expect(page.getByText(/ISA-P-2026-XXXXXXXXXX/).first()).toBeVisible();
   });
 
   for (const path of ['/pricing', '/credentials', '/for-employers', '/refunds']) {

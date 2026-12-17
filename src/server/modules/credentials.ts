@@ -5,7 +5,7 @@ import PDFDocument from 'pdfkit';
 import QRCode from 'qrcode';
 import type { AppConfig } from '../config';
 import type { CertificateKind, LevelKey } from '../../shared/constants';
-import { CERTIFICATE_KIND_LABELS, CERTIFICATE_VALIDITY_YEARS, ISSUER_NAME } from '../../shared/constants';
+import { CERTIFICATE_VALIDITY_YEARS, ISSUER_NAME } from '../../shared/constants';
 
 /**
  * Draws the Intelligence Systems Academy mark (hexagonal system, three-node neural core and orbit).
@@ -57,13 +57,6 @@ export function drawAcademyMark(
   for (const [nx, ny] of nodes) doc.circle(nx, ny, size * 0.055).fill(inner);
   doc.restore();
 }
-
-const KIND_ACCENTS: Partial<Record<CertificateKind, string>> = {
-  expert: '#f6c667',
-  associate: '#62e7ff',
-  program: '#b8f57a',
-  internship: '#b8f57a',
-};
 
 export interface IssuedCredential {
   payload: Record<string, unknown>;
@@ -228,7 +221,12 @@ export class CredentialService {
     return `${this.config.appOrigin}/verify/${encodeURIComponent(serial)}`;
   }
 
-  /** A4 landscape PDF certificate with a QR code that links to the public verification page. */
+  /**
+   * A4 landscape PDF certificate in the classic international style: ivory paper, navy and gold
+   * engraved borders with guilloche bands and corner flourishes, serif typography, a foil seal with
+   * ribbon, two signature blocks, the credential ID and a QR code linking to public verification.
+   * Mirrors web/src/components/CertificateArtwork.tsx so previews match what is issued.
+   */
   async renderCertificatePdf(input: {
     serial: string;
     title: string;
@@ -241,9 +239,9 @@ export class CredentialService {
     const verifyUrl = this.verifyUrl(input.serial);
     const qr = await QRCode.toBuffer(verifyUrl, {
       margin: 0,
-      width: 220,
+      width: 320,
       errorCorrectionLevel: 'M',
-      color: { dark: '#070a22', light: '#b8f57a' },
+      color: { dark: '#1b2a4a', light: '#fbf8f0' },
     });
     const doc = new PDFDocument({
       size: 'A4',
@@ -259,96 +257,287 @@ export class CredentialService {
     });
     const W = doc.page.width;
     const H = doc.page.height;
-    const ink = '#f4f6ff';
-    const muted = '#8b95bd';
-    const lime = KIND_ACCENTS[input.kind] ?? '#b8f57a';
-    const cyan = '#62e7ff';
-    doc.rect(0, 0, W, H).fill('#070a22');
-    doc
-      .rect(24, 24, W - 48, H - 48)
-      .lineWidth(2)
-      .stroke(lime);
-    doc
-      .rect(36, 36, W - 72, H - 72)
-      .lineWidth(0.8)
-      .stroke(cyan)
-      .opacity(0.6);
-    doc.fillOpacity(1).strokeOpacity(1);
-    drawAcademyMark(doc, W - 150, 56, 70, cyan, lime);
-    const kindLabel =
+    const cx = W / 2;
+    const S = W / 1123; // scale from the web artwork's 1123-unit design width
+    const PAPER = '#fbf8f0';
+    const NAVY = '#1b2a4a';
+    const GOLD = '#b8913f';
+    const INK = '#2b2b33';
+    const MUTED = '#6c6552';
+    const label =
       input.kind === 'level'
-        ? `${(input.level ?? 'level').toUpperCase()} LEVEL CERTIFICATE`
+        ? `${(input.level ?? 'level').replace(/^./, (c) => c.toUpperCase())} Level Certificate`
         : input.kind === 'internship'
-          ? 'INTERNSHIP COMPLETION CERTIFICATE'
-          : CERTIFICATE_KIND_LABELS[input.kind].toUpperCase();
+          ? 'Certificate of Internship Completion'
+          : input.kind === 'associate'
+            ? 'Associate Certificate'
+            : input.kind === 'expert'
+              ? 'Expert Certificate'
+              : 'Certificate of Completion';
+    const accent =
+      input.kind === 'associate'
+        ? '#1f3f8f'
+        : input.kind === 'internship'
+          ? '#1f5b45'
+          : input.kind === 'expert'
+            ? '#2a2a2a'
+            : GOLD;
+    const ribbon =
+      input.kind === 'associate'
+        ? '#1f3f8f'
+        : input.kind === 'expert'
+          ? '#1d1d1d'
+          : input.kind === 'internship'
+            ? '#1f5b45'
+            : NAVY;
+    const nameColor = accent === GOLD ? '#7a5a14' : accent;
+
+    doc.rect(0, 0, W, H).fill(PAPER);
+    // Engraved borders
+    doc
+      .lineWidth(2.2)
+      .strokeColor(NAVY)
+      .rect(15, 15, W - 30, H - 30)
+      .stroke();
+    doc
+      .lineWidth(1.2)
+      .strokeColor(accent)
+      .rect(25.5, 25.5, W - 51, H - 51)
+      .stroke();
+    doc
+      .lineWidth(0.5)
+      .strokeColor(NAVY)
+      .strokeOpacity(0.55)
+      .rect(33, 33, W - 66, H - 66)
+      .stroke();
+    doc.strokeOpacity(1);
+    // Guilloche bands (paired sine waves)
+    doc.strokeColor(accent).strokeOpacity(0.35).lineWidth(0.5);
+    for (const [base, phase] of [
+      [42, 0],
+      [45, Math.PI],
+      [H - 42, 0],
+      [H - 45, Math.PI],
+    ] as const) {
+      doc.moveTo(40 * S * 1.05, base);
+      for (let x = 45; x <= W - 40; x += 3) doc.lineTo(x, base + 2 * Math.sin(x / 13 + phase));
+      doc.stroke();
+    }
+    doc.strokeOpacity(1);
+    // Corner flourishes
+    const corner = (x: number, y: number, sx: 1 | -1, sy: 1 | -1) => {
+      doc.save();
+      doc.translate(x, y).scale(sx, sy);
+      doc.lineWidth(1.8).strokeColor(accent);
+      doc.moveTo(0, 52).bezierCurveTo(0, 22, 22, 0, 52, 0).stroke();
+      doc.lineWidth(0.8).moveTo(7.5, 43).bezierCurveTo(7.5, 24, 24, 7.5, 43, 7.5).stroke();
+      doc
+        .lineWidth(0.7)
+        .moveTo(16.5, 34.5)
+        .bezierCurveTo(19.5, 22.5, 22.5, 19.5, 34.5, 16.5)
+        .bezierCurveTo(30, 25.5, 25.5, 30, 16.5, 34.5)
+        .closePath()
+        .stroke();
+      doc.circle(45, 45, 2.4).fill(accent);
+      doc.lineWidth(0.6).circle(45, 45, 4.9).stroke();
+      doc.restore();
+    };
+    corner(39, 39, 1, 1);
+    corner(W - 39, 39, -1, 1);
+    corner(39, H - 39, 1, -1);
+    corner(W - 39, H - 39, -1, -1);
+
+    // Emblem and masthead
+    drawAcademyMark(doc, cx - 27, 54, 54, accent, NAVY);
+    doc
+      .fillColor(NAVY)
+      .font('Times-Bold')
+      .fontSize(17)
+      .text('INTELLIGENCE SYSTEMS ACADEMY', 0, 122, { width: W, align: 'center', characterSpacing: 4 });
+    doc
+      .fillColor(MUTED)
+      .font('Times-Italic')
+      .fontSize(11.5)
+      .text('Learn  ·  Build  ·  Innovate', 0, 145, { width: W, align: 'center', characterSpacing: 1 });
 
     doc
-      .fillColor(cyan)
-      .font('Helvetica-Bold')
-      .fontSize(11)
-      .text('INTELLIGENCE SYSTEMS ACADEMY', 70, 72, { characterSpacing: 2.4 });
-    doc.fillColor(muted).font('Helvetica').fontSize(10).text(kindLabel, 70, 90, { characterSpacing: 1.6 });
+      .fillColor(NAVY)
+      .font('Times-Bold')
+      .fontSize(label.length > 28 ? 34 : 40)
+      .text(label, 0, label.length > 28 ? 176 : 172, { width: W, align: 'center' });
+    // Ornamental rule with diamond
+    const ruleY = 218;
+    doc.strokeColor(accent).lineWidth(0.8);
+    doc
+      .moveTo(cx - 105, ruleY)
+      .lineTo(cx - 16, ruleY)
+      .stroke();
+    doc
+      .moveTo(cx + 16, ruleY)
+      .lineTo(cx + 105, ruleY)
+      .stroke();
+    doc
+      .moveTo(cx, ruleY - 5.5)
+      .lineTo(cx + 5.5, ruleY)
+      .lineTo(cx, ruleY + 5.5)
+      .lineTo(cx - 5.5, ruleY)
+      .closePath()
+      .fill(accent);
+    doc.circle(cx - 22, ruleY, 1.4).fill(accent);
+    doc.circle(cx + 22, ruleY, 1.4).fill(accent);
 
     doc
-      .fillColor(ink)
-      .font('Helvetica-Bold')
-      .fontSize(38)
+      .fillColor(MUTED)
+      .font('Times-Italic')
+      .fontSize(15)
+      .text('This is to certify that', 0, 240, { width: W, align: 'center' });
+    const nameText = input.recipientName.trim() || 'Recipient';
+    const nameSize = nameText.length > 24 ? 26 : nameText.length > 16 ? 30 : 36;
+    doc
+      .fillColor(nameColor)
+      .font('Times-BoldItalic')
+      .fontSize(nameSize)
+      .text(nameText, 60, 268, { width: W - 120, align: 'center' });
+    const nameBottom = doc.y + 4;
+    doc.strokeColor(accent).lineWidth(0.7);
+    doc
+      .moveTo(cx - 150, nameBottom)
+      .lineTo(cx + 150, nameBottom)
+      .stroke();
+    doc
+      .lineWidth(0.4)
+      .moveTo(cx - 120, nameBottom + 3)
+      .lineTo(cx + 120, nameBottom + 3)
+      .stroke();
+
+    doc
+      .fillColor(INK)
+      .font('Times-Roman')
+      .fontSize(14)
       .text(
-        input.kind === 'internship' ? 'Certificate of Completion' : 'Certificate of Achievement',
-        70,
-        140,
+        input.kind === 'internship'
+          ? 'has successfully completed a supervised internship under the'
+          : 'has successfully completed all prescribed requirements of the',
+        0,
+        nameBottom + 22,
+        { width: W, align: 'center' },
       );
-    doc.fillColor(muted).font('Helvetica').fontSize(14).text('This credential certifies that', 70, 204);
-    doc
-      .fillColor(lime)
-      .font('Helvetica-Bold')
-      .fontSize(30)
-      .text(input.recipientName, 70, 236, { width: W - 300 });
-    // Program title under the recipient; wraps up to two lines and pushes the note below it.
     const titleText = input.title.trim() || 'the academy program';
-    const titleWidth = W - 260;
-    doc.fillColor(ink).font('Helvetica').fontSize(15);
-    const titleY = 290;
-    doc.text(`has successfully completed the ${titleText}`, 70, titleY, {
-      width: titleWidth,
-      lineGap: 2,
-    });
-    const titleBottom = Math.max(doc.y, titleY + doc.currentLineHeight());
+    const titleSize = titleText.length > 70 ? 18 : 22;
     doc
-      .fillColor(muted)
-      .fontSize(12)
+      .fillColor(NAVY)
+      .font('Times-BoldItalic')
+      .fontSize(titleSize)
+      .text(titleText, 80, doc.y + 4, { width: W - 160, align: 'center', lineGap: 1 });
+    doc
+      .fillColor(MUTED)
+      .font('Times-Roman')
+      .fontSize(11.5)
       .text(
-        'The credential is registered in a public verification registry, signed with Ed25519 and valid for two years from the issue date.',
-        70,
-        titleBottom + 12,
-        { width: W - 320, lineGap: 3 },
+        'at 100% completion of every lesson, assessment, quiz, test and examination.',
+        0,
+        Math.min(doc.y + 6, 396),
+        {
+          width: W,
+          align: 'center',
+        },
       );
 
-    doc.fillColor(muted).fontSize(9.5).text('CREDENTIAL ID', 70, 420, { characterSpacing: 1.2 });
-    doc.fillColor(ink).font('Courier-Bold').fontSize(14).text(input.serial, 70, 434);
+    // Signature blocks
+    const signature = (sx: number, sy: number, role: string, org: string) => {
+      doc.strokeColor(accent).lineWidth(0.9);
+      doc
+        .moveTo(sx - 90, sy)
+        .bezierCurveTo(sx - 45, sy - 3, sx + 45, sy + 3, sx + 90, sy - 0.8)
+        .stroke();
+      doc
+        .fillColor(INK)
+        .font('Times-Italic')
+        .fontSize(16)
+        .text(role, sx - 120, sy - 22, { width: 240, align: 'center' });
+      doc
+        .fillColor(MUTED)
+        .font('Times-Roman')
+        .fontSize(7)
+        .text(org, sx - 120, sy + 11, { width: 240, align: 'center', characterSpacing: 1.6 });
+    };
+    const sigY = 447;
+    signature(225, sigY, 'Director of Learning', 'INTELLIGENCE SYSTEMS ACADEMY');
+    signature(617, sigY, 'Registrar', 'OFFICE OF THE REGISTRAR');
+
+    // Foil seal with ribbon
+    const sealX = cx;
+    const sealY = sigY - 2;
+    const r = 38;
+    doc.save();
+    doc.fillColor(ribbon).strokeColor(accent === '#2a2a2a' || input.kind === 'internship' ? GOLD : ribbon);
+    doc.lineWidth(0.8);
     doc
-      .fillColor(muted)
-      .font('Helvetica')
-      .fontSize(9.5)
-      .text(
-        `Issued ${input.issuedAt.toISOString().slice(0, 10)}  ·  Valid until ${input.expiresAt.toISOString().slice(0, 10)}`,
-        70,
-        458,
-      );
+      .moveTo(sealX - 22, sealY + 22)
+      .lineTo(sealX - 30, sealY + 78)
+      .lineTo(sealX - 18, sealY + 70.8)
+      .lineTo(sealX - 6, sealY + 78)
+      .lineTo(sealX - 10, sealY + 22)
+      .closePath()
+      .fillAndStroke();
     doc
-      .fillColor(muted)
+      .moveTo(sealX + 22, sealY + 22)
+      .lineTo(sealX + 10, sealY + 78)
+      .lineTo(sealX + 6, sealY + 78)
+      .lineTo(sealX + 18, sealY + 70.8)
+      .lineTo(sealX + 30, sealY + 78)
+      .lineTo(sealX + 22, sealY + 22)
+      .closePath()
+      .fillAndStroke();
+    for (let i = 0; i < 28; i += 1) {
+      const angle = (Math.PI * 2 * i) / 28;
+      doc.circle(sealX + (r - 1) * Math.cos(angle), sealY + (r - 1) * Math.sin(angle), r * 0.075).fill(GOLD);
+    }
+    doc.circle(sealX, sealY, r * 0.93).fillAndStroke('#e2bf6e', '#7d5c17');
+    doc.lineWidth(0.9).strokeColor('#6a4d12').dash(2.4, { space: 1.8 });
+    doc.circle(sealX, sealY, r * 0.74).stroke();
+    doc.undash();
+    doc
+      .lineWidth(0.6)
+      .circle(sealX, sealY, r * 0.6)
+      .stroke();
+    doc
+      .fillColor('#3b2a06')
+      .font('Times-Bold')
+      .fontSize(19)
+      .text('ISA', sealX - 40, sealY - 14, { width: 80, align: 'center' });
+    doc
+      .font('Times-Roman')
+      .fontSize(5)
+      .text('OFFICIAL SEAL', sealX - 40, sealY + 7, { width: 80, align: 'center', characterSpacing: 1 });
+    doc.restore();
+
+    // Credential record and QR
+    const issued = input.issuedAt.toISOString().slice(0, 10);
+    const expires = input.expiresAt.toISOString().slice(0, 10);
+    doc
+      .fillColor(MUTED)
+      .font('Times-Roman')
+      .fontSize(6.5)
+      .text('CREDENTIAL ID', 100, 496, { characterSpacing: 1.6 });
+    doc.fillColor(NAVY).font('Courier-Bold').fontSize(11).text(input.serial, 100, 508);
+    doc
+      .fillColor(MUTED)
+      .font('Times-Roman')
       .fontSize(9)
-      .text(verifyUrl, 70, H - 62, { width: W - 260 });
-
-    doc.image(qr, W - 190, H - 190, { width: 130, height: 130 });
+      .text(`Issued ${issued}  ·  Valid until ${expires}`, 100, 523);
+    doc.fontSize(8.5).text('Verify authenticity online · Registry signed with Ed25519', 100, 536);
+    doc.fontSize(8).text(verifyUrl, 100, 547, { width: 500 });
+    doc.strokeColor(accent).lineWidth(0.6).rect(640, 472, 66, 66).stroke();
+    doc.image(qr, 643, 475, { width: 60, height: 60 });
     doc
-      .fillColor(muted)
-      .fontSize(8)
-      .text('Scan to verify', W - 190, H - 52, { width: 130, align: 'center' });
+      .fillColor(MUTED)
+      .font('Times-Roman')
+      .fontSize(6)
+      .text('SCAN TO VERIFY', 620, 543, { width: 106, align: 'center', characterSpacing: 1.2 });
     doc.end();
     return done;
   }
-
   /**
    * A4 portrait letter of recommendation on a mentor's behalf, issued only for a completed internship
    * and unlocked by payment. Carries the academy mark, the mentor and sponsor details, and a QR code
