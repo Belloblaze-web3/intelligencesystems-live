@@ -712,9 +712,9 @@ function CredentialModal({
               </>
             )}
             {track.kind === 'expert' && !track.earned && (
-              <Link className="text-link" to="#expert" onClick={onClose}>
+              <a className="text-link" href="#expert" onClick={onClose}>
                 See upgrade options →
-              </Link>
+              </a>
             )}
             <Link className="text-link" to={`/programs/${course.program.slug}`} onClick={onClose}>
               {course.program.enrolled ? 'Continue course' : 'View course'}
