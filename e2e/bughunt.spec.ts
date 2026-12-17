@@ -1,7 +1,7 @@
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
 import { DEMO_ADMIN, DEMO_LEARNER, login, registerAndVerify, uniqueEmail } from './helpers';
 
-const ORIGIN = 'http://localhost:3100';
+const ORIGIN = process.env.E2E_BASE_URL ?? 'http://localhost:3100';
 const PAYLOAD =
   '<h2>Sanitizer check</h2><script>window.__xss = 1</script>' +
   '<img src="x" onerror="window.__xss = 2">' +

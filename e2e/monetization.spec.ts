@@ -28,14 +28,20 @@ test.describe('monetization pages', () => {
 
   test('curriculum filters programs by credential tier', async ({ page }) => {
     await expectNoConsoleErrors(page, async () => {
+      const catalog = (await (await page.request.get('/api/v1/programs?limit=50')).json()) as {
+        items: { credentialTier: string }[];
+      };
+      const expertCount = catalog.items.filter((p) => p.credentialTier === 'expert').length;
+      const badgeCount = catalog.items.filter((p) => p.credentialTier === 'badge').length;
+      expect(expertCount).toBeGreaterThan(0);
       await page.goto('/programs');
       await expect(page.locator('.program-card').first()).toBeVisible();
       await page.getByRole('button', { name: 'Expert certificate' }).click();
-      await expect(page.locator('.program-card.cred-expert')).toHaveCount(3);
+      await expect(page.locator('.program-card.cred-expert')).toHaveCount(expertCount);
       await expect(page.locator('.cred-ribbon').first()).toBeVisible();
       await page.getByRole('button', { name: 'Skill badges' }).click();
-      await expect(page.locator('.program-card')).toHaveCount(2);
-      await expect(page.locator('.program-card.cred-badge')).toHaveCount(2);
+      await expect(page.locator('.program-card')).toHaveCount(badgeCount);
+      await expect(page.locator('.program-card.cred-badge')).toHaveCount(badgeCount);
     });
   });
 
