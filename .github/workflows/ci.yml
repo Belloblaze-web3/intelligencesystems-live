@@ -33,7 +33,7 @@ jobs:
     env:
       DATABASE_URL: postgres://isa:isa@localhost:5432/isa_test
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -85,7 +85,7 @@ jobs:
     env:
       E2E_DATABASE_URL: postgres://isa:isa@localhost:5432/isa_e2e
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -129,7 +129,7 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U isa" --health-interval 5s --health-timeout 5s --health-retries 20
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Build image
         run: docker build -t isa:ci .
       - name: Smoke test container
