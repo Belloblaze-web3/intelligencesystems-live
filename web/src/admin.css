@@ -350,6 +350,56 @@
   color: var(--cyan);
   font-size: 10px;
 }
+.admin-activity-panel {
+  margin-top: 20px;
+}
+.admin-activity-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+}
+.admin-activity-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.activity-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(98, 231, 255, 0.24);
+  border-radius: 10px;
+  color: var(--cyan);
+  background: rgba(98, 231, 255, 0.05);
+  flex: none;
+}
+.admin-activity-item > div {
+  min-width: 0;
+  flex: 1;
+}
+.admin-activity-item strong,
+.admin-activity-item small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.admin-activity-item strong {
+  font-size: 11px;
+  font-weight: 500;
+}
+.admin-activity-item small,
+.admin-activity-item time {
+  color: var(--muted);
+  font-size: 9px;
+}
+.admin-activity-item time {
+  flex: none;
+}
 .admin-data-note {
   display: flex;
   align-items: center;
@@ -1390,6 +1440,9 @@
     font-size: 34px;
   }
   .admin-overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .admin-activity-list {
     grid-template-columns: 1fr;
   }
   .studio-grid {

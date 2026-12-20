@@ -220,6 +220,37 @@ export function AdminOverview() {
           </div>
         </section>
       </div>
+      <section className="admin-panel admin-activity-panel">
+        <div className="panel-title">
+          <div>
+            <Eyebrow>Governance & accountability</Eyebrow>
+            <h2>Recent staff activity</h2>
+          </div>
+          <Link className="text-link" to="/admin/audit">
+            Open full audit trail ↗
+          </Link>
+        </div>
+        {!stats.recentActivity.length ? (
+          <EmptyState title="No administrative activity has been recorded yet." icon="◎" />
+        ) : (
+          <div className="admin-activity-list">
+            {stats.recentActivity.map((item) => (
+              <div className="admin-activity-item" key={item.id}>
+                <span className="activity-mark" aria-hidden="true">
+                  ◎
+                </span>
+                <div>
+                  <strong>{titleCase(item.action.replaceAll('.', ' '))}</strong>
+                  <small>
+                    {item.actorName} · {item.entityType ? titleCase(item.entityType) : 'System'}
+                  </small>
+                </div>
+                <time dateTime={item.createdAt}>{date(item.createdAt)}</time>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </>
   );
 }

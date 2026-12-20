@@ -61,6 +61,7 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       outboxPending,
       outboxFailed,
       signups,
+      activity,
     ] = await Promise.all([
       db.count('SELECT count(*) FROM users'),
       db.count('SELECT count(*) FROM users WHERE email_verified_at IS NOT NULL'),
@@ -80,6 +81,15 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
       db.many<{ id: string; name: string; email: string; created_at: Date }>(
         'SELECT id, name, email, created_at FROM users ORDER BY created_at DESC LIMIT 10',
       ),
+      db.many<{
+        id: string;
+        action: string;
+        entity_type: string | null;
+        created_at: Date;
+        actor_name: string | null;
+      }>(
+        'SELECT a.id, a.action, a.entity_type, a.created_at, u.name AS actor_name FROM audit_log a LEFT JOIN users u ON u.id = a.actor_id ORDER BY a.created_at DESC LIMIT 8',
+      ),
     ]);
     const programCounts = new Map(programs.map((row) => [row.status, Number(row.count)]));
     return {
@@ -98,6 +108,13 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
         id: row.id,
         name: row.name,
         email: row.email,
+        createdAt: row.created_at.toISOString(),
+      })),
+      recentActivity: activity.map((row) => ({
+        id: row.id,
+        action: row.action,
+        actorName: row.actor_name ?? 'System',
+        entityType: row.entity_type,
         createdAt: row.created_at.toISOString(),
       })),
     };

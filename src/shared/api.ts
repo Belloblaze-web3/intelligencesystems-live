@@ -1027,6 +1027,13 @@ export interface AdminStatsDto {
   outbox: { pending: number; failed: number };
   mail: { driver: string; delivering: boolean };
   recentSignups: { id: string; name: string; email: string; createdAt: string }[];
+  recentActivity: {
+    id: string;
+    action: string;
+    actorName: string;
+    entityType: string | null;
+    createdAt: string;
+  }[];
 }
 
 export interface AuditEntryDto {
