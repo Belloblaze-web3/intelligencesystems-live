@@ -5,9 +5,9 @@ import { useEffect, useState } from 'react';
  * crisp at any size. The same design is mirrored by the server-side PDF renderer
  * (src/server/modules/credentials.ts), so what students preview is what they receive.
  *
- * Design language: ivory paper, navy + gold engraved borders, guilloche bands, serif typography,
- * a gold foil seal with ribbon and two signature blocks — the layout of an international
- * professional certificate.
+ * Design language: ivory paper, restrained credential-specific colours, engraved borders, guilloche
+ * bands, serif typography, a gold foil seal with ribbon and two signature blocks — the layout of an
+ * international professional certificate.
  */
 
 export type CertificateArtKind =
@@ -46,18 +46,31 @@ const MUTED = '#6c6552';
 export function certificateStyle(kind: CertificateArtKind, level?: string | null): KindStyle {
   switch (kind) {
     case 'level':
+      if (level === 'expert') {
+        return {
+          title: 'Expert Level Certificate',
+          // Expert level: plum distinguishes the advanced academic tier from the premium expert award.
+          accent: '#713f88',
+          accentSoft: '#eadff0',
+          ribbon: '#512b68',
+          ribbonEdge: '#a875b8',
+          body: '#40244f',
+        };
+      }
       return {
-        title: level === 'expert' ? 'Expert Level Certificate' : 'Beginner Level Certificate',
-        accent: GOLD,
-        accentSoft: '#e9dcc0',
-        ribbon: GOLD,
-        ribbonEdge: '#8a6a1f',
-        body: NAVY,
+        title: 'Beginner Level Certificate',
+        // Skills / beginner: teal signals applied capability and remains legible on ivory paper.
+        accent: '#0f6b68',
+        accentSoft: '#d8ece8',
+        ribbon: '#0a4f54',
+        ribbonEdge: '#064145',
+        body: '#143b4a',
       };
     case 'associate':
       return {
         title: 'Associate Certificate',
-        accent: '#1f3f8f',
+        // Associate: sapphire blue is a conventional professional and academic credential colour.
+        accent: '#2759a5',
         accentSoft: '#d9e2f5',
         ribbon: '#1f3f8f',
         ribbonEdge: '#132a63',
@@ -66,33 +79,36 @@ export function certificateStyle(kind: CertificateArtKind, level?: string | null
     case 'expert-level':
       return {
         title: 'Expert Level Certificate',
-        accent: '#2a2a2a',
-        accentSoft: '#e6e2d8',
-        ribbon: '#2a2a2a',
-        ribbonEdge: '#b8913f',
-        body: NAVY,
+        // Expert level: plum distinguishes the advanced academic tier from the premium expert award.
+        accent: '#713f88',
+        accentSoft: '#eadff0',
+        ribbon: '#512b68',
+        ribbonEdge: '#a875b8',
+        body: '#40244f',
       };
     case 'expert':
       return {
         title: 'Expert Certificate',
-        accent: '#2a2a2a',
-        accentSoft: '#efe4c9',
-        ribbon: '#1d1d1d',
-        ribbonEdge: GOLD,
-        body: NAVY,
+        // Premium expert: burgundy conveys distinction without relying on metallic ink alone.
+        accent: '#7a2946',
+        accentSoft: '#f0dce3',
+        ribbon: '#5b1832',
+        ribbonEdge: '#b58b3c',
+        body: '#4a1831',
       };
     case 'internship':
       return {
         title: 'Certificate of Internship Completion',
-        accent: '#1f5b45',
+        accent: '#2f6b48',
         accentSoft: '#dbe8e1',
-        ribbon: '#1f5b45',
+        ribbon: '#225438',
         ribbonEdge: '#b8913f',
-        body: NAVY,
+        body: '#1e4631',
       };
     case 'completion':
     default:
       return {
+        // Completion: the academy's classic navy and antique-gold house palette.
         title: 'Certificate of Completion',
         accent: GOLD,
         accentSoft: '#efe4c9',
@@ -380,6 +396,7 @@ export function CertificateArtwork({
       preserveAspectRatio="xMidYMid meet"
     >
       <rect width={1123} height={794} fill={PAPER} />
+      <rect x={50} y={50} width={1023} height={694} fill={style.accentSoft} opacity={0.2} />
       {/* Engraved borders */}
       <rect x={20} y={20} width={1083} height={754} fill="none" stroke={style.body} strokeWidth={3} />
       <rect x={34} y={34} width={1055} height={726} fill="none" stroke={style.accent} strokeWidth={1.6} />

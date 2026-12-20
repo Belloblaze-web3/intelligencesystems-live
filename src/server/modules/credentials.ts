@@ -222,9 +222,9 @@ export class CredentialService {
   }
 
   /**
-   * A4 landscape PDF certificate in the classic international style: ivory paper, navy and gold
-   * engraved borders with guilloche bands and corner flourishes, serif typography, a foil seal with
-   * ribbon, two signature blocks, the credential ID and a QR code linking to public verification.
+   * A4 landscape PDF certificate in the classic international style: ivory paper, credential-specific
+   * accents, engraved borders with guilloche bands and corner flourishes, serif typography, a foil seal
+   * with ribbon, two signature blocks, the credential ID and a QR code linking to public verification.
    * Mirrors web/src/components/CertificateArtwork.tsx so previews match what is issued.
    */
   async renderCertificatePdf(input: {
@@ -275,28 +275,77 @@ export class CredentialService {
               ? 'Expert Certificate'
               : 'Certificate of Completion';
     const accent =
-      input.kind === 'associate'
-        ? '#1f3f8f'
-        : input.kind === 'internship'
-          ? '#1f5b45'
-          : input.kind === 'expert'
-            ? '#2a2a2a'
-            : GOLD;
-    const ribbon =
-      input.kind === 'associate'
-        ? '#1f3f8f'
-        : input.kind === 'expert'
-          ? '#1d1d1d'
+      input.kind === 'level' && input.level === 'expert'
+        ? '#713f88'
+        : input.kind === 'level'
+          ? '#0f6b68'
+          : input.kind === 'associate'
+            ? '#2759a5'
+            : input.kind === 'internship'
+              ? '#2f6b48'
+              : input.kind === 'expert'
+                ? '#7a2946'
+                : GOLD;
+    const accentSoft =
+      input.kind === 'level' && input.level === 'expert'
+        ? '#eadff0'
+        : input.kind === 'level'
+          ? '#d8ece8'
+          : input.kind === 'associate'
+            ? '#d9e2f5'
+            : input.kind === 'internship'
+              ? '#dbe8e1'
+              : input.kind === 'expert'
+                ? '#f0dce3'
+                : '#efe4c9';
+    const body =
+      input.kind === 'level' && input.level === 'expert'
+        ? '#40244f'
+        : input.kind === 'level'
+          ? '#143b4a'
           : input.kind === 'internship'
-            ? '#1f5b45'
-            : NAVY;
+            ? '#1e4631'
+            : input.kind === 'expert'
+              ? '#4a1831'
+              : NAVY;
+    const ribbon =
+      input.kind === 'level' && input.level === 'expert'
+        ? '#512b68'
+        : input.kind === 'level'
+          ? '#0a4f54'
+          : input.kind === 'associate'
+            ? '#1f3f8f'
+            : input.kind === 'expert'
+              ? '#5b1832'
+              : input.kind === 'internship'
+                ? '#225438'
+                : NAVY;
+    const ribbonEdge =
+      input.kind === 'level' && input.level === 'expert'
+        ? '#a875b8'
+        : input.kind === 'level'
+          ? '#064145'
+          : input.kind === 'associate'
+            ? '#132a63'
+            : input.kind === 'expert'
+              ? '#b58b3c'
+              : input.kind === 'internship'
+                ? GOLD
+                : GOLD;
     const nameColor = accent === GOLD ? '#7a5a14' : accent;
 
     doc.rect(0, 0, W, H).fill(PAPER);
+    doc.save();
+    doc
+      .fillOpacity(0.2)
+      .fillColor(accentSoft)
+      .rect(33, 33, W - 66, H - 66)
+      .fill();
+    doc.restore();
     // Engraved borders
     doc
       .lineWidth(2.2)
-      .strokeColor(NAVY)
+      .strokeColor(body)
       .rect(15, 15, W - 30, H - 30)
       .stroke();
     doc
@@ -306,7 +355,7 @@ export class CredentialService {
       .stroke();
     doc
       .lineWidth(0.5)
-      .strokeColor(NAVY)
+      .strokeColor(body)
       .strokeOpacity(0.55)
       .rect(33, 33, W - 66, H - 66)
       .stroke();
@@ -350,7 +399,7 @@ export class CredentialService {
     // Emblem and masthead
     drawAcademyMark(doc, cx - 27, 54, 54, accent, NAVY);
     doc
-      .fillColor(NAVY)
+      .fillColor(body)
       .font('Times-Bold')
       .fontSize(17)
       .text('INTELLIGENCE SYSTEMS ACADEMY', 0, 122, { width: W, align: 'center', characterSpacing: 4 });
@@ -361,7 +410,7 @@ export class CredentialService {
       .text('Learn  ·  Build  ·  Innovate', 0, 145, { width: W, align: 'center', characterSpacing: 1 });
 
     doc
-      .fillColor(NAVY)
+      .fillColor(body)
       .font('Times-Bold')
       .fontSize(label.length > 28 ? 34 : 40)
       .text(label, 0, label.length > 28 ? 176 : 172, { width: W, align: 'center' });
@@ -425,7 +474,7 @@ export class CredentialService {
     const titleText = input.title.trim() || 'the academy program';
     const titleSize = titleText.length > 70 ? 18 : 22;
     doc
-      .fillColor(NAVY)
+      .fillColor(body)
       .font('Times-BoldItalic')
       .fontSize(titleSize)
       .text(titleText, 80, doc.y + 4, { width: W - 160, align: 'center', lineGap: 1 });
@@ -470,7 +519,7 @@ export class CredentialService {
     const sealY = sigY - 2;
     const r = 38;
     doc.save();
-    doc.fillColor(ribbon).strokeColor(accent === '#2a2a2a' || input.kind === 'internship' ? GOLD : ribbon);
+    doc.fillColor(ribbon).strokeColor(ribbonEdge);
     doc.lineWidth(0.8);
     doc
       .moveTo(sealX - 22, sealY + 22)
@@ -520,7 +569,7 @@ export class CredentialService {
       .font('Times-Roman')
       .fontSize(6.5)
       .text('CREDENTIAL ID', 100, 496, { characterSpacing: 1.6 });
-    doc.fillColor(NAVY).font('Courier-Bold').fontSize(11).text(input.serial, 100, 508);
+    doc.fillColor(body).font('Courier-Bold').fontSize(11).text(input.serial, 100, 508);
     doc
       .fillColor(MUTED)
       .font('Times-Roman')
