@@ -50,6 +50,11 @@ const STATIC_PAGES: Record<string, { title: string; description: string; index?:
     description:
       'Premium, project-based courses from Intelligence Systems Academy. Pay securely on Selar, then unlock lifetime access with your order e-mail or access code.',
   },
+  '/credentials': {
+    title: `Credentials — certificates and badges | ${APP_NAME}`,
+    description:
+      'Preview Intelligence Systems Academy certificates and module badges. Credentials are issued securely after verified 100% completion of the required learning and assessments.',
+  },
   '/unlock': {
     title: `Unlock your purchase | ${APP_NAME}`,
     description: 'Unlock the course you bought on Selar using your order e-mail or access code.',
@@ -333,7 +338,7 @@ export async function sitemapXml(ctx: AppContext): Promise<string> {
     ['/pricing', '0.7'],
     ['/for-employers', '0.7'],
     ['/cohorts', '0.7'],
-    ['/verify', '0.5'],
+    ['/credentials', '0.7'],
     ['/terms', '0.2'],
     ['/privacy', '0.2'],
     ['/refunds', '0.2'],
